@@ -106,9 +106,19 @@ public abstract class FirewallTestCase {
     }
 
     void installBlocked(String packageName, int uid) {
+        install(packageName, uid, true);
+    }
+
+    void installAllowed(String packageName, int uid) {
+        install(packageName, uid, false);
+    }
+
+    private void install(String packageName, int uid, boolean block) {
         install(packageName, uid, packageName);
         Global.getAppList();
-        toggle(uid);
+        if ((Rules.get(uid) >= Rules.BLOCKED) != block) {
+            toggle(uid);
+        }
     }
 
     ServiceFW service() {

@@ -268,12 +268,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
         SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
 
         item = m.findItem(R.id.action_autofw);
-        int autoFW = p.getInt("settingsAutoFW",0);
-        if (autoFW == 1) {
-            item.setChecked(true);
-        } else {
-            item.setChecked(false);
-        }
+        item.setChecked(Global.blocksNewApps());
 
         item = m.findItem(R.id.action_subnet);
 
@@ -395,7 +390,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
 
                         return false;
                     case R.id.action_autofw:
-                        if (autoFW == 1) {
+                        if (Global.blocksNewApps()) {
                             p.edit().putInt("settingsAutoFW", 0).commit();
                         } else {
                             p.edit().putInt("settingsAutoFW", 1).commit();

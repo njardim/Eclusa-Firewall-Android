@@ -100,9 +100,8 @@ public class GuiTest extends FirewallTestCase {
 
     @Test
     public void eachWidgetBlocksItsOwnApp() {
-        install("alpha.app", ALPHA, "Alpha");
-        install("beta.app", BETA, "Beta");
-        Global.getAppList();
+        installAllowed("alpha.app", ALPHA);
+        installAllowed("beta.app", BETA);
         addWidget(11);
         addWidget(22);
         configureWidget(11, ALPHA);

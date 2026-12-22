@@ -14,7 +14,7 @@ import org.junit.Test;
 public class RulesTest extends FirewallTestCase {
 
     private static final int ALLOWED = 10;
-    private static final int NEW = 20;
+    private static final int NEW = 40; // and blocked
 
     private int rule(int uid) {
         return Global.appListFW.get(uid).fw;
@@ -36,10 +36,16 @@ public class RulesTest extends FirewallTestCase {
         // Same preferences, other UIDs
         install("browser.app", 10200, "Browser");
         install("spy.app", 10123, "Spy");
+        installTimes(5000, 5000);
         startApp();
 
         assertBlocked(10123);
+        // It was on this phone already: like the first time, only what comes later is new
         assertNotBlocked(10200);
+
+        install("late.app", 10201, "Late");
+        startApp();
+        assertBlocked(10201);
     }
 
     @Test

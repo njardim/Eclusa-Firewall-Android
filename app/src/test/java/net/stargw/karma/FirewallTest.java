@@ -6,6 +6,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.app.Notification;
 import android.app.NotificationManager;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -28,7 +29,7 @@ public class FirewallTest extends FirewallTestCase {
     private static final String GOOD = "good.app";
 
     private ServiceFW startedFirewall() {
-        install(GOOD, 10124, "Good");
+        installAllowed(GOOD, 10124);
         installBlocked(EVIL, 10123);
         ServiceFW service = service();
         send(service, Global.FIREWALL_START);
@@ -192,7 +193,6 @@ public class FirewallTest extends FirewallTestCase {
     @Test
     public void newAppsAreBlockedInARunningFirewall() {
         startedFirewall();
-        prefs.edit().putInt("settingsAutoFW", 1).commit();
 
         install("new.app", 10125, "New");
         Global.getAppList();
@@ -211,7 +211,6 @@ public class FirewallTest extends FirewallTestCase {
     @Test
     public void newAppIsBlockedAsSoonAsItIsInstalled() {
         startedFirewall();
-        prefs.edit().putInt("settingsAutoFW", 1).commit();
         Global.appListState = Global.APPLIST_DOING; // the slow scan does not matter
 
         install("new.app", 10125, "New");
@@ -239,8 +238,35 @@ public class FirewallTest extends FirewallTestCase {
     }
 
     @Test
-    public void newAppIsOnlyNotifiedIfTheUserDidNotAskToBlockIt() {
+    public void appsFromBeforeTheFirewallAreNotBlocked() {
+        prefs.edit().clear().commit(); // never used before
+        install(GOOD, 10124, "Good");
+
+        Global.getAppList();
+
+        assertEquals(Rules.ALLOWED, Rules.get(10124));
+    }
+
+    private String newAppNotification() {
+        ShadowNotificationManager notifications = Shadow.extract(app.getSystemService(NotificationManager.class));
+        return notifications.getNotification(200).extras.getString(Notification.EXTRA_TEXT);
+    }
+
+    @Test
+    public void userIsToldThatANewAppIsBlocked() {
         startedFirewall();
+
+        install("new.app", 10125, "New");
+        packageAdded("new.app");
+        waitForAppList();
+
+        assertEquals("New Apps Blocked!", newAppNotification());
+    }
+
+    @Test
+    public void newAppIsOnlyNotifiedIfTheUserTurnedBlockingOff() {
+        startedFirewall();
+        prefs.edit().putInt("settingsAutoFW", 0).commit();
 
         install("new.app", 10125, "New");
         packageAdded("new.app");
@@ -248,8 +274,7 @@ public class FirewallTest extends FirewallTestCase {
 
         assertNull(nextCommand());
         assertEquals(20, Rules.get(10125));
-        ShadowNotificationManager notifications = Shadow.extract(app.getSystemService(NotificationManager.class));
-        assertNotNull(notifications.getNotification(200));
+        assertEquals("New Apps Found!", newAppNotification());
     }
 
     @Test
@@ -283,7 +308,6 @@ public class FirewallTest extends FirewallTestCase {
     @Test
     public void appWithoutInternetIsIgnored() {
         startedFirewall();
-        prefs.edit().putInt("settingsAutoFW", 1).commit();
 
         install("offline.app", 10125, "Offline");
         packages().getInternalMutablePackageInfo("offline.app").requestedPermissions = null;

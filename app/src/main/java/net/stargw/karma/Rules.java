@@ -25,6 +25,7 @@ final class Rules {
 
     private static final String RULE = "RULE-";     // + package name
     private static final String WIDGET = "WIDGET-"; // + widget ID = package name
+    private static final String INSTALLED = "settingsInstalled"; // when we were, see isRestored()
 
     private Rules() {
     }
@@ -115,7 +116,13 @@ final class Rules {
     //
     static void migrate() {
         SharedPreferences.Editor edit = prefs().edit();
-        boolean trusted = isUpgrade();
+        PackageInfo self = self();
+        boolean trusted = !isRestored(self);
+        if (!trusted) {
+            // This phone has other system apps. They are not new, but do not have a rule
+            edit.putBoolean("settingsFirstRun", true);
+        }
+        edit.putLong(INSTALLED, self.firstInstallTime);
         for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
             String key = entry.getKey();
             if (key.matches("FW-\\d+")) {
@@ -140,13 +147,21 @@ final class Rules {
         edit.apply();
     }
 
-    // If not, any UIDs we have stored were restored from another device
-    private static boolean isUpgrade() {
+    // Is this another installation than the one that stored the rules? Then they were restored
+    // from a backup, maybe of another phone. Versions up to v66 did not store when they were
+    // installed, but if this one was never upgraded they cannot have run here.
+    private static boolean isRestored(PackageInfo self) {
+        if (prefs().contains(INSTALLED)) {
+            return prefs().getLong(INSTALLED, 0) != self.firstInstallTime;
+        }
+        return self.firstInstallTime == self.lastUpdateTime;
+    }
+
+    private static PackageInfo self() {
         try {
-            PackageInfo self = packageManager().getPackageInfo(Global.getContext().getPackageName(), 0);
-            return self.firstInstallTime != self.lastUpdateTime;
+            return packageManager().getPackageInfo(Global.getContext().getPackageName(), 0);
         } catch (PackageManager.NameNotFoundException e) {
-            return false;
+            throw new IllegalStateException(e); // we are installed
         }
     }
 

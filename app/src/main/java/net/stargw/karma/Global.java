@@ -354,6 +354,12 @@ public class Global extends Application {
 		}
 	}
 
+	// Unless the user turned it off, only the user can let a new app out
+	static boolean blocksNewApps()
+	{
+		return PreferenceManager.getDefaultSharedPreferences(mContext).getInt("settingsAutoFW", 1) == 1;
+	}
+
 	// The rule of an app. If it is new it gets one: 25 = notify, 45 = notify and block
 	private static synchronized int getRule(int uid)
 	{
@@ -363,7 +369,7 @@ public class Global extends Application {
 			if (p.getBoolean("settingsFirstRun", true)) {
 				fw = Rules.ALLOWED;
 			} else {
-				fw = (p.getInt("settingsAutoFW", 0) == 0) ? 25 : 45;
+				fw = blocksNewApps() ? 45 : 25;
 			}
 			Logs.myLog("New App: u" + uid + " = " + fw, 3);
 			Rules.set(uid, fw);
@@ -750,6 +756,7 @@ public class Global extends Application {
 		// PendingIntent pIntent = PendingIntent.getActivity(this, (int) System.currentTimeMillis(), intent, 0);
 
 		Logs.myLog("Notify New App: " + myText , 2);
+		String title = blocksNewApps() ? "New Apps Blocked!" : "New Apps Found!";
 
 		PendingIntent contentIntent = PendingIntent.getActivity(mContext, 0,
 				new Intent(mContext, ActivityMain.class), PendingIntent.FLAG_UPDATE_CURRENT);
@@ -764,7 +771,7 @@ public class Global extends Application {
 
 			Notification n = new NotificationCompat.Builder(mContext, newAppNotificationChannel.getId())
 					.setContentTitle(Global.getContext().getString(R.string.app_name))
-					.setContentText("New Apps Found!")
+					.setContentText(title)
 					.setSmallIcon(R.drawable.ic_lock_idle_lock2)
 					.setLargeIcon(BitmapFactory.decodeResource(mContext.getResources(), R.drawable.fw7))
 					.setStyle(new NotificationCompat.BigTextStyle()
@@ -782,7 +789,7 @@ public class Global extends Application {
 			// the addAction re-use the same intent to keep the example short
 			Notification n = new NotificationCompat.Builder(mContext)
 					.setContentTitle(Global.getContext().getString(R.string.app_name))
-					.setContentText("New Apps Found!")
+					.setContentText(title)
 					.setStyle(new NotificationCompat.BigTextStyle()
 							.bigText(myText))
 					.setSmallIcon(R.drawable.ic_lock_idle_lock2)
