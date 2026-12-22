@@ -1,5 +1,7 @@
 package net.stargw.karma;
 
+import android.annotation.SuppressLint;
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -46,7 +48,7 @@ import static net.stargw.karma.Global.APPLIST_DOING;
 
 
 // public class ActivityMain extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener, ActivityMainListener  {
-public class ActivityMain extends Activity implements ActivityMainListener{
+public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
     // private static long currentProgress = 0;
 
@@ -137,6 +139,11 @@ public class ActivityMain extends Activity implements ActivityMainListener{
 
         createGUI();
 
+        // Without it nobody hears about new apps, or that the firewall is off. Android shows this
+        // until the user has decided, and at most twice.
+        if ( (Build.VERSION.SDK_INT >= 33) && (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) ) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
+        }
     }
 
     void displayAppDialog()
@@ -203,7 +210,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
 
         mIntentFilter.addAction(Global.TOGGLEAPP_REFRESH);
 
-        registerReceiver(mReceiver, mIntentFilter);
+        Global.registerInternal(this, mReceiver, mIntentFilter);
 
         //
         // Applist building is kicked off by Global application onCreate
@@ -291,71 +298,43 @@ public class ActivityMain extends Activity implements ActivityMainListener{
 
             @Override
             public boolean onMenuItemClick(MenuItem item) {
-                switch (item.getItemId()) {
-                    case R.id.action_logs:
-                        Intent intent = new Intent(myContext, ActivityLogs.class);
-                        startActivity(intent);
-                        return true;
-                    case R.id.action_apps_system:
-                        if (Global.settingsEnableExpert == true) {
-                            Global.settingsEnableExpert = false;
-                        } else {
-                            Global.settingsEnableExpert = true;
-                        }
-                        Global.saveSetings();
-                        updateAppListCopy();
-                        return true;
-                    case R.id.action_apps_toggle:
-                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
-                        {
-                            // nothing
-                        } else {
-                            toggleAll(myContext);
-                            updateAppListCopyListView();
-                        }
-                        return true;
-
-                    case R.id.action_boot:
-                        if(Global.settingsEnableBoot)
-                        {
-                            Global.settingsEnableBoot = false;
-                        } else {
-                            Global.settingsEnableBoot = true;
-                            // Global.infoMessage(myContext,"Start on Boot","You may also need to enable Always-on VPN in Android settings");
-                            final Dialog info = new Dialog(myContext);
-
-                            info.setContentView(R.layout.dialog_info);
-                            info.setTitle(R.string.activity_main_menu_boot);
-
-                            TextView text = (TextView) info.findViewById(R.id.infoMessage);
-                            text.setText(R.string.dialog_enable_boot_info);
-                            // text.setGravity(i);
-
-                            Button dialogButton = (Button) info.findViewById(R.id.infoButton);
-
-
-                            dialogButton.setOnClickListener(new View.OnClickListener() {
-                                // @Override
-                                public void onClick(View v) {
-                                    // notificationCancel(context);
-                                    info.cancel();
-                                    Intent i = new Intent("android.net.vpn.SETTINGS");
-                                    i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    startActivity(i);
-                                }
-                            });
-                            info.show();
-                        }
-                        Global.saveSetings();
-                        return false;
-                    case R.id.action_always:
+                int id = item.getItemId();
+                if (id == R.id.action_logs) {
+                    Intent intent = new Intent(myContext, ActivityLogs.class);
+                    startActivity(intent);
+                    return true;
+                } else if (id == R.id.action_apps_system) {
+                    if (Global.settingsEnableExpert == true) {
+                        Global.settingsEnableExpert = false;
+                    } else {
+                        Global.settingsEnableExpert = true;
+                    }
+                    Global.saveSetings();
+                    updateAppListCopy();
+                    return true;
+                } else if (id == R.id.action_apps_toggle) {
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
+                    {
+                        // nothing
+                    } else {
+                        toggleAll(myContext);
+                        updateAppListCopyListView();
+                    }
+                    return true;
+                } else if (id == R.id.action_boot) {
+                    if(Global.settingsEnableBoot)
+                    {
+                        Global.settingsEnableBoot = false;
+                    } else {
+                        Global.settingsEnableBoot = true;
+                        // Global.infoMessage(myContext,"Start on Boot","You may also need to enable Always-on VPN in Android settings");
                         final Dialog info = new Dialog(myContext);
 
                         info.setContentView(R.layout.dialog_info);
-                        info.setTitle(R.string.activity_main_menu_always);
+                        info.setTitle(R.string.activity_main_menu_boot);
 
                         TextView text = (TextView) info.findViewById(R.id.infoMessage);
-                        text.setText(R.string.dialog_enable_always_on_info);
+                        text.setText(R.string.dialog_enable_boot_info);
                         // text.setGravity(i);
 
                         Button dialogButton = (Button) info.findViewById(R.id.infoButton);
@@ -372,52 +351,79 @@ public class ActivityMain extends Activity implements ActivityMainListener{
                             }
                         });
                         info.show();
+                    }
+                    Global.saveSetings();
+                    return false;
+                } else if (id == R.id.action_always) {
+                    final Dialog info = new Dialog(myContext);
 
-                        if (Global.getFirewallState() == false) {
-                            // turn on the firewall as well..
-                            // If first time user interaction required
-                            Logs.myLog("VPNService Prepare...", 2);
-                            Intent i = VpnService.prepare(myContext);
-                            if (i != null) {
-                                Logs.myLog("VPNService Prepare Intent Not Null", 2);
-                                startActivityForResult(i, 666); // Add a custom code?
-                            } else {
-                                Logs.myLog("VPNService Prepare Intent Null", 2);
-                                onActivityResult(666, RESULT_OK, null);
-                            }
+                    info.setContentView(R.layout.dialog_info);
+                    info.setTitle(R.string.activity_main_menu_always);
+
+                    TextView text = (TextView) info.findViewById(R.id.infoMessage);
+                    text.setText(R.string.dialog_enable_always_on_info);
+                    // text.setGravity(i);
+
+                    Button dialogButton = (Button) info.findViewById(R.id.infoButton);
+
+
+                    dialogButton.setOnClickListener(new View.OnClickListener() {
+                        // @Override
+                        public void onClick(View v) {
+                            // notificationCancel(context);
+                            info.cancel();
+                            Intent i = new Intent("android.net.vpn.SETTINGS");
+                            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(i);
                         }
+                    });
+                    info.show();
 
-
-                        return false;
-                    case R.id.action_autofw:
-                        if (Global.blocksNewApps()) {
-                            p.edit().putInt("settingsAutoFW", 0).commit();
+                    if (Global.getFirewallState() == false) {
+                        // turn on the firewall as well..
+                        // If first time user interaction required
+                        Logs.myLog("VPNService Prepare...", 2);
+                        Intent i = VpnService.prepare(myContext);
+                        if (i != null) {
+                            Logs.myLog("VPNService Prepare Intent Not Null", 2);
+                            startActivityForResult(i, 666); // Add a custom code?
                         } else {
-                            p.edit().putInt("settingsAutoFW", 1).commit();
-                            Global.infoMessage(myContext, getString(R.string.dialog_warning), getString(R.string.notify_autofw));
-
+                            Logs.myLog("VPNService Prepare Intent Null", 2);
+                            onActivityResult(666, RESULT_OK, null);
                         }
-                        return true;
-                    case R.id.action_refresh:
-                        displayAppDialog();
-                        Global.rebuildGUIappList = true;
-                        Logs.myLog("ActivityMain -> Menu Force Refresh -> Global.getAppListBackground()", 2);
-                        Global.getAppListBackground();
-                        return true;
-                    case R.id.action_subnet:
-                        enterSubnet();
-                        return true;
-                    case R.id.action_help:
-                        showHelp();
-                        return true;
-                    case R.id.action_donate:
-                        showDonate();
-                        return true;
-                    case R.id.action_apps_sort:
-                        sortOptionPickerDropdown();
-                        return true;
-                    default:
-                        return false;
+                    }
+
+
+                    return false;
+                } else if (id == R.id.action_autofw) {
+                    if (Global.blocksNewApps()) {
+                        p.edit().putInt("settingsAutoFW", 0).commit();
+                    } else {
+                        p.edit().putInt("settingsAutoFW", 1).commit();
+                        Global.infoMessage(myContext, getString(R.string.dialog_warning), getString(R.string.notify_autofw));
+
+                    }
+                    return true;
+                } else if (id == R.id.action_refresh) {
+                    displayAppDialog();
+                    Global.rebuildGUIappList = true;
+                    Logs.myLog("ActivityMain -> Menu Force Refresh -> Global.getAppListBackground()", 2);
+                    Global.getAppListBackground();
+                    return true;
+                } else if (id == R.id.action_subnet) {
+                    enterSubnet();
+                    return true;
+                } else if (id == R.id.action_help) {
+                    showHelp();
+                    return true;
+                } else if (id == R.id.action_donate) {
+                    showDonate();
+                    return true;
+                } else if (id == R.id.action_apps_sort) {
+                    sortOptionPickerDropdown();
+                    return true;
+                } else {
+                    return false;
                 }
             }
 
@@ -437,6 +443,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
         super.onPause();
     }
 
+    @SuppressLint("GestureBackNavigation") // see BaseActivity
     @Override
     public void onBackPressed()
     {
@@ -576,12 +583,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
                 if (myFilter.getVisibility() == View.GONE) {
 
                     myFilter.setVisibility(View.VISIBLE);
-                    myFilter.setFocusableInTouchMode(true);
-                    myFilter.requestFocus();
-
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    // imm.showSoftInput(myFilter, InputMethodManager.SHOW_IMPLICIT);
-                    imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY);
+                    showKeyboard(myFilter);
 
                     myFilter.addTextChangedListener(new TextWatcher() {
 

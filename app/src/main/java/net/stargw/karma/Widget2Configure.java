@@ -1,10 +1,8 @@
 package net.stargw.karma;
 
-import android.app.Activity;
 import android.app.Dialog;
 import android.appwidget.AppWidgetManager;
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -28,7 +26,7 @@ import java.util.Iterator;
 import static net.stargw.karma.Global.APPLIST_DOING;
 import static net.stargw.karma.Global.getContext;
 
-public class Widget2Configure extends Activity implements ActivityMainListener {
+public class Widget2Configure extends BaseActivity implements ActivityMainListener {
 
     private AppInfoAdapterWidget appListWidgetAdapter;
     private ArrayList<AppInfo> appListWidget;
@@ -94,12 +92,7 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
                 if (myFilter.getVisibility() == View.GONE) {
 
                     myFilter.setVisibility(View.VISIBLE);
-                    myFilter.setFocusableInTouchMode(true);
-                    myFilter.requestFocus();
-
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    // imm.showSoftInput(myFilter, InputMethodManager.SHOW_IMPLICIT);
-                    imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY);
+                    showKeyboard(myFilter);
 
                     myFilter.addTextChangedListener(new TextWatcher() {
 
@@ -229,17 +222,7 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
                     // close the dialog box if we had one open
                     closeAppDialog();
 
-                    AppWidgetManager man = AppWidgetManager.getInstance(myContext);
-                    int[] ids = man.getAppWidgetIds(
-                            new ComponentName(myContext, Widget2Provider.class));
-                    for (int i=0; i<ids.length; i++) {
-                        int appWidgetId = ids[i];
-                        Intent updateIntent = new Intent();
-                        updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-                        updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
-                        // updateIntent.putExtra(MyWidgetProvider.WIDGET_DATA_KEY, data);
-                        myContext.sendBroadcast(updateIntent);
-                    }
+                    Global.updateMyWidgets();
 
                     updateAppListWidgetListView();
 
@@ -264,7 +247,7 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
         mIntentFilter.addAction(Global.REBUILD_APPS_DONE);
         mIntentFilter.addAction(Global.TOGGLEAPP_REFRESH);
 
-        registerReceiver(mReceiver, mIntentFilter);
+        Global.registerInternal(this, mReceiver, mIntentFilter);
 
         // If we have no list try and build one
         // Don't want widget refreshing really
@@ -321,29 +304,27 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
 
             @Override
             public boolean onMenuItemClick(MenuItem item) {
-                switch (item.getItemId()) {
-                    case R.id.action_logs:
-                        Intent intent = new Intent(myContext, ActivityLogs.class);
-                        startActivity(intent);
-                        return true;
-                    case R.id.action_apps_system:
-                        if (enableExpert == true) {
-                            enableExpert = false;
-                        } else {
-                            enableExpert = true;
-                        }
-                        Global.saveSetings();
-                        updateAppListWidgetListView();
-                        return true;
-
-                    case R.id.action_refresh:
-                        Logs.myLog("Widget2Configure -> GUI Force Refresh -> Global.getAppListBackground()", 2);
-                        Global.getAppListBackground();
-                        displayAppDialog();
-                        return true;
-
-                    default:
-                        return false;
+                int id = item.getItemId();
+                if (id == R.id.action_logs) {
+                    Intent intent = new Intent(myContext, ActivityLogs.class);
+                    startActivity(intent);
+                    return true;
+                } else if (id == R.id.action_apps_system) {
+                    if (enableExpert == true) {
+                        enableExpert = false;
+                    } else {
+                        enableExpert = true;
+                    }
+                    Global.saveSetings();
+                    updateAppListWidgetListView();
+                    return true;
+                } else if (id == R.id.action_refresh) {
+                    Logs.myLog("Widget2Configure -> GUI Force Refresh -> Global.getAppListBackground()", 2);
+                    Global.getAppListBackground();
+                    displayAppDialog();
+                    return true;
+                } else {
+                    return false;
                 }
             }
 

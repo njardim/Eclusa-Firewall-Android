@@ -1,53 +1,62 @@
-apply plugin: 'com.android.application'
+import com.android.build.api.artifact.SingleArtifact
+
+plugins {
+    id 'com.android.application'
+}
 
 android {
-    compileSdkVersion 29
-    lintOptions {abortOnError false}
+    namespace = 'net.stargw.karma'
+    compileSdk = 37
 
     defaultConfig {
-        applicationId "net.stargw.fok"
-        minSdkVersion 21
-        targetSdkVersion 29
-        versionCode 66
-        versionName "66"
+        applicationId = 'net.stargw.fok'
+        minSdk = 21
+        targetSdk = 37
+        versionCode = 66
+        versionName = '66'
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    namespace 'net.stargw.karma'
+    lint {
+        abortOnError = false
+    }
     testOptions {
         unitTests {
             includeAndroidResources = true
             all {
-                // Robolectric needs these on Java 17
+                maxParallelForks = Math.max(1, Runtime.runtime.availableProcessors().intdiv(2))
+                // Robolectric needs these since Java 17
                 jvmArgs '--add-opens=java.base/java.lang=ALL-UNNAMED',
                         '--add-opens=java.base/java.io=ALL-UNNAMED',
                         '--add-opens=java.base/java.util=ALL-UNNAMED'
             }
         }
     }
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            outputFileName = "${applicationId}-${variant.buildType.name}-v${defaultConfig.versionName}.apk"
-            Task swTask = project.task("zzz${variant.name}", type: Copy) {
-                from output.outputFile.getParent()
-                into file("apks")
-                include output.outputFileName
-                rename(output.outputFileName, output.outputFileName)
+}
 
-            }
-            variant.assemble.finalizedBy(swTask)
+// Copy every APK to the apks folder, with a name that says what it is
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def suffix = variant.name.capitalize()
+        def copyApk = tasks.register("copy${suffix}Apk", Copy) {
+            from variant.artifacts.get(SingleArtifact.APK.INSTANCE)
+            include '*.apk'
+            into 'apks'
+            rename { "${variant.applicationId.get()}-${variant.name}-v${android.defaultConfig.versionName}.apk" }
+        }
+        tasks.matching { it.name == "assemble${suffix}" }.configureEach {
+            finalizedBy copyApk
         }
     }
 }
 
 dependencies {
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
-    testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.robolectric:robolectric:4.16.1'
-    implementation 'androidx.appcompat:appcompat:1.0.0'
+    implementation 'androidx.core:core:1.17.0'
 
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
 }

@@ -1,7 +1,5 @@
 package net.stargw.karma;
 
-import android.appwidget.AppWidgetManager;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 
@@ -35,17 +33,7 @@ public class AppInfoAdapterNew extends AppInfoAdapter
 
             Rules.set(thisApp.UID2, thisApp.fw);
 
-            AppWidgetManager man = AppWidgetManager.getInstance(mContext);
-            int[] ids = man.getAppWidgetIds(
-                    new ComponentName(mContext, Widget2Provider.class));
-            for (int i=0; i<ids.length; i++) {
-                int appWidgetId = ids[i];
-                Intent updateIntent = new Intent();
-                updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-                updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
-                // updateIntent.putExtra(MyWidgetProvider.WIDGET_DATA_KEY, data);
-                mContext.sendBroadcast(updateIntent);
-            }
+            Global.updateMyWidgets();
 
             // adapter.notifyDataSetChanged(); // maybe need this
             notifyDataSetChanged();

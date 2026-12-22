@@ -1,5 +1,6 @@
 package net.stargw.karma;
 
+import androidx.core.app.PendingIntentCompat;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
@@ -128,7 +129,7 @@ public class Widget2Provider extends AppWidgetProvider {
         Intent intent = new Intent(context, Widget2Provider.class);
         intent.setAction(Global.TOGGLEAPP);
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, appWidgetId, intent, 0);
+        PendingIntent pendingIntent = PendingIntentCompat.getBroadcast(context, appWidgetId, intent, 0, false);
 
         // Attach an on-click listener to the button
         views.setOnClickPendingIntent(R.id.widgit2_icon, pendingIntent);

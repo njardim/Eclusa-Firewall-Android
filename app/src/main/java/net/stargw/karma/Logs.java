@@ -199,7 +199,7 @@ public class Logs {
 		myLog("Log Path = " + f.toString(),3);
 
 		// This provides a read only content:// for other apps
-		Uri uri2 = FileProvider.getUriForFile(Global.getContext(),"net.stargw.karma.fileprovider",f);
+		Uri uri2 = FileProvider.getUriForFile(Global.getContext(),Global.getContext().getPackageName() + ".fileprovider",f);
 
 		myLog("URI Path = " + uri2.toString(),3);
 
@@ -270,7 +270,7 @@ public class Logs {
 		}
 
 		// This provides a read only content:// for other apps
-		Uri uri2 = FileProvider.getUriForFile(Global.getContext(),"net.stargw.karma.fileprovider",file);
+		Uri uri2 = FileProvider.getUriForFile(Global.getContext(),Global.getContext().getPackageName() + ".fileprovider",file);
 
 		Intent intent2 = new Intent(Intent.ACTION_SEND);
 		intent2.putExtra(Intent.EXTRA_STREAM, uri2);

@@ -1,5 +1,6 @@
 package net.stargw.karma;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -24,7 +25,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 
 
-public class ActivityLogs extends Activity {
+public class ActivityLogs extends BaseActivity {
 
     LogAdapter adapter;
     ListView lv;
@@ -97,12 +98,7 @@ public class ActivityLogs extends Activity {
                 if (myFilter.getVisibility() == View.GONE) {
 
                     myFilter.setVisibility(View.VISIBLE);
-                    myFilter.setFocusableInTouchMode(true);
-                    myFilter.requestFocus();
-
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    // imm.showSoftInput(myFilter, InputMethodManager.SHOW_IMPLICIT);
-                    imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY);
+                    showKeyboard(myFilter);
 
                     myFilter.addTextChangedListener(new TextWatcher() {
 
@@ -132,6 +128,7 @@ public class ActivityLogs extends Activity {
 
 
 
+    @SuppressLint("GestureBackNavigation") // see BaseActivity
     @Override
     public void onBackPressed()
     {
@@ -252,47 +249,47 @@ public class ActivityLogs extends Activity {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
 
-                switch (item.getItemId()) {
-                    case R.id.action_refresh2:
-                        refreshLogs();
-                        return true;
-                    case R.id.action_share:
-                        // Logs.shareLog();
-                        Logs.shareLogcat(); // Shares Karma log as well
-                        return true;
-                    case R.id.action_logcat:
-                        enableLogcat();
-                        return true;
-                    case R.id.action_clear:
-                        Logs.clearLog();
-                        refreshLogs();
-                        return true;
-                    case R.id.action_log_0:
-                        Global.settingsLoggingLevel = 0;
-                        Global.saveSetings();
-                        logWarn();
-                        refreshLogs();
-                        return true;
-                    case R.id.action_log_1:
-                        Global.settingsLoggingLevel = 1;
-                        Global.saveSetings();
-                        logWarn();
-                        refreshLogs();
-                        return true;
-                    case R.id.action_log_2:
-                        Global.settingsLoggingLevel = 2;
-                        Global.saveSetings();
-                        logWarn();
-                        refreshLogs();
-                        return true;
-                    case R.id.action_log_3:
-                        Global.settingsLoggingLevel = 3;
-                        Global.saveSetings();
-                        logWarn();
-                        refreshLogs();
-                        return true;
-                    default:
-                        return false;
+                int id = item.getItemId();
+                if (id == R.id.action_refresh2) {
+                    refreshLogs();
+                    return true;
+                } else if (id == R.id.action_share) {
+                    // Logs.shareLog();
+                    Logs.shareLogcat(); // Shares Karma log as well
+                    return true;
+                } else if (id == R.id.action_logcat) {
+                    enableLogcat();
+                    return true;
+                } else if (id == R.id.action_clear) {
+                    Logs.clearLog();
+                    refreshLogs();
+                    return true;
+                } else if (id == R.id.action_log_0) {
+                    Global.settingsLoggingLevel = 0;
+                    Global.saveSetings();
+                    logWarn();
+                    refreshLogs();
+                    return true;
+                } else if (id == R.id.action_log_1) {
+                    Global.settingsLoggingLevel = 1;
+                    Global.saveSetings();
+                    logWarn();
+                    refreshLogs();
+                    return true;
+                } else if (id == R.id.action_log_2) {
+                    Global.settingsLoggingLevel = 2;
+                    Global.saveSetings();
+                    logWarn();
+                    refreshLogs();
+                    return true;
+                } else if (id == R.id.action_log_3) {
+                    Global.settingsLoggingLevel = 3;
+                    Global.saveSetings();
+                    logWarn();
+                    refreshLogs();
+                    return true;
+                } else {
+                    return false;
                 }
             }
 
@@ -334,7 +331,7 @@ public class ActivityLogs extends Activity {
         mReceiver = new BroadcastListener();
         IntentFilter mIntentFilter = new IntentFilter();
         mIntentFilter.addAction(Global.REBUILD_APPS_DONE);
-        registerReceiver(mReceiver, mIntentFilter);
+        Global.registerInternal(this, mReceiver, mIntentFilter);
 
         viewBlocked = true;
         debugLog = false;

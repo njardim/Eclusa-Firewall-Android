@@ -1,5 +1,7 @@
 package net.stargw.karma;
 
+import androidx.core.content.ContextCompat;
+import androidx.core.app.PendingIntentCompat;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -181,14 +183,24 @@ public class Global extends Application {
 		return settingsFirewallStateOn;
 	}
 
+	//
+	// Broadcasts between our own screens, service and widgets. Without the package Android 14
+	// does not deliver them to receivers that are not exported, and other apps could read them.
+	//
+	static void sendInternal(Intent intent)
+	{
+		mContext.sendBroadcast(intent.setPackage(mContext.getPackageName()));
+	}
+
+	static void registerInternal(Context context, BroadcastReceiver receiver, IntentFilter filter)
+	{
+		ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
+	}
+
 	public static void setFirewallState(Boolean state)
 	{
-		Intent broadcastIntent = new Intent();
-
-		broadcastIntent.setAction(Global.FIREWALL_STATE_CHANGE);
-
 		settingsFirewallStateOn = state;
-		mContext.sendBroadcast(broadcastIntent);
+		sendInternal(new Intent(Global.FIREWALL_STATE_CHANGE));
 
 		Logs.myLog("Firewall Service sent Firewall state broadcast!", 2);
 
@@ -517,9 +529,7 @@ public class Global extends Application {
 
 
 		// Send to GUI if its listening
-		Intent broadcastIntent = new Intent();
-		broadcastIntent.setAction(Global.REBUILD_APPS_DONE);
-		mContext.sendBroadcast(broadcastIntent);
+		sendInternal(new Intent(Global.REBUILD_APPS_DONE));
 
 		Logs.myLog("getAppList()...DONE", 3);
 
@@ -685,21 +695,25 @@ public class Global extends Application {
 		return;
 	}
 
+	//
+	// For a widget. Android 17 throws an exception if its images are too big, and any app can have
+	// a huge icon. 108dp is the size of an adaptive icon.
+	//
 	public static Bitmap drawableToBitmap (Drawable drawable) {
-		Bitmap bitmap = null;
+		int width = Math.max(1, drawable.getIntrinsicWidth()); // -1 = just a color
+		int height = Math.max(1, drawable.getIntrinsicHeight());
+		float max = 108 * mContext.getResources().getDisplayMetrics().density;
+		float scale = Math.min(1, max / Math.max(width, height));
 
-		if (drawable instanceof BitmapDrawable) {
+		if ( (scale == 1) && (drawable instanceof BitmapDrawable) ) {
 			BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
 			if(bitmapDrawable.getBitmap() != null) {
 				return bitmapDrawable.getBitmap();
 			}
 		}
 
-		if(drawable.getIntrinsicWidth() <= 0 || drawable.getIntrinsicHeight() <= 0) {
-			bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888); // Single color bitmap will be created of 1x1 pixel
-		} else {
-			bitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
-		}
+		Bitmap bitmap = Bitmap.createBitmap(Math.max(1, (int) (width * scale)), Math.max(1, (int) (height * scale)),
+				Bitmap.Config.ARGB_8888);
 
 		Canvas canvas = new Canvas(bitmap);
 		drawable.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
@@ -750,18 +764,18 @@ public class Global extends Application {
 		}
 	}
 
+	// What our notifications do when the user taps on them
+	static PendingIntent openGUI() {
+		return PendingIntentCompat.getActivity(mContext, 0,
+				new Intent(mContext, ActivityMain.class), PendingIntent.FLAG_UPDATE_CURRENT, false);
+	}
+
 	public static void notifyNewApp(String myText) {
-		Intent intent = new Intent(mContext, ActivityMain.class);
-		// use System.currentTimeMillis() to have a unique ID for the pending intent
-		// PendingIntent pIntent = PendingIntent.getActivity(this, (int) System.currentTimeMillis(), intent, 0);
 
 		Logs.myLog("Notify New App: " + myText , 2);
 		String title = blocksNewApps() ? "New Apps Blocked!" : "New Apps Found!";
 
-		PendingIntent contentIntent = PendingIntent.getActivity(mContext, 0,
-				new Intent(mContext, ActivityMain.class), PendingIntent.FLAG_UPDATE_CURRENT);
-				// new Intent(mContext, ActivityLogs.class), PendingIntent.FLAG_UPDATE_CURRENT);
-
+		PendingIntent contentIntent = openGUI();
 
 		if (Build.VERSION.SDK_INT >= 26) {
 
@@ -820,7 +834,7 @@ public class Global extends Application {
 		// will not receive
 		updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
 		updateIntent.putExtra(WIDGET_ACTION, "ALL"); // Do I need?
-		mContext.sendBroadcast(updateIntent);
+		sendInternal(updateIntent);
 
 	}
 

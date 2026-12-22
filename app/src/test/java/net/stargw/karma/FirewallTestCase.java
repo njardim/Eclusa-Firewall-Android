@@ -18,12 +18,13 @@ import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowPackageManager;
+import org.robolectric.shadows.ShadowVpnService;
 
 import java.util.ArrayList;
 import java.util.Collections;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 34, shadows = {ShadowVpnBuilder.class})
+@Config(sdk = {24, 31, 34, 37}, shadows = {ShadowVpnBuilder.class})
 public abstract class FirewallTestCase {
 
     Application app;
@@ -33,6 +34,10 @@ public abstract class FirewallTestCase {
     public void setUp() throws Exception {
         app = RuntimeEnvironment.getApplication();
         prefs = PreferenceManager.getDefaultSharedPreferences(app);
+        ShadowVpnService.setPrepareResult(null); // the user lets us be the VPN
+        // Android grants an app the permissions it defines itself, but Robolectric does not
+        ((ShadowApplication) Shadow.extract(app)).grantPermissions(
+                app.getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION");
         waitForAppList(); // Global.onCreate() starts one
         newProcess();
         drainStartedServices();

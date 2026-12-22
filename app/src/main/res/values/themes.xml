@@ -2,9 +2,8 @@
 
     <color name="core_grey_95">#121212</color>
 
-    <style name="SWTheme" parent="Theme.AppCompat">
+    <style name="SWTheme" parent="android:Theme.Material.NoActionBar">
         <item name="android:statusBarColor">@color/core_grey_95</item>
-        <item name="android:windowLightStatusBar">false</item>
         <item name="android:navigationBarColor">@color/core_grey_95</item>
         <item name="android:windowBackground">@color/core_grey_95</item>
         <item name="android:dialogTheme">@style/SWDialog</item>

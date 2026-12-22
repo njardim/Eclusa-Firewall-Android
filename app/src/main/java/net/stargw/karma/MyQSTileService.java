@@ -7,7 +7,6 @@ import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
 import androidx.annotation.RequiresApi;
-import androidx.core.content.ContextCompat;
 
 @RequiresApi(api = Build.VERSION_CODES.N)
 public class MyQSTileService extends TileService {
@@ -69,10 +68,9 @@ public class MyQSTileService extends TileService {
             Icon icon = Icon.createWithResource(Global.getContext(),R.drawable.vpn_connected2);
             tile.setIcon(icon);
         } else {
-            Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-            serviceIntent.putExtra("command", Global.FIREWALL_QS);
-
-            ContextCompat.startForegroundService(Global.getContext(), serviceIntent);
+            if (!ServiceFW.start(this, Global.FIREWALL_QS)) {
+                return; // the tile still says that we are off
+            }
             Icon icon = Icon.createWithResource(Global.getContext(),R.drawable.vpn_connected2);
             tile.setIcon(icon);
             tile.setLabel("FW ON");

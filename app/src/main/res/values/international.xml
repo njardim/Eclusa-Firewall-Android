@@ -2,7 +2,6 @@
 <resources   xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="MissingTranslation">
 
-    <string name="package_name">net.stargw.fok</string>
     <string name="app_name">Karma FW</string>
 
     <string formatted="false" name="up_msg">%7.1f %s&#9650;</string>

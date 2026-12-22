@@ -98,8 +98,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
         int icon = R.drawable.ic_lock_idle_lock2;
 
-        PendingIntent pIntent = PendingIntent.getActivity(this, 0,
-                new Intent(this, ActivityMain.class), PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pIntent = Global.openGUI();
 
         // For Oreo+
         if (Build.VERSION.SDK_INT >= 26) {
@@ -139,8 +138,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
         int icon = R.drawable.ic_lock_idle_lock2;
 
-        PendingIntent pIntent = PendingIntent.getActivity(this, 0,
-                new Intent(this, ActivityMain.class), PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pIntent = Global.openGUI();
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
 
@@ -177,10 +175,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
         Logs.myLog("ServiceFW - sendAppBroadcast(): " + message, 2);
 
-        Intent broadcastIntent = new Intent();
-        broadcastIntent.setAction(message);
-
-        sendBroadcast(broadcastIntent);
+        Global.sendInternal(new Intent(message));
 
         Global.updateMyWidgets();
 
@@ -329,14 +324,9 @@ public class ServiceFW extends VpnService implements Runnable {
 
     // Hook to start FW from BOOT
     public static void boot(Context context) {
-        Intent serviceIntent = new Intent(context, ServiceFW.class);
-        serviceIntent.putExtra("command", Global.FIREWALL_BOOT);
-
         Logs.myLog("ServiceFW - boot() called", 2);
 
-        // Log.w(TAG, "ServiceFW - boot() called");
-
-        ContextCompat.startForegroundService(context, serviceIntent);
+        start(context, Global.FIREWALL_BOOT);
     }
 
     // Hook to replace if running and new package installed
@@ -346,11 +336,35 @@ public class ServiceFW extends VpnService implements Runnable {
 
         // The upgrade killed the process, so the firewall state is always off by now
         if (Global.isFirewallWanted()) {
-            Intent serviceIntent = new Intent(context, ServiceFW.class);
-            serviceIntent.putExtra("command", Global.FIREWALL_REPLACE);
-
-            ContextCompat.startForegroundService(context, serviceIntent);
+            start(context, Global.FIREWALL_REPLACE);
         }
+    }
+
+    //
+    // Start from outside the GUI, which has to be as a foreground service. Newer versions of
+    // Android throw an exception if the user has not let us be the VPN, so check that first.
+    //
+    static boolean start(Context context, String command) {
+        if (VpnService.prepare(context) != null) {
+            Logs.myLog("ServiceFW - no consent to be the VPN", 1);
+            notifyFirewallState(noVPN(command));
+            Global.updateMyWidgets();
+            return false;
+        }
+        ContextCompat.startForegroundService(context,
+                new Intent(context, ServiceFW.class).putExtra("command", command));
+        return true;
+    }
+
+    // Android does not let us be the VPN
+    private static String noVPN(String command) {
+        int message = R.string.notify_firewall_fail1;
+        if (command.equals(Global.FIREWALL_BOOT)) {
+            message = R.string.notify_firewall_fail3;
+        } else if (command.equals(Global.FIREWALL_RECOVER)) {
+            message = R.string.notify_firewall_fail4;
+        }
+        return Global.getContext().getString(message);
     }
 
     private void startVPN(String firewallCommand) {
@@ -414,13 +428,7 @@ public class ServiceFW extends VpnService implements Runnable {
                 if (vpnInterface != null) {
                     stopVPN();
                 }
-                if (firewallCommand.equals(Global.FIREWALL_BOOT)) {
-                    notifyFirewallState(Global.getContext().getString(R.string.notify_firewall_fail3));
-                } else if (firewallCommand.equals(Global.FIREWALL_RECOVER)) {
-                    notifyFirewallState(Global.getContext().getString(R.string.notify_firewall_fail4));
-                } else {
-                    notifyFirewallState(Global.getContext().getString(R.string.notify_firewall_fail1));
-                }
+                notifyFirewallState(noVPN(firewallCommand));
             } else {
                 notifyFirewallState(String.format(Global.getContext().getString(R.string.notify_firewall_fail2),errorText));
             }
@@ -656,17 +664,13 @@ public class ServiceFW extends VpnService implements Runnable {
     }
 
 
-    private void notifyFirewallState(String message)
+    private static void notifyFirewallState(String message)
     {
+        Context context = Global.getContext();
 
         Logs.myLog("ServiceFW - notifyFirewallState: " + message, 2);
 
-        Intent intent = new Intent(this, ActivityMain.class);
-        // use System.currentTimeMillis() to have a unique ID for the pending intent
-        // PendingIntent pIntent = PendingIntent.getActivity(this, (int) System.currentTimeMillis(), intent, 0);
-
-        PendingIntent pIntent = PendingIntent.getActivity(this, 0,
-                new Intent(this, ActivityMain.class), PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pIntent = Global.openGUI();
 
         Logs.myLog(message , 1);
 
@@ -679,26 +683,26 @@ public class ServiceFW extends VpnService implements Runnable {
 
             NotificationChannel notificationChannel = Global.createNotificationChannel("FW3", "FW Abort Alert");
 
-            Notification n = new Notification.Builder(this, notificationChannel.getId())
+            Notification n = new Notification.Builder(context, notificationChannel.getId())
                     .setContentTitle(Global.getContext().getString(R.string.app_name))
                     .setContentText(message)
                     .setSmallIcon(icon)
                     .setAutoCancel(true)
-                    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.fw7))
+                    .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.drawable.fw7))
                     .setContentIntent(pIntent).build();
 
-            notificationManager.notify(555, n);
+            Global.notificationManager.notify(555, n);
 
         } else {
-            Notification n = new Notification.Builder(this)
+            Notification n = new Notification.Builder(context)
                     .setContentTitle(Global.getContext().getString(R.string.app_name))
                     .setContentText(message)
                     .setSmallIcon(icon)
-                    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.fw7))
+                    .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.drawable.fw7))
                     .setAutoCancel(true)
                     .setContentIntent(pIntent).build();
 
-            notificationManager.notify(555, n);
+            Global.notificationManager.notify(555, n);
 
         }
 

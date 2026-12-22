@@ -1,5 +1,6 @@
 package net.stargw.karma;
 
+import androidx.core.app.PendingIntentCompat;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
@@ -10,7 +11,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.RemoteViews;
 
-import androidx.core.content.ContextCompat;
 
 public class Widget1Provider extends AppWidgetProvider {
 
@@ -51,7 +51,7 @@ public class Widget1Provider extends AppWidgetProvider {
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
         intent.putExtra("VIEW", R.layout.widget1_layout);
 
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, appWidgetId, intent, 0);
+        PendingIntent pendingIntent = PendingIntentCompat.getBroadcast(context, appWidgetId, intent, 0, false);
         //PendingIntent pendingIntent = PendingIntent.getActivity(context, appWidgetId, intent, 0);
 
         // Attach an on-click listener to the button
@@ -93,12 +93,10 @@ public class Widget1Provider extends AppWidgetProvider {
                 Logs.myLog("Widget1 - onReceive() - Action - Turn off",4);
 
             } else {
-                showWaiting(context);
-                Intent serviceIntent = new Intent(context, ServiceFW.class);
-                serviceIntent.putExtra("command", Global.FIREWALL_WIDGET);
-                // Log.w("KarmaWidget1", "Action - Start as a foreground service");
                 Logs.myLog("Widget1 - onReceive() - Action - Start as a foreground service",4);
-                ContextCompat.startForegroundService(context, serviceIntent);
+                if (ServiceFW.start(context, Global.FIREWALL_WIDGET)) {
+                    showWaiting(context);
+                }
             }
             // No need to update widgets - firewall state change will update
         }
@@ -146,7 +144,7 @@ public class Widget1Provider extends AppWidgetProvider {
             intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, ids[i]);
             intent.putExtra("VIEW", R.layout.widget1_layout);
 
-            PendingIntent pendingIntent = PendingIntent.getBroadcast(context, ids[i], intent, 0);
+            PendingIntent pendingIntent = PendingIntentCompat.getBroadcast(context, ids[i], intent, 0, false);
             //PendingIntent pendingIntent = PendingIntent.getActivity(context, appWidgetId, intent, 0);
 
             // Attach an on-click listener to the button
