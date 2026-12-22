@@ -54,17 +54,29 @@ public abstract class FirewallTestCase {
     }
 
     /** Android starts the app after an upgrade or a restore. */
-    void startApp() throws InterruptedException {
+    void startApp() {
         newProcess();
         Global.appListState = 0;
         app.onCreate();
         waitForAppList();
     }
 
-    private void waitForAppList() throws InterruptedException {
-        for (int i = 0; i < 200 && Global.appListState != Global.APPLIST_DONE; i++) {
-            Thread.sleep(25);
-        }
+    /** Waits for every scan in the background, also if it has yet to begin. */
+    void waitForAppList() {
+        boolean found;
+        do {
+            found = false;
+            for (Thread thread : Thread.getAllStackTraces().keySet()) {
+                if (thread.getClass().getName().startsWith(Global.class.getName())) {
+                    try {
+                        thread.join();
+                    } catch (InterruptedException e) {
+                        throw new AssertionError(e);
+                    }
+                    found = true;
+                }
+            }
+        } while (found);
     }
 
     void install(String packageName, int uid, String label) {

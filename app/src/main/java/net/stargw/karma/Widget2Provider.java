@@ -248,7 +248,7 @@ public class Widget2Provider extends AppWidgetProvider {
 
         if (Global.appListFW != null) {
             AppInfo app = Global.appListFW.get(uid);
-            if (app != null) {
+            if ((app != null) && (app.icon != null)) {
                 return app.icon;
             }
         }

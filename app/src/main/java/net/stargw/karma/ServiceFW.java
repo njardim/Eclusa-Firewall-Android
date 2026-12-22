@@ -46,6 +46,11 @@ public class ServiceFW extends VpnService implements Runnable {
     private static Set<Integer> blockedUids = Collections.emptySet();
     private static String excludedSubnet = "";
 
+    // If the new VPN names the same apps as the old one, Android keeps the UIDs of the old one.
+    // But an app that is installed again has another UID, and would not be blocked. So the list
+    // has to differ when the UIDs do: naming ourselves twice does that, and blocks nothing more.
+    private static boolean namedTwice = false;
+
     // ArrayList<AppInfo> appInfo;
 
     NotificationManager notificationManager;
@@ -218,13 +223,8 @@ public class ServiceFW extends VpnService implements Runnable {
         builder.addRoute("0:0:0:0:0:0:0:0", 0);
 
         // Add our app to make sure at least one app is blocked. With none, Android blocks them all
-        try {
-            builder.addAllowedApplication(getPackageName());
-            uids.add(getApplicationInfo().uid);
-        } catch (PackageManager.NameNotFoundException e) {
-            Logs.myLog("FW Cannot FW App: "  + getPackageName(), 1);
-            return null;
-        }
+        addOurselves(builder);
+        uids.add(getApplicationInfo().uid);
 
         // Straight from the stored rules: the app list may not be ready yet, and building it
         // takes too long to wait for here.
@@ -244,6 +244,15 @@ public class ServiceFW extends VpnService implements Runnable {
             }
         }
         return builder;
+    }
+
+    private void addOurselves(Builder builder)
+    {
+        try {
+            builder.addAllowedApplication(getPackageName());
+        } catch (PackageManager.NameNotFoundException e) {
+            throw new IllegalStateException(e); // we are installed
+        }
     }
 
     // The name from the app list, if we have it already
@@ -357,6 +366,11 @@ public class ServiceFW extends VpnService implements Runnable {
             return;
         }
 
+        boolean nameTwice = uids.equals(blockedUids) ? namedTwice : !namedTwice;
+        if (nameTwice) {
+            addOurselves(builder);
+        }
+
         if (VpnService.prepare(this) == null)
         {
             Logs.myLog("ServiceFW - VPNService prepared.",2);
@@ -396,6 +410,10 @@ public class ServiceFW extends VpnService implements Runnable {
             Logs.myLog("ServiceFW - VPN interface null.",2);
             // Logs.myLog("Cannot Start Firewall!" , 0);
             if (errorText.equals("")) { // if boot...
+                // Another app is the VPN now, so the one we had is dead: do not say that we are on
+                if (vpnInterface != null) {
+                    stopVPN();
+                }
                 if (firewallCommand.equals(Global.FIREWALL_BOOT)) {
                     notifyFirewallState(Global.getContext().getString(R.string.notify_firewall_fail3));
                 } else if (firewallCommand.equals(Global.FIREWALL_RECOVER)) {
@@ -413,6 +431,7 @@ public class ServiceFW extends VpnService implements Runnable {
             closeVPN();
             vpnInterface = newInterface;
             blockedUids = uids;
+            namedTwice = nameTwice;
             excludedSubnet = Global.settingsSubnet;
 
             if (firewallCommand.equals(Global.FIREWALL_START)) {

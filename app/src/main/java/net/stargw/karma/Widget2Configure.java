@@ -2,7 +2,6 @@ package net.stargw.karma;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
@@ -20,9 +19,6 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.PopupMenu;
-import android.widget.ProgressBar;
-import android.widget.RemoteViews;
-import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -70,6 +66,9 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
 
         setContentView(R.layout.widget2_configure);
 
+        // Until we have the apps: the user can search already
+        appListWidgetAdapter = new AppInfoAdapterWidget(myContext, new ArrayList<AppInfo>());
+
         ImageView btn = (ImageView) findViewById(R.id.activity_main_menu_icon);
         btn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -113,7 +112,7 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
                         public void onTextChanged(CharSequence s, int start, int before, int count) {
 
                             // Logs.myLog("Filter on text: " + s , 3);
-                            appListWidgetAdapter.getFilter().filter(s.toString()); // CRASH REPORTED HERE
+                            appListWidgetAdapter.getFilter().filter(s.toString());
                         }
                     });
                 } else {
@@ -139,6 +138,7 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
             unregisterReceiver(mReceiver);
             mReceiver = null;
         }
+        closeAppDialog(); // onResume() shows it again if we still need it
         super.onPause();
     }
 
@@ -186,62 +186,8 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
     {
         AppInfo thisApp = appListWidgetAdapter.getItem(pos);
 
-        AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(myContext);
-
-        RemoteViews views = new RemoteViews(myContext.getPackageName(),
-                R.layout.widget2_layout);
-        appWidgetManager.updateAppWidget(appWidgetId, views);
-
-/*
-
-    The requestCode used when creating a pendingIntent is not
-    intended to pass on to the receiver, it is intended as a way
-    for the app creating the pendingIntent to be able to manage
-    multiple pendingIntents.
-
-    Suppose an alarm app needed to create several pendingIntents,
-    and later needs to cancel or modify one of them. The requestCode
-    is used to identify which one to cancel/modify.
-
-    To pass data on, use the putExtra as described above. Note you
-    might very well want to use RowId for both the requestCode and
-    the Extra data.
-
- */
-
-        Intent i = new Intent(myContext, Widget2Provider.class);
-        i.setAction(Global.TOGGLEAPP);
-        i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
-        i.putExtra("APP", thisApp.UID2);
-        i.putExtra("VIEW", R.layout.widget2_layout);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(myContext, 0, i, 0);
-
-        // Log.w("FWWidget2 Config","App Widget ID = " + appWidgetId + " - UID = " + thisApp.UID2);
-
         Rules.setWidget(appWidgetId, thisApp.UID2);
-
-        views.setImageViewBitmap(R.id.widgit2_icon, Global.drawableToBitmap(thisApp.icon));
-
-        if (thisApp.fw >= 30) {
-            views.setViewVisibility(R.id.widgit2_allow, View.INVISIBLE);
-            views.setViewVisibility(R.id.widgit2_deny, View.VISIBLE);
-        } else {
-            views.setViewVisibility(R.id.widgit2_deny, View.INVISIBLE);
-            views.setViewVisibility(R.id.widgit2_allow, View.VISIBLE);
-        }
-
-        if (Global.getFirewallState() == true) {
-            views.setViewVisibility(R.id.widgit2_wall, View.VISIBLE);
-            views.setViewVisibility(R.id.widgit2_disabled, View.INVISIBLE);
-        } else {
-            views.setViewVisibility(R.id.widgit2_disabled, View.VISIBLE);
-            views.setViewVisibility(R.id.widgit2_wall, View.INVISIBLE);
-        }
-
-
-        // set the onclick again cos - onsuper and onupdate do not always work :-(
-        views.setOnClickPendingIntent(R.id.widgit2_icon, pendingIntent);
-        appWidgetManager.updateAppWidget(appWidgetId, views);
+        new Widget2Provider().updateGUI(myContext, appWidgetId);
 
         Intent resultValue = new Intent();
         resultValue.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
@@ -257,31 +203,23 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
     void displayAppDialog()
     {
         // Display a loading dialog box until the app list is prepared by the service.
-        appLoadWidget = new Dialog(myContext);
-
-        appLoadWidget.setContentView(R.layout.dialog_progress);
-        appLoadWidget.setTitle(R.string.LoadingApps);
-
-        TextView text = (TextView) appLoadWidget.findViewById(R.id.infoMessage);
-        text.setText(R.string.BuildingApps);
-
-        text = (TextView) appLoadWidget.findViewById(R.id.infoMessage2);
-        text.setText(R.string.InfoLoadingApps);
-
+        closeAppDialog();
+        appLoadWidget = new AppListDialog(myContext);
         appLoadWidget.show();
+    }
+
+    private void closeAppDialog()
+    {
+        if (appLoadWidget != null) {
+            Logs.myLog("Close dialog", 3);
+            appLoadWidget.dismiss();
+            appLoadWidget = null;
+        }
     }
 
     private class BroadcastListener extends BroadcastReceiver {
         public void onReceive(Context context, Intent intent) {
             // Logs.myLog("Widget2Configure - onReceive()", 2);
-
-            if (Global.REBUILD_APPS_IN_PROGRESS.equals(intent.getAction())) {
-                if (appLoadWidget != null) {
-                    ProgressBar progBar = (ProgressBar) appLoadWidget.findViewById(R.id.progBar);
-                    int x1 = (int) (Global.packageCurrent /(float)Global.packageMax*100);
-                    progBar.setProgress(x1);
-                }
-            }
 
             if (Global.REBUILD_APPS_DONE.equals(intent.getAction()))
             {
@@ -289,12 +227,7 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
                 if (Global.appListFW != null)
                 {
                     // close the dialog box if we had one open
-                    if (appLoadWidget != null) {
-                        Logs.myLog("Close dialog", 3);
-                        appLoadWidget.cancel();
-                        appLoadWidget.dismiss();
-                        appLoadWidget = null;
-                    }
+                    closeAppDialog();
 
                     AppWidgetManager man = AppWidgetManager.getInstance(myContext);
                     int[] ids = man.getAppWidgetIds(
@@ -329,7 +262,6 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
         mIntentFilter.addAction(Global.FIREWALL_STATE_CHANGE);
 
         mIntentFilter.addAction(Global.REBUILD_APPS_DONE);
-        mIntentFilter.addAction(Global.REBUILD_APPS_IN_PROGRESS);
         mIntentFilter.addAction(Global.TOGGLEAPP_REFRESH);
 
         registerReceiver(mReceiver, mIntentFilter);

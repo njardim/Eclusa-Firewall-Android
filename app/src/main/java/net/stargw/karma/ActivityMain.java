@@ -34,7 +34,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -72,12 +71,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
             {
                 Logs.myLog("Process Global.REBUILD_APPS_DONE", 2);
                 // close dialog just in case we are stil showing it
-                if (dialogAppRebuildProgress != null) {
-                    Logs.myLog("Close dialog", 3);
-                    dialogAppRebuildProgress.cancel();
-                    dialogAppRebuildProgress.dismiss();
-                    dialogAppRebuildProgress = null;
-                }
+                closeAppDialog();
 
                 // Catch for a previous change not processed
                 Logs.myLog("Global.rebuildGUIappList: " + String.valueOf(Global.rebuildGUIappList).toUpperCase(), 2);
@@ -97,17 +91,6 @@ public class ActivityMain extends Activity implements ActivityMainListener{
                     }
                 }
 
-            }
-
-            if (Global.REBUILD_APPS_IN_PROGRESS.equals(intent.getAction())) {
-                // Logs.myLog("App Loading intent received", 2);
-                // Global.myLog("App Received intent to update saving", 2);
-                // close dialog just in case we are stil showing it
-                if (dialogAppRebuildProgress != null) {
-                    ProgressBar progBar = (ProgressBar) dialogAppRebuildProgress.findViewById(R.id.progBar);
-                    int x1 = (int) (Global.packageCurrent /(float)Global.packageMax*100);
-                    progBar.setProgress(x1);
-                }
             }
 
             if (Global.FIREWALL_STATE_CHANGE.equals(intent.getAction()) ) {
@@ -161,27 +144,20 @@ public class ActivityMain extends Activity implements ActivityMainListener{
         Logs.myLog("ActivityMain - displayAppDialog()", 2);
 
         // remove any old dialogs
+        closeAppDialog();
+
+        // Display a loading dialog box until the app list is prepared by the service.
+        dialogAppRebuildProgress = new AppListDialog(myContext);
+        dialogAppRebuildProgress.show();
+    }
+
+    private void closeAppDialog()
+    {
         if (dialogAppRebuildProgress != null) {
-            Logs.myLog("Close dialog", 2);
-            dialogAppRebuildProgress.cancel();
+            Logs.myLog("Close dialog", 3);
             dialogAppRebuildProgress.dismiss();
             dialogAppRebuildProgress = null;
         }
-
-        // Display a loading dialog box until the app list is prepared by the service.
-        dialogAppRebuildProgress = new Dialog(myContext);
-
-        dialogAppRebuildProgress.setContentView(R.layout.dialog_progress);
-        dialogAppRebuildProgress.setTitle(R.string.LoadingApps);
-
-        TextView text = (TextView) dialogAppRebuildProgress.findViewById(R.id.infoMessage);
-        text.setText(R.string.BuildingApps);
-
-        text = (TextView) dialogAppRebuildProgress.findViewById(R.id.infoMessage2);
-        text.setText(R.string.InfoLoadingApps);
-
-
-        dialogAppRebuildProgress.show();
     }
 
     @Override
@@ -224,7 +200,6 @@ public class ActivityMain extends Activity implements ActivityMainListener{
         mIntentFilter.addAction(Global.FIREWALL_STATE_CHANGE);
 
         mIntentFilter.addAction(Global.REBUILD_APPS_DONE);
-        mIntentFilter.addAction(Global.REBUILD_APPS_IN_PROGRESS);
 
         mIntentFilter.addAction(Global.TOGGLEAPP_REFRESH);
 
@@ -463,6 +438,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
             unregisterReceiver(mReceiver);
             mReceiver = null;
         }
+        closeAppDialog(); // onResume() shows it again if we still need it
         super.onPause();
     }
 
@@ -575,6 +551,9 @@ public class ActivityMain extends Activity implements ActivityMainListener{
         Logs.myLog("ActivityMain - createGUI()", 2);
 
         final Context c = myContext;
+
+        // Until we have the apps: the user can search already
+        appListCopyAdaptor = new AppInfoAdapterMain(myContext, new ArrayList<AppInfo>());
 
         TextView text1 = (TextView) findViewById(R.id.activity_main_title);
         text1.setText(R.string.activity_main_menu_title);

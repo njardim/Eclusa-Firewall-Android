@@ -1,8 +1,10 @@
 package net.stargw.karma;
 
+import android.content.pm.PackageManager;
 import android.net.VpnService;
 import android.os.ParcelFileDescriptor;
 
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.annotation.RealObject;
@@ -20,12 +22,14 @@ public class ShadowVpnBuilder {
 
     static final List<ShadowVpnBuilder> established = new ArrayList<>();
     static RuntimeException failure = null;
+    static boolean revoked = false;
 
     /** Set to check if the previous tunnel is still up when the next one is established. */
     static ParcelFileDescriptor previous = null;
     static Boolean previousWasUp = null;
 
-    final Set<String> allowed = new TreeSet<>();
+    final List<String> allowed = new ArrayList<>();
+    Set<Integer> uids;
     final List<String> addresses = new ArrayList<>();
     final List<String> dns = new ArrayList<>();
 
@@ -35,6 +39,7 @@ public class ShadowVpnBuilder {
     static void reset() {
         established.clear();
         failure = null;
+        revoked = false;
         previous = null;
         previousWasUp = null;
     }
@@ -87,6 +92,22 @@ public class ShadowVpnBuilder {
         }
         if (failure != null) {
             throw failure;
+        }
+        if (revoked) {
+            return null;
+        }
+        // Android compares the names, so it does not see that an app was installed again
+        if (!established.isEmpty() && last().allowed.equals(allowed)) {
+            uids = last().uids;
+        } else {
+            uids = new TreeSet<>();
+            for (String packageName : allowed) {
+                try {
+                    uids.add(RuntimeEnvironment.getApplication().getPackageManager().getPackageUid(packageName, 0));
+                } catch (PackageManager.NameNotFoundException e) {
+                    throw new AssertionError(e);
+                }
+            }
         }
         established.add(this);
         return ParcelFileDescriptor.createPipe()[0];

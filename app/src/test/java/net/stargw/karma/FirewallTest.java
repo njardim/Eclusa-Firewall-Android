@@ -2,11 +2,15 @@ package net.stargw.karma;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.app.NotificationManager;
 import android.content.ComponentName;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 
 import org.junit.Test;
@@ -14,6 +18,8 @@ import org.robolectric.Robolectric;
 import org.robolectric.android.controller.ServiceController;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowApplication;
+import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowNotificationManager;
 
 /** The firewall must stay on, and must not leak, whatever Android or other apps do to it. */
 public class FirewallTest extends FirewallTestCase {
@@ -179,6 +185,8 @@ public class FirewallTest extends FirewallTestCase {
         prefs.edit().putString("settingsSubnet", "192.168.1.0/24").commit();
         send(service, Global.FIREWALL_RESTART);
         assertEquals(2, ShadowVpnBuilder.established.size());
+        // With the same list Android swaps the tunnels without letting anything out
+        assertEquals(ShadowVpnBuilder.established.get(0).allowed, ShadowVpnBuilder.last().allowed);
     }
 
     @Test
@@ -192,5 +200,132 @@ public class FirewallTest extends FirewallTestCase {
         assertEquals(Global.FIREWALL_RESTART, nextCommand());
         send(service(), Global.FIREWALL_RESTART);
         assertTrue(ShadowVpnBuilder.last().allowed.contains("new.app"));
+    }
+
+    /** What Android tells every running app when an app is installed or upgraded. */
+    private void packageAdded(String packageName) {
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_ADDED, Uri.parse("package:" + packageName)));
+        ShadowLooper.idleMainLooper();
+    }
+
+    @Test
+    public void newAppIsBlockedAsSoonAsItIsInstalled() {
+        startedFirewall();
+        prefs.edit().putInt("settingsAutoFW", 1).commit();
+        Global.appListState = Global.APPLIST_DOING; // the slow scan does not matter
+
+        install("new.app", 10125, "New");
+        packageAdded("new.app");
+
+        assertEquals(Global.FIREWALL_RESTART, nextCommand());
+        send(service(), Global.FIREWALL_RESTART);
+        assertTrue(ShadowVpnBuilder.last().allowed.contains("new.app"));
+        Global.appListState = Global.APPLIST_DONE;
+    }
+
+    @Test
+    public void blockedAppIsBlockedAsSoonAsItIsReinstalled() {
+        startedFirewall();
+        Global.appListState = Global.APPLIST_DOING;
+
+        uninstall(EVIL);
+        install(EVIL, 10126, EVIL);
+        packageAdded(EVIL);
+
+        assertEquals(Global.FIREWALL_RESTART, nextCommand());
+        send(service(), Global.FIREWALL_RESTART);
+        assertTrue(ShadowVpnBuilder.last().uids.contains(10126));
+        Global.appListState = Global.APPLIST_DONE;
+    }
+
+    @Test
+    public void newAppIsOnlyNotifiedIfTheUserDidNotAskToBlockIt() {
+        startedFirewall();
+
+        install("new.app", 10125, "New");
+        packageAdded("new.app");
+        waitForAppList();
+
+        assertNull(nextCommand());
+        assertEquals(20, Rules.get(10125));
+        ShadowNotificationManager notifications = Shadow.extract(app.getSystemService(NotificationManager.class));
+        assertNotNull(notifications.getNotification(200));
+    }
+
+    @Test
+    public void appInstalledDuringAScanIsNotMissed() {
+        // The scan writes a rule for new.app when it already has the list of installed apps
+        SharedPreferences.OnSharedPreferenceChangeListener duringScan =
+                new SharedPreferences.OnSharedPreferenceChangeListener() {
+            private boolean installed = false;
+
+            @Override
+            public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+                if (!installed) {
+                    installed = true;
+                    install("late.app", 10126, "Late");
+                    packageAdded("late.app");
+                    waitForAppList();
+                    assertNull(Global.appListFW.get(10126));
+                }
+            }
+        };
+        prefs.registerOnSharedPreferenceChangeListener(duringScan);
+
+        install("new.app", 10125, "New");
+        Global.getAppList();
+        waitForAppList();
+
+        assertNotNull(Global.appListFW.get(10125));
+        assertNotNull(Global.appListFW.get(10126));
+    }
+
+    @Test
+    public void appWithoutInternetIsIgnored() {
+        startedFirewall();
+        prefs.edit().putInt("settingsAutoFW", 1).commit();
+
+        install("offline.app", 10125, "Offline");
+        packages().getInternalMutablePackageInfo("offline.app").requestedPermissions = null;
+        packageAdded("offline.app");
+
+        assertNull(nextCommand());
+        assertEquals(Rules.NONE, Rules.get(10125));
+    }
+
+    @Test
+    public void firewallStartsWhileTheAppListIsBuilding() {
+        startedFirewall();
+        newProcess();
+        Global.appListState = Global.APPLIST_DOING;
+
+        send(service(), Global.FIREWALL_BOOT);
+
+        assertBlocking();
+        Global.appListState = Global.APPLIST_DONE;
+    }
+
+    /** Then the old tunnel is dead too: Android returns null if we are not the VPN any more. */
+    @Test
+    public void firewallIsOffIfAndroidTookTheVpnAway() {
+        ServiceFW service = startedFirewall();
+        ShadowVpnBuilder.revoked = true;
+
+        toggle(10124);
+        send(service, Global.FIREWALL_RESTART);
+
+        assertNull(ServiceFW.vpnInterface);
+        assertFalse(Global.getFirewallState());
+    }
+
+    @Test
+    public void firewallIsOffIfItCannotStart() {
+        install(GOOD, 10124, "Good");
+        Global.getAppList();
+        ShadowVpnBuilder.failure = new IllegalStateException("Cannot create interface");
+
+        send(service(), Global.FIREWALL_START);
+
+        assertFalse(Global.getFirewallState());
     }
 }

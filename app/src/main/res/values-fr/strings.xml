@@ -78,7 +78,7 @@
     <string name="notify_firewall_terminated">Pare-feu arrêté ! Activez "Redémarrage du pare-feu" dans les options pour un redémarrage automatique.</string>
     <string name="notify_firewall_restart">Pare-feu arrêté ! Mais redémarrage en cours. Cela empêche tout autre pare-feu ou VPN de fonctionner sur votre téléphone. Pour arrêter ce comportement, désactivez "Redémarrage du pare-feu" dans les options.</string>
     <string name="notify_firewall_block_all">Votre version d\'Android ne prend pas en charge le blocage par application.\n\nBlocage de toutes les applications !</string>
-    <string name="notify_autofw">Nouvelle fonctionnalité expérimentale.\n\nKarma détectera PÉRIODIQUEMENT les nouvelles applications en arrière-plan. Sélectionnez cette option si vous souhaitez que ces applications soient filtrées dès qu\'elles sont détectées.\n\nCe n\'est pas instantané, il peut donc y avoir un court laps de temps où ces applications ne seront PAS filtrées.</string>
+    <string name="notify_autofw">Nouvelle fonctionnalité expérimentale.\n\nKarma détecte les nouvelles applications lors de leur installation. Sélectionnez cette option si vous souhaitez que ces applications soient filtrées dès qu\'elles sont détectées.\n\nCe n\'est pas instantané, il peut donc y avoir un court laps de temps où ces applications ne seront PAS filtrées.</string>
 
     <string name="app_data_boot" formatted="false">Données depuis le démarrage :</string>
     <string name="app_data_boot_up" formatted="false">%s</string>

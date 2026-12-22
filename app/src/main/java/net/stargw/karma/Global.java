@@ -1,5 +1,6 @@
 package net.stargw.karma;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -16,8 +17,10 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
@@ -51,16 +54,18 @@ public class Global extends Application {
 	// This must be populated before the GUI can be shown
 	static Map<Integer, AppInfo> appListFW = new ConcurrentHashMap<Integer, AppInfo>();
 
-	static int appListState = 0;
+	static volatile int appListState = 0;
 	static final int APPLIST_DOING = 1;
 	static final int APPLIST_DONE = 2;
+	private static final Object appListLock = new Object();
+	private static boolean appListOutdated = false; // an app was installed: scan (again)
 
 	// This can only be reset by the GUI
 	static boolean rebuildGUIappList = true;
 
 	// to update the GUI
-	static int packageMax = 0;
-	static int packageCurrent = 0;
+	static volatile int packageMax = 0;
+	static volatile int packageCurrent = 0;
 
 	static NotificationChannel newAppNotificationChannel;
 	static NotificationManager notificationManager;
@@ -80,7 +85,6 @@ public class Global extends Application {
 
 
 	static final String REBUILD_APPS_DONE = "net.stargw.karma.REBUILD_GUI_APP_LIST";
-	static final String REBUILD_APPS_IN_PROGRESS = "net.stargw.karma.APPS_IN_PROGRESS";
 
 	static final String FIREWALL_STATE_CHANGE = "net.stargw.karma.FIREWALL_STATE_CHANGE";
 
@@ -122,6 +126,16 @@ public class Global extends Application {
 		Logs.myLog("Global - onCreate()", 2);
 
 		Rules.migrate();
+
+		// Android does not send this to receivers in the manifest
+		IntentFilter newApps = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
+		newApps.addDataScheme("package");
+		registerReceiver(new BroadcastReceiver() {
+			@Override
+			public void onReceive(Context context, Intent intent) {
+				checkNewApp(intent.getData().getSchemeSpecificPart());
+			}
+		}, newApps);
 
 		Log.w("Karma", "Global - onCreate(): " + Global.settingsLoggingLevel);
 
@@ -282,19 +296,79 @@ public class Global extends Application {
 	// The VPN only knows the UIDs that existed when it was created. A blocked app that was
 	// installed later is not in it.
 	//
+	// Only on the main thread, like the service: if the firewall is starting right now, we have
+	// to wait to see which apps it blocks.
+	//
+	private static boolean isLeaking(int uid, int fw)
+	{
+		return Global.getFirewallState() && (fw >= Rules.BLOCKED) && !ServiceFW.isBlocking(uid);
+	}
+
+	private static void restartFirewall()
+	{
+		Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
+		serviceIntent.putExtra("command", Global.FIREWALL_RESTART);
+		Global.getContext().startService(serviceIntent);
+	}
+
 	private static void restartOutdatedFirewall()
 	{
-		if (Global.getFirewallState() == false) {
-			return;
-		}
 		for (AppInfo app : Global.appListFW.values()) {
-			if ((app.fw >= Rules.BLOCKED) && !ServiceFW.isBlocking(app.UID2)) {
-				Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-				serviceIntent.putExtra("command", Global.FIREWALL_RESTART);
-				Global.getContext().startService(serviceIntent);
+			if (isLeaking(app.UID2, app.fw)) {
+				restartFirewall();
 				return;
 			}
 		}
+	}
+
+	//
+	// An app was installed or upgraded. Block it now if we have to: a scan takes too long.
+	//
+	private static void checkNewApp(String packageName)
+	{
+		PackageInfo packageInfo;
+		try {
+			packageInfo = mContext.getPackageManager().getPackageInfo(packageName, PackageManager.GET_PERMISSIONS);
+		} catch (PackageManager.NameNotFoundException e) {
+			Logs.myLog("New app is gone already: " + packageName, 2);
+			return;
+		}
+		if (!usesInternet(packageInfo)) {
+			return;
+		}
+
+		int uid = packageInfo.applicationInfo.uid;
+		if (isLeaking(uid, getRule(uid))) {
+			Logs.myLog("New app has to be blocked: " + packageName, 2);
+			restartFirewall();
+		}
+
+		// The scan does the rest: the app list, the notification and the widgets
+		AppInfo app = Global.appListFW.get(uid);
+		if ((app == null) || !app.appInfoExtra.containsKey(packageName)) {
+			synchronized (appListLock) {
+				appListOutdated = true;
+			}
+			Logs.myLog("Global -> checkNewApp() -> Global.getAppListBackground()", 2);
+			Global.getAppListBackground();
+		}
+	}
+
+	// The rule of an app. If it is new it gets one: 25 = notify, 45 = notify and block
+	private static synchronized int getRule(int uid)
+	{
+		int fw = Rules.share(uid);
+		if (fw == Rules.NONE) {
+			SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+			if (p.getBoolean("settingsFirstRun", true)) {
+				fw = Rules.ALLOWED;
+			} else {
+				fw = (p.getInt("settingsAutoFW", 0) == 0) ? 25 : 45;
+			}
+			Logs.myLog("New App: u" + uid + " = " + fw, 3);
+			Rules.set(uid, fw);
+		}
+		return fw;
 	}
 
 	public static void getAppList()
@@ -302,13 +376,16 @@ public class Global extends Application {
 		Logs.myLog("getAppList()...START", 2);
 
 		// If we are already building an app list - don't!
-		if (Global.appListState == APPLIST_DOING)
-		{
-			Logs.myLog("Applist Build in progress...skipping", 2);
-			return;
-		}
+		synchronized (appListLock) {
+			if (Global.appListState == APPLIST_DOING)
+			{
+				Logs.myLog("Applist Build in progress...skipping", 2);
+				return;
+			}
 
-		Global.appListState = APPLIST_DOING;
+			Global.appListState = APPLIST_DOING;
+			appListOutdated = false;
+		}
 
 		// better than iterator?
 		// for(int i = 0, l = appListFW.size(); i < l; i++)
@@ -356,10 +433,6 @@ public class Global extends Application {
 			// Logs.myLog(id + "added: " + app.name + " " + appList.size(), 1);
 
 			// Logs.myLog("-------------------", 3);
-
-			Intent broadcastIntent = new Intent();
-			broadcastIntent.setAction(Global.REBUILD_APPS_IN_PROGRESS);
-			mContext.sendBroadcast(broadcastIntent);
 		}
 
 		Logs.myLog("getAppList() = " +  Global.appListFW.size() + " (user + system)", 2);
@@ -399,29 +472,8 @@ public class Global extends Application {
 			// Get if its firewalled or not.
 			int key = it.next();
 			AppInfo thisApp = Global.appListFW.get(key);
-			int rule = Rules.share(thisApp.UID2);
-			if (rule != Rules.NONE) {
-				thisApp.fw = rule;
-				Logs.myLog("Known App: " + thisApp.name, 3);
-			} else {
-				// write key as false - lets us track apps
-				if (p.getBoolean("settingsFirstRun", true) == false) {
-					// New app!
-					Logs.myLog("New App: " + thisApp.name, 3);
-					int autoFW = p.getInt("settingsAutoFW", 0);
-					if (autoFW == 0) {
-						Rules.set(thisApp.UID2, 25);
-						thisApp.fw = 25;
-					} else { // Mark for auto firewalling
-						Rules.set(thisApp.UID2, 45);
-						thisApp.fw = 45;
-					}
-				} else {
-					Rules.set(thisApp.UID2, 10);
-					Logs.myLog("UnKnown App: " + thisApp.name, 3);
-					thisApp.fw = 10;
-				}
-			}
+			thisApp.fw = getRule(thisApp.UID2);
+
 			//
 			// Check for new Apps
 			//
@@ -450,8 +502,6 @@ public class Global extends Application {
 			notifyNewApp(newAppText);
 		}
 
-		// On the main thread, like the service: if the firewall is starting right now, wait
-		// to see which apps it blocks.
 		new Handler(Looper.getMainLooper()).post(new Runnable() {
 			@Override
 			public void run() {
@@ -472,13 +522,28 @@ public class Global extends Application {
 		// Write to file?
 		// writeAppListFWFile(Global.appListFW);
 
-		// Finished building - let others build appList
-		Global.appListState = APPLIST_DONE;
-
 		p.edit().putBoolean("settingsFirstRun", false).apply();
+
+		// Finished building - let others build appList
+		boolean again;
+		synchronized (appListLock) {
+			Global.appListState = APPLIST_DONE;
+			again = appListOutdated;
+		}
+		if (again) {
+			Logs.myLog("getAppList() -> an app was installed meanwhile -> Global.getAppListBackground()", 2);
+			Global.getAppListBackground();
+		}
 
 	}
 
+
+	// Needs a PackageInfo with GET_PERMISSIONS
+	private static boolean usesInternet(PackageInfo packageInfo)
+	{
+		return (packageInfo.requestedPermissions != null)
+				&& Arrays.asList(packageInfo.requestedPermissions).contains(android.Manifest.permission.INTERNET);
+	}
 
 	public static void getAppDetail(PackageInfo packageInfo) {
 
@@ -500,18 +565,7 @@ public class Global extends Application {
 		try {
 			packageInfo = Global.getContext().getPackageManager().getPackageInfo(packageName, PackageManager.GET_PERMISSIONS);
 
-			if (packageInfo.requestedPermissions == null)
-			{
-				Logs.myLog("No permissions!", 3 );
-			} else {
-
-				for (String permission : packageInfo.requestedPermissions) {
-					if (TextUtils.equals(permission, android.Manifest.permission.INTERNET)) {
-						app.internet = true;
-						break;
-					}
-				}
-			}
+			app.internet = usesInternet(packageInfo);
 
 		} catch (PackageManager.NameNotFoundException e) {
 			if (Global.settingsLoggingLevel > 2) {
