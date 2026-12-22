@@ -1,9 +1,11 @@
 package net.stargw.karma;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 
@@ -26,6 +28,8 @@ import android.graphics.Canvas;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.preference.PreferenceManager;
 import android.text.TextUtils;
 import android.util.Log;
@@ -90,6 +94,8 @@ public class Global extends Application {
 	static final String FIREWALL_REPLACE = "fw_replace";
 	static final String FIREWALL_QS = "fw_start_qs";
 	static final String FIREWALL_WIDGET = "fw_widget";
+	static final String FIREWALL_ALWAYS_ON = "fw_always_on";
+	static final String FIREWALL_RECOVER = "fw_recover";
 	static final String FIREWALL_STOP = "fw_stop";
 	static final String FIREWALL_STATUS = "fw_status";
 
@@ -114,6 +120,8 @@ public class Global extends Application {
 		Logs.getLoggingLevel(); // gets level + housekeeping
 
 		Logs.myLog("Global - onCreate()", 2);
+
+		Rules.migrate();
 
 		Log.w("Karma", "Global - onCreate(): " + Global.settingsLoggingLevel);
 
@@ -170,6 +178,20 @@ public class Global extends Application {
 
 		Logs.myLog("Firewall Service sent Firewall state broadcast!", 2);
 
+	}
+
+	//
+	// Does the user want the firewall on? Unlike the state above this is stored, so we can
+	// bring the firewall back in a new process: after an upgrade, or after we got killed.
+	//
+	public static boolean isFirewallWanted()
+	{
+		return PreferenceManager.getDefaultSharedPreferences(mContext).getBoolean("settingsFirewallWanted", false);
+	}
+
+	public static void setFirewallWanted(boolean wanted)
+	{
+		PreferenceManager.getDefaultSharedPreferences(mContext).edit().putBoolean("settingsFirewallWanted", wanted).apply();
 	}
 
 	//
@@ -256,7 +278,26 @@ public class Global extends Application {
 		thread.start();
 	}
 
-	public static boolean getAppList()
+	//
+	// The VPN only knows the UIDs that existed when it was created. A blocked app that was
+	// installed later is not in it.
+	//
+	private static void restartOutdatedFirewall()
+	{
+		if (Global.getFirewallState() == false) {
+			return;
+		}
+		for (AppInfo app : Global.appListFW.values()) {
+			if ((app.fw >= Rules.BLOCKED) && !ServiceFW.isBlocking(app.UID2)) {
+				Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
+				serviceIntent.putExtra("command", Global.FIREWALL_RESTART);
+				Global.getContext().startService(serviceIntent);
+				return;
+			}
+		}
+	}
+
+	public static void getAppList()
 	{
 		Logs.myLog("getAppList()...START", 2);
 
@@ -264,7 +305,7 @@ public class Global extends Application {
 		if (Global.appListState == APPLIST_DOING)
 		{
 			Logs.myLog("Applist Build in progress...skipping", 2);
-			return false;
+			return;
 		}
 
 		Global.appListState = APPLIST_DOING;
@@ -323,59 +364,44 @@ public class Global extends Application {
 
 		Logs.myLog("getAppList() = " +  Global.appListFW.size() + " (user + system)", 2);
 
-		// Tidy up deleted apps - by going through all the shared preference files
+		// Tidy up deleted apps
+
+		it = Global.appListFW.keySet().iterator();
+		while (it.hasNext()) {
+			int uid = it.next();
+			AppInfo app = Global.appListFW.get(uid);
+			if (app.flush == true)
+			{
+				Logs.myLog("App Removed via Flush: " + uid + " " + app.name, 2);
+				Global.appListFW.remove(uid);
+				rebuildGUIappList = true;
+			}
+		}
+
+		Set<String> installed = new HashSet<>();
+		for (PackageInfo info : packageInfoList) {
+			installed.add(info.packageName);
+		}
+		Rules.forgetAllowed(installed);
 
 		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
-
-		Map<String, ?> allEntries = p.getAll();
-		for (Map.Entry<String, ?> entry : allEntries.entrySet()) {
-			String k = entry.getKey();
-			// Logs.myLog("FW App Stored: " + k + ": " + entry.getValue().toString(),2);
-			if (k.contains("FW-")) {
-				String u = entry.getKey().substring(3);
-				int uid = 0;
-				// Logs.myLog("Got: " + u, 2);
-				try {
-					uid = Integer.parseInt(u);
-					if (Global.appListFW.containsKey(uid)) {
-						AppInfo app = Global.appListFW.get(uid);
-						if (app.flush == true)
-						{
-							// remove
-							p.edit().remove("FW-" + uid).apply();
-							Logs.myLog("App Removed via Flush: " + uid + " " + app.name, 2);
-							Global.appListFW.remove(uid);
-							rebuildGUIappList = true;
-						}
-					} else {
-						rebuildGUIappList = true;
-						p.edit().remove("FW-" + uid).apply();
-						Logs.myLog("App Removed via File: " +  uid, 2);
-					}
-				} catch(NumberFormatException nfe) {
-					continue;
-				}
-			}
-
-		}
 
 		// Notify new apps
 		String newAppText = "";
 
-		boolean restart = false;
-
 		it = Global.appListFW.keySet().iterator();
 
 		//
-		// Now we have all the apps - write to shared prefs
+		// Now we have all the apps - store their rules
 		// and check for new apps
 		//
 		while (it.hasNext()) {
 			// Get if its firewalled or not.
 			int key = it.next();
 			AppInfo thisApp = Global.appListFW.get(key);
-			if (p.contains("FW-" + thisApp.UID2)) {
-				thisApp.fw = p.getInt("FW-" + thisApp.UID2, 20);
+			int rule = Rules.share(thisApp.UID2);
+			if (rule != Rules.NONE) {
+				thisApp.fw = rule;
 				Logs.myLog("Known App: " + thisApp.name, 3);
 			} else {
 				// write key as false - lets us track apps
@@ -384,14 +410,14 @@ public class Global extends Application {
 					Logs.myLog("New App: " + thisApp.name, 3);
 					int autoFW = p.getInt("settingsAutoFW", 0);
 					if (autoFW == 0) {
-						p.edit().putInt("FW-" + thisApp.UID2, 25).apply();
+						Rules.set(thisApp.UID2, 25);
 						thisApp.fw = 25;
 					} else { // Mark for auto firewalling
-						p.edit().putInt("FW-" + thisApp.UID2, 45).apply();
+						Rules.set(thisApp.UID2, 45);
 						thisApp.fw = 45;
 					}
 				} else {
-					p.edit().putInt("FW-" + thisApp.UID2, 10).apply();
+					Rules.set(thisApp.UID2, 10);
 					Logs.myLog("UnKnown App: " + thisApp.name, 3);
 					thisApp.fw = 10;
 				}
@@ -406,17 +432,16 @@ public class Global extends Application {
 				newAppText = newAppText + thisApp.name + "\n";
 				// Change so does not notify again, but still new
 				thisApp.fw = 20;
-				p.edit().putInt("FW-" + thisApp.UID2, 20).apply();
+				Rules.set(thisApp.UID2, 20);
 			}
 			if (thisApp.fw == 45)
 			{
 				rebuildGUIappList = true;
-				restart = true;
 				Logs.myLog("Notify App: " +  thisApp.name, 3);
 				newAppText = newAppText + thisApp.name + "\n";
 				// Change so does not notify again, but still new
 				thisApp.fw = 40;
-				p.edit().putInt("FW-" + thisApp.UID2, 40).apply();
+				Rules.set(thisApp.UID2, 40);
 			}
 		}
 
@@ -425,11 +450,14 @@ public class Global extends Application {
 			notifyNewApp(newAppText);
 		}
 
-		if ((restart == true) && (Global.getFirewallState() == true)) {
-			Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-			serviceIntent.putExtra("command", Global.FIREWALL_RESTART); // can we pass app
-			Global.getContext().startService(serviceIntent);
-		}
+		// On the main thread, like the service: if the firewall is starting right now, wait
+		// to see which apps it blocks.
+		new Handler(Looper.getMainLooper()).post(new Runnable() {
+			@Override
+			public void run() {
+				restartOutdatedFirewall();
+			}
+		});
 
 
 		// Send to GUI if its listening
@@ -448,8 +476,6 @@ public class Global extends Application {
 		Global.appListState = APPLIST_DONE;
 
 		p.edit().putBoolean("settingsFirstRun", false).apply();
-
-		return restart;
 
 	}
 

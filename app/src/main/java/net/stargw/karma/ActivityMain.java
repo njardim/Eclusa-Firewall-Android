@@ -904,8 +904,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
         }
 
         // Save the change
-        SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
-        p.edit().putInt("FW-" + thisApp.UID2, thisApp.fw).apply();
+        Rules.set(thisApp.UID2, thisApp.fw);
 
         if (Global.getFirewallState() == true) {
 
@@ -1068,8 +1067,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
             // check system is viewable now...
             if ( (app.internet) && (app.system == Global.settingsEnableExpert) ) {
                 app.fw = state;
-                SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
-                p.edit().putInt("FW-" + app.UID2, app.fw).apply();
+                Rules.set(app.UID2, app.fw);
 
                 Logs.myLog(app.name + ": done!" ,3);
 
@@ -1222,9 +1220,6 @@ public class ActivityMain extends Activity implements ActivityMainListener{
             return;
         }
 
-        SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
-
-
         final ArrayList newApps = new ArrayList<AppInfo>();
         AppInfoAdapterNew newAppsAdaptor;
 
@@ -1238,7 +1233,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
             }
             if (thisApp.fw == 25) { // probably not see this
                 thisApp.fw = 20;
-                p.edit().putInt("FW-" + thisApp.UID2, thisApp.fw).apply();
+                Rules.set(thisApp.UID2, thisApp.fw);
                 newApps.add(thisApp);
             }
             if (thisApp.fw == 40) {
@@ -1246,7 +1241,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
             }
             if (thisApp.fw == 45) { // probably not see this
                 thisApp.fw = 40;
-                p.edit().putInt("FW-" + thisApp.UID2, thisApp.fw).apply();
+                Rules.set(thisApp.UID2, thisApp.fw);
                 newApps.add(thisApp);
             }
         }
@@ -1305,7 +1300,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
             @Override
             public void onCancel(DialogInterface dialog) {
                 newAppsAdaptor.clearExpanded();
-                showNewAppsDismiss(p);
+                showNewAppsDismiss();
             }
 
         });
@@ -1316,7 +1311,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
                 // @Override
                 public void onClick(View v) {
                     newAppsAdaptor.clearExpanded();
-                    showNewAppsDismiss(p);
+                    showNewAppsDismiss();
                 }
             });
 
@@ -1324,7 +1319,7 @@ public class ActivityMain extends Activity implements ActivityMainListener{
 
     }
 
-    void showNewAppsDismiss (SharedPreferences p)
+    void showNewAppsDismiss ()
     {
         Logs.myLog("ActivityMain - showNewAppsDismiss()", 2);
 
@@ -1340,12 +1335,12 @@ public class ActivityMain extends Activity implements ActivityMainListener{
                 if ( (app.fw == 20) || (app.fw == 25) ) {
                     // reset so not new
                     app.fw = 10;
-                    p.edit().putInt("FW-" + app.UID2, app.fw).apply();
+                    Rules.set(app.UID2, app.fw);
                 }
                 if ( (app.fw == 40) || (app.fw == 45) ){
                     // reset so not new
                     app.fw = 30;
-                    p.edit().putInt("FW-" + app.UID2, app.fw).apply();
+                    Rules.set(app.UID2, app.fw);
                 }
             }
         }

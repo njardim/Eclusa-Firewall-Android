@@ -9,9 +9,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.preference.PreferenceManager;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Menu;
@@ -220,9 +218,7 @@ public class Widget2Configure extends Activity implements ActivityMainListener {
 
         // Log.w("FWWidget2 Config","App Widget ID = " + appWidgetId + " - UID = " + thisApp.UID2);
 
-        SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(getContext());
-
-        p.edit().putInt("W-" + appWidgetId, thisApp.UID2).apply();
+        Rules.setWidget(appWidgetId, thisApp.UID2);
 
         views.setImageViewBitmap(R.id.widgit2_icon, Global.drawableToBitmap(thisApp.icon));
 

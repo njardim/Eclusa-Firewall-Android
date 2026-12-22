@@ -69,7 +69,9 @@
             </intent-filter>
         </service>
 
-    <receiver android:name="net.stargw.karma.Widget1Provider" >
+    <!-- Not exported: any app could turn the firewall off. Android itself can still reach them -->
+    <receiver android:name="net.stargw.karma.Widget1Provider"
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -78,6 +80,7 @@
         </receiver>
 
         <receiver android:name="net.stargw.karma.Widget2Provider"
+            android:exported="false"
             android:label="Firewall App">
 
             <intent-filter>

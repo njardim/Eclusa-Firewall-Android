@@ -4,8 +4,6 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
-import android.preference.PreferenceManager;
 
 import java.util.ArrayList;
 
@@ -35,8 +33,7 @@ public class AppInfoAdapterNew extends AppInfoAdapter
                 thisApp.fw = 30;
             }
 
-            SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
-            p.edit().putInt("FW-" + thisApp.UID2, thisApp.fw).apply();
+            Rules.set(thisApp.UID2, thisApp.fw);
 
             AppWidgetManager man = AppWidgetManager.getInstance(mContext);
             int[] ids = man.getAppWidgetIds(

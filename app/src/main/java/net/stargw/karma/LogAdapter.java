@@ -60,7 +60,7 @@ public class LogAdapter extends ArrayAdapter<String> implements Filterable {
             if (logLine.contains(" @SW@ ")) {
                 logType = 1;
             } else {
-                if (Character.isDigit(logLine.charAt(0))) {
+                if (Character.isDigit(logLine.charAt(0)) && (logLine.length() >= 19)) {
                     logType = 2;
                 }
             }

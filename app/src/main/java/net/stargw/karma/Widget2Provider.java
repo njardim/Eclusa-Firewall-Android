@@ -6,10 +6,8 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
-import android.preference.PreferenceManager;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -55,9 +53,7 @@ public class Widget2Provider extends AppWidgetProvider {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
 
         // Test what happens if we delete an app and widget stil left
-        SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
-
-        int uid = p.getInt("W-" + appWidgetId,-1);
+        int uid = Rules.getWidget(appWidgetId);
 
         // Gets info on itself somehow!
         RemoteViews views = new RemoteViews(context.getPackageName(), getView());
@@ -72,8 +68,7 @@ public class Widget2Provider extends AppWidgetProvider {
 
         if (uid == -1)
         {
-            // Means we have no record of the Widget
-            // Not sure we would ever get here
+            // Means we have no record of the Widget, or its app has been deleted
             Logs.myLog("Widget2 - updateGUI() - [a] Could not get UID of app!",4);
 
             views.setImageViewBitmap(R.id.widgit2_icon, Global.drawableToBitmap(getContext().getResources().getDrawable(R.drawable.alert)));
@@ -84,7 +79,7 @@ public class Widget2Provider extends AppWidgetProvider {
             return;
         }
 
-        int state = p.getInt("FW-" + uid,-1);
+        int state = Rules.get(uid);
 
         if (state == -1)
         {
@@ -182,8 +177,6 @@ public class Widget2Provider extends AppWidgetProvider {
             // Loop through all Widgets of this class - toggling?
             // do we need to - if two of same app widgets!
 
-            SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
-
             // Need to check that apps still exist?
             int appWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
                     AppWidgetManager.INVALID_APPWIDGET_ID);
@@ -192,7 +185,7 @@ public class Widget2Provider extends AppWidgetProvider {
                 Logs.myLog("Widget2 - onReceive() - Cannot proceed without Widget ID",4);
             }
 
-            int uid = p.getInt("W-" + appWidgetId,-1);
+            int uid = Rules.getWidget(appWidgetId);
 
             if (uid == -1) {
                 // Means we have no record of the Widget
@@ -203,7 +196,7 @@ public class Widget2Provider extends AppWidgetProvider {
                 return;
             }
 
-            int state = p.getInt("FW-" + uid,-1);
+            int state = Rules.get(uid);
 
             if (state == -1)
             {
@@ -215,7 +208,7 @@ public class Widget2Provider extends AppWidgetProvider {
             }
             if (state >= 30) {
                 // Write to the file
-                p.edit().putInt("FW-" + uid, 10).apply();
+                Rules.set(uid, 10);
                 // And update the list held in memory
                 AppInfo app = Global.appListFW.get(uid);
                 if (app != null) {
@@ -226,7 +219,7 @@ public class Widget2Provider extends AppWidgetProvider {
                 }
             } else {
                 // Write to the file
-                p.edit().putInt("FW-" + uid, 30).apply();
+                Rules.set(uid, 30);
                 // And update the list held in memory
                 AppInfo app = Global.appListFW.get(uid);
                 if (app != null) {

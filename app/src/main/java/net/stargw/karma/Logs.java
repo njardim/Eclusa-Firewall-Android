@@ -13,6 +13,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
+import java.util.regex.Pattern;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -27,6 +28,7 @@ public class Logs {
 	static final String FILE_LOGCAT = "Karma-FW-logcat.txt";
 	
 	private static final String TAG = "KarmaLog";
+	private static final Pattern CONTROL_CHARS = Pattern.compile("[\\p{Cntrl}\\u0085\\u2028\\u2029]");
 	private static FileOutputStream logFile = null;
 	
 	public Logs() {
@@ -312,7 +314,8 @@ public class Logs {
 
 			if (logFile != null)
 			{
-				String logBuffer = humanDate + " @SW@ " + buf + "\n";
+				// Any app can choose its own name: do not let it add lines to the log
+				String logBuffer = CONTROL_CHARS.matcher(humanDate + " @SW@ " + buf).replaceAll(" ") + "\n";
 
 				// Log.w(TAG, time.format("%H:%M:%S") + buf);
 				byte[] data = logBuffer.getBytes(); 

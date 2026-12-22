@@ -1,0 +1,122 @@
+package net.stargw.karma;
+
+import android.app.Application;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.preference.PreferenceManager;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import org.robolectric.shadow.api.Shadow;
+import org.robolectric.shadows.ShadowApplication;
+import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowPackageManager;
+
+import java.util.ArrayList;
+import java.util.Collections;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34, shadows = {ShadowVpnBuilder.class})
+public abstract class FirewallTestCase {
+
+    Application app;
+    SharedPreferences prefs;
+
+    @Before
+    public void setUp() throws Exception {
+        app = RuntimeEnvironment.getApplication();
+        prefs = PreferenceManager.getDefaultSharedPreferences(app);
+        waitForAppList(); // Global.onCreate() starts one
+        newProcess();
+        drainStartedServices();
+    }
+
+    @After
+    public void tearDown() throws Exception {
+        waitForAppList();
+        Global.appListState = 0;
+    }
+
+    /** What is left after Android kills the app: preferences, but nothing held in memory. */
+    void newProcess() {
+        Global.appListFW.clear();
+        Global.setFirewallState(false);
+        ServiceFW.vpnInterface = null;
+        ShadowVpnBuilder.reset();
+        ShadowLooper.idleMainLooper();
+    }
+
+    /** Android starts the app after an upgrade or a restore. */
+    void startApp() throws InterruptedException {
+        newProcess();
+        Global.appListState = 0;
+        app.onCreate();
+        waitForAppList();
+    }
+
+    private void waitForAppList() throws InterruptedException {
+        for (int i = 0; i < 200 && Global.appListState != Global.APPLIST_DONE; i++) {
+            Thread.sleep(25);
+        }
+    }
+
+    void install(String packageName, int uid, String label) {
+        PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.requestedPermissions = new String[]{android.Manifest.permission.INTERNET};
+        info.applicationInfo = new ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        info.applicationInfo.uid = uid;
+        info.applicationInfo.nonLocalizedLabel = label;
+        info.applicationInfo.enabled = true;
+        packages().installPackage(info);
+    }
+
+    ShadowPackageManager packages() {
+        return Shadow.extract(app.getPackageManager());
+    }
+
+    void uninstall(String packageName) {
+        packages().removePackage(packageName);
+    }
+
+    /** Tap an app in the GUI to block it, or to allow it if it was blocked. */
+    void toggle(int uid) {
+        new AppInfoAdapterNew(app, new ArrayList<>(Collections.singletonList(Global.appListFW.get(uid)))).action(0);
+        drainStartedServices();
+    }
+
+    void installBlocked(String packageName, int uid) {
+        install(packageName, uid, packageName);
+        Global.getAppList();
+        toggle(uid);
+    }
+
+    ServiceFW service() {
+        return Robolectric.buildService(ServiceFW.class).create().get();
+    }
+
+    void send(ServiceFW service, String command) {
+        service.onStartCommand(new Intent(app, ServiceFW.class).putExtra("command", command), 0, 1);
+    }
+
+    /** The command of the next service start the app asked for, or null. */
+    String nextCommand() {
+        ShadowLooper.idleMainLooper();
+        ShadowApplication shadow = Shadow.extract(app);
+        Intent intent = shadow.getNextStartedService();
+        return intent == null ? null : intent.getStringExtra("command");
+    }
+
+    void drainStartedServices() {
+        while (nextCommand() != null) {
+        }
+    }
+}

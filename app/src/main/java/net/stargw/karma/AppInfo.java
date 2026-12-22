@@ -77,20 +77,7 @@ public class AppInfo implements Cloneable, Serializable {
 
     And how to stop GUI and Service Clashing?
 
-    Then apps that are firewalled are saved in SharedPreferences:
-
-    p.edit().putBoolean("FW-" + app.UID2, app.fw).apply();
-
-    use:
-
-    if (sharedpreferences.contains("FW-" + app.UID2"))
-
-    or
-
-    Map<String, ?> allEntries = prefA.getAll();
-    for (Map.Entry<String, ?> entry : allEntries.entrySet()) {
-        Log.d("map values", entry.getKey() + ": " + entry.getValue().toString());
-    }
+    Then apps that are firewalled are saved in SharedPreferences: see Rules.
 
     For logging we can get app info from UID
 

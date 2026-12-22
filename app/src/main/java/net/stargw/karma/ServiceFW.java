@@ -1,8 +1,6 @@
 package net.stargw.karma;
 
 
-import static net.stargw.karma.Global.APPLIST_DOING;
-
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -26,8 +24,9 @@ import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 
 public class ServiceFW extends VpnService implements Runnable {
@@ -37,6 +36,12 @@ public class ServiceFW extends VpnService implements Runnable {
     private Thread mThread;
 
     static ParcelFileDescriptor vpnInterface = null;
+
+    private static final String VPN_ADDRESS = "10.6.6.6";
+
+    // What the running VPN was created with
+    private static Set<Integer> blockedUids = Collections.emptySet();
+    private static String excludedSubnet = "";
 
     // ArrayList<AppInfo> appInfo;
 
@@ -155,7 +160,13 @@ public class ServiceFW extends VpnService implements Runnable {
 
     }
 
-    private Builder buildVPN(String firewallCommand)
+    static boolean isBlocking(int uid)
+    {
+        return blockedUids.contains(uid);
+    }
+
+    // Also puts the UIDs that this VPN will block in uids
+    private Builder buildVPN(Set<Integer> uids)
     {
         Logs.myLog("ServiceFW - buildVPN()", 2);
 
@@ -164,8 +175,12 @@ public class ServiceFW extends VpnService implements Runnable {
         builder.setSession(getString(R.string.app_name));
 
         // VPN address
-        builder.addAddress("10.6.6.6", 32); // could be a prob??
+        builder.addAddress(VPN_ADDRESS, 32); // could be a prob??
         builder.addAddress("fd00:1:fd00:1:fd00:1:fd00:1", 128);
+
+        // Without a DNS server Android sends the queries of blocked apps to the normal network.
+        // Nothing listens on our own address, and an excluded subnet cannot route it elsewhere.
+        builder.addDnsServer(VPN_ADDRESS);
 
         SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
         Global.settingsSubnet = p.getString("settingsSubnet", "");
@@ -181,78 +196,41 @@ public class ServiceFW extends VpnService implements Runnable {
         // IPv6
         builder.addRoute("0:0:0:0:0:0:0:0", 0);
 
-        if (Global.appListFW == null)
-        {
-            Logs.myLog("No apps! Cannot start VPN", 1);
+        // Add our app to make sure at least one app is blocked. With none, Android blocks them all
+        try {
+            builder.addAllowedApplication(getPackageName());
+            uids.add(getApplicationInfo().uid);
+        } catch (PackageManager.NameNotFoundException e) {
+            Logs.myLog("FW Cannot FW App: "  + getPackageName(), 1);
             return null;
-        } else {
-            while (Global.appListState == APPLIST_DOING) {
-                try {
-                    Thread.sleep(1000);
-                    Logs.myLog("App list not ready yet. Size = " + Global.appListFW.size(), 2);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
         }
 
-        Logs.myLog("Start VPN with number of apps = " + Global.appListFW.size(), 1);
+        // Straight from the stored rules: the app list may not be ready yet, and building it
+        // takes too long to wait for here.
+        List<String> blocked = Rules.blocked();
 
+        Logs.myLog("Start VPN with number of blocked apps = " + blocked.size(), 1);
 
-        Iterator<Integer> it = Global.appListFW.keySet().iterator();
-
-        while (it.hasNext())
-        {
-            int key = it.next();
-            AppInfo app = Global.appListFW.get(key);
-
-            // Add our app to make sure at least one app is blocked
+        for (String packageName : blocked) {
+            // App is firewalled by package name, but in reality it is by UID
             try {
-                builder.addAllowedApplication(Global.getContext().getString(R.string.package_name));
+                int uid = getPackageManager().getApplicationInfo(packageName, 0).uid;
+                builder.addAllowedApplication(packageName);
+                uids.add(uid);
+                Logs.myLog("Block App: " + getAppName(packageName, uid) + " [" + packageName + "] u" + uid, 1);
             } catch (PackageManager.NameNotFoundException e) {
-                Logs.myLog("FW Cannot FW App: "  + Global.getContext().getString(R.string.package_name), 2);
-                e.printStackTrace();
+                Logs.myLog("Blocked App not installed: " + packageName, 2);
             }
-
-            if ((app.internet) && (app.appInfoExtra != null)) {
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
-                {
-                    for (int i = 0; i < app.appInfoExtra.size(); i++) {
-                        Logs.myLog("Block App: " + app.UID2 + " " + app.appInfoExtra.get(i).packageFQDN, 1);
-                    }
-                } else {
-                    if (app.fw >= 30) {
-                        // App is firewalled by package name, but in reality
-                        // it is by UID
-                        Iterator<String> it2 = app.appInfoExtra.keySet().iterator();
-
-                        while (it2.hasNext())
-                        {
-                            String key2 = it2.next();                            try {
-                                builder.addAllowedApplication(app.appInfoExtra.get(key2).packageFQDN);
-                                Logs.myLog("Block App: " + app.appInfoExtra.get(key2).packageName + " [" + app.appInfoExtra.get(key2).packageFQDN + "] u" + app.UID2, 1);
-                            } catch (PackageManager.NameNotFoundException e) {
-                                Logs.myLog("Cannot Block App: " + app.appInfoExtra.get(key2).packageName + " [" + app.appInfoExtra.get(key2).packageFQDN + "] u" + app.UID2, 1);
-                                e.printStackTrace();
-                            }
-                        }
-                    } else {
-                        Iterator<String> it2 = app.appInfoExtra.keySet().iterator();
-
-                        while (it2.hasNext())
-                        {
-                            String key2 = it2.next();
-                            Logs.myLog("Allow App: " + app.appInfoExtra.get(key2).packageName + " [" + app.appInfoExtra.get(key2).packageFQDN + "] u" + app.UID2, 2);
-                            // builder.addDisallowedApplication(app.packageNames.get(i));
-                        }
-                    }
-                }
-
-            }
-
-
         }
         return builder;
+    }
+
+    // The name from the app list, if we have it already
+    private String getAppName(String packageName, int uid)
+    {
+        AppInfo app = Global.appListFW.get(uid);
+        AppInfoExtra extra = (app == null) ? null : app.appInfoExtra.get(packageName);
+        return (extra == null) ? packageName : extra.packageName;
     }
 
     public static void addSubnet(Builder builder)
@@ -336,7 +314,8 @@ public class ServiceFW extends VpnService implements Runnable {
 
         Logs.myLog("ServiceFW - replace() called", 2);
 
-        if (Global.getFirewallState() == true) {
+        // The upgrade killed the process, so the firewall state is always off by now
+        if (Global.isFirewallWanted()) {
             Intent serviceIntent = new Intent(context, ServiceFW.class);
             serviceIntent.putExtra("command", Global.FIREWALL_REPLACE);
 
@@ -348,7 +327,14 @@ public class ServiceFW extends VpnService implements Runnable {
 
         Logs.myLog("ServiceFW - startVPN()", 2);
 
-        Builder builder = buildVPN(firewallCommand);
+        Set<Integer> uids = new HashSet<>();
+        Builder builder = buildVPN(uids);
+
+        // Replacing the VPN lets blocked apps out for a moment: see below
+        if (Global.getFirewallState() && uids.equals(blockedUids) && Global.settingsSubnet.equals(excludedSubnet)) {
+            Logs.myLog("ServiceFW - VPN already up to date", 2);
+            return;
+        }
 
         if (VpnService.prepare(this) == null)
         {
@@ -357,50 +343,42 @@ public class ServiceFW extends VpnService implements Runnable {
             Logs.myLog("ServiceFW - VPNService Not prepared",1);
         }
 
-        // close an old VPN
-        if (vpnInterface != null)
-        {
-            try {
-                vpnInterface.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-                Logs.myLog("ServiceFW - Problem closing VPN interface:" + e, 2);
-            }
-            vpnInterface = null;
-        }
+        // An old VPN stays up until the new one has replaced it. Closing it first would let
+        // every blocked app out in between. If the new one fails we still have the old one.
+        // There is still a short gap: Android 17 removes the rules of the old VPN just before it
+        // adds those of the new one. Nothing we can do about that, except not replacing it.
+        ParcelFileDescriptor newInterface = null;
 
         String errorText = "";
         try {
-            vpnInterface = builder.establish();
+            newInterface = builder.establish();
         } catch (SecurityException ex) {
             errorText = "ServiceFW - Firewall Security Exception:" + ex;
             Logs.myLog(errorText + ": " + ex, 1);
             // Logs.myLog("This is a KNOWN Android bug :-( ", 2);
-            vpnInterface = null;
         } catch (IllegalStateException ex2) {
             errorText = "ServiceFW - Firewall State Exception: " + ex2;
             Logs.myLog(errorText + ": " + ex2, 1);
-            vpnInterface = null;
         } catch (IllegalArgumentException ex3) {
             errorText = "ServiceFW - Firewall Argument Exception: " + ex3;
             Logs.myLog(errorText + ": " + ex3, 1);
-            vpnInterface = null;
         } catch (Exception ex4) {
             errorText = "ServiceFW - Firewall Argument Exception: " + ex4;
             Logs.myLog(errorText + ": " + ex4, 1);
-            vpnInterface = null;
         }
 
         // Sometimes the VPN will return null even when prepared.
         // this is usually when trying to claim the VPN back from another service
         // only option is to start the activity again!
 
-        if (vpnInterface == null) {
+        if (newInterface == null) {
             Logs.myLog("ServiceFW - VPN interface null.",2);
             // Logs.myLog("Cannot Start Firewall!" , 0);
             if (errorText.equals("")) { // if boot...
                 if (firewallCommand.equals(Global.FIREWALL_BOOT)) {
                     notifyFirewallState(Global.getContext().getString(R.string.notify_firewall_fail3));
+                } else if (firewallCommand.equals(Global.FIREWALL_RECOVER)) {
+                    notifyFirewallState(Global.getContext().getString(R.string.notify_firewall_fail4));
                 } else {
                     notifyFirewallState(Global.getContext().getString(R.string.notify_firewall_fail1));
                 }
@@ -410,6 +388,11 @@ public class ServiceFW extends VpnService implements Runnable {
         } else {
 
             Logs.myLog("ServiceFW - Created VPN interface", 3);
+
+            closeVPN();
+            vpnInterface = newInterface;
+            blockedUids = uids;
+            excludedSubnet = Global.settingsSubnet;
 
             if (firewallCommand.equals(Global.FIREWALL_START)) {
                 Logs.myLog("Firewall Enabled!", 1);
@@ -431,6 +414,14 @@ public class ServiceFW extends VpnService implements Runnable {
                 Logs.myLog("Firewall Enabled By Upgrade!", 1);
             }
 
+            if (firewallCommand.equals(Global.FIREWALL_ALWAYS_ON)) {
+                Logs.myLog("Firewall Enabled By Always-on VPN!", 1);
+            }
+
+            if (firewallCommand.equals(Global.FIREWALL_RECOVER)) {
+                Logs.myLog("Firewall Enabled After Termination!", 1);
+            }
+
             if (firewallCommand.equals(Global.FIREWALL_RESTART)) {
                 Logs.myLog("Firewall Restarted due to config change!", 2);
             }
@@ -449,9 +440,24 @@ public class ServiceFW extends VpnService implements Runnable {
             }
 
             Global.setFirewallState(true);
+            Global.setFirewallWanted(true);
         }
         sendAppBroadcast(Global.FIREWALL_STATE_CHANGE);
 
+    }
+
+    private void closeVPN()
+    {
+        if (vpnInterface != null)
+        {
+            try {
+                vpnInterface.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+                Logs.myLog("ServiceFW - Problem closing VPN interface:" + e, 2);
+            }
+            vpnInterface = null;
+        }
     }
 
     private void stopVPN()
@@ -459,15 +465,7 @@ public class ServiceFW extends VpnService implements Runnable {
         Logs.myLog("ServiceFW - stopVPN()", 2);
 
         Global.setFirewallState(false);
-        if (vpnInterface != null)
-        {
-            try {
-                vpnInterface.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            vpnInterface = null;
-        }
+        closeVPN();
         // Stop the previous session by interrupting the thread.
         if (mThread != null) {
             mThread.interrupt();
@@ -490,6 +488,9 @@ public class ServiceFW extends VpnService implements Runnable {
     @Override
     public void onRevoke() {
         Logs.myLog("ServiceFW - OnRevoke()", 2);
+
+        // The user chose another VPN: do not take it back
+        Global.setFirewallWanted(false);
 
         if (Global.getFirewallState() == true)
         {
@@ -551,6 +552,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
                 if (command.equals(Global.FIREWALL_STOP)) { // close an old VPN
                     Logs.myLog("ServiceFW - received stop intent", 2);
+                    Global.setFirewallWanted(false);
                     stopVPN();
                     Logs.myLog("ServiceFW - Firewall Disabled!" , 1);
                 }
@@ -563,10 +565,17 @@ public class ServiceFW extends VpnService implements Runnable {
                     }
                 }
             } else {
-                Logs.myLog("ServiceFW - received empty command intent", 2);
+                // Android starts us like this if we are the Always-on VPN
+                Logs.myLog("ServiceFW - received Always-on VPN intent", 2);
+                startVPN(Global.FIREWALL_ALWAYS_ON);
             }
         } else {
+            // Android restarts us like this (START_STICKY) after our process was killed. Android 17
+            // may not: if it unbinds the dead VPN first, it forgets that it had to restart us.
             Logs.myLog("ServiceFW - received no intent", 2);
+            if (Global.isFirewallWanted()) {
+                startVPN(Global.FIREWALL_RECOVER);
+            }
         }
         return START_STICKY;
     }
@@ -597,12 +606,7 @@ public class ServiceFW extends VpnService implements Runnable {
                 Thread.sleep(300000); // 300 secs
                 // Logs.myLog("ServiceFW - Checking apps...", 2);
                 Logs.myLog("ServiceFW -> run() -> Global.getAppList()", 2);
-                if (Global.getAppList() == false)
-                {
-                    Logs.myLog("ServiceFW -  Housekeeping restart...", 3);
-                    Logs.myLog("ServiceFW - NOT restarting. See Issue #16 :-(", 3);
-                    // startVPN(Global.FIREWALL_RESTART);
-                }
+                Global.getAppList(); // restarts the VPN only if a blocked app is not in it
             } catch (InterruptedException e) {
                 Logs.myLog("ServiceFW - Thread Interrupted.", 2);
                 return; // actually leave the thread!!
