@@ -5,13 +5,16 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.BitmapFactory;
 import android.net.VpnService;
 import android.os.Build;
+import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
 import android.preference.PreferenceManager;
 import android.util.Log;
@@ -47,6 +50,22 @@ public class ServiceFW extends VpnService implements Runnable {
 
     NotificationManager notificationManager;
 
+    //
+    // Android binds to us while the VPN is up. When our process dies, Android 17 can remove that
+    // binding before it handles the death. If it was the last one with that intent, Android
+    // cannot tell a dead service to unbind, and forgets to restart it (START_STICKY). So we have
+    // a binding of our own, with the same intent.
+    //
+    private final ServiceConnection ownBinding = new ServiceConnection() {
+        @Override
+        public void onServiceConnected(ComponentName name, IBinder service) {
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName name) {
+        }
+    };
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -58,6 +77,8 @@ public class ServiceFW extends VpnService implements Runnable {
 
         notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
 
+        // No BIND_AUTO_CREATE: it must not keep us running once we are stopped
+        bindService(new Intent(SERVICE_INTERFACE).setClass(this, ServiceFW.class), ownBinding, 0);
     }
 
 
@@ -570,8 +591,7 @@ public class ServiceFW extends VpnService implements Runnable {
                 startVPN(Global.FIREWALL_ALWAYS_ON);
             }
         } else {
-            // Android restarts us like this (START_STICKY) after our process was killed. Android 17
-            // may not: if it unbinds the dead VPN first, it forgets that it had to restart us.
+            // Android restarts us like this (START_STICKY) after our process was killed
             Logs.myLog("ServiceFW - received no intent", 2);
             if (Global.isFirewallWanted()) {
                 startVPN(Global.FIREWALL_RECOVER);
@@ -584,6 +604,8 @@ public class ServiceFW extends VpnService implements Runnable {
     @Override
     public void onDestroy() {
         Logs.myLog("ServiceFW - onDestroy()", 2);
+
+        unbindService(ownBinding);
 
         if (Global.getFirewallState() == true) {
             notifyFirewallState("Firewall destroyed by Android!");

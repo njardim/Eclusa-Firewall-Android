@@ -111,7 +111,10 @@ public abstract class FirewallTestCase {
     String nextCommand() {
         ShadowLooper.idleMainLooper();
         ShadowApplication shadow = Shadow.extract(app);
-        Intent intent = shadow.getNextStartedService();
+        Intent intent;
+        do {
+            intent = shadow.getNextStartedService(); // also has the ones that were only bound
+        } while (intent != null && !intent.hasExtra("command"));
         return intent == null ? null : intent.getStringExtra("command");
     }
 

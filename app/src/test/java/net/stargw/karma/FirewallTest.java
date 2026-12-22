@@ -10,6 +10,10 @@ import android.content.Intent;
 import android.os.ParcelFileDescriptor;
 
 import org.junit.Test;
+import org.robolectric.Robolectric;
+import org.robolectric.android.controller.ServiceController;
+import org.robolectric.shadow.api.Shadow;
+import org.robolectric.shadows.ShadowApplication;
 
 /** The firewall must stay on, and must not leak, whatever Android or other apps do to it. */
 public class FirewallTest extends FirewallTestCase {
@@ -75,6 +79,22 @@ public class FirewallTest extends FirewallTestCase {
         service().onStartCommand(null, 0, 1);
 
         assertBlocking();
+    }
+
+    /** Or else Android 17 forgets to restart it when the process dies. */
+    @Test
+    public void serviceStaysBoundLikeAndroidBindsAVpn() {
+        drainStartedServices();
+        ServiceController<ServiceFW> service = Robolectric.buildService(ServiceFW.class).create();
+        ShadowApplication shadow = Shadow.extract(app);
+
+        Intent vpn = new Intent("android.net.VpnService").setClassName(app.getPackageName(), ServiceFW.class.getName());
+        Intent bound = shadow.getNextStartedService();
+        assertTrue("bound with " + bound, vpn.filterEquals(bound));
+        assertEquals(1, shadow.getBoundServiceConnections().size());
+
+        service.destroy();
+        assertTrue(shadow.getBoundServiceConnections().isEmpty());
     }
 
     @Test
