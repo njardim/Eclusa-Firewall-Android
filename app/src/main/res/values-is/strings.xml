@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Forrit í eldveggnum</string>
+
+    <string name="activity_main_menu_apps_system">Sýna kerfisforrit</string>
+    <string name="activity_main_menu_apps_toggle">Leyfa/loka á allt</string>
+    <string name="activity_main_menu_apps_user">Sýna notandaforrit</string>
+    <string name="activity_main_menu_apps_sort">Raða</string>
+
+    <string name="activity_main_menu_boot">Eldveggur við ræsingu</string>
+    <string name="activity_main_menu_subnet">Leyfa staðarnet:&#160;</string>
+    <string name="activity_main_menu_logs">Sýna annál</string>
+    <string name="activity_main_menu_autofw">Loka á ný forrit</string>
+    <string name="activity_main_menu_help">Hjálp</string>
+    <string name="activity_main_menu_refresh">Endurnýja forrit</string>
+    <string name="activity_main_menu_always">Alltaf á...</string>
+
+    <string name="activity_logs_menu_clear_logs">Hreinsa annál</string>
+    <string name="activity_logs_menu_share_logs">Deila annál</string>
+    <string name="activity_logs_menu_log_level">Stilla annálsstig</string>
+    <string name="activity_logs_menu_refresh">Endurnýja</string>
+
+    <string name="log_level_set">Veldu annálsstig</string>
+    <string name="log_level_message1">Nýja annálsstigið gildir héðan í frá.</string>
+
+    <string name="sort_option_set">Veldu röðun</string>
+
+    <string name="dialog_warning">Viðvörun!</string>
+    <string name="dialog_blockAll">Loka á allt</string>
+    <string name="dialog_allowAll">Leyfa allt</string>
+    <string name="dialog_toggleAll">Leyfa/loka á öll forrit</string>
+    <string name="dialog_toggleAll_message">Ýttu á viðeigandi hnapp til að loka á eða leyfa öll notandaforrit.</string>
+    <string name="dialog_toggleAll_message_system">Ýttu á viðeigandi hnapp til að loka á eða leyfa öll kerfisforrit.</string>
+    <string name="dialog_subnet">Leyfa staðbundið undirnet</string>
+    <string name="dialog_subnet_message">Sláðu inn undirnet hér að neðan til að leyfa umferð til þess, einnig frá forritum sem lokað er á:</string>
+    <string name="dialog_subnet_message2">(Þetta er ætlað fyrir staðbundið undirnet sem þú treystir. Ef þú veist ekki hvað þú ert að gera skaltu ekki kveikja á þessu heldur ýta á Hreinsa til að hætta!)</string>
+    <string name="dialog_allow">Leyfa</string>
+    <string name="dialog_clear">Hreinsa</string>
+
+    <string name="filter_text">Sláðu inn leitartexta</string>
+
+    <string name="enable_firewall">Kveikja á eldveggnum</string>
+    <string name="enable_firewall_message">Kveikt verður á eldveggnum og forritin sem þú valdir fá ekki aðgang að internetinu.\n\nHalda áfram?</string>
+
+    <string name="disable_firewall">Slökkva á eldveggnum</string>
+    <string name="disable_firewall_message">Slökkt verður á eldveggnum. Öll forrit fá aðgang að internetinu.\n\nHalda áfram?</string>
+
+    <string name="firewall_start_part1">SLÖKKT er á eldveggnum. Ýttu á</string>
+    <string name="firewall_start_part2">til að KVEIKJA á honum.</string>
+
+    <string name="notify_firewall_fail1">Ekki tókst að ræsa eldvegginn! Reyndu aftur...</string>
+    <string name="notify_firewall_fail2" formatted="false">Ekki tókst að ræsa eldvegginn: %s</string>
+    <string name="notify_firewall_fail3">Ekki tókst að ræsa eldvegginn þegar síminn var ræstur! Ræstu hann handvirkt...</string>
+    <string name="notify_firewall_fail4">Ekki tókst að ræsa eldvegginn eftir að honum var lokað! Ræstu hann handvirkt...</string>
+    <string name="notify_autofw">Lokað er á ný forrit þegar þau eru sett upp, þar til þú leyfir þau.\n\nÞetta tekur andartak og því gæti nýtt forrit komist á internetið í stutta stund.</string>
+    <string name="push_service">Sér um tilkynningar flestra forrita</string>
+    <string name="push_service_blocked">Lokað: önnur forrit gætu misst af tilkynningum</string>
+    <string name="push_service_block">%s sér um tilkynningar flestra forrita. Ef þú lokar á það gætu forritin sem þú leyfir einnig misst af þeim.\n\nLoka á það?</string>
+    <string name="dialog_toggleAll_push">%s er ekki lokað með hinum, því það sér um tilkynningar flestra forrita. Ýttu á það á listanum til að loka á það.</string>
+
+    <string name="LoadingApps">Hleð inn forritalista</string>
+    <string name="cleared">Annáll hreinsaður</string>
+
+    <string name="BuildingApps">Bý til forritalista</string>
+    <string name="InfoLoadingApps">Aðeins forrit með aðgang að internetinu eru sýnd</string>
+    <string name="dialog_enable_always_on_info">Kveiktu á sívirku VPN í stillingum Android...</string>
+    <string name="dialog_enable_boot_info">Þú gætir einnig þurft að kveikja á sívirku VPN í stillingum Android...</string>
+
+    <string name="cannot_open">Þessi sími er ekki með forrit eða skjá fyrir það</string>
+    <string name="new_apps">Ný forrit</string>
+    <string name="new_apps_blocked">Lokað á ný forrit</string>
+    <string name="new_apps_found">Ný forrit fundust</string>
+    <string name="notify_firewall_on">Kveikt er á eldveggnum</string>
+    <string name="notify_firewall_off">Slökkt er á eldveggnum</string>
+    <string name="notify_firewall_lost">Slökkt er á eldveggnum! Annað VPN tók við af honum eða Android stöðvaði hann.</string>
+    <string name="channel_state">Eldveggur á eða af</string>
+    <string name="channel_problems">Vandamál með eldvegginn</string>
+    <string name="subnet_none">Ekkert</string>
+    <string name="dialog_subnet_invalid">Þetta er ekki gilt undirnet</string>
+    <string name="select_app">Veldu forrit</string>
+    <string name="widget_app">Forrit í eldveggnum</string>
+    <string name="no_date">ENGIN DAGSETNING</string>
+    <string name="activity_logs_menu_logcat">Skrifa í Logcat</string>
+</resources>

@@ -68,4 +68,8 @@
 	<string name="channel_problems">Tűzfalproblémák</string>
 	<string name="subnet_none">Nincs</string>
 	<string name="dialog_subnet_invalid">Ez nem érvényes alhálózat</string>
+    <string name="select_app">Alkalmazás kiválasztása</string>
+    <string name="widget_app">Alkalmazás a tűzfalban</string>
+    <string name="no_date">NINCS DÁTUM</string>
+    <string name="activity_logs_menu_logcat">Írás a Logcatbe</string>
 </resources>

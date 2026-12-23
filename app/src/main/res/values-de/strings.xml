@@ -66,4 +66,8 @@
     <string name="channel_problems">Probleme mit der Firewall</string>
     <string name="subnet_none">Keins</string>
     <string name="dialog_subnet_invalid">Das ist kein gültiges Subnetz</string>
+    <string name="select_app">App auswählen</string>
+    <string name="widget_app">App in der Firewall</string>
+    <string name="no_date">KEIN DATUM</string>
+    <string name="activity_logs_menu_logcat">In Logcat schreiben</string>
 </resources>

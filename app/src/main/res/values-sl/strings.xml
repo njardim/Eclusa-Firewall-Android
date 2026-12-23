@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Aplikacije v požarnem zidu</string>
+
+    <string name="activity_main_menu_apps_system">Pokaži sistemske aplikacije</string>
+    <string name="activity_main_menu_apps_toggle">Dovoli/blokiraj vse</string>
+    <string name="activity_main_menu_apps_user">Pokaži uporabniške aplikacije</string>
+    <string name="activity_main_menu_apps_sort">Razvrsti</string>
+
+    <string name="activity_main_menu_boot">Vklopi ob zagonu</string>
+    <string name="activity_main_menu_subnet">Lokalno omrežje:&#160;</string>
+    <string name="activity_main_menu_logs">Pokaži dnevnik</string>
+    <string name="activity_main_menu_autofw">Blokiraj nove aplikacije</string>
+    <string name="activity_main_menu_help">Pomoč</string>
+    <string name="activity_main_menu_refresh">Osveži aplikacije</string>
+    <string name="activity_main_menu_always">Vedno vklopljeno...</string>
+
+    <string name="activity_logs_menu_clear_logs">Počisti dnevnik</string>
+    <string name="activity_logs_menu_share_logs">Deli dnevnik</string>
+    <string name="activity_logs_menu_log_level">Raven dnevnika</string>
+    <string name="activity_logs_menu_refresh">Osveži</string>
+
+    <string name="log_level_set">Izberite raven dnevnika</string>
+    <string name="log_level_message1">Nova raven dnevnika velja od zdaj.</string>
+
+    <string name="sort_option_set">Izberite razvrščanje</string>
+
+    <string name="dialog_warning">Opozorilo!</string>
+    <string name="dialog_blockAll">Blokiraj vse</string>
+    <string name="dialog_allowAll">Dovoli vse</string>
+    <string name="dialog_toggleAll">Dovoli/blokiraj vse aplikacije</string>
+    <string name="dialog_toggleAll_message">Če želite blokirati ali dovoliti vse uporabniške aplikacije, se dotaknite ustreznega gumba.</string>
+    <string name="dialog_toggleAll_message_system">Če želite blokirati ali dovoliti vse sistemske aplikacije, se dotaknite ustreznega gumba.</string>
+    <string name="dialog_subnet">Dovoli lokalno podomrežje</string>
+    <string name="dialog_subnet_message">Če želite dovoliti promet v podomrežje tudi blokiranim aplikacijam, ga vnesite spodaj:</string>
+    <string name="dialog_subnet_message2">(Namenjeno zaupanja vrednemu lokalnemu podomrežju. Če ne veste, kaj počnete, te možnosti ne vklopite in se za izhod dotaknite Počisti!)</string>
+    <string name="dialog_allow">Dovoli</string>
+    <string name="dialog_clear">Počisti</string>
+
+    <string name="filter_text">Vnesite iskano besedilo</string>
+
+    <string name="enable_firewall">Vklopi požarni zid</string>
+    <string name="enable_firewall_message">Požarni zid se bo vklopil in izbrane aplikacije ne bodo imele dostopa do interneta.\n\nŽelite nadaljevati?</string>
+
+    <string name="disable_firewall">Izklopi požarni zid</string>
+    <string name="disable_firewall_message">Požarni zid se bo izklopil. Vse aplikacije bodo imele dostop do interneta.\n\nŽelite nadaljevati?</string>
+
+    <string name="firewall_start_part1">Požarni zid je IZKLOPLJEN. Dotaknite se</string>
+    <string name="firewall_start_part2">da ga VKLOPITE.</string>
+
+    <string name="notify_firewall_fail1">Požarnega zidu ni mogoče zagnati! Poskusite znova...</string>
+    <string name="notify_firewall_fail2" formatted="false">Požarnega zidu ni mogoče zagnati: %s</string>
+    <string name="notify_firewall_fail3">Požarnega zidu ob zagonu telefona ni bilo mogoče zagnati! Zaženite ga ročno...</string>
+    <string name="notify_firewall_fail4">Požarnega zidu po prekinitvi ni bilo mogoče zagnati! Zaženite ga ročno...</string>
+    <string name="notify_autofw">Nove aplikacije so po namestitvi blokirane, dokler jih ne dovolite.\n\nTo traja trenutek, zato lahko nova aplikacija za kratek čas dostopa do interneta.</string>
+    <string name="push_service">Dostavlja obvestila večine aplikacij</string>
+    <string name="push_service_blocked">Blokirano: druge aplikacije morda ne bodo prejele obvestil</string>
+    <string name="push_service_block">%s dostavlja obvestila večine aplikacij. Če to blokirate, jih morda ne bodo prejele niti aplikacije, ki jih dovolite.\n\nŽelite blokirati?</string>
+    <string name="dialog_toggleAll_push">%s ni blokirano z drugimi, ker dostavlja obvestila večine aplikacij. Če želite to blokirati, se dotaknite vnosa na seznamu.</string>
+
+    <string name="LoadingApps">Nalaganje seznama aplikacij</string>
+    <string name="cleared">Dnevnik je počiščen</string>
+
+    <string name="BuildingApps">Ustvarjanje seznama aplikacij</string>
+    <string name="InfoLoadingApps">Prikazane so samo aplikacije z dostopom do interneta</string>
+    <string name="dialog_enable_always_on_info">V nastavitvah Androida vklopite stalno vklopljen VPN...</string>
+    <string name="dialog_enable_boot_info">Morda boste morali v nastavitvah Androida vklopiti tudi stalno vklopljen VPN...</string>
+
+    <string name="cannot_open">Ta telefon nima aplikacije ali zaslona za to</string>
+    <string name="new_apps">Nove aplikacije</string>
+    <string name="new_apps_blocked">Nove aplikacije so blokirane</string>
+    <string name="new_apps_found">Najdene so nove aplikacije</string>
+    <string name="notify_firewall_on">Požarni zid je vklopljen</string>
+    <string name="notify_firewall_off">Požarni zid je izklopljen</string>
+    <string name="notify_firewall_lost">Požarni zid je izklopljen! Zamenjal ga je drug VPN ali pa ga je ustavil Android.</string>
+    <string name="channel_state">Požarni zid vklopljen ali izklopljen</string>
+    <string name="channel_problems">Težave s požarnim zidom</string>
+    <string name="subnet_none">Brez</string>
+    <string name="dialog_subnet_invalid">To ni veljavno podomrežje</string>
+    <string name="select_app">Izberite aplikacijo</string>
+    <string name="widget_app">Aplikacija v požarnem zidu</string>
+    <string name="no_date">BREZ DATUMA</string>
+    <string name="activity_logs_menu_logcat">Zapisuj v Logcat</string>
+</resources>

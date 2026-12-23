@@ -79,4 +79,8 @@
     <string name="channel_problems">Проблемы с брандмауэром</string>
     <string name="subnet_none">нет</string>
     <string name="dialog_subnet_invalid">Недопустимая подсеть</string>
+    <string name="select_app">Выберите приложение</string>
+    <string name="widget_app">Приложение в брандмауэре</string>
+    <string name="no_date">БЕЗ ДАТЫ</string>
+    <string name="activity_logs_menu_logcat">Записывать в Logcat</string>
 </resources>

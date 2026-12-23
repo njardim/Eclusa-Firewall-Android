@@ -19,7 +19,6 @@ import android.net.Uri;
 import android.net.VpnService;
 import android.os.Build;
 import android.os.Bundle;
-import android.preference.PreferenceManager;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -287,7 +286,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         item = m.findItem(R.id.action_boot);
         item.setChecked(Global.settingsEnableBoot);
 
-        SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+        SharedPreferences p = Global.prefs();
 
         item = m.findItem(R.id.action_autofw);
         item.setChecked(Global.blocksNewApps());
@@ -580,7 +579,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         text.setText(R.string.dialog_subnet_message);
         info.setTitle(R.string.dialog_subnet);
 
-        SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+        SharedPreferences p = Global.prefs();
         Global.settingsSubnet = p.getString("settingsSubnet", "");
 
         int v1 = 10;
@@ -883,7 +882,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                 Global.settingsSortOption = item;
                 updateAppListCopy();
                 Logs.myLog("New sort option: " +Global.settingsSortOption,3);
-                SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+                SharedPreferences p = Global.prefs();
                 p.edit().putInt("settingsSortOption", Global.settingsSortOption).apply();
             }});
 

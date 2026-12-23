@@ -2,6 +2,7 @@
 package com.cristallumnis.eclusa;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.os.UserManagerCompat;
 import androidx.core.app.PendingIntentCompat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -55,6 +56,7 @@ public class Global extends Application {
 
 	
 	private static Context mContext;
+	private static Context storage;
 
 	// This is the main one and only app list
 	// This must be populated before the firewall can start
@@ -115,6 +117,7 @@ public class Global extends Application {
 	public void onCreate() {
 		super.onCreate();
 		mContext = this;
+		storage = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) ? createDeviceProtectedStorageContext() : this;
 
 		notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
 
@@ -122,13 +125,22 @@ public class Global extends Application {
 		createNotificationChannel(CHANNEL_NEW_APPS, R.string.new_apps);
 		createNotificationChannel(CHANNEL_ABORT, R.string.channel_problems);
 
+		// The firewall starts before the user unlocks the phone, and the rest has to wait for that
+		if (!UserManagerCompat.isUserUnlocked(this)) {
+			registerReceiver(new BroadcastReceiver() {
+				@Override
+				public void onReceive(Context context, Intent intent) {
+					unlocked();
+				}
+			}, new IntentFilter(Intent.ACTION_USER_UNLOCKED));
+		}
+		moveStorage();
+
 		Global.getSettings();
 
 		Logs.getLoggingLevel(); // gets level + housekeeping
 
 		Logs.myLog("Global - onCreate()", 2);
-
-		Rules.checkInstallation();
 
 		// Android does not send this to receivers in the manifest
 		IntentFilter newApps = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
@@ -142,8 +154,45 @@ public class Global extends Application {
 
 		Log.w("Eclusa", "Global - onCreate(): " + Global.settingsLoggingLevel);
 
-		Logs.myLog("Global -> onCreate() -> Global.getAppListBackground()", 2);
-		Global.getAppListBackground();
+		unlocked();
+	}
+
+	// Also called if the user has yet to unlock the phone
+	private static void unlocked()
+	{
+		if (UserManagerCompat.isUserUnlocked(mContext)) {
+			moveStorage();
+			getSettings();
+			Rules.checkInstallation();
+
+			Logs.myLog("Global -> unlocked() -> Global.getAppListBackground()", 2);
+			Global.getAppListBackground();
+		}
+	}
+
+	//
+	// Where we store the settings, the rules and the log. After the phone starts, Android cannot
+	// read the normal storage of an app until the user unlocks the phone. It can read this one,
+	// so the firewall does not have to wait.
+	//
+	static Context storage()
+	{
+		return storage;
+	}
+
+	static SharedPreferences prefs()
+	{
+		return PreferenceManager.getDefaultSharedPreferences(storage);
+	}
+
+	// Earlier versions used the normal storage, and a backup of one can still bring that back
+	static void moveStorage()
+	{
+		if ( (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) || !UserManagerCompat.isUserUnlocked(mContext) ) {
+			return;
+		}
+		storage.moveSharedPreferencesFrom(mContext, PreferenceManager.getDefaultSharedPreferencesName(mContext));
+		Logs.move(mContext, storage);
 	}
 
 	@Override
@@ -166,9 +215,6 @@ public class Global extends Application {
 
 	public static Boolean getFirewallState()
 	{
-		// SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
-		// settingsFirewallStateOn = p.getBoolean("settingsFirewallStateOn", false);
-
 		return settingsFirewallStateOn;
 	}
 
@@ -201,12 +247,12 @@ public class Global extends Application {
 	//
 	public static boolean isFirewallWanted()
 	{
-		return PreferenceManager.getDefaultSharedPreferences(mContext).getBoolean("settingsFirewallWanted", false);
+		return prefs().getBoolean("settingsFirewallWanted", false);
 	}
 
 	public static void setFirewallWanted(boolean wanted)
 	{
-		PreferenceManager.getDefaultSharedPreferences(mContext).edit().putBoolean("settingsFirewallWanted", wanted).apply();
+		prefs().edit().putBoolean("settingsFirewallWanted", wanted).apply();
 	}
 
 	//
@@ -243,7 +289,7 @@ public class Global extends Application {
 
 	public static void getSettings()
 	{
-		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+		SharedPreferences p = prefs();
 
 		settingsEnableBoot = p.getBoolean("settingsFirewallOnBoot", true);
 		// settingsDetailedLogs = p.getBoolean("settingsDetailedLogs", false);
@@ -261,12 +307,12 @@ public class Global extends Application {
 	static void setEnableBoot(boolean enable)
 	{
 		settingsEnableBoot = enable;
-		PreferenceManager.getDefaultSharedPreferences(mContext).edit().putBoolean("settingsFirewallOnBoot", enable).apply();
+		prefs().edit().putBoolean("settingsFirewallOnBoot", enable).apply();
 	}
 
 	public static void saveSetings()
 	{
-		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+		SharedPreferences p = prefs();
 
 		p.edit().putInt("settingsLoggingLevel", settingsLoggingLevel).commit();
 		p.edit().putInt("settingsSortOption", settingsSortOption).apply();
@@ -414,7 +460,7 @@ public class Global extends Application {
 	// Unless the user turned it off, only the user can let a new app out
 	static boolean blocksNewApps()
 	{
-		return PreferenceManager.getDefaultSharedPreferences(mContext).getInt("settingsAutoFW", 1) == 1;
+		return prefs().getInt("settingsAutoFW", 1) == 1;
 	}
 
 	// The rule of an app. If it is new it gets one: 25 = notify, 45 = notify and block
@@ -422,7 +468,7 @@ public class Global extends Application {
 	{
 		int fw = Rules.share(uid);
 		if (fw == Rules.NONE) {
-			SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+			SharedPreferences p = prefs();
 			if (p.getBoolean("settingsFirstRun", true)) {
 				fw = Rules.ALLOWED;
 			} else {
@@ -437,6 +483,12 @@ public class Global extends Application {
 	public static void getAppList()
 	{
 		Logs.myLog("getAppList()...START", 2);
+
+		// Android hides a lot of the apps until then, and nobody can install one
+		if (!UserManagerCompat.isUserUnlocked(mContext)) {
+			Logs.myLog("The phone is locked since it started...skipping", 2);
+			return;
+		}
 
 		// If we are already building an app list - don't!
 		synchronized (appListLock) {
@@ -496,7 +548,7 @@ public class Global extends Application {
 		}
 		Rules.forgetAllowed(installed);
 
-		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+		SharedPreferences p = prefs();
 
 		// Notify new apps
 		List<String> newApps = new ArrayList<>();

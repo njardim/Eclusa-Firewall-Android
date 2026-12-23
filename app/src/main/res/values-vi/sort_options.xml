@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Ứng dụng A-Z</item>
+        <item>Ứng dụng được phép A-Z</item>
+        <item>Ứng dụng bị chặn A-Z</item>
+    </string-array>
+</resources>

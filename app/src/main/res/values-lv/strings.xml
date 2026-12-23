@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Lietotnes ugunsmūrī</string>
+
+    <string name="activity_main_menu_apps_system">Rādīt sistēmas lietotnes</string>
+    <string name="activity_main_menu_apps_toggle">Atļaut/bloķēt visas</string>
+    <string name="activity_main_menu_apps_user">Rādīt lietotāja lietotnes</string>
+    <string name="activity_main_menu_apps_sort">Kārtot</string>
+
+    <string name="activity_main_menu_boot">Ieslēgt startēšanas laikā</string>
+    <string name="activity_main_menu_subnet">Lokālais tīkls:&#160;</string>
+    <string name="activity_main_menu_logs">Rādīt žurnālu</string>
+    <string name="activity_main_menu_autofw">Bloķēt jaunas lietotnes</string>
+    <string name="activity_main_menu_help">Palīdzība</string>
+    <string name="activity_main_menu_refresh">Atsvaidzināt lietotnes</string>
+    <string name="activity_main_menu_always">Vienmēr ieslēgts...</string>
+
+    <string name="activity_logs_menu_clear_logs">Notīrīt žurnālu</string>
+    <string name="activity_logs_menu_share_logs">Kopīgot žurnālu</string>
+    <string name="activity_logs_menu_log_level">Žurnāla līmenis</string>
+    <string name="activity_logs_menu_refresh">Atsvaidzināt</string>
+
+    <string name="log_level_set">Izvēlieties žurnāla līmeni</string>
+    <string name="log_level_message1">Jaunais žurnāla līmenis ir spēkā no šī brīža.</string>
+
+    <string name="sort_option_set">Izvēlieties kārtošanu</string>
+
+    <string name="dialog_warning">Brīdinājums!</string>
+    <string name="dialog_blockAll">Bloķēt visas</string>
+    <string name="dialog_allowAll">Atļaut visas</string>
+    <string name="dialog_toggleAll">Atļaut/bloķēt visas lietotnes</string>
+    <string name="dialog_toggleAll_message">Lai bloķētu vai atļautu visas lietotāja lietotnes, pieskarieties atbilstošajai pogai.</string>
+    <string name="dialog_toggleAll_message_system">Lai bloķētu vai atļautu visas sistēmas lietotnes, pieskarieties atbilstošajai pogai.</string>
+    <string name="dialog_subnet">Atļaut lokālo apakštīklu</string>
+    <string name="dialog_subnet_message">Lai atļautu datplūsmu uz apakštīklu pat no bloķētām lietotnēm, ievadiet to tālāk:</string>
+    <string name="dialog_subnet_message2">(Tas ir paredzēts uzticamam lokālajam apakštīklam. Ja nezināt, ko darāt, neieslēdziet šo opciju un pieskarieties “Notīrīt”, lai izietu!)</string>
+    <string name="dialog_allow">Atļaut</string>
+    <string name="dialog_clear">Notīrīt</string>
+
+    <string name="filter_text">Ievadiet meklējamo tekstu</string>
+
+    <string name="enable_firewall">Ieslēgt ugunsmūri</string>
+    <string name="enable_firewall_message">Ugunsmūris tiks ieslēgts, un izvēlētajām lietotnēm nebūs piekļuves internetam.\n\nVai turpināt?</string>
+
+    <string name="disable_firewall">Izslēgt ugunsmūri</string>
+    <string name="disable_firewall_message">Ugunsmūris tiks izslēgts. Visām lietotnēm būs piekļuve internetam.\n\nVai turpināt?</string>
+
+    <string name="firewall_start_part1">Ugunsmūris ir IZSLĒGTS. Pieskarieties</string>
+    <string name="firewall_start_part2">lai to IESLĒGTU.</string>
+
+    <string name="notify_firewall_fail1">Nevar palaist ugunsmūri! Mēģiniet vēlreiz...</string>
+    <string name="notify_firewall_fail2" formatted="false">Nevar palaist ugunsmūri: %s</string>
+    <string name="notify_firewall_fail3">Ugunsmūri neizdevās palaist, ieslēdzot tālruni! Palaidiet to manuāli...</string>
+    <string name="notify_firewall_fail4">Ugunsmūri neizdevās palaist pēc tā aizvēršanas! Palaidiet to manuāli...</string>
+    <string name="notify_autofw">Jaunas lietotnes instalēšanas brīdī tiek bloķētas, līdz tās atļaujat.\n\nTas aizņem brīdi, tāpēc jauna lietotne īsu laiku var piekļūt internetam.</string>
+    <string name="push_service">Piegādā vairuma lietotņu paziņojumus</string>
+    <string name="push_service_blocked">Bloķēts: citas lietotnes var nesaņemt paziņojumus</string>
+    <string name="push_service_block">%s piegādā vairuma lietotņu paziņojumus. Ja to bloķēsiet, tos var nesaņemt arī jūsu atļautās lietotnes.\n\nVai bloķēt?</string>
+    <string name="dialog_toggleAll_push">%s netiek bloķēts kopā ar pārējām, jo piegādā vairuma lietotņu paziņojumus. Lai to bloķētu, pieskarieties tam sarakstā.</string>
+
+    <string name="LoadingApps">Notiek lietotņu saraksta ielāde</string>
+    <string name="cleared">Žurnāls notīrīts</string>
+
+    <string name="BuildingApps">Notiek lietotņu saraksta izveide</string>
+    <string name="InfoLoadingApps">Tiek rādītas tikai lietotnes ar piekļuvi internetam</string>
+    <string name="dialog_enable_always_on_info">Ieslēdziet vienmēr ieslēgtu VPN Android iestatījumos...</string>
+    <string name="dialog_enable_boot_info">Iespējams, Android iestatījumos jāieslēdz arī vienmēr ieslēgts VPN...</string>
+
+    <string name="cannot_open">Šajā tālrunī nav tam paredzētas lietotnes vai ekrāna</string>
+    <string name="new_apps">Jaunas lietotnes</string>
+    <string name="new_apps_blocked">Jaunas lietotnes ir bloķētas</string>
+    <string name="new_apps_found">Atrastas jaunas lietotnes</string>
+    <string name="notify_firewall_on">Ugunsmūris ir ieslēgts</string>
+    <string name="notify_firewall_off">Ugunsmūris ir izslēgts</string>
+    <string name="notify_firewall_lost">Ugunsmūris ir izslēgts! To aizstāja cits VPN, vai arī to apturēja Android.</string>
+    <string name="channel_state">Ugunsmūris ieslēgts vai izslēgts</string>
+    <string name="channel_problems">Ugunsmūra problēmas</string>
+    <string name="subnet_none">Nav</string>
+    <string name="dialog_subnet_invalid">Šis nav derīgs apakštīkls</string>
+    <string name="select_app">Izvēlieties lietotni</string>
+    <string name="widget_app">Lietotne ugunsmūrī</string>
+    <string name="no_date">NAV DATUMA</string>
+    <string name="activity_logs_menu_logcat">Rakstīt Logcat</string>
+</resources>

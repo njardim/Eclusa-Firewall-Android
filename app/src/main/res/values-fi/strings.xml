@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Palomuurin sovellukset</string>
+
+    <string name="activity_main_menu_apps_system">Näytä järjestelmäsovellukset</string>
+    <string name="activity_main_menu_apps_toggle">Salli/estä kaikki</string>
+    <string name="activity_main_menu_apps_user">Näytä käyttäjän sovellukset</string>
+    <string name="activity_main_menu_apps_sort">Järjestä</string>
+
+    <string name="activity_main_menu_boot">Päälle käynnistyksessä</string>
+    <string name="activity_main_menu_subnet">Salli lähiverkko:&#160;</string>
+    <string name="activity_main_menu_logs">Näytä loki</string>
+    <string name="activity_main_menu_autofw">Estä uudet sovellukset</string>
+    <string name="activity_main_menu_help">Ohje</string>
+    <string name="activity_main_menu_refresh">Päivitä sovellukset</string>
+    <string name="activity_main_menu_always">Aina päällä...</string>
+
+    <string name="activity_logs_menu_clear_logs">Tyhjennä loki</string>
+    <string name="activity_logs_menu_share_logs">Jaa loki</string>
+    <string name="activity_logs_menu_log_level">Lokitaso</string>
+    <string name="activity_logs_menu_refresh">Päivitä</string>
+
+    <string name="log_level_set">Valitse lokitaso</string>
+    <string name="log_level_message1">Uusi lokitaso on voimassa tästä lähtien.</string>
+
+    <string name="sort_option_set">Valitse järjestys</string>
+
+    <string name="dialog_warning">Varoitus!</string>
+    <string name="dialog_blockAll">Estä kaikki</string>
+    <string name="dialog_allowAll">Salli kaikki</string>
+    <string name="dialog_toggleAll">Salli/estä kaikki sovellukset</string>
+    <string name="dialog_toggleAll_message">Estä tai salli kaikki käyttäjän sovellukset napauttamalla sopivaa painiketta.</string>
+    <string name="dialog_toggleAll_message_system">Estä tai salli kaikki järjestelmäsovellukset napauttamalla sopivaa painiketta.</string>
+    <string name="dialog_subnet">Salli paikallinen aliverkko</string>
+    <string name="dialog_subnet_message">Jos haluat sallia liikenteen aliverkkoon myös estetyistä sovelluksista, anna se alla:</string>
+    <string name="dialog_subnet_message2">(Tämä on tarkoitettu luotetulle paikalliselle aliverkolle. Jos et tiedä, mitä teet, älä ota tätä käyttöön vaan poistu napauttamalla Tyhjennä!)</string>
+    <string name="dialog_allow">Salli</string>
+    <string name="dialog_clear">Tyhjennä</string>
+
+    <string name="filter_text">Kirjoita hakuteksti</string>
+
+    <string name="enable_firewall">Ota palomuuri käyttöön</string>
+    <string name="enable_firewall_message">Palomuuri otetaan käyttöön, eivätkä valitsemasi sovellukset pääse internetiin.\n\nJatketaanko?</string>
+
+    <string name="disable_firewall">Poista palomuuri käytöstä</string>
+    <string name="disable_firewall_message">Palomuuri poistetaan käytöstä. Kaikki sovellukset pääsevät internetiin.\n\nJatketaanko?</string>
+
+    <string name="firewall_start_part1">Palomuuri on POIS PÄÄLTÄ. Napauta</string>
+    <string name="firewall_start_part2">ja se menee PÄÄLLE.</string>
+
+    <string name="notify_firewall_fail1">Palomuuria ei voi käynnistää! Yritä uudelleen...</string>
+    <string name="notify_firewall_fail2" formatted="false">Palomuuria ei voi käynnistää: %s</string>
+    <string name="notify_firewall_fail3">Palomuuria ei voitu käynnistää puhelimen käynnistyessä! Käynnistä se itse...</string>
+    <string name="notify_firewall_fail4">Palomuuria ei voitu käynnistää sen sulkeuduttua! Käynnistä se itse...</string>
+    <string name="notify_autofw">Uudet sovellukset estetään, kun ne asennetaan, kunnes sallit ne.\n\nTämä kestää hetken, joten uusi sovellus voi päästä internetiin lyhyen aikaa.</string>
+    <string name="push_service">Toimittaa useimpien sovellusten ilmoitukset</string>
+    <string name="push_service_blocked">Estetty: muilta sovelluksilta voi jäädä ilmoituksia saamatta</string>
+    <string name="push_service_block">%s toimittaa useimpien sovellusten ilmoitukset. Jos estät sen, myös sallimasi sovellukset voivat jäädä ilman niitä.\n\nEstetäänkö?</string>
+    <string name="dialog_toggleAll_push">%s ei esty muiden mukana, koska se toimittaa useimpien sovellusten ilmoitukset. Voit estää sen napauttamalla sitä luettelossa.</string>
+
+    <string name="LoadingApps">Ladataan sovellusluetteloa</string>
+    <string name="cleared">Loki tyhjennetty</string>
+
+    <string name="BuildingApps">Luodaan sovellusluetteloa</string>
+    <string name="InfoLoadingApps">Vain sovellukset, joilla on internetyhteys, näytetään</string>
+    <string name="dialog_enable_always_on_info">Ota aina päällä oleva VPN käyttöön Androidin asetuksissa...</string>
+    <string name="dialog_enable_boot_info">Voit joutua ottamaan myös aina päällä olevan VPN:n käyttöön Androidin asetuksissa...</string>
+
+    <string name="cannot_open">Tässä puhelimessa ei ole sovellusta tai näyttöä sitä varten</string>
+    <string name="new_apps">Uudet sovellukset</string>
+    <string name="new_apps_blocked">Uudet sovellukset estetty</string>
+    <string name="new_apps_found">Uusia sovelluksia löytyi</string>
+    <string name="notify_firewall_on">Palomuuri on päällä</string>
+    <string name="notify_firewall_off">Palomuuri on pois päältä</string>
+    <string name="notify_firewall_lost">Palomuuri on pois päältä! Toinen VPN korvasi sen tai Android pysäytti sen.</string>
+    <string name="channel_state">Palomuuri päällä tai pois päältä</string>
+    <string name="channel_problems">Palomuurin ongelmat</string>
+    <string name="subnet_none">Ei mitään</string>
+    <string name="dialog_subnet_invalid">Tämä ei ole kelvollinen aliverkko</string>
+    <string name="select_app">Valitse sovellus</string>
+    <string name="widget_app">Palomuurin sovellus</string>
+    <string name="no_date">EI PÄIVÄYSTÄ</string>
+    <string name="activity_logs_menu_logcat">Kirjoita Logcatiin</string>
+</resources>

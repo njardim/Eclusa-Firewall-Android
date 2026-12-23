@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Приложения в защитната стена</string>
+
+    <string name="activity_main_menu_apps_system">Показване на системните приложения</string>
+    <string name="activity_main_menu_apps_toggle">Разрешаване/блокиране на всички</string>
+    <string name="activity_main_menu_apps_user">Показване на потребителските приложения</string>
+    <string name="activity_main_menu_apps_sort">Сортиране</string>
+
+    <string name="activity_main_menu_boot">Включване при стартиране</string>
+    <string name="activity_main_menu_subnet">Локална мрежа:&#160;</string>
+    <string name="activity_main_menu_logs">Показване на дневника</string>
+    <string name="activity_main_menu_autofw">Блокиране на нови приложения</string>
+    <string name="activity_main_menu_help">Помощ</string>
+    <string name="activity_main_menu_refresh">Опресняване на приложенията</string>
+    <string name="activity_main_menu_always">Винаги включена...</string>
+
+    <string name="activity_logs_menu_clear_logs">Изчистване на дневника</string>
+    <string name="activity_logs_menu_share_logs">Споделяне на дневника</string>
+    <string name="activity_logs_menu_log_level">Ниво на дневника</string>
+    <string name="activity_logs_menu_refresh">Опресняване</string>
+
+    <string name="log_level_set">Изберете ниво на дневника</string>
+    <string name="log_level_message1">Новото ниво на дневника важи отсега.</string>
+
+    <string name="sort_option_set">Изберете сортиране</string>
+
+    <string name="dialog_warning">Внимание!</string>
+    <string name="dialog_blockAll">Блокиране на всички</string>
+    <string name="dialog_allowAll">Разрешаване на всички</string>
+    <string name="dialog_toggleAll">Разрешаване/блокиране на всички приложения</string>
+    <string name="dialog_toggleAll_message">За да блокирате или разрешите всички потребителски приложения, докоснете съответния бутон.</string>
+    <string name="dialog_toggleAll_message_system">За да блокирате или разрешите всички системни приложения, докоснете съответния бутон.</string>
+    <string name="dialog_subnet">Разрешаване на локална подмрежа</string>
+    <string name="dialog_subnet_message">За да разрешите трафика към подмрежа дори от блокирани приложения, въведете я по-долу:</string>
+    <string name="dialog_subnet_message2">(Предназначено е за надеждна локална подмрежа. Ако не знаете какво правите, не включвайте тази опция и докоснете „Изчистване“ за изход!)</string>
+    <string name="dialog_allow">Разрешаване</string>
+    <string name="dialog_clear">Изчистване</string>
+
+    <string name="filter_text">Въведете текст за търсене</string>
+
+    <string name="enable_firewall">Включване на защитната стена</string>
+    <string name="enable_firewall_message">Защитната стена ще бъде включена и избраните приложения няма да имат достъп до интернет.\n\nДа продължи ли?</string>
+
+    <string name="disable_firewall">Изключване на защитната стена</string>
+    <string name="disable_firewall_message">Защитната стена ще бъде изключена. Всички приложения ще имат достъп до интернет.\n\nДа продължи ли?</string>
+
+    <string name="firewall_start_part1">Защитната стена е ИЗКЛЮЧЕНА. Докоснете</string>
+    <string name="firewall_start_part2">за да я ВКЛЮЧИТЕ.</string>
+
+    <string name="notify_firewall_fail1">Защитната стена не може да се стартира! Опитайте отново...</string>
+    <string name="notify_firewall_fail2" formatted="false">Защитната стена не може да се стартира: %s</string>
+    <string name="notify_firewall_fail3">Защитната стена не можа да се стартира при включването на телефона! Стартирайте я ръчно...</string>
+    <string name="notify_firewall_fail4">Защитната стена не можа да се стартира след прекъсването! Стартирайте я ръчно...</string>
+    <string name="notify_autofw">Новите приложения се блокират при инсталиране, докато не ги разрешите.\n\nТова отнема момент, затова ново приложение може за кратко да има достъп до интернет.</string>
+    <string name="push_service">Доставя известията на повечето приложения</string>
+    <string name="push_service_blocked">Блокирано: други приложения може да пропуснат известия</string>
+    <string name="push_service_block">%s доставя известията на повечето приложения. Ако го блокирате, може да ги пропуснат и приложенията, които разрешавате.\n\nДа се блокира ли?</string>
+    <string name="dialog_toggleAll_push">%s не се блокира с останалите, защото доставя известията на повечето приложения. За да го блокирате, докоснете го в списъка.</string>
+
+    <string name="LoadingApps">Зареждане на списъка с приложения</string>
+    <string name="cleared">Дневникът е изчистен</string>
+
+    <string name="BuildingApps">Създаване на списъка с приложения</string>
+    <string name="InfoLoadingApps">Показват се само приложенията с достъп до интернет</string>
+    <string name="dialog_enable_always_on_info">Включете постоянната VPN в настройките на Android...</string>
+    <string name="dialog_enable_boot_info">Може да се наложи да включите и постоянната VPN в настройките на Android...</string>
+
+    <string name="cannot_open">Този телефон няма приложение или екран за това</string>
+    <string name="new_apps">Нови приложения</string>
+    <string name="new_apps_blocked">Новите приложения са блокирани</string>
+    <string name="new_apps_found">Открити са нови приложения</string>
+    <string name="notify_firewall_on">Защитната стена е включена</string>
+    <string name="notify_firewall_off">Защитната стена е изключена</string>
+    <string name="notify_firewall_lost">Защитната стена е изключена! Друга VPN я е заменила или Android я е спрял.</string>
+    <string name="channel_state">Защитна стена – включена или изключена</string>
+    <string name="channel_problems">Проблеми със защитната стена</string>
+    <string name="subnet_none">Няма</string>
+    <string name="dialog_subnet_invalid">Това не е валидна подмрежа</string>
+    <string name="select_app">Изберете приложение</string>
+    <string name="widget_app">Приложение в защитната стена</string>
+    <string name="no_date">БЕЗ ДАТА</string>
+    <string name="activity_logs_menu_logcat">Записване в Logcat</string>
+</resources>

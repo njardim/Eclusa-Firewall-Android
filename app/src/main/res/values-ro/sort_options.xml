@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Aplicații A-Z</item>
+        <item>Aplicații permise A-Z</item>
+        <item>Aplicații blocate A-Z</item>
+    </string-array>
+</resources>

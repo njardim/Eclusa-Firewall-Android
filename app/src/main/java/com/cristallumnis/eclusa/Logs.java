@@ -16,6 +16,7 @@ import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.regex.Pattern;
 
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.text.format.Time;
@@ -43,7 +44,7 @@ public class Logs {
 	{
 		ArrayList<String> logBuffer = new ArrayList<String>();
 		
-		File file = new File(Global.getContext().getFilesDir(), FILE_LOG);
+		File file = new File(Global.storage().getFilesDir(), FILE_LOG);
 		
 		try {
 			BufferedReader br = new BufferedReader(new FileReader(file));
@@ -75,7 +76,7 @@ public class Logs {
 			Time time = new Time(Time.getCurrentTimezone());
 			time.setToNow();
 
-			File file = new File(Global.getContext().getFilesDir(), FILE_LOG);
+			File file = new File(Global.storage().getFilesDir(), FILE_LOG);
 
 			try {
 				// file.createNewFile();
@@ -98,9 +99,27 @@ public class Logs {
 	
 
 
+	// The log of a version that stored it elsewhere
+	static void move(Context from, Context to)
+	{
+		File old = new File(from.getFilesDir(), FILE_LOG);
+		if (!old.exists()) {
+			return;
+		}
+		File file = new File(to.getFilesDir(), FILE_LOG);
+		try {
+			if (!file.exists()) {
+				copy(old, file);
+			}
+		} catch (IOException e) {
+			Log.w(TAG, "Error moving log file: " + e);
+		}
+		old.delete();
+	}
+
 	public static synchronized void checkLogSize()
 	{
-		File file = new File(Global.getContext().getFilesDir(), FILE_LOG);
+		File file = new File(Global.storage().getFilesDir(), FILE_LOG);
 
 		if (file.length() > 5000000)
 		{
@@ -116,7 +135,7 @@ public class Logs {
 		Time time = new Time(Time.getCurrentTimezone());
 		time.setToNow();
 		
-		File file = new File(Global.getContext().getFilesDir(), FILE_LOG);
+		File file = new File(Global.storage().getFilesDir(), FILE_LOG);
 		
 		try {
 			logFile.close();
@@ -150,7 +169,7 @@ public class Logs {
 
 		File file = new File(myDirPath, FILE_LOGCAT);
 
-		File log = new File(Global.getContext().getFilesDir(),FILE_LOG);
+		File log = new File(Global.storage().getFilesDir(),FILE_LOG);
 
 
 		try {

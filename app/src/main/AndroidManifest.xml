@@ -16,6 +16,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:supportsRtl="true"
         android:theme="@style/AppTheme"
 
         android:name="com.cristallumnis.eclusa.Global">
@@ -46,10 +47,14 @@
 
 
 
+        <!-- Blocked apps can use the Internet until we run. So this and the service do not wait until
+            the user unlocks the phone, and are first in line on older phones, that tell one app after another -->
         <receiver android:name="com.cristallumnis.eclusa.BroadcastReceiverBoot"
-            android:exported="false">
-            <!-- Blocked apps can use the Internet until we run, and older phones tell one app after another -->
+            android:directBootAware="true"
+            android:exported="false"
+            tools:targetApi="24">
             <intent-filter android:priority="999">
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
             <intent-filter>
@@ -61,6 +66,7 @@
         <service
             android:name="com.cristallumnis.eclusa.ServiceFW"
             android:configChanges="keyboardHidden|orientation|screenSize"
+            android:directBootAware="true"
             android:enabled="true"
             android:exported="true"
             android:foregroundServiceType="systemExempted"
@@ -97,7 +103,7 @@
 
         <receiver android:name="com.cristallumnis.eclusa.Widget2Provider"
             android:exported="false"
-            android:label="Firewall App">
+            android:label="@string/widget_app">
 
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
-import android.preference.PreferenceManager;
 
 import androidx.core.content.FileProvider;
 
@@ -37,7 +36,7 @@ public abstract class FirewallTestCase {
     @Before
     public void setUp() throws Exception {
         app = RuntimeEnvironment.getApplication();
-        prefs = PreferenceManager.getDefaultSharedPreferences(app);
+        prefs = Global.prefs();
         ShadowVpnService.setPrepareResult(null); // the user lets us be the VPN
         // Android grants an app the permissions it defines itself, but Robolectric does not
         ((ShadowApplication) Shadow.extract(app)).grantPermissions(

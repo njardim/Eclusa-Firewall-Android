@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>अ‍ॅप्स A-Z</item>
+        <item>अनुमती असलेली अ‍ॅप्स A-Z</item>
+        <item>ब्लॉक केलेली अ‍ॅप्स A-Z</item>
+    </string-array>
+</resources>

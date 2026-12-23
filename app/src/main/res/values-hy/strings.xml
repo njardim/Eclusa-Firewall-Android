@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Հավելվածները հրապատում</string>
+
+    <string name="activity_main_menu_apps_system">Ցույց տալ համակարգի հավելվածները</string>
+    <string name="activity_main_menu_apps_toggle">Թույլատրել/արգելափակել բոլորը</string>
+    <string name="activity_main_menu_apps_user">Ցույց տալ օգտատիրոջ հավելվածները</string>
+    <string name="activity_main_menu_apps_sort">Դասավորել</string>
+
+    <string name="activity_main_menu_boot">Միացնել հեռախոսի հետ</string>
+    <string name="activity_main_menu_subnet">Տեղական ցանց՝&#160;</string>
+    <string name="activity_main_menu_logs">Ցույց տալ մատյանը</string>
+    <string name="activity_main_menu_autofw">Արգելափակել նոր հավելվածները</string>
+    <string name="activity_main_menu_help">Օգնություն</string>
+    <string name="activity_main_menu_refresh">Թարմացնել հավելվածները</string>
+    <string name="activity_main_menu_always">Միշտ միացված...</string>
+
+    <string name="activity_logs_menu_clear_logs">Մաքրել մատյանը</string>
+    <string name="activity_logs_menu_share_logs">Կիսվել մատյանով</string>
+    <string name="activity_logs_menu_log_level">Մատյանի մակարդակ</string>
+    <string name="activity_logs_menu_refresh">Թարմացնել</string>
+
+    <string name="log_level_set">Ընտրեք մատյանի մակարդակը</string>
+    <string name="log_level_message1">Մատյանի նոր մակարդակը գործում է այս պահից։</string>
+
+    <string name="sort_option_set">Ընտրեք դասավորությունը</string>
+
+    <string name="dialog_warning">Զգուշացում</string>
+    <string name="dialog_blockAll">Արգելափակել բոլորը</string>
+    <string name="dialog_allowAll">Թույլատրել բոլորը</string>
+    <string name="dialog_toggleAll">Թույլատրել/արգելափակել բոլոր հավելվածները</string>
+    <string name="dialog_toggleAll_message">Օգտատիրոջ բոլոր հավելվածներն արգելափակելու կամ թույլատրելու համար հպեք համապատասխան կոճակին։</string>
+    <string name="dialog_toggleAll_message_system">Համակարգի բոլոր հավելվածներն արգելափակելու կամ թույլատրելու համար հպեք համապատասխան կոճակին։</string>
+    <string name="dialog_subnet">Թույլատրել տեղական ենթացանցը</string>
+    <string name="dialog_subnet_message">Նույնիսկ արգելափակված հավելվածներից դեպի ենթացանց երթևեկությունը թույլատրելու համար մուտքագրեք այն ստորև՝</string>
+    <string name="dialog_subnet_message2">(Սա նախատեսված է վստահելի տեղական ենթացանցի համար։ Եթե չգիտեք, թե ինչ եք անում, մի՛ միացրեք այս ընտրանքը և դուրս գալու համար հպեք «Մաքրել» կոճակին։)</string>
+    <string name="dialog_allow">Թույլատրել</string>
+    <string name="dialog_clear">Մաքրել</string>
+
+    <string name="filter_text">Մուտքագրեք որոնվող տեքստը</string>
+
+    <string name="enable_firewall">Միացնել հրապատը</string>
+    <string name="enable_firewall_message">Հրապատը կմիանա, և ձեր ընտրած հավելվածներին ինտերնետը հասանելի չի լինի։\n\nՇարունակե՞լ։</string>
+
+    <string name="disable_firewall">Անջատել հրապատը</string>
+    <string name="disable_firewall_message">Հրապատը կանջատվի։ Ինտերնետը հասանելի կլինի բոլոր հավելվածներին։\n\nՇարունակե՞լ։</string>
+
+    <string name="firewall_start_part1">Հրապատն ԱՆՋԱՏՎԱԾ Է։ Հպեք</string>
+    <string name="firewall_start_part2">այն ՄԻԱՑՆԵԼՈՒ համար։</string>
+
+    <string name="notify_firewall_fail1">Չհաջողվեց գործարկել հրապատը։ Նորից փորձեք...</string>
+    <string name="notify_firewall_fail2" formatted="false">Չհաջողվեց գործարկել հրապատը՝ %s</string>
+    <string name="notify_firewall_fail3">Հեռախոսը միացնելիս չհաջողվեց գործարկել հրապատը։ Գործարկեք այն ձեռքով...</string>
+    <string name="notify_firewall_fail4">Փակվելուց հետո չհաջողվեց գործարկել հրապատը։ Գործարկեք այն ձեռքով...</string>
+    <string name="notify_autofw">Նոր հավելվածներն արգելափակվում են տեղադրվելիս, մինչև դրանք թույլատրեք։\n\nՍա մի փոքր ժամանակ է պահանջում, ուստի նոր հավելվածը կարող է կարճ ժամանակով օգտվել ինտերնետից։</string>
+    <string name="push_service">Առաքում է հավելվածների մեծ մասի ծանուցումները</string>
+    <string name="push_service_blocked">Արգելափակված է․ մյուս հավելվածները կարող են ծանուցումներ բաց թողնել</string>
+    <string name="push_service_block">%s հավելվածն առաքում է հավելվածների մեծ մասի ծանուցումները։ Եթե այն արգելափակեք, ձեր թույլատրած հավելվածները նույնպես կարող են դրանք բաց թողնել։\n\nԱրգելափակե՞լ։</string>
+    <string name="dialog_toggleAll_push">%s հավելվածը մյուսների հետ չի արգելափակվում, քանի որ առաքում է հավելվածների մեծ մասի ծանուցումները։ Արգելափակելու համար հպեք դրան ցանկում։</string>
+
+    <string name="LoadingApps">Հավելվածների ցանկը բեռնվում է</string>
+    <string name="cleared">Մատյանը մաքրված է</string>
+
+    <string name="BuildingApps">Հավելվածների ցանկը կազմվում է</string>
+    <string name="InfoLoadingApps">Ցուցադրվում են միայն ինտերնետից օգտվող հավելվածները</string>
+    <string name="dialog_enable_always_on_info">Միացրեք մշտապես միացված VPN-ը Android-ի կարգավորումներում...</string>
+    <string name="dialog_enable_boot_info">Գուցե նաև անհրաժեշտ լինի միացնել մշտապես միացված VPN-ը Android-ի կարգավորումներում...</string>
+
+    <string name="cannot_open">Այս հեռախոսում դրա համար հավելված կամ էկրան չկա</string>
+    <string name="new_apps">Նոր հավելվածներ</string>
+    <string name="new_apps_blocked">Նոր հավելվածներն արգելափակված են</string>
+    <string name="new_apps_found">Գտնվել են նոր հավելվածներ</string>
+    <string name="notify_firewall_on">Հրապատը միացված է</string>
+    <string name="notify_firewall_off">Հրապատն անջատված է</string>
+    <string name="notify_firewall_lost">Հրապատն անջատված է։ Այն փոխարինվել է այլ VPN-ով, կամ Android-ը կանգնեցրել է այն։</string>
+    <string name="channel_state">Հրապատը միացված կամ անջատված</string>
+    <string name="channel_problems">Հրապատի խնդիրներ</string>
+    <string name="subnet_none">Ոչ մեկը</string>
+    <string name="dialog_subnet_invalid">Սա վավեր ենթացանց չէ</string>
+    <string name="select_app">Ընտրեք հավելված</string>
+    <string name="widget_app">Հավելված հրապատում</string>
+    <string name="no_date">ԱՄՍԱԹԻՎ ՉԿԱ</string>
+    <string name="activity_logs_menu_logcat">Գրել Logcat-ում</string>
+</resources>

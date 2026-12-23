@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Programos užkardoje</string>
+
+    <string name="activity_main_menu_apps_system">Rodyti sistemos programas</string>
+    <string name="activity_main_menu_apps_toggle">Leisti/blokuoti visas</string>
+    <string name="activity_main_menu_apps_user">Rodyti naudotojo programas</string>
+    <string name="activity_main_menu_apps_sort">Rikiuoti</string>
+
+    <string name="activity_main_menu_boot">Įjungti paleidžiant</string>
+    <string name="activity_main_menu_subnet">Vietinis tinklas:&#160;</string>
+    <string name="activity_main_menu_logs">Rodyti žurnalą</string>
+    <string name="activity_main_menu_autofw">Blokuoti naujas programas</string>
+    <string name="activity_main_menu_help">Pagalba</string>
+    <string name="activity_main_menu_refresh">Atnaujinti programas</string>
+    <string name="activity_main_menu_always">Visada įjungta...</string>
+
+    <string name="activity_logs_menu_clear_logs">Išvalyti žurnalą</string>
+    <string name="activity_logs_menu_share_logs">Bendrinti žurnalą</string>
+    <string name="activity_logs_menu_log_level">Žurnalo lygis</string>
+    <string name="activity_logs_menu_refresh">Atnaujinti</string>
+
+    <string name="log_level_set">Pasirinkite žurnalo lygį</string>
+    <string name="log_level_message1">Naujas žurnalo lygis galioja nuo dabar.</string>
+
+    <string name="sort_option_set">Pasirinkite rikiavimą</string>
+
+    <string name="dialog_warning">Įspėjimas!</string>
+    <string name="dialog_blockAll">Blokuoti visas</string>
+    <string name="dialog_allowAll">Leisti visas</string>
+    <string name="dialog_toggleAll">Leisti/blokuoti visas programas</string>
+    <string name="dialog_toggleAll_message">Norėdami blokuoti arba leisti visas naudotojo programas, palieskite atitinkamą mygtuką.</string>
+    <string name="dialog_toggleAll_message_system">Norėdami blokuoti arba leisti visas sistemos programas, palieskite atitinkamą mygtuką.</string>
+    <string name="dialog_subnet">Leisti vietinį potinklį</string>
+    <string name="dialog_subnet_message">Norėdami leisti srautą į potinklį net iš užblokuotų programų, įveskite jį toliau:</string>
+    <string name="dialog_subnet_message2">(Tai skirta patikimam vietiniam potinkliui. Jei nežinote, ką darote, neįjunkite šios parinkties ir palieskite „Išvalyti“, kad išeitumėte!)</string>
+    <string name="dialog_allow">Leisti</string>
+    <string name="dialog_clear">Išvalyti</string>
+
+    <string name="filter_text">Įveskite ieškomą tekstą</string>
+
+    <string name="enable_firewall">Įjungti užkardą</string>
+    <string name="enable_firewall_message">Užkarda bus įjungta ir jūsų pasirinktos programos negalės pasiekti interneto.\n\nTęsti?</string>
+
+    <string name="disable_firewall">Išjungti užkardą</string>
+    <string name="disable_firewall_message">Užkarda bus išjungta. Visos programos galės pasiekti internetą.\n\nTęsti?</string>
+
+    <string name="firewall_start_part1">Užkarda IŠJUNGTA. Palieskite</string>
+    <string name="firewall_start_part2">kad ją ĮJUNGTUMĖTE.</string>
+
+    <string name="notify_firewall_fail1">Nepavyksta paleisti užkardos! Bandykite dar kartą...</string>
+    <string name="notify_firewall_fail2" formatted="false">Nepavyksta paleisti užkardos: %s</string>
+    <string name="notify_firewall_fail3">Nepavyko paleisti užkardos įjungiant telefoną! Paleiskite ją patys...</string>
+    <string name="notify_firewall_fail4">Nepavyko paleisti užkardos po to, kai ji buvo nutraukta! Paleiskite ją patys...</string>
+    <string name="notify_autofw">Naujos programos įdiegiant užblokuojamos, kol jas leisite.\n\nTai šiek tiek užtrunka, todėl nauja programa trumpai gali pasiekti internetą.</string>
+    <string name="push_service">Pristato daugumos programų pranešimus</string>
+    <string name="push_service_blocked">Užblokuota: kitos programos gali negauti pranešimų</string>
+    <string name="push_service_block">%s pristato daugumos programų pranešimus. Užblokavus jų gali negauti ir programos, kurias leidžiate.\n\nBlokuoti?</string>
+    <string name="dialog_toggleAll_push">%s neblokuojama kartu su kitomis, nes pristato daugumos programų pranešimus. Norėdami užblokuoti, palieskite sąraše.</string>
+
+    <string name="LoadingApps">Įkeliamas programų sąrašas</string>
+    <string name="cleared">Žurnalas išvalytas</string>
+
+    <string name="BuildingApps">Sudaromas programų sąrašas</string>
+    <string name="InfoLoadingApps">Rodomos tik prieigą prie interneto turinčios programos</string>
+    <string name="dialog_enable_always_on_info">Įjunkite visada įjungtą VPN „Android“ nustatymuose...</string>
+    <string name="dialog_enable_boot_info">Gali reikėti įjungti ir visada įjungtą VPN „Android“ nustatymuose...</string>
+
+    <string name="cannot_open">Šiame telefone nėra tam skirtos programos ar ekrano</string>
+    <string name="new_apps">Naujos programos</string>
+    <string name="new_apps_blocked">Naujos programos užblokuotos</string>
+    <string name="new_apps_found">Rasta naujų programų</string>
+    <string name="notify_firewall_on">Užkarda įjungta</string>
+    <string name="notify_firewall_off">Užkarda išjungta</string>
+    <string name="notify_firewall_lost">Užkarda išjungta! Ją pakeitė kitas VPN arba sustabdė „Android“.</string>
+    <string name="channel_state">Užkarda įjungta arba išjungta</string>
+    <string name="channel_problems">Užkardos problemos</string>
+    <string name="subnet_none">Nėra</string>
+    <string name="dialog_subnet_invalid">Tai netinkamas potinklis</string>
+    <string name="select_app">Pasirinkite programą</string>
+    <string name="widget_app">Programa užkardoje</string>
+    <string name="no_date">NĖRA DATOS</string>
+    <string name="activity_logs_menu_logcat">Rašyti į „Logcat“</string>
+</resources>

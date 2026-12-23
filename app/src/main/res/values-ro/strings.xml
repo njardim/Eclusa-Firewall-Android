@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Aplicații în firewall</string>
+
+    <string name="activity_main_menu_apps_system">Afișează aplicațiile de sistem</string>
+    <string name="activity_main_menu_apps_toggle">Permite/blochează tot</string>
+    <string name="activity_main_menu_apps_user">Afișează aplicațiile utilizatorului</string>
+    <string name="activity_main_menu_apps_sort">Sortează</string>
+
+    <string name="activity_main_menu_boot">Pornire odată cu telefonul</string>
+    <string name="activity_main_menu_subnet">Permite rețeaua locală:&#160;</string>
+    <string name="activity_main_menu_logs">Afișează jurnalul</string>
+    <string name="activity_main_menu_autofw">Blochează aplicațiile noi</string>
+    <string name="activity_main_menu_help">Ajutor</string>
+    <string name="activity_main_menu_refresh">Actualizează aplicațiile</string>
+    <string name="activity_main_menu_always">Mereu activ...</string>
+
+    <string name="activity_logs_menu_clear_logs">Șterge jurnalul</string>
+    <string name="activity_logs_menu_share_logs">Trimite jurnalul</string>
+    <string name="activity_logs_menu_log_level">Nivelul jurnalului</string>
+    <string name="activity_logs_menu_refresh">Actualizează</string>
+
+    <string name="log_level_set">Alegeți nivelul jurnalului</string>
+    <string name="log_level_message1">Noul nivel al jurnalului se aplică de acum.</string>
+
+    <string name="sort_option_set">Alegeți sortarea</string>
+
+    <string name="dialog_warning">Atenție!</string>
+    <string name="dialog_blockAll">Blochează tot</string>
+    <string name="dialog_allowAll">Permite tot</string>
+    <string name="dialog_toggleAll">Permite/blochează toate aplicațiile</string>
+    <string name="dialog_toggleAll_message">Pentru a bloca sau a permite toate aplicațiile utilizatorului, atingeți butonul corespunzător.</string>
+    <string name="dialog_toggleAll_message_system">Pentru a bloca sau a permite toate aplicațiile de sistem, atingeți butonul corespunzător.</string>
+    <string name="dialog_subnet">Permite o subrețea locală</string>
+    <string name="dialog_subnet_message">Pentru a permite traficul către o subrețea, chiar și din aplicațiile blocate, introduceți-o mai jos:</string>
+    <string name="dialog_subnet_message2">(Opțiunea este pentru o subrețea locală de încredere. Dacă nu știți ce faceți, nu o activați și atingeți Șterge pentru a ieși!)</string>
+    <string name="dialog_allow">Permite</string>
+    <string name="dialog_clear">Șterge</string>
+
+    <string name="filter_text">Introduceți textul căutat</string>
+
+    <string name="enable_firewall">Pornește firewallul</string>
+    <string name="enable_firewall_message">Firewallul va fi pornit, iar aplicațiile alese nu vor avea acces la internet.\n\nContinuați?</string>
+
+    <string name="disable_firewall">Oprește firewallul</string>
+    <string name="disable_firewall_message">Firewallul va fi oprit. Toate aplicațiile vor avea acces la internet.\n\nContinuați?</string>
+
+    <string name="firewall_start_part1">Firewall OPRIT. Atingeți</string>
+    <string name="firewall_start_part2">pentru a-l PORNI.</string>
+
+    <string name="notify_firewall_fail1">Firewallul nu poate fi pornit! Încercați din nou...</string>
+    <string name="notify_firewall_fail2" formatted="false">Firewallul nu poate fi pornit: %s</string>
+    <string name="notify_firewall_fail3">Firewallul nu a putut fi pornit odată cu telefonul! Porniți-l manual...</string>
+    <string name="notify_firewall_fail4">Firewallul nu a putut fi pornit după ce a fost închis! Porniți-l manual...</string>
+    <string name="notify_autofw">Aplicațiile noi sunt blocate la instalare, până când le permiteți.\n\nDurează un moment, așa că o aplicație nouă poate avea acces la internet pentru scurt timp.</string>
+    <string name="push_service">Livrează notificările majorității aplicațiilor</string>
+    <string name="push_service_blocked">Blocat: alte aplicații pot pierde notificări</string>
+    <string name="push_service_block">%s livrează notificările majorității aplicațiilor. Dacă îl blocați, le pot pierde și aplicațiile pe care le permiteți.\n\nBlocați?</string>
+    <string name="dialog_toggleAll_push">%s nu este blocat împreună cu celelalte, deoarece livrează notificările majorității aplicațiilor. Pentru a-l bloca, atingeți-l în listă.</string>
+
+    <string name="LoadingApps">Se încarcă lista de aplicații</string>
+    <string name="cleared">Jurnal șters</string>
+
+    <string name="BuildingApps">Se creează lista de aplicații</string>
+    <string name="InfoLoadingApps">Sunt afișate doar aplicațiile cu acces la internet</string>
+    <string name="dialog_enable_always_on_info">Activați VPN-ul permanent în setările Android...</string>
+    <string name="dialog_enable_boot_info">Este posibil să fie necesar să activați și VPN-ul permanent în setările Android...</string>
+
+    <string name="cannot_open">Acest telefon nu are o aplicație sau un ecran pentru asta</string>
+    <string name="new_apps">Aplicații noi</string>
+    <string name="new_apps_blocked">Aplicații noi blocate</string>
+    <string name="new_apps_found">Aplicații noi găsite</string>
+    <string name="notify_firewall_on">Firewallul este pornit</string>
+    <string name="notify_firewall_off">Firewallul este oprit</string>
+    <string name="notify_firewall_lost">Firewallul este oprit! L-a înlocuit alt VPN sau l-a oprit Android.</string>
+    <string name="channel_state">Firewall pornit sau oprit</string>
+    <string name="channel_problems">Probleme cu firewallul</string>
+    <string name="subnet_none">Niciuna</string>
+    <string name="dialog_subnet_invalid">Aceasta nu este o subrețea validă</string>
+    <string name="select_app">Alegeți aplicația</string>
+    <string name="widget_app">Aplicație în firewall</string>
+    <string name="no_date">FĂRĂ DATĂ</string>
+    <string name="activity_logs_menu_logcat">Scrie în Logcat</string>
+</resources>

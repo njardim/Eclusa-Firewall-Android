@@ -3,7 +3,6 @@ package com.cristallumnis.eclusa;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
-import android.preference.PreferenceManager;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -146,6 +145,6 @@ final class Rules {
     }
 
     private static SharedPreferences prefs() {
-        return PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+        return Global.prefs();
     }
 }

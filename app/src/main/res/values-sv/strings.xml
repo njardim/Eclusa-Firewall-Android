@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Appar i brandväggen</string>
+
+    <string name="activity_main_menu_apps_system">Visa systemappar</string>
+    <string name="activity_main_menu_apps_toggle">Tillåt/blockera alla</string>
+    <string name="activity_main_menu_apps_user">Visa användarappar</string>
+    <string name="activity_main_menu_apps_sort">Sortera</string>
+
+    <string name="activity_main_menu_boot">Brandvägg vid start</string>
+    <string name="activity_main_menu_subnet">Tillåt lokalt:&#160;</string>
+    <string name="activity_main_menu_logs">Visa logg</string>
+    <string name="activity_main_menu_autofw">Blockera nya appar</string>
+    <string name="activity_main_menu_help">Hjälp</string>
+    <string name="activity_main_menu_refresh">Uppdatera appar</string>
+    <string name="activity_main_menu_always">Alltid på...</string>
+
+    <string name="activity_logs_menu_clear_logs">Rensa loggen</string>
+    <string name="activity_logs_menu_share_logs">Dela loggen</string>
+    <string name="activity_logs_menu_log_level">Ange loggnivå</string>
+    <string name="activity_logs_menu_refresh">Uppdatera</string>
+
+    <string name="log_level_set">Välj loggnivå</string>
+    <string name="log_level_message1">Den nya loggnivån gäller från och med nu.</string>
+
+    <string name="sort_option_set">Välj sortering</string>
+
+    <string name="dialog_warning">Varning!</string>
+    <string name="dialog_blockAll">Blockera alla</string>
+    <string name="dialog_allowAll">Tillåt alla</string>
+    <string name="dialog_toggleAll">Tillåt/blockera alla appar</string>
+    <string name="dialog_toggleAll_message">Tryck på rätt knapp för att blockera eller tillåta alla användarappar.</string>
+    <string name="dialog_toggleAll_message_system">Tryck på rätt knapp för att blockera eller tillåta alla systemappar.</string>
+    <string name="dialog_subnet">Tillåt ett lokalt undernät</string>
+    <string name="dialog_subnet_message">Ange ett undernät nedan för att tillåta trafik till det, även från blockerade appar:</string>
+    <string name="dialog_subnet_message2">(Detta är avsett för ett lokalt undernät som du litar på. Om du inte vet vad du gör ska du inte aktivera detta, utan trycka på Rensa för att avsluta!)</string>
+    <string name="dialog_allow">Tillåt</string>
+    <string name="dialog_clear">Rensa</string>
+
+    <string name="filter_text">Ange söktext</string>
+
+    <string name="enable_firewall">Slå på brandväggen</string>
+    <string name="enable_firewall_message">Brandväggen slås på och apparna som du har valt får ingen tillgång till internet.\n\nVill du fortsätta?</string>
+
+    <string name="disable_firewall">Stäng av brandväggen</string>
+    <string name="disable_firewall_message">Brandväggen stängs av. Alla appar får tillgång till internet.\n\nVill du fortsätta?</string>
+
+    <string name="firewall_start_part1">Brandväggen är AV. Tryck på</string>
+    <string name="firewall_start_part2">för att slå PÅ den.</string>
+
+    <string name="notify_firewall_fail1">Det gick inte att starta brandväggen! Försök igen...</string>
+    <string name="notify_firewall_fail2" formatted="false">Det gick inte att starta brandväggen: %s</string>
+    <string name="notify_firewall_fail3">Det gick inte att starta brandväggen när telefonen startade! Starta den manuellt...</string>
+    <string name="notify_firewall_fail4">Det gick inte att starta brandväggen efter att den avslutats! Starta den manuellt...</string>
+    <string name="notify_autofw">Nya appar blockeras när de installeras, tills du tillåter dem.\n\nDet tar en stund, så en ny app kan nå internet under en kort tid.</string>
+    <string name="push_service">Levererar aviseringar för de flesta appar</string>
+    <string name="push_service_blocked">Blockerad: andra appar kan missa aviseringar</string>
+    <string name="push_service_block">%s levererar aviseringar för de flesta appar. Om du blockerar den kan apparna som du tillåter också missa dem.\n\nVill du blockera den?</string>
+    <string name="dialog_toggleAll_push">%s blockeras inte med de andra, eftersom den levererar aviseringar för de flesta appar. Tryck på den i listan för att blockera den.</string>
+
+    <string name="LoadingApps">Läser in applistan</string>
+    <string name="cleared">Loggen har rensats</string>
+
+    <string name="BuildingApps">Skapar applistan</string>
+    <string name="InfoLoadingApps">Endast appar med internetåtkomst visas</string>
+    <string name="dialog_enable_always_on_info">Aktivera Always-on VPN i Android-inställningarna...</string>
+    <string name="dialog_enable_boot_info">Du kan också behöva aktivera Always-on VPN i Android-inställningarna...</string>
+
+    <string name="cannot_open">Den här telefonen har ingen app eller skärm för det</string>
+    <string name="new_apps">Nya appar</string>
+    <string name="new_apps_blocked">Nya appar har blockerats</string>
+    <string name="new_apps_found">Nya appar hittades</string>
+    <string name="notify_firewall_on">Brandväggen är på</string>
+    <string name="notify_firewall_off">Brandväggen är av</string>
+    <string name="notify_firewall_lost">Brandväggen är av! En annan VPN har ersatt den eller så har Android stoppat den.</string>
+    <string name="channel_state">Brandvägg på eller av</string>
+    <string name="channel_problems">Problem med brandväggen</string>
+    <string name="subnet_none">Inget</string>
+    <string name="dialog_subnet_invalid">Detta är inte ett giltigt undernät</string>
+    <string name="select_app">Välj app</string>
+    <string name="widget_app">App i brandväggen</string>
+    <string name="no_date">INGET DATUM</string>
+    <string name="activity_logs_menu_logcat">Skriv till Logcat</string>
+</resources>

@@ -78,4 +78,8 @@
     <string name="channel_problems">Problèmes du pare-feu</string>
     <string name="subnet_none">Aucun</string>
     <string name="dialog_subnet_invalid">Ce sous-réseau n\'est pas valide</string>
+    <string name="select_app">Choisissez l\'application</string>
+    <string name="widget_app">Application du pare-feu</string>
+    <string name="no_date">SANS DATE</string>
+    <string name="activity_logs_menu_logcat">Écrire dans Logcat</string>
 </resources>

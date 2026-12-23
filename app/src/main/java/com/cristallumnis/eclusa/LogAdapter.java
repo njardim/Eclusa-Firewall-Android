@@ -94,7 +94,7 @@ public class LogAdapter extends ArrayAdapter<String> implements Filterable {
 
             default:
                 d = logLine;
-                date1.setText("NO DATE");
+                date1.setText(R.string.no_date);
                 // date1.setVisibility(View.GONE);
                 text1.setText(d);
                 break;

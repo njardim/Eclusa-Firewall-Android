@@ -1,3 +1,4 @@
+<!-- Changed from the original version: see README.md -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools" tools:context=".ActivityMain">
@@ -26,7 +27,7 @@
         </menu>
     </item>
     <item android:id="@+id/action_logcat"
-        android:title="Log to Logcat"
+        android:title="@string/activity_logs_menu_logcat"
         android:orderInCategory="100"
         android:checkable="true"/>
     <item android:id="@+id/action_share"

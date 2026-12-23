@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>აპები ა-ჰ</item>
+        <item>დაშვებული აპები ა-ჰ</item>
+        <item>დაბლოკილი აპები ა-ჰ</item>
+    </string-array>
+</resources>

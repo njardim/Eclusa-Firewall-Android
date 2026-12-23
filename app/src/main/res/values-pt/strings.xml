@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Aplicações na firewall</string>
+
+    <string name="activity_main_menu_apps_system">Ver aplicações do sistema</string>
+    <string name="activity_main_menu_apps_toggle">Permitir/bloquear tudo</string>
+    <string name="activity_main_menu_apps_user">Ver aplicações do utilizador</string>
+    <string name="activity_main_menu_apps_sort">Ordenar</string>
+
+    <string name="activity_main_menu_boot">Ligar no arranque</string>
+    <string name="activity_main_menu_subnet">Permitir rede local:&#160;</string>
+    <string name="activity_main_menu_logs">Ver registos</string>
+    <string name="activity_main_menu_autofw">Bloquear aplicações novas</string>
+    <string name="activity_main_menu_help">Ajuda</string>
+    <string name="activity_main_menu_refresh">Atualizar aplicações</string>
+    <string name="activity_main_menu_always">Sempre ativa...</string>
+
+    <string name="activity_logs_menu_clear_logs">Limpar registos</string>
+    <string name="activity_logs_menu_share_logs">Partilhar registos</string>
+    <string name="activity_logs_menu_log_level">Nível de registo</string>
+    <string name="activity_logs_menu_refresh">Atualizar</string>
+
+    <string name="log_level_set">Escolha o nível de registo</string>
+    <string name="log_level_message1">O novo nível de registo aplica-se a partir de agora.</string>
+
+    <string name="sort_option_set">Escolha a ordenação</string>
+
+    <string name="dialog_warning">Atenção!</string>
+    <string name="dialog_blockAll">Bloquear tudo</string>
+    <string name="dialog_allowAll">Permitir tudo</string>
+    <string name="dialog_toggleAll">Permitir/bloquear todas as aplicações</string>
+    <string name="dialog_toggleAll_message">Para bloquear ou permitir todas as aplicações do utilizador, toque no botão correspondente.</string>
+    <string name="dialog_toggleAll_message_system">Para bloquear ou permitir todas as aplicações do sistema, toque no botão correspondente.</string>
+    <string name="dialog_subnet">Permitir uma sub-rede local</string>
+    <string name="dialog_subnet_message">Para permitir o tráfego para uma sub-rede, mesmo das aplicações bloqueadas, introduza-a abaixo:</string>
+    <string name="dialog_subnet_message2">(Destina-se a uma sub-rede local de confiança. Se não sabe o que está a fazer, não ative esta opção e toque em Limpar para sair!)</string>
+    <string name="dialog_allow">Permitir</string>
+    <string name="dialog_clear">Limpar</string>
+
+    <string name="filter_text">Introduza o texto a procurar</string>
+
+    <string name="enable_firewall">Ligar a firewall</string>
+    <string name="enable_firewall_message">A firewall vai ser ligada e as aplicações que escolheu deixam de ter acesso à Internet.\n\nContinuar?</string>
+
+    <string name="disable_firewall">Desligar a firewall</string>
+    <string name="disable_firewall_message">A firewall vai ser desligada. Todas as aplicações passam a ter acesso à Internet.\n\nContinuar?</string>
+
+    <string name="firewall_start_part1">Firewall DESLIGADA. Toque em</string>
+    <string name="firewall_start_part2">para a LIGAR.</string>
+
+    <string name="notify_firewall_fail1">Não foi possível ligar a firewall! Tente novamente...</string>
+    <string name="notify_firewall_fail2" formatted="false">Não foi possível ligar a firewall: %s</string>
+    <string name="notify_firewall_fail3">Não foi possível ligar a firewall no arranque! Ligue-a manualmente...</string>
+    <string name="notify_firewall_fail4">Não foi possível ligar a firewall depois de ter sido terminada! Ligue-a manualmente...</string>
+    <string name="notify_autofw">As aplicações novas são bloqueadas quando são instaladas, até as permitir.\n\nIsto demora um momento, por isso uma aplicação nova pode aceder à Internet durante um curto período.</string>
+    <string name="push_service">Entrega as notificações da maioria das aplicações</string>
+    <string name="push_service_blocked">Bloqueado: outras aplicações podem perder notificações</string>
+    <string name="push_service_block">%s entrega as notificações da maioria das aplicações. Se o bloquear, as aplicações que permite também podem perdê-las.\n\nBloquear?</string>
+    <string name="dialog_toggleAll_push">%s não é bloqueado com os outros, porque entrega as notificações da maioria das aplicações. Para o bloquear, toque nele na lista.</string>
+
+    <string name="LoadingApps">A carregar a lista de aplicações</string>
+    <string name="cleared">Registo limpo</string>
+
+    <string name="BuildingApps">A criar a lista de aplicações</string>
+    <string name="InfoLoadingApps">Só são mostradas as aplicações com acesso à Internet</string>
+    <string name="dialog_enable_always_on_info">Ative a VPN sempre ativa nas definições do Android...</string>
+    <string name="dialog_enable_boot_info">Pode também ser necessário ativar a VPN sempre ativa nas definições do Android...</string>
+
+    <string name="cannot_open">Este telemóvel não tem uma aplicação ou um ecrã para isso</string>
+    <string name="new_apps">Aplicações novas</string>
+    <string name="new_apps_blocked">Aplicações novas bloqueadas</string>
+    <string name="new_apps_found">Aplicações novas encontradas</string>
+    <string name="notify_firewall_on">A firewall está ligada</string>
+    <string name="notify_firewall_off">A firewall está desligada</string>
+    <string name="notify_firewall_lost">A firewall está desligada! Outra VPN substituiu-a ou o Android parou-a.</string>
+    <string name="channel_state">Firewall ligada ou desligada</string>
+    <string name="channel_problems">Problemas com a firewall</string>
+    <string name="subnet_none">Nenhuma</string>
+    <string name="dialog_subnet_invalid">Esta sub-rede não é válida</string>
+    <string name="select_app">Escolha a aplicação</string>
+    <string name="widget_app">Aplicação na firewall</string>
+    <string name="no_date">SEM DATA</string>
+    <string name="activity_logs_menu_logcat">Escrever no Logcat</string>
+</resources>

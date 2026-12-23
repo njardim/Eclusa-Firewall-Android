@@ -80,4 +80,8 @@
     <string name="channel_problems">Проблеми з брандмауером</string>
     <string name="subnet_none">немає</string>
     <string name="dialog_subnet_invalid">Неприпустима підмережа</string>
+    <string name="select_app">Виберіть програму</string>
+    <string name="widget_app">Програма у брандмауері</string>
+    <string name="no_date">БЕЗ ДАТИ</string>
+    <string name="activity_logs_menu_logcat">Записувати в Logcat</string>
 </resources>

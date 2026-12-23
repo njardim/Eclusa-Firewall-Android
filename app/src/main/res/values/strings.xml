@@ -78,4 +78,8 @@
     <string name="channel_problems">Problems with the firewall</string>
     <string name="subnet_none">None</string>
     <string name="dialog_subnet_invalid">This is not a valid subnet</string>
+    <string name="select_app">Select App</string>
+    <string name="widget_app">Firewall App</string>
+    <string name="no_date">NO DATE</string>
+    <string name="activity_logs_menu_logcat">Log to Logcat</string>
 </resources>

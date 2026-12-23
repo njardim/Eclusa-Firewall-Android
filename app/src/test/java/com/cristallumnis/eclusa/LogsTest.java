@@ -38,7 +38,7 @@ public class LogsTest extends FirewallTestCase {
     @Test
     public void logDoesNotGrowForeverInTheBackground() {
         Logs.clearLog();
-        File log = new File(app.getFilesDir(), Logs.FILE_LOG);
+        File log = new File(Global.storage().getFilesDir(), Logs.FILE_LOG);
         char[] line = new char[1_000_000];
         Arrays.fill(line, 'x');
         for (int i = 0; i < 6; i++) {

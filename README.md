@@ -26,9 +26,9 @@ Tap the circle next to an app: a green check is allowed, a red bar is blocked. T
 | Allow/Block All | Allows or blocks every app in the list. Blocking leaves out Google Play services, see *Notifications* |
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
 | Sort View | By name, or with the allowed or the blocked apps first |
-| Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on. On unless you turn it off |
+| Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on. Since Android 7 that is before you unlock the phone. On unless you turn it off |
 | Firewall New Apps | Blocks new apps until you allow them. On unless you turn it off |
-| Always on... | Opens the VPN settings of Android. Turn on *Always-on VPN* there, so that Android itself starts the firewall with the phone |
+| Always on... | Opens the VPN settings of Android. Turn on *Always-on VPN* there, and Android starts the firewall too, as soon as you unlock the phone |
 | Refresh Apps | Reads the list of installed apps again |
 | View Logs | What the firewall did. You can share it if you report a problem |
 
@@ -50,7 +50,8 @@ No firewall without root can do everything. This one:
 - cannot run together with a VPN: Android allows one at a time. If another one starts, the firewall turns off and tells you;
 - blocks apps that share an Android user ID together;
 - only covers the profile where you install it, not a work profile;
-- lets blocked apps out for a moment when the phone starts, when the rules change, when a new app has just been installed, and while Android restarts the firewall;
+- lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
+- cannot block anything before Android starts it. When the phone starts, an app that Android starts before you unlock the phone, such as a messenger or an alarm clock, can be faster. Other apps have to wait until you unlock it. Without a PIN, a password or a pattern the phone unlocks itself, and any app can be faster;
 - cannot stop what others fetch for a blocked app. Google Play services, for instance, gets notifications and ads for many apps;
 - cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
 
@@ -79,4 +80,6 @@ The APK ends up in `app/apks`.
 
 ## Licence and origin
 
-[Apache License 2.0](LICENSE). Based on version 66 of Karma Firewall by StarGW, from August 2024. Files that have changed since then say so at the top. Translations by hevesij (Hungarian), khwolf (German), Calvineries (French) and others.
+[Apache License 2.0](LICENSE). Based on version 66 of Karma Firewall by StarGW, from August 2024. Files that have changed since then say so at the top.
+
+The app speaks 49 languages, one version of each: the 16 most spoken languages of the world, and the main official languages of the countries of Europe. The translations into German (khwolf), French (Calvineries), Hungarian (hevesij), Russian and Ukrainian are from people. The others were made with AI, and no native speaker has checked them yet: corrections are welcome.

@@ -13,7 +13,6 @@ import android.net.VpnService;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
-import android.preference.PreferenceManager;
 
 import androidx.core.content.ContextCompat;
 
@@ -137,7 +136,7 @@ public class ServiceFW extends VpnService implements Runnable {
         // Nothing listens on our own address, and an excluded subnet cannot route it elsewhere.
         builder.addDnsServer(VPN_ADDRESS);
 
-        SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
+        SharedPreferences p = Global.prefs();
         Global.settingsSubnet = p.getString("settingsSubnet", "");
 
         // Add an IPv4 subnet
@@ -263,12 +262,13 @@ public class ServiceFW extends VpnService implements Runnable {
     public static void boot(Context context) {
         Logs.myLog("ServiceFW - boot() called", 2);
 
-        if (!Global.isFirewallWanted()) {
+        // It is on already if we started before the user unlocked the phone, or as the Always-on VPN
+        if (!Global.isFirewallWanted() || Global.getFirewallState()) {
             return;
         }
         if (Global.settingsEnableBoot) {
             start(context, Global.FIREWALL_BOOT);
-        } else if (!Global.getFirewallState()) { // it is on already if we are the Always-on VPN
+        } else {
             Global.setFirewallWanted(false);
         }
     }

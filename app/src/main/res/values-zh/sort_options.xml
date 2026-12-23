@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>应用 A-Z</item>
+        <item>允许的应用 A-Z</item>
+        <item>阻止的应用 A-Z</item>
+    </string-array>
+</resources>

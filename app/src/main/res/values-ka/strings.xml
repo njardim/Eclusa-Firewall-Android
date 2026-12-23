@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">აპები ბრანდმაუერში</string>
+
+    <string name="activity_main_menu_apps_system">სისტემური აპების ჩვენება</string>
+    <string name="activity_main_menu_apps_toggle">ყველას დაშვება/დაბლოკვა</string>
+    <string name="activity_main_menu_apps_user">მომხმარებლის აპების ჩვენება</string>
+    <string name="activity_main_menu_apps_sort">დალაგება</string>
+
+    <string name="activity_main_menu_boot">ჩართვა ტელეფონის გაშვებისას</string>
+    <string name="activity_main_menu_subnet">ლოკალური ქსელი:&#160;</string>
+    <string name="activity_main_menu_logs">ჟურნალის ჩვენება</string>
+    <string name="activity_main_menu_autofw">ახალი აპების დაბლოკვა</string>
+    <string name="activity_main_menu_help">დახმარება</string>
+    <string name="activity_main_menu_refresh">აპების განახლება</string>
+    <string name="activity_main_menu_always">ყოველთვის ჩართული...</string>
+
+    <string name="activity_logs_menu_clear_logs">ჟურნალის გასუფთავება</string>
+    <string name="activity_logs_menu_share_logs">ჟურნალის გაზიარება</string>
+    <string name="activity_logs_menu_log_level">ჟურნალის დონე</string>
+    <string name="activity_logs_menu_refresh">განახლება</string>
+
+    <string name="log_level_set">აირჩიეთ ჟურნალის დონე</string>
+    <string name="log_level_message1">ჟურნალის ახალი დონე ამიერიდან მოქმედებს.</string>
+
+    <string name="sort_option_set">აირჩიეთ დალაგება</string>
+
+    <string name="dialog_warning">ყურადღება!</string>
+    <string name="dialog_blockAll">ყველას დაბლოკვა</string>
+    <string name="dialog_allowAll">ყველას დაშვება</string>
+    <string name="dialog_toggleAll">ყველა აპის დაშვება/დაბლოკვა</string>
+    <string name="dialog_toggleAll_message">მომხმარებლის ყველა აპის დასაბლოკად ან დასაშვებად შეეხეთ შესაბამის ღილაკს.</string>
+    <string name="dialog_toggleAll_message_system">ყველა სისტემური აპის დასაბლოკად ან დასაშვებად შეეხეთ შესაბამის ღილაკს.</string>
+    <string name="dialog_subnet">ლოკალური ქვექსელის დაშვება</string>
+    <string name="dialog_subnet_message">ქვექსელისკენ ტრაფიკის დასაშვებად დაბლოკილი აპებიდანაც კი, შეიყვანეთ იგი ქვემოთ:</string>
+    <string name="dialog_subnet_message2">(ეს განკუთვნილია სანდო ლოკალური ქვექსელისთვის. თუ არ იცით, რას აკეთებთ, არ ჩართოთ ეს პარამეტრი და გასასვლელად შეეხეთ ღილაკს „გასუფთავება“!)</string>
+    <string name="dialog_allow">დაშვება</string>
+    <string name="dialog_clear">გასუფთავება</string>
+
+    <string name="filter_text">შეიყვანეთ საძიებო ტექსტი</string>
+
+    <string name="enable_firewall">ბრანდმაუერის ჩართვა</string>
+    <string name="enable_firewall_message">ბრანდმაუერი ჩაირთვება და თქვენ მიერ არჩეულ აპებს ინტერნეტზე წვდომა არ ექნება.\n\nგსურთ გაგრძელება?</string>
+
+    <string name="disable_firewall">ბრანდმაუერის გამორთვა</string>
+    <string name="disable_firewall_message">ბრანდმაუერი გამოირთვება. ყველა აპს ექნება ინტერნეტზე წვდომა.\n\nგსურთ გაგრძელება?</string>
+
+    <string name="firewall_start_part1">ბრანდმაუერი გამორთულია. შეეხეთ</string>
+    <string name="firewall_start_part2">მის ჩასართავად.</string>
+
+    <string name="notify_firewall_fail1">ბრანდმაუერი ვერ გაეშვა! სცადეთ ხელახლა...</string>
+    <string name="notify_firewall_fail2" formatted="false">ბრანდმაუერი ვერ გაეშვა: %s</string>
+    <string name="notify_firewall_fail3">ტელეფონის ჩართვისას ბრანდმაუერი ვერ გაეშვა! გაუშვით ხელით...</string>
+    <string name="notify_firewall_fail4">შეწყვეტის შემდეგ ბრანდმაუერი ვერ გაეშვა! გაუშვით ხელით...</string>
+    <string name="notify_autofw">ახალი აპები ინსტალაციისას იბლოკება, სანამ მათ არ დაუშვებთ.\n\nამას ცოტა დრო სჭირდება, ამიტომ ახალ აპს შეიძლება მცირე ხნით ჰქონდეს ინტერნეტზე წვდომა.</string>
+    <string name="push_service">აწვდის აპების უმეტესობის შეტყობინებებს</string>
+    <string name="push_service_blocked">დაბლოკილია: სხვა აპებმა შეიძლება შეტყობინებები გამოტოვოს</string>
+    <string name="push_service_block">%s აწვდის აპების უმეტესობის შეტყობინებებს. თუ მას დაბლოკავთ, თქვენ მიერ დაშვებულმა აპებმაც შეიძლება გამოტოვოს ისინი.\n\nდაიბლოკოს?</string>
+    <string name="dialog_toggleAll_push">%s სხვებთან ერთად არ იბლოკება, რადგან აწვდის აპების უმეტესობის შეტყობინებებს. დასაბლოკად შეეხეთ მას სიაში.</string>
+
+    <string name="LoadingApps">აპების სია იტვირთება</string>
+    <string name="cleared">ჟურნალი გასუფთავდა</string>
+
+    <string name="BuildingApps">აპების სია იქმნება</string>
+    <string name="InfoLoadingApps">ნაჩვენებია მხოლოდ აპები, რომლებსაც ინტერნეტზე წვდომა აქვს</string>
+    <string name="dialog_enable_always_on_info">ჩართეთ ყოველთვის ჩართული VPN Android-ის პარამეტრებში...</string>
+    <string name="dialog_enable_boot_info">შეიძლება ასევე დაგჭირდეთ ყოველთვის ჩართული VPN-ის ჩართვა Android-ის პარამეტრებში...</string>
+
+    <string name="cannot_open">ამ ტელეფონს ამისთვის აპი ან ეკრანი არ აქვს</string>
+    <string name="new_apps">ახალი აპები</string>
+    <string name="new_apps_blocked">ახალი აპები დაბლოკილია</string>
+    <string name="new_apps_found">ნაპოვნია ახალი აპები</string>
+    <string name="notify_firewall_on">ბრანდმაუერი ჩართულია</string>
+    <string name="notify_firewall_off">ბრანდმაუერი გამორთულია</string>
+    <string name="notify_firewall_lost">ბრანდმაუერი გამორთულია! იგი სხვა VPN-მა ჩაანაცვლა ან Android-მა შეაჩერა.</string>
+    <string name="channel_state">ბრანდმაუერი ჩართული ან გამორთული</string>
+    <string name="channel_problems">ბრანდმაუერის პრობლემები</string>
+    <string name="subnet_none">არცერთი</string>
+    <string name="dialog_subnet_invalid">ეს არ არის სწორი ქვექსელი</string>
+    <string name="select_app">აირჩიეთ აპი</string>
+    <string name="widget_app">აპი ბრანდმაუერში</string>
+    <string name="no_date">თარიღის გარეშე</string>
+    <string name="activity_logs_menu_logcat">Logcat-ში ჩაწერა</string>
+</resources>

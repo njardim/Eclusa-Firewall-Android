@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Εφαρμογές στο τείχος προστασίας</string>
+
+    <string name="activity_main_menu_apps_system">Εμφάνιση εφαρμογών συστήματος</string>
+    <string name="activity_main_menu_apps_toggle">Αποδοχή/αποκλεισμός όλων</string>
+    <string name="activity_main_menu_apps_user">Εμφάνιση εφαρμογών χρήστη</string>
+    <string name="activity_main_menu_apps_sort">Ταξινόμηση</string>
+
+    <string name="activity_main_menu_boot">Ενεργό κατά την εκκίνηση</string>
+    <string name="activity_main_menu_subnet">Τοπικό δίκτυο:&#160;</string>
+    <string name="activity_main_menu_logs">Εμφάνιση αρχείου καταγραφής</string>
+    <string name="activity_main_menu_autofw">Αποκλεισμός νέων εφαρμογών</string>
+    <string name="activity_main_menu_help">Βοήθεια</string>
+    <string name="activity_main_menu_refresh">Ανανέωση εφαρμογών</string>
+    <string name="activity_main_menu_always">Πάντα ενεργό...</string>
+
+    <string name="activity_logs_menu_clear_logs">Εκκαθάριση αρχείου καταγραφής</string>
+    <string name="activity_logs_menu_share_logs">Κοινοποίηση αρχείου καταγραφής</string>
+    <string name="activity_logs_menu_log_level">Επίπεδο καταγραφής</string>
+    <string name="activity_logs_menu_refresh">Ανανέωση</string>
+
+    <string name="log_level_set">Επιλέξτε επίπεδο καταγραφής</string>
+    <string name="log_level_message1">Το νέο επίπεδο καταγραφής ισχύει από τώρα.</string>
+
+    <string name="sort_option_set">Επιλέξτε ταξινόμηση</string>
+
+    <string name="dialog_warning">Προσοχή!</string>
+    <string name="dialog_blockAll">Αποκλεισμός όλων</string>
+    <string name="dialog_allowAll">Αποδοχή όλων</string>
+    <string name="dialog_toggleAll">Αποδοχή/αποκλεισμός όλων των εφαρμογών</string>
+    <string name="dialog_toggleAll_message">Για να αποκλείσετε ή να επιτρέψετε όλες τις εφαρμογές χρήστη, πατήστε το αντίστοιχο κουμπί.</string>
+    <string name="dialog_toggleAll_message_system">Για να αποκλείσετε ή να επιτρέψετε όλες τις εφαρμογές συστήματος, πατήστε το αντίστοιχο κουμπί.</string>
+    <string name="dialog_subnet">Αποδοχή τοπικού υποδικτύου</string>
+    <string name="dialog_subnet_message">Για να επιτρέψετε την κίνηση προς ένα υποδίκτυο ακόμη και από αποκλεισμένες εφαρμογές, εισαγάγετέ το παρακάτω:</string>
+    <string name="dialog_subnet_message2">(Προορίζεται για ένα αξιόπιστο τοπικό υποδίκτυο. Αν δεν γνωρίζετε τι κάνετε, μην ενεργοποιήσετε αυτήν την επιλογή και πατήστε Εκκαθάριση για έξοδο!)</string>
+    <string name="dialog_allow">Αποδοχή</string>
+    <string name="dialog_clear">Εκκαθάριση</string>
+
+    <string name="filter_text">Εισαγάγετε κείμενο αναζήτησης</string>
+
+    <string name="enable_firewall">Ενεργοποίηση τείχους προστασίας</string>
+    <string name="enable_firewall_message">Το τείχος προστασίας θα ενεργοποιηθεί και οι εφαρμογές που επιλέξατε δεν θα έχουν πρόσβαση στο διαδίκτυο.\n\nΣυνέχεια;</string>
+
+    <string name="disable_firewall">Απενεργοποίηση τείχους προστασίας</string>
+    <string name="disable_firewall_message">Το τείχος προστασίας θα απενεργοποιηθεί. Όλες οι εφαρμογές θα έχουν πρόσβαση στο διαδίκτυο.\n\nΣυνέχεια;</string>
+
+    <string name="firewall_start_part1">Τείχος προστασίας ΑΝΕΝΕΡΓΟ. Πατήστε</string>
+    <string name="firewall_start_part2">για ΕΝΕΡΓΟΠΟΙΗΣΗ.</string>
+
+    <string name="notify_firewall_fail1">Δεν είναι δυνατή η εκκίνηση του τείχους προστασίας! Δοκιμάστε ξανά...</string>
+    <string name="notify_firewall_fail2" formatted="false">Δεν είναι δυνατή η εκκίνηση του τείχους προστασίας: %s</string>
+    <string name="notify_firewall_fail3">Το τείχος προστασίας δεν ξεκίνησε κατά την εκκίνηση του τηλεφώνου! Ξεκινήστε το μη αυτόματα...</string>
+    <string name="notify_firewall_fail4">Το τείχος προστασίας δεν ξεκίνησε μετά τον τερματισμό του! Ξεκινήστε το μη αυτόματα...</string>
+    <string name="notify_autofw">Οι νέες εφαρμογές αποκλείονται κατά την εγκατάσταση, μέχρι να τις επιτρέψετε.\n\nΑυτό διαρκεί λίγο, επομένως μια νέα εφαρμογή μπορεί να έχει πρόσβαση στο διαδίκτυο για σύντομο χρονικό διάστημα.</string>
+    <string name="push_service">Παραδίδει τις ειδοποιήσεις των περισσότερων εφαρμογών</string>
+    <string name="push_service_blocked">Αποκλεισμένο: άλλες εφαρμογές μπορεί να χάσουν ειδοποιήσεις</string>
+    <string name="push_service_block">%s: παραδίδει τις ειδοποιήσεις των περισσότερων εφαρμογών. Αν το αποκλείσετε, μπορεί να τις χάσουν και οι εφαρμογές που επιτρέπετε.\n\nΝα αποκλειστεί;</string>
+    <string name="dialog_toggleAll_push">%s: δεν αποκλείεται μαζί με τα υπόλοιπα, επειδή παραδίδει τις ειδοποιήσεις των περισσότερων εφαρμογών. Για αποκλεισμό, πατήστε το στη λίστα.</string>
+
+    <string name="LoadingApps">Φόρτωση λίστας εφαρμογών</string>
+    <string name="cleared">Το αρχείο καταγραφής εκκαθαρίστηκε</string>
+
+    <string name="BuildingApps">Δημιουργία λίστας εφαρμογών</string>
+    <string name="InfoLoadingApps">Εμφανίζονται μόνο εφαρμογές με πρόσβαση στο διαδίκτυο</string>
+    <string name="dialog_enable_always_on_info">Ενεργοποιήστε το πάντα ενεργό VPN στις ρυθμίσεις του Android...</string>
+    <string name="dialog_enable_boot_info">Ίσως χρειαστεί να ενεργοποιήσετε και το πάντα ενεργό VPN στις ρυθμίσεις του Android...</string>
+
+    <string name="cannot_open">Αυτό το τηλέφωνο δεν διαθέτει εφαρμογή ή οθόνη για αυτό</string>
+    <string name="new_apps">Νέες εφαρμογές</string>
+    <string name="new_apps_blocked">Οι νέες εφαρμογές αποκλείστηκαν</string>
+    <string name="new_apps_found">Βρέθηκαν νέες εφαρμογές</string>
+    <string name="notify_firewall_on">Το τείχος προστασίας είναι ενεργό</string>
+    <string name="notify_firewall_off">Το τείχος προστασίας είναι ανενεργό</string>
+    <string name="notify_firewall_lost">Το τείχος προστασίας είναι ανενεργό! Το αντικατέστησε άλλο VPN ή το διέκοψε το Android.</string>
+    <string name="channel_state">Τείχος προστασίας ενεργό ή ανενεργό</string>
+    <string name="channel_problems">Προβλήματα με το τείχος προστασίας</string>
+    <string name="subnet_none">Κανένα</string>
+    <string name="dialog_subnet_invalid">Αυτό δεν είναι έγκυρο υποδίκτυο</string>
+    <string name="select_app">Επιλέξτε εφαρμογή</string>
+    <string name="widget_app">Εφαρμογή στο τείχος προστασίας</string>
+    <string name="no_date">ΧΩΡΙΣ ΗΜΕΡΟΜΗΝΙΑ</string>
+    <string name="activity_logs_menu_logcat">Εγγραφή στο Logcat</string>
+</resources>

@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">Aplicaciones en el cortafuegos</string>
+
+    <string name="activity_main_menu_apps_system">Ver aplicaciones del sistema</string>
+    <string name="activity_main_menu_apps_toggle">Permitir/bloquear todo</string>
+    <string name="activity_main_menu_apps_user">Ver aplicaciones del usuario</string>
+    <string name="activity_main_menu_apps_sort">Ordenar</string>
+
+    <string name="activity_main_menu_boot">Activar al arrancar</string>
+    <string name="activity_main_menu_subnet">Permitir red local:&#160;</string>
+    <string name="activity_main_menu_logs">Ver registros</string>
+    <string name="activity_main_menu_autofw">Bloquear aplicaciones nuevas</string>
+    <string name="activity_main_menu_help">Ayuda</string>
+    <string name="activity_main_menu_refresh">Actualizar aplicaciones</string>
+    <string name="activity_main_menu_always">Siempre activa...</string>
+
+    <string name="activity_logs_menu_clear_logs">Borrar registros</string>
+    <string name="activity_logs_menu_share_logs">Compartir registros</string>
+    <string name="activity_logs_menu_log_level">Nivel de registro</string>
+    <string name="activity_logs_menu_refresh">Actualizar</string>
+
+    <string name="log_level_set">Elige el nivel de registro</string>
+    <string name="log_level_message1">El nuevo nivel de registro se aplica a partir de ahora.</string>
+
+    <string name="sort_option_set">Elige el orden</string>
+
+    <string name="dialog_warning">¡Atención!</string>
+    <string name="dialog_blockAll">Bloquear todo</string>
+    <string name="dialog_allowAll">Permitir todo</string>
+    <string name="dialog_toggleAll">Permitir/bloquear todas las aplicaciones</string>
+    <string name="dialog_toggleAll_message">Para bloquear o permitir todas las aplicaciones del usuario, toca el botón correspondiente.</string>
+    <string name="dialog_toggleAll_message_system">Para bloquear o permitir todas las aplicaciones del sistema, toca el botón correspondiente.</string>
+    <string name="dialog_subnet">Permitir una subred local</string>
+    <string name="dialog_subnet_message">Para permitir el tráfico hacia una subred, incluso de las aplicaciones bloqueadas, escríbela abajo:</string>
+    <string name="dialog_subnet_message2">(Está pensado para una subred local de confianza. Si no sabes lo que haces, no actives esta opción y toca Borrar para salir.)</string>
+    <string name="dialog_allow">Permitir</string>
+    <string name="dialog_clear">Borrar</string>
+
+    <string name="filter_text">Escribe el texto que buscas</string>
+
+    <string name="enable_firewall">Activar el cortafuegos</string>
+    <string name="enable_firewall_message">Se activará el cortafuegos y las aplicaciones que has elegido se quedarán sin acceso a Internet.\n\n¿Continuar?</string>
+
+    <string name="disable_firewall">Desactivar el cortafuegos</string>
+    <string name="disable_firewall_message">Se desactivará el cortafuegos. Todas las aplicaciones podrán acceder a Internet.\n\n¿Continuar?</string>
+
+    <string name="firewall_start_part1">Cortafuegos DESACTIVADO. Toca</string>
+    <string name="firewall_start_part2">para ACTIVARLO.</string>
+
+    <string name="notify_firewall_fail1">¡No se puede activar el cortafuegos! Inténtalo de nuevo...</string>
+    <string name="notify_firewall_fail2" formatted="false">No se puede activar el cortafuegos: %s</string>
+    <string name="notify_firewall_fail3">¡No se ha podido activar el cortafuegos al arrancar! Actívalo a mano...</string>
+    <string name="notify_firewall_fail4">¡No se ha podido activar el cortafuegos después de cerrarse! Actívalo a mano...</string>
+    <string name="notify_autofw">Las aplicaciones nuevas se bloquean al instalarse, hasta que las permitas.\n\nEsto tarda un momento, así que una aplicación nueva puede acceder a Internet durante un breve periodo.</string>
+    <string name="push_service">Entrega las notificaciones de la mayoría de las aplicaciones</string>
+    <string name="push_service_blocked">Bloqueado: otras aplicaciones pueden perder notificaciones</string>
+    <string name="push_service_block">%s entrega las notificaciones de la mayoría de las aplicaciones. Si lo bloqueas, las aplicaciones que permites también pueden perderlas.\n\n¿Bloquear?</string>
+    <string name="dialog_toggleAll_push">%s no se bloquea con los demás, porque entrega las notificaciones de la mayoría de las aplicaciones. Para bloquearlo, tócalo en la lista.</string>
+
+    <string name="LoadingApps">Cargando la lista de aplicaciones</string>
+    <string name="cleared">Registro borrado</string>
+
+    <string name="BuildingApps">Creando la lista de aplicaciones</string>
+    <string name="InfoLoadingApps">Solo se muestran las aplicaciones con acceso a Internet</string>
+    <string name="dialog_enable_always_on_info">Activa la VPN siempre activa en los ajustes de Android...</string>
+    <string name="dialog_enable_boot_info">Puede que también tengas que activar la VPN siempre activa en los ajustes de Android...</string>
+
+    <string name="cannot_open">Este teléfono no tiene ninguna aplicación o pantalla para eso</string>
+    <string name="new_apps">Aplicaciones nuevas</string>
+    <string name="new_apps_blocked">Aplicaciones nuevas bloqueadas</string>
+    <string name="new_apps_found">Aplicaciones nuevas encontradas</string>
+    <string name="notify_firewall_on">El cortafuegos está activado</string>
+    <string name="notify_firewall_off">El cortafuegos está desactivado</string>
+    <string name="notify_firewall_lost">¡El cortafuegos está desactivado! Otra VPN lo ha sustituido o Android lo ha detenido.</string>
+    <string name="channel_state">Cortafuegos activado o desactivado</string>
+    <string name="channel_problems">Problemas con el cortafuegos</string>
+    <string name="subnet_none">Ninguna</string>
+    <string name="dialog_subnet_invalid">Esta subred no es válida</string>
+    <string name="select_app">Elige la aplicación</string>
+    <string name="widget_app">Aplicación en el cortafuegos</string>
+    <string name="no_date">SIN FECHA</string>
+    <string name="activity_logs_menu_logcat">Escribir en Logcat</string>
+</resources>

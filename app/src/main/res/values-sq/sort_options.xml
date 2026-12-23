@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Aplikacionet A-Z</item>
+        <item>Aplikacionet e lejuara A-Z</item>
+        <item>Aplikacionet e bllokuara A-Z</item>
+    </string-array>
+</resources>

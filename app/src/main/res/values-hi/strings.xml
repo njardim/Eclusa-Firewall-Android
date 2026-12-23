@@ -1,0 +1,84 @@
+<resources>
+
+    <string name="activity_main_menu_title">फ़ायरवॉल में ऐप्लिकेशन</string>
+
+    <string name="activity_main_menu_apps_system">सिस्टम ऐप्लिकेशन देखें</string>
+    <string name="activity_main_menu_apps_toggle">सभी को अनुमति दें/ब्लॉक करें</string>
+    <string name="activity_main_menu_apps_user">उपयोगकर्ता के ऐप्लिकेशन देखें</string>
+    <string name="activity_main_menu_apps_sort">क्रम से लगाएँ</string>
+
+    <string name="activity_main_menu_boot">फ़ोन चालू होने पर शुरू करें</string>
+    <string name="activity_main_menu_subnet">लोकल नेटवर्क:&#160;</string>
+    <string name="activity_main_menu_logs">लॉग देखें</string>
+    <string name="activity_main_menu_autofw">नए ऐप्लिकेशन ब्लॉक करें</string>
+    <string name="activity_main_menu_help">सहायता</string>
+    <string name="activity_main_menu_refresh">ऐप्लिकेशन रीफ़्रेश करें</string>
+    <string name="activity_main_menu_always">हमेशा चालू...</string>
+
+    <string name="activity_logs_menu_clear_logs">लॉग मिटाएँ</string>
+    <string name="activity_logs_menu_share_logs">लॉग शेयर करें</string>
+    <string name="activity_logs_menu_log_level">लॉग का स्तर</string>
+    <string name="activity_logs_menu_refresh">रीफ़्रेश करें</string>
+
+    <string name="log_level_set">लॉग का स्तर चुनें</string>
+    <string name="log_level_message1">लॉग का नया स्तर अभी से लागू है।</string>
+
+    <string name="sort_option_set">क्रम चुनें</string>
+
+    <string name="dialog_warning">चेतावनी!</string>
+    <string name="dialog_blockAll">सभी को ब्लॉक करें</string>
+    <string name="dialog_allowAll">सभी को अनुमति दें</string>
+    <string name="dialog_toggleAll">सभी ऐप्लिकेशन को अनुमति दें/ब्लॉक करें</string>
+    <string name="dialog_toggleAll_message">उपयोगकर्ता के सभी ऐप्लिकेशन को ब्लॉक करने या अनुमति देने के लिए सही बटन पर टैप करें।</string>
+    <string name="dialog_toggleAll_message_system">सिस्टम के सभी ऐप्लिकेशन को ब्लॉक करने या अनुमति देने के लिए सही बटन पर टैप करें।</string>
+    <string name="dialog_subnet">लोकल सबनेट को अनुमति दें</string>
+    <string name="dialog_subnet_message">ब्लॉक किए गए ऐप्लिकेशन से भी किसी सबनेट तक ट्रैफ़िक की अनुमति देने के लिए, नीचे सबनेट डालें:</string>
+    <string name="dialog_subnet_message2">(यह भरोसेमंद लोकल सबनेट के लिए है। अगर आपको इसकी जानकारी नहीं है, तो इसे चालू न करें और बाहर निकलने के लिए \"मिटाएँ\" पर टैप करें!)</string>
+    <string name="dialog_allow">अनुमति दें</string>
+    <string name="dialog_clear">मिटाएँ</string>
+
+    <string name="filter_text">खोजने के लिए टेक्स्ट डालें</string>
+
+    <string name="enable_firewall">फ़ायरवॉल चालू करें</string>
+    <string name="enable_firewall_message">फ़ायरवॉल चालू हो जाएगा और आपके चुने हुए ऐप्लिकेशन इंटरनेट इस्तेमाल नहीं कर पाएँगे।\n\nजारी रखें?</string>
+
+    <string name="disable_firewall">फ़ायरवॉल बंद करें</string>
+    <string name="disable_firewall_message">फ़ायरवॉल बंद हो जाएगा। सभी ऐप्लिकेशन इंटरनेट इस्तेमाल कर पाएँगे।\n\nजारी रखें?</string>
+
+    <string name="firewall_start_part1">फ़ायरवॉल बंद है। चालू करने के लिए</string>
+    <string name="firewall_start_part2">पर टैप करें।</string>
+
+    <string name="notify_firewall_fail1">फ़ायरवॉल शुरू नहीं हो सका! फिर से कोशिश करें...</string>
+    <string name="notify_firewall_fail2" formatted="false">फ़ायरवॉल शुरू नहीं हो सका: %s</string>
+    <string name="notify_firewall_fail3">फ़ोन चालू होने पर फ़ायरवॉल शुरू नहीं हो सका! इसे खुद शुरू करें...</string>
+    <string name="notify_firewall_fail4">बंद किए जाने के बाद फ़ायरवॉल शुरू नहीं हो सका! इसे खुद शुरू करें...</string>
+    <string name="notify_autofw">नए ऐप्लिकेशन इंस्टॉल होते ही ब्लॉक हो जाते हैं, जब तक आप उन्हें अनुमति न दें।\n\nइसमें थोड़ा समय लगता है, इसलिए नया ऐप्लिकेशन कुछ देर के लिए इंटरनेट इस्तेमाल कर सकता है।</string>
+    <string name="push_service">ज़्यादातर ऐप्लिकेशन की सूचनाएँ पहुँचाता है</string>
+    <string name="push_service_blocked">ब्लॉक किया गया: दूसरे ऐप्लिकेशन की सूचनाएँ छूट सकती हैं</string>
+    <string name="push_service_block">%s ज़्यादातर ऐप्लिकेशन की सूचनाएँ पहुँचाता है। इसे ब्लॉक करने पर, आपके अनुमति दिए गए ऐप्लिकेशन की सूचनाएँ भी छूट सकती हैं।\n\nइसे ब्लॉक करें?</string>
+    <string name="dialog_toggleAll_push">%s को बाकी के साथ ब्लॉक नहीं किया गया, क्योंकि यह ज़्यादातर ऐप्लिकेशन की सूचनाएँ पहुँचाता है। इसे ब्लॉक करने के लिए, सूची में इस पर टैप करें।</string>
+
+    <string name="LoadingApps">ऐप्लिकेशन की सूची लोड हो रही है</string>
+    <string name="cleared">लॉग मिटाया गया</string>
+
+    <string name="BuildingApps">ऐप्लिकेशन की सूची बन रही है</string>
+    <string name="InfoLoadingApps">सिर्फ़ इंटरनेट इस्तेमाल करने वाले ऐप्लिकेशन दिखाए जाते हैं</string>
+    <string name="dialog_enable_always_on_info">Android की सेटिंग में \"हमेशा चालू VPN\" को चालू करें...</string>
+    <string name="dialog_enable_boot_info">आपको Android की सेटिंग में \"हमेशा चालू VPN\" को भी चालू करना पड़ सकता है...</string>
+
+    <string name="cannot_open">इस फ़ोन में इसके लिए कोई ऐप्लिकेशन या स्क्रीन नहीं है</string>
+    <string name="new_apps">नए ऐप्लिकेशन</string>
+    <string name="new_apps_blocked">नए ऐप्लिकेशन ब्लॉक किए गए</string>
+    <string name="new_apps_found">नए ऐप्लिकेशन मिले</string>
+    <string name="notify_firewall_on">फ़ायरवॉल चालू है</string>
+    <string name="notify_firewall_off">फ़ायरवॉल बंद है</string>
+    <string name="notify_firewall_lost">फ़ायरवॉल बंद है! किसी दूसरे VPN ने इसकी जगह ले ली या Android ने इसे रोक दिया।</string>
+    <string name="channel_state">फ़ायरवॉल चालू या बंद</string>
+    <string name="channel_problems">फ़ायरवॉल की समस्याएँ</string>
+    <string name="subnet_none">कोई नहीं</string>
+    <string name="dialog_subnet_invalid">यह मान्य सबनेट नहीं है</string>
+    <string name="select_app">ऐप्लिकेशन चुनें</string>
+    <string name="widget_app">फ़ायरवॉल में ऐप्लिकेशन</string>
+    <string name="no_date">तारीख नहीं</string>
+    <string name="activity_logs_menu_logcat">Logcat में लिखें</string>
+</resources>

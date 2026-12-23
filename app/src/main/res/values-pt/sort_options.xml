@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Aplicações A-Z</item>
+        <item>Aplicações permitidas A-Z</item>
+        <item>Aplicações bloqueadas A-Z</item>
+    </string-array>
+</resources>
