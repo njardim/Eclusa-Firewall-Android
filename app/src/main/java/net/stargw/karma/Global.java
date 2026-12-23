@@ -1,3 +1,4 @@
+// Changed since version 66 of Karma Firewall: see README.md
 package net.stargw.karma;
 
 import androidx.core.content.ContextCompat;
@@ -86,6 +87,8 @@ public class Global extends Application {
 
 
 
+
+	static final String HELP_URL = "https://github.com/njardim/karma-firewall#readme";
 
 	static final String REBUILD_APPS_DONE = "net.stargw.karma.REBUILD_GUI_APP_LIST";
 

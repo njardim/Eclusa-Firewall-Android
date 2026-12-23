@@ -1,31 +1,72 @@
-Karma Firewall is the safest, most trusted Android Firewall. 
+# Karma Firewall
 
-<table><tr><td>
-<img src="https://github.com/StarGW-net/karma-firewall/blob/main/metadata/en-US/images/phoneScreenshots/1.png?raw=true"
-     alt="Karma Firewall"
-     height="320">
-</td></tr></table>
+Blocks apps from the Internet, on any Android phone from Android 5 to 17. No root, no ads, no accounts.
 
-Karma FW is completely different from all other VPN Firewalls. Karma FW requires NO Internet permissions. Without permissions CANNOT send any data anywhere. We intercept no allowed user traffic. 
+<img src="metadata/en-US/images/phoneScreenshots/1.png" alt="The list of apps, with the ones that are blocked in red" height="320">
 
-**Why does it ask to see all your apps?**
+- **It cannot send anything anywhere.** The app has no Internet permission.
+- **New apps are blocked** when you install them, until you allow them.
+- **It does not look at your traffic.** Apps that you allow use the network as if the firewall was not there.
 
-Karma FW can only block the apps that it can see, and since version 11 Android hides some of them unless we ask for the `QUERY_ALL_PACKAGES` permission. An app that hides would not be in the list, would not be blocked, and you would not be told about it.
+## How it works
 
-The list of your apps stays on your phone. Karma FW still has no Internet permission, so it cannot send the list anywhere: it can only leave if you share the logs yourself. A test checks the permissions on every change, and fails if anything adds Internet access.
+Android lets one app act as a VPN. This one puts the apps that you block in a tunnel that leads nowhere, and leaves the others alone. That is why Android shows a VPN key while the firewall is on, although there is no VPN server.
 
-Please do not send any requests for customisation that would require Karma Firewall to inspect a users traffic. We leave that to all the other Android Firewalls.
+## How to use it
 
-After a number of years I have stopped releasing Karma Firewall on Google Play and have now moved Karma Firewall to F-Droid and GitHub.
+Tap the circle next to an app: green is allowed, red is blocked. Tap the key at the top to turn the firewall on or off. The apps you already had are allowed until you block them.
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://www.stargw.net/android/apks.html?net.stargw.fok)
+| Menu | What it does |
+|---|---|
+| View System Apps | Shows the apps that came with the phone. Some of them need the network for the phone to work |
+| Allow/Block All | Allows or blocks every app in the list |
+| Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
+| Sort View | By name, or with the allowed or the blocked apps first |
+| Firewall on Boot | Turns the firewall on when the phone starts |
+| Firewall New Apps | Blocks new apps until you allow them. On unless you turn it off |
+| Always on... | Opens the VPN settings of Android. Turn on *Always-on VPN* there, so that Android itself starts the firewall with the phone |
+| Refresh Apps | Reads the list of installed apps again |
+| View Logs | What the firewall did. You can share it if you report a problem |
 
-Buy Developer a Coffee:
-<br>
+There are two widgets, one for the firewall and one for a single app, and a tile for the quick settings.
 
-[<img src="https://www.stargw.net/android/karma/images/coffee-buy2.png"
-     alt="By Developer a Coffee"
-     height="120">](https://www.stargw.net/android/donate.html)
-     
+**Leave *Block connections without VPN* off** in the settings of Android. The apps that you allow do not use the VPN, so Android would block them too.
+
+## What it cannot do
+
+No firewall without root can do everything. This one:
+
+- blocks all the traffic of an app or none of it. It cannot block one site, or only the ads;
+- cannot run together with a VPN: Android allows one at a time. If another one starts, the firewall turns off and tells you;
+- blocks apps that share an Android user ID together;
+- only covers the profile where you install it, not a work profile;
+- lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
+- cannot stop what others fetch for a blocked app. Notifications, for instance, come through Google Play services;
+- cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
+
+It keeps ordinary apps off the network. Do not count on it against an app that was made to get around it.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| See all apps (`QUERY_ALL_PACKAGES`) | It can only block the apps that it can see. Since Android 11 some are hidden without this permission: they would not be in the list, would not be blocked, and you would not know |
+| Show notifications | To tell you about new apps, and if the firewall stops |
+| Start with the phone | For *Firewall on Boot* |
+| Foreground service | So that Android keeps the firewall running |
+
+The list of your apps stays on your phone. It can only leave if you share the logs yourself. A test checks the permissions on every change, and fails if anything adds Internet access.
+
+## Build it
+
+You need Java 21 and the Android SDK.
+
+```bash
+./gradlew testDebugUnitTest assembleDebug
+```
+
+The APK ends up in `app/apks`.
+
+## Licence and origin
+
+[Apache License 2.0](LICENSE). This is a continuation of Karma Firewall by StarGW, whose last version was 66, from August 2024. Files that have changed since then say so at the top. Translations by hevesij (Hungarian), khwolf (German), Calvineries (French) and others.

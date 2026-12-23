@@ -1,3 +1,4 @@
+// Changed since version 66 of Karma Firewall: see README.md
 package net.stargw.karma;
 
 
@@ -447,14 +448,12 @@ public class ServiceFW extends VpnService implements Runnable {
         Global.setFirewallState(false);
         closeVPN();
 
-        // STEVE -  dismiss notifications
-        // Cancel the notifications
         if (notificationManager != null) {
             // notificationManager.cancel(100);
             // do not seem to be able to cancel foreground
             // notifications. User needs to dismiss these
             // But can replace
-            sendNotificationServiceStop("Karma Firewall Stopped");
+            sendNotificationServiceStop("Firewall Stopped");
         }
         sendAppBroadcast(Global.FIREWALL_STATE_CHANGE);
 

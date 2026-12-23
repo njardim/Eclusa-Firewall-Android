@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Changed since version 66 of Karma Firewall: see README.md -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -37,7 +38,7 @@
             android:singleLine="true"
             android:layout_toRightOf="@+id/activity_main_menu_icon2"
             android:layout_toLeftOf="@+id/activity_icon_group"
-            android:text="Karma FW very long string here" />
+            android:text="@string/activity_main_menu_title" />
 
         <LinearLayout
             android:id="@+id/activity_icon_group"

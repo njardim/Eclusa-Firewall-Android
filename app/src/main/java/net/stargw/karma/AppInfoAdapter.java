@@ -1,3 +1,4 @@
+// Changed since version 66 of Karma Firewall: see README.md
 package net.stargw.karma;
 
 import android.content.ClipData;
@@ -190,7 +191,7 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
                 @Override
                 public boolean onLongClick(View v) {
                     ClipboardManager clipboard = (ClipboardManager) mContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                    ClipData clip = ClipData.newPlainText("Karma", app.appInfoExtra.keySet().toArray()[0].toString());
+                    ClipData clip = ClipData.newPlainText(mContext.getString(R.string.app_name), app.appInfoExtra.keySet().toArray()[0].toString());
                     clipboard.setPrimaryClip(clip);
                     return true;
                 }
@@ -246,7 +247,7 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
                     @Override
                     public boolean onLongClick(View v) {
                         ClipboardManager clipboard = (ClipboardManager) mContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                        ClipData clip = ClipData.newPlainText("Karma", app.appInfoExtra.get(f).packageFQDN);
+                        ClipData clip = ClipData.newPlainText(mContext.getString(R.string.app_name), app.appInfoExtra.get(f).packageFQDN);
                         clipboard.setPrimaryClip(clip);
                         return true;
                     }

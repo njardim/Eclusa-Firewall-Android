@@ -1,3 +1,4 @@
+// Changed since version 66 of Karma Firewall: see README.md
 package net.stargw.karma;
 
 import android.content.Context;

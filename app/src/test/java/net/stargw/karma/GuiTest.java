@@ -2,7 +2,9 @@ package net.stargw.karma;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -14,6 +16,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import org.junit.Test;
 import org.robolectric.Robolectric;
@@ -172,10 +175,14 @@ public class GuiTest extends FirewallTestCase {
         return Robolectric.buildActivity(ActivityMain.class).setup().get();
     }
 
-    private Dialog choose(ActivityMain screen, int menuItem) {
+    private boolean tapMenu(ActivityMain screen, int menuItem) {
         screen.findViewById(R.id.activity_main_menu_icon).performClick();
         ShadowPopupMenu menu = Shadow.extract(ShadowPopupMenu.getLatestPopupMenu());
-        menu.getOnMenuItemClickListener().onMenuItemClick(new RoboMenuItem(menuItem));
+        return menu.getOnMenuItemClickListener().onMenuItemClick(new RoboMenuItem(menuItem));
+    }
+
+    private Dialog choose(ActivityMain screen, int menuItem) {
+        tapMenu(screen, menuItem);
         return ShadowDialog.getLatestDialog();
     }
 
@@ -295,5 +302,31 @@ public class GuiTest extends FirewallTestCase {
     public void speaksUkrainian() {
         assertEquals("Додатки брандмауера",
                 app.getString(R.string.activity_main_menu_title));
+    }
+
+    // Other apps can read what we send to the browser, and so can the site
+    @Test
+    public void helpSaysNothingAboutTheUser() {
+        ActivityMain screen = mainScreen();
+
+        assertTrue(tapMenu(screen, R.id.action_help));
+
+        Intent help = shadowOf(screen).getNextStartedActivity();
+        assertEquals(Intent.ACTION_VIEW, help.getAction());
+        assertEquals(Global.HELP_URL, help.getDataString());
+        assertNull(help.getExtras());
+        assertNull(help.getData().getQuery());
+    }
+
+    @Test
+    public void helpWorksWithoutABrowser() {
+        ActivityMain screen = mainScreen();
+        ShadowApplication shadow = Shadow.extract(app);
+        shadow.checkActivities(true); // like Android: an exception if no app can show it
+
+        assertTrue(tapMenu(screen, R.id.action_help));
+
+        TextView message = ShadowDialog.getLatestDialog().findViewById(R.id.infoMessage);
+        assertEquals(Global.HELP_URL, message.getText().toString());
     }
 }

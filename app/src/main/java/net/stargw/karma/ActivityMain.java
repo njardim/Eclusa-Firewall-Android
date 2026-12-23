@@ -1,3 +1,4 @@
+// Changed since version 66 of Karma Firewall: see README.md
 package net.stargw.karma;
 
 import android.Manifest;
@@ -5,6 +6,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.NotificationManager;
+import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -12,7 +14,6 @@ import android.content.Intent;
 
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
@@ -396,9 +397,6 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                 } else if (id == R.id.action_help) {
                     showHelp();
                     return true;
-                } else if (id == R.id.action_donate) {
-                    showDonate();
-                    return true;
                 } else if (id == R.id.action_apps_sort) {
                     sortOptionPickerDropdown();
                     return true;
@@ -555,44 +553,15 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
     }
 
-    //
-    // Display the help screen
-    //
+    // In the browser: we have no Internet permission, and say nothing about the user or the app
     private void showHelp()
     {
-
-        String verName = "latest";
         try {
-
-            PackageInfo pInfo = myContext.getPackageManager().getPackageInfo(getPackageName(), 0);
-            verName = pInfo.versionName;
-
-        } catch (PackageManager.NameNotFoundException e) {
-            Logs.myLog("Could not get version number", 3);
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Global.HELP_URL)));
+        } catch (ActivityNotFoundException e) {
+            Global.infoMessage(myContext, getString(R.string.activity_main_menu_help), Global.HELP_URL);
         }
-
-        String url = "https://www.stargw.net/android/karma/help.html?ver=" + verName;
-        Intent i = new Intent(Intent.ACTION_VIEW);
-        i.setData(Uri.parse(url));
-        startActivity(i);
-
     }
-
-    //
-    // Display the help screen
-    //
-    private void showDonate()
-    {
-
-        String appName = getString(R.string.app_name);
-
-        String url = "https://www.stargw.net/android/donate.html?app=" + appName;
-        Intent i = new Intent(Intent.ACTION_VIEW);
-        i.setData(Uri.parse(url));
-        startActivity(i);
-
-    }
-
 
     private void enterSubnet()
     {

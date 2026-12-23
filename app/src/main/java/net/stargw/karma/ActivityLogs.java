@@ -1,3 +1,4 @@
+// Changed since version 66 of Karma Firewall: see README.md
 package net.stargw.karma;
 
 import android.content.BroadcastReceiver;
@@ -179,7 +180,7 @@ public class ActivityLogs extends BaseActivity {
                     refreshLogs();
                     return true;
                 } else if (id == R.id.action_share) {
-                    Logs.shareLogcat(); // Shares Karma log as well
+                    Logs.shareLogcat(); // Shares our own log as well
                     return true;
                 } else if (id == R.id.action_logcat) {
                     enableLogcat();

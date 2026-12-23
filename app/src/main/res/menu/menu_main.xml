@@ -1,3 +1,4 @@
+<!-- Changed since version 66 of Karma Firewall: see README.md -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools" tools:context=".ActivityMain">
@@ -31,8 +32,5 @@
         android:orderInCategory="100" />
     <item android:id="@+id/action_help"
         android:title="@string/activity_main_menu_help"
-        android:orderInCategory="100" />
-    <item android:id="@+id/action_donate"
-        android:title="@string/activity_main_menu_donate"
         android:orderInCategory="100" />
 </menu>
