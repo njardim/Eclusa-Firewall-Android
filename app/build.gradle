@@ -16,6 +16,12 @@ android {
         versionCode = 3
         versionName = '1.2'
     }
+    // One version of each language, a new translation has to be here too. The libraries bring others, such as pt-BR
+    androidResources {
+        localeFilters += ['en', 'ar', 'az', 'be', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'es', 'et', 'fi', 'fr', 'ga',
+                          'hi', 'hr', 'hu', 'hy', 'in', 'is', 'it', 'ja', 'ka', 'lb', 'lt', 'lv', 'mk', 'mr', 'mt', 'nb', 'nl',
+                          'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'te', 'tr', 'uk', 'ur', 'vi', 'zh']
+    }
     buildTypes {
         release {
             minifyEnabled = false
