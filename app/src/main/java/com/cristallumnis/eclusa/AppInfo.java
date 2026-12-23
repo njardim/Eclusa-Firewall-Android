@@ -25,7 +25,8 @@ public class AppInfo implements Cloneable, Serializable {
     // public ArrayList<String> appNames = null;
 
     // List<AppInfoExtra> appInfoExtra;
-    Map<String, AppInfoExtra> appInfoExtra;
+    // Never changes once a screen can see it: a scan makes a new one
+    volatile Map<String, AppInfoExtra> appInfoExtra;
     // static Map<Integer, String> packageDetail = new ConcurrentHashMap<Integer, String>();
 
 
@@ -49,8 +50,6 @@ public class AppInfo implements Cloneable, Serializable {
     public boolean enabled = true;
 
     public boolean expandView = false;
-
-    public boolean flush = false;
 
     // How the user wants to see the list: see sortOptionsNew
     static final int SORT_NAME = 0;

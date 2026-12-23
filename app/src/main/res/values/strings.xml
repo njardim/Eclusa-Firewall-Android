@@ -66,4 +66,16 @@
     <string name="InfoLoadingApps">Only apps with Internet access will be displayed</string>
     <string name="dialog_enable_always_on_info">Please enable Always-on VPN in Android settings...</string>
     <string name="dialog_enable_boot_info">You may also need to enable Always-on VPN in Android settings...</string>
+
+    <string name="cannot_open">This phone has no app or screen for that</string>
+    <string name="new_apps">New Apps</string>
+    <string name="new_apps_blocked">New apps blocked</string>
+    <string name="new_apps_found">New apps found</string>
+    <string name="notify_firewall_on">The firewall is on</string>
+    <string name="notify_firewall_off">The firewall is off</string>
+    <string name="notify_firewall_lost">The firewall is off! Another VPN replaced it, or Android stopped it.</string>
+    <string name="channel_state">Firewall on or off</string>
+    <string name="channel_problems">Problems with the firewall</string>
+    <string name="subnet_none">None</string>
+    <string name="dialog_subnet_invalid">This is not a valid subnet</string>
 </resources>

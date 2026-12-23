@@ -167,6 +167,30 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         }
     }
 
+    // If first time, user interaction required
+    private void startFirewall()
+    {
+        Logs.myLog("VPNService Prepare...", 2);
+        Intent intent = VpnService.prepare(myContext);
+        if (intent == null) {
+            Logs.myLog("VPNService Prepare Intent Null", 2);
+            onActivityResult(666, RESULT_OK, null);
+            return;
+        }
+        Logs.myLog("VPNService Prepare Intent Not Null", 2);
+        try {
+            startActivityForResult(intent, 666); // Add a custom code?
+        } catch (ActivityNotFoundException e) {
+            Global.cannotOpen(myContext, e); // some TVs do not let any app be a VPN
+            updateFirewallStateDisplay(false);
+        }
+    }
+
+    private void openVPNSettings()
+    {
+        Global.open(myContext, new Intent("android.net.vpn.SETTINGS").setFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data)
     {
@@ -276,7 +300,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         {
             item.setTitle(getResources().getString(R.string.activity_main_menu_subnet) + Global.settingsSubnet);
         } else {
-            item.setTitle(getResources().getString(R.string.activity_main_menu_subnet) + "None");
+            item.setTitle(getResources().getString(R.string.activity_main_menu_subnet) + getString(R.string.subnet_none));
         }
 
 
@@ -308,11 +332,8 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                     updateAppListCopyListView();
                     return true;
                 } else if (id == R.id.action_boot) {
-                    if(Global.settingsEnableBoot)
-                    {
-                        Global.settingsEnableBoot = false;
-                    } else {
-                        Global.settingsEnableBoot = true;
+                    Global.setEnableBoot(!Global.settingsEnableBoot);
+                    if (Global.settingsEnableBoot) {
                         // Global.infoMessage(myContext,"Start on Boot","You may also need to enable Always-on VPN in Android settings");
                         final Dialog info = new Dialog(myContext);
 
@@ -331,14 +352,11 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                             public void onClick(View v) {
                                 // notificationCancel(context);
                                 info.cancel();
-                                Intent i = new Intent("android.net.vpn.SETTINGS");
-                                i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                startActivity(i);
+                                openVPNSettings();
                             }
                         });
                         info.show();
                     }
-                    Global.saveSetings();
                     return false;
                 } else if (id == R.id.action_always) {
                     final Dialog info = new Dialog(myContext);
@@ -358,25 +376,14 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                         public void onClick(View v) {
                             // notificationCancel(context);
                             info.cancel();
-                            Intent i = new Intent("android.net.vpn.SETTINGS");
-                            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                            startActivity(i);
+                            openVPNSettings();
                         }
                     });
                     info.show();
 
                     if (Global.getFirewallState() == false) {
                         // turn on the firewall as well..
-                        // If first time user interaction required
-                        Logs.myLog("VPNService Prepare...", 2);
-                        Intent i = VpnService.prepare(myContext);
-                        if (i != null) {
-                            Logs.myLog("VPNService Prepare Intent Not Null", 2);
-                            startActivityForResult(i, 666); // Add a custom code?
-                        } else {
-                            Logs.myLog("VPNService Prepare Intent Null", 2);
-                            onActivityResult(666, RESULT_OK, null);
-                        }
+                        startFirewall();
                     }
 
 
@@ -475,20 +482,17 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
             return;
         }
 
+        // The GUI has processed all changes up to now. If a scan adds one while we copy, it asks again
+        Global.rebuildGUIappList = false;
+
         // rebuild the app list
-        Iterator<Integer> it = Global.appListFW.keySet().iterator();
         appListCopy = new ArrayList<AppInfo>();
 
-        while (it.hasNext())
+        for (AppInfo thisApp : Global.appListFW.values())
         {
-            int key = it.next();
-            AppInfo thisApp = Global.appListFW.get(key);
             if (thisApp.system == Global.settingsEnableExpert) {
-                if (thisApp.flush == false) { // deleted apps
-                    appListCopy.add(thisApp);
-                    Logs.myLog("Copy app to GUI: " + thisApp.name, 4);
-
-                }
+                appListCopy.add(thisApp);
+                Logs.myLog("Copy app to GUI: " + thisApp.name, 4);
             }
         }
 
@@ -505,9 +509,6 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
         appListCopyListview = (ListView) findViewById(R.id.listViewApps);
         appListCopyListview.setAdapter(appListCopyAdaptor);
-
-        // Reset that the GUI has processed
-        Global.rebuildGUIappList = false;
 
         // After building a copy check for new apps if any
         showNewApps();
@@ -661,7 +662,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
                 if ( (s1 == null) || (s2 == null)  || (s3 == null)  || (s4 == null)  || (s5 == null) )
                 {
-                    Toast.makeText(myContext, "Invalid IP Subnet MASK", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(myContext, R.string.dialog_subnet_invalid, Toast.LENGTH_SHORT).show();
                 } else {
 
                     String subnet = s1 + "." + s2 + "." + s3 + "." + s4 + "/" + s5;
@@ -761,17 +762,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                 } else {
                     setFirewallColor(R.color.firewall_wait);
 
-                    // If first time, user interaction required
-                    Logs.myLog("VPNService Prepare...",2);
-                    Intent intent = VpnService.prepare(myContext);
-                    if (intent != null) {
-                        Logs.myLog("VPNService Prepare Intent Not Null",2);
-                        startActivityForResult(intent, 666); // Add a custom code?
-                    } else {
-                        Logs.myLog("VPNService Prepare Intent Null",2);
-                        onActivityResult(666, RESULT_OK, null);
-                    }
-
+                    startFirewall();
                 }
                 info.cancel();
 
@@ -918,11 +909,8 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         final ArrayList<AppInfo> newApps = new ArrayList<>();
         AppInfoAdapterNew newAppsAdaptor;
 
-        Iterator<Integer> it = Global.appListFW.keySet().iterator();
-        while (it.hasNext())
+        for (AppInfo thisApp : Global.appListFW.values())
         {
-            int key = it.next();
-            AppInfo thisApp = Global.appListFW.get(key);
             if (thisApp.fw == 20) {
                 newApps.add(thisApp);
             }
@@ -972,7 +960,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         // wmlp.x = 100;   //x position
         wmlp.y = 160;   //y position
 
-        dialogNewApps.setTitle("New Apps to Firewall");
+        dialogNewApps.setTitle(R.string.new_apps);
 
         dialogNewApps.getWindow().setGravity(Gravity.TOP);
         dialogNewApps.getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);

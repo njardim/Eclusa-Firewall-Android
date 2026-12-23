@@ -66,4 +66,16 @@
     <string name="InfoLoadingApps">Seules les applications ayant accès à Internet seront affichées</string>
     <string name="dialog_enable_always_on_info">Veuillez activer l\'option "VPN toujours activé" dans les paramètres Android...</string>
     <string name="dialog_enable_boot_info">Vous devrez peut-être aussi activer l\'option "VPN toujours activé" dans les paramètres Android...</string>
+
+    <string name="cannot_open">Ce téléphone n\'a ni application ni écran pour cela</string>
+    <string name="new_apps">Nouvelles applications</string>
+    <string name="new_apps_blocked">Nouvelles applications bloquées</string>
+    <string name="new_apps_found">Nouvelles applications trouvées</string>
+    <string name="notify_firewall_on">Le pare-feu est activé</string>
+    <string name="notify_firewall_off">Le pare-feu est désactivé</string>
+    <string name="notify_firewall_lost">Le pare-feu est désactivé ! Un autre VPN l\'a remplacé ou Android l\'a arrêté.</string>
+    <string name="channel_state">Pare-feu activé ou désactivé</string>
+    <string name="channel_problems">Problèmes du pare-feu</string>
+    <string name="subnet_none">Aucun</string>
+    <string name="dialog_subnet_invalid">Ce sous-réseau n\'est pas valide</string>
 </resources>

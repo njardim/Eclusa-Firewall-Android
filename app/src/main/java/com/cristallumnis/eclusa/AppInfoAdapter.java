@@ -22,6 +22,7 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.Map;
 
 public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable {
 
@@ -159,12 +160,14 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
     private void expandApp(View v, int position) {
 
         AppInfo app = getItem(position);
+        final Map<String, AppInfoExtra> packages = app.appInfoExtra; // a scan can replace it
 
         LinearLayout expand = (LinearLayout) v.findViewById(R.id.activity_main_row_app_expand_text);
         expand.removeAllViews();
 
-        if (app.appInfoExtra.size() == 1)
+        if (packages.size() == 1)
         {
+            final AppInfoExtra only = packages.values().iterator().next();
             TextView text2 = new TextView(Global.getContext());
             text2.setTextColor(Color.WHITE);
             text2.setTypeface(null, Typeface.ITALIC);
@@ -173,9 +176,9 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
             text2.setSingleLine(true);
             text2.setMaxLines(1);
 
-            text2.setText("(" + app.appInfoExtra.get(app.appInfoExtra.keySet().toArray()[0]).packageFQDN + ")");
+            text2.setText("(" + only.packageFQDN + ")");
 
-            if (app.appInfoExtra.get(app.appInfoExtra.keySet().toArray()[0]).packageEnabled == false)
+            if (only.packageEnabled == false)
             {
                 text2.setPaintFlags(text2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             } else {
@@ -184,17 +187,17 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
             text2.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Logs.myLog("Clicked for detail: " + app.appInfoExtra.get(app.appInfoExtra.keySet().toArray()[0]).packageFQDN,1);
+                    Logs.myLog("Clicked for detail: " + only.packageFQDN,1);
                     Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                    intent.setData(Uri.parse("package:" + app.appInfoExtra.get(app.appInfoExtra.keySet().toArray()[0]).packageFQDN));
-                    getContext().startActivity(intent);
+                    intent.setData(Uri.parse("package:" + only.packageFQDN));
+                    Global.open(getContext(), intent);
                 }
             });
             text2.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
                 public boolean onLongClick(View v) {
                     ClipboardManager clipboard = (ClipboardManager) mContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                    ClipData clip = ClipData.newPlainText(mContext.getString(R.string.app_name), app.appInfoExtra.keySet().toArray()[0].toString());
+                    ClipData clip = ClipData.newPlainText(mContext.getString(R.string.app_name), only.packageFQDN);
                     clipboard.setPrimaryClip(clip);
                     return true;
                 }
@@ -203,7 +206,7 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
             TextView text4 = (TextView) v.findViewById(R.id.activity_main_row_app_uid);
             text4.setText("UID: " + app.UID2);
         } else {
-            Iterator<String> it = app.appInfoExtra.keySet().iterator();
+            Iterator<String> it = packages.keySet().iterator();
 
             while (it.hasNext())
             {
@@ -216,7 +219,7 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
                 text1.setSingleLine(true);
                 text1.setMaxLines(1);
 
-                text1.setText(app.appInfoExtra.get(key).packageName);
+                text1.setText(packages.get(key).packageName);
                 expand.addView(text1);
 
                 TextView text2 = new TextView(Global.getContext());
@@ -227,9 +230,9 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
                 text2.setSingleLine(true);
                 text2.setMaxLines(1);
 
-                text2.setText("(" + app.appInfoExtra.get(key).packageFQDN + ")");
+                text2.setText("(" + packages.get(key).packageFQDN + ")");
 
-                if (app.appInfoExtra.get(key).packageEnabled == false)
+                if (packages.get(key).packageEnabled == false)
                 {
                     text1.setPaintFlags(text1.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
                     text2.setPaintFlags(text2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
@@ -242,15 +245,15 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
                     @Override
                     public void onClick(View v) {
                         Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                        intent.setData(Uri.parse("package:" + app.appInfoExtra.get(f).packageFQDN));
-                        getContext().startActivity(intent);
+                        intent.setData(Uri.parse("package:" + packages.get(f).packageFQDN));
+                        Global.open(getContext(), intent);
                     }
                 });
                 text2.setOnLongClickListener(new View.OnLongClickListener() {
                     @Override
                     public boolean onLongClick(View v) {
                         ClipboardManager clipboard = (ClipboardManager) mContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                        ClipData clip = ClipData.newPlainText(mContext.getString(R.string.app_name), app.appInfoExtra.get(f).packageFQDN);
+                        ClipData clip = ClipData.newPlainText(mContext.getString(R.string.app_name), packages.get(f).packageFQDN);
                         clipboard.setPrimaryClip(clip);
                         return true;
                     }
@@ -316,13 +319,14 @@ public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable 
                             filteredItems.add(app);
                         }
                         // Loop over package names...
-                        Iterator<String> it = app.appInfoExtra.keySet().iterator();
+                        Map<String, AppInfoExtra> packages = app.appInfoExtra;
+                        Iterator<String> it = packages.keySet().iterator();
 
                         while (it.hasNext())
                         {
                             String key = it.next();
-                            if( (app.appInfoExtra.get(key).packageFQDN.toLowerCase().contains(constraint) ) ) {
-                                // Logs.myLog("Filter match: " + constraint + " v " + app.appInfoExtra.get(key).packageFQDN.toLowerCase() , 3);
+                            if( (packages.get(key).packageFQDN.toLowerCase().contains(constraint) ) ) {
+                                // Logs.myLog("Filter match: " + constraint + " v " + packages.get(key).packageFQDN.toLowerCase() , 3);
 
                                 boolean newApp = true;
                                 for(int i4 = 0; i4 < filteredItems.size() ; i4++)

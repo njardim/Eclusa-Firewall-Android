@@ -54,4 +54,16 @@
     <string name="dialog_toggleAll_message">Um alle Benutzer-Apps zu sperren oder zu erlauben, wählen Sie unten die entsprechende Schaltfläche.</string>
     <string name="dialog_enable_always_on_info">Bitte aktivieren Sie „Durchgehend aktives VPN“ in den Android-Einstellungen...</string>
     <string name="dialog_enable_boot_info">Eventuell müssen Sie auch „Durchgehend aktives VPN“ in den Android-Einstellungen aktivieren...</string>
+
+    <string name="cannot_open">Dafür gibt es auf diesem Gerät keine App oder Einstellung</string>
+    <string name="new_apps">Neue Apps</string>
+    <string name="new_apps_blocked">Neue Apps blockiert</string>
+    <string name="new_apps_found">Neue Apps gefunden</string>
+    <string name="notify_firewall_on">Die Firewall ist an</string>
+    <string name="notify_firewall_off">Die Firewall ist aus</string>
+    <string name="notify_firewall_lost">Die Firewall ist aus! Ein anderes VPN hat sie ersetzt oder Android hat sie beendet.</string>
+    <string name="channel_state">Firewall an oder aus</string>
+    <string name="channel_problems">Probleme mit der Firewall</string>
+    <string name="subnet_none">Keins</string>
+    <string name="dialog_subnet_invalid">Das ist kein gültiges Subnetz</string>
 </resources>

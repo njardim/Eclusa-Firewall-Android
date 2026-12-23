@@ -83,24 +83,24 @@ public class ServiceFW extends VpnService implements Runnable {
     //
     // Notification required to start a foreground service in Oreo+
     //
-    private void sendNotificationServiceStart(String message) {
+    private void sendNotificationServiceStart() {
 
-        Logs.myLog("ServiceFW - sendNotificationServiceStart(): " + message, 2);
+        Logs.myLog("ServiceFW - sendNotificationServiceStart()", 2);
 
         if (Build.VERSION.SDK_INT >= 26) {
-            startForeground(100, Global.notification(Global.CHANNEL_START_STOP, message).build());
+            startForeground(100, Global.notification(Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_on)).build());
         }
     }
 
     //
     // We cannot cancel a service notification so replace it
     //
-    private void sendNotificationServiceStop(String message) {
+    private void sendNotificationServiceStop() {
 
-        Logs.myLog("ServiceFW - sendNotificationServiceStop(): " + message, 2);
+        Logs.myLog("ServiceFW - sendNotificationServiceStop()", 2);
 
         if (Build.VERSION.SDK_INT >= 26) {
-            notificationManager.notify(100, Global.notification(Global.CHANNEL_START_STOP, message).build());
+            notificationManager.notify(100, Global.notification(Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_off)).build());
         }
     }
 
@@ -256,11 +256,21 @@ public class ServiceFW extends VpnService implements Runnable {
     }
 
 
-    // Hook to start FW from BOOT
+    //
+    // Hook to start FW from BOOT: only if it was on. If the user chose another VPN since, Android
+    // would let us take it back without asking.
+    //
     public static void boot(Context context) {
         Logs.myLog("ServiceFW - boot() called", 2);
 
-        start(context, Global.FIREWALL_BOOT);
+        if (!Global.isFirewallWanted()) {
+            return;
+        }
+        if (Global.settingsEnableBoot) {
+            start(context, Global.FIREWALL_BOOT);
+        } else if (!Global.getFirewallState()) { // it is on already if we are the Always-on VPN
+            Global.setFirewallWanted(false);
+        }
     }
 
     // Hook to replace if running and new package installed
@@ -453,7 +463,7 @@ public class ServiceFW extends VpnService implements Runnable {
             // do not seem to be able to cancel foreground
             // notifications. User needs to dismiss these
             // But can replace
-            sendNotificationServiceStop("Firewall Stopped");
+            sendNotificationServiceStop();
         }
         sendAppBroadcast(Global.FIREWALL_STATE_CHANGE);
 
@@ -468,9 +478,10 @@ public class ServiceFW extends VpnService implements Runnable {
 
         if (Global.getFirewallState() == true)
         {
-            notifyFirewallState("Firewall revoked by Android!");
-
+            Logs.myLog("Firewall revoked by Android!", 1);
             Global.setFirewallState(false);
+            notifyFirewallState(getString(R.string.notify_firewall_lost));
+
             // Logs.myLog("Firewall Terminated!" , 0);
 
             stopVPN();
@@ -494,22 +505,22 @@ public class ServiceFW extends VpnService implements Runnable {
                 //
                 if (command.equals(Global.FIREWALL_BOOT)) {
                     Logs.myLog("ServiceFW - received boot intent", 2);
-                    sendNotificationServiceStart("Started on Boot");
+                    sendNotificationServiceStart();
                     startVPN(command);
                 }
                 if (command.equals(Global.FIREWALL_WIDGET)) {
                     Logs.myLog("ServiceFW - received widget intent", 2);
-                    sendNotificationServiceStart("Started by Widget");
+                    sendNotificationServiceStart();
                     startVPN(command);
                 }
                 if (command.equals(Global.FIREWALL_QS)) {
                     Logs.myLog("ServiceFW - received Quick Panel intent", 2);
-                    sendNotificationServiceStart("Started by Quick Panel");
+                    sendNotificationServiceStart();
                     startVPN(command);
                 }
                 if (command.equals(Global.FIREWALL_REPLACE)) {
                     Logs.myLog("ServiceFW - received Replace restart intent", 2);
-                    sendNotificationServiceStart("Restarted by Replace Install");
+                    sendNotificationServiceStart();
                     startVPN(command);
                 }
                 //
@@ -553,10 +564,11 @@ public class ServiceFW extends VpnService implements Runnable {
         unbindService(ownBinding);
 
         if (Global.getFirewallState() == true) {
-            notifyFirewallState("Firewall destroyed by Android!");
+            Logs.myLog("Firewall destroyed by Android!", 1);
+            Global.setFirewallState(false);
+            notifyFirewallState(getString(R.string.notify_firewall_lost));
         }
         closeVPN();
-        Global.setFirewallState(false);
 
         sendAppBroadcast(Global.FIREWALL_STATE_CHANGE);
 

@@ -56,4 +56,16 @@
 	<string name="dialog_toggleAll_push">Nem lesz letiltva a többivel együtt, mert a legtöbb alkalmazás értesítéseit kézbesíti: %s. A letiltásához koppintson rá a listában.</string>
 	<string name="dialog_enable_always_on_info">Kapcsolja be a mindig bekapcsolt VPN-t az Android beállításaiban...</string>
 	<string name="dialog_enable_boot_info">Lehet, hogy a mindig bekapcsolt VPN-t is be kell kapcsolnia az Android beállításaiban...</string>
+
+	<string name="cannot_open">Ezen a telefonon nincs ehhez alkalmazás vagy képernyő</string>
+	<string name="new_apps">Új alkalmazások</string>
+	<string name="new_apps_blocked">Új alkalmazások letiltva</string>
+	<string name="new_apps_found">Új alkalmazások találhatók</string>
+	<string name="notify_firewall_on">A tűzfal be van kapcsolva</string>
+	<string name="notify_firewall_off">A tűzfal ki van kapcsolva</string>
+	<string name="notify_firewall_lost">A tűzfal ki van kapcsolva! Egy másik VPN váltotta fel, vagy az Android leállította.</string>
+	<string name="channel_state">Tűzfal be vagy ki</string>
+	<string name="channel_problems">Tűzfalproblémák</string>
+	<string name="subnet_none">Nincs</string>
+	<string name="dialog_subnet_invalid">Ez nem érvényes alhálózat</string>
 </resources>

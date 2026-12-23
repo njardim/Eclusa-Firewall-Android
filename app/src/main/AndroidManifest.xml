@@ -48,7 +48,8 @@
 
         <receiver android:name="com.cristallumnis.eclusa.BroadcastReceiverBoot"
             android:exported="false">
-            <intent-filter>
+            <!-- Blocked apps can use the Internet until we run, and older phones tell one app after another -->
+            <intent-filter android:priority="999">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
             <intent-filter>

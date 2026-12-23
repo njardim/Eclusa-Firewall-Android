@@ -26,7 +26,7 @@ Tap the circle next to an app: a green check is allowed, a red bar is blocked. T
 | Allow/Block All | Allows or blocks every app in the list. Blocking leaves out Google Play services, see *Notifications* |
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
 | Sort View | By name, or with the allowed or the blocked apps first |
-| Firewall on Boot | Turns the firewall on when the phone starts |
+| Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on. On unless you turn it off |
 | Firewall New Apps | Blocks new apps until you allow them. On unless you turn it off |
 | Always on... | Opens the VPN settings of Android. Turn on *Always-on VPN* there, so that Android itself starts the firewall with the phone |
 | Refresh Apps | Reads the list of installed apps again |
@@ -50,7 +50,7 @@ No firewall without root can do everything. This one:
 - cannot run together with a VPN: Android allows one at a time. If another one starts, the firewall turns off and tells you;
 - blocks apps that share an Android user ID together;
 - only covers the profile where you install it, not a work profile;
-- lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
+- lets blocked apps out for a moment when the phone starts, when the rules change, when a new app has just been installed, and while Android restarts the firewall;
 - cannot stop what others fetch for a blocked app. Google Play services, for instance, gets notifications and ads for many apps;
 - cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
 

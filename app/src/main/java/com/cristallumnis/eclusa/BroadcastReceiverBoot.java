@@ -21,10 +21,7 @@ public class BroadcastReceiverBoot extends BroadcastReceiver {
             Logs.myLog("BroadcastReceiver - Action = " + intent.getAction(),2);
             if (intent.getAction().equals("android.intent.action.BOOT_COMPLETED"))
             {
-                if (Global.settingsEnableBoot)
-                {
-                    ServiceFW.boot(myContext);
-                } // otherwise do nothing
+                ServiceFW.boot(myContext);
                 return;
             }
             if (intent.getAction().equals("android.intent.action.MY_PACKAGE_REPLACED"))

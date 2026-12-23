@@ -11,8 +11,10 @@ import android.app.Dialog;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
+import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.graphics.RectF;
 import android.view.View;
 import android.widget.EditText;
@@ -32,9 +34,12 @@ import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowPopupMenu;
+import org.robolectric.shadows.ShadowToast;
+import org.robolectric.shadows.ShadowVpnService;
 import org.robolectric.util.ReflectionHelpers;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -458,5 +463,142 @@ public class GuiTest extends FirewallTestCase {
 
         TextView message = ShadowDialog.getLatestDialog().findViewById(R.id.infoMessage);
         assertEquals(Global.HELP_URL, message.getText().toString());
+    }
+
+    /** Does something when a scan is halfway: it can take a while, and the user does not wait. */
+    private void scan(Runnable halfway) {
+        Global.packageMax = Integer.MAX_VALUE; // not before the scan has started
+        ReflectionHelpers.setStaticField(Global.class, "mContext", new ContextWrapper(app) {
+            private boolean done = false;
+
+            @Override
+            public PackageManager getPackageManager() {
+                if (!done && Global.packageCurrent >= Global.packageMax / 2) {
+                    done = true;
+                    halfway.run();
+                }
+                return super.getPackageManager();
+            }
+        });
+        try {
+            Global.getAppList();
+        } finally {
+            ReflectionHelpers.setStaticField(Global.class, "mContext", app);
+        }
+        ShadowLooper.idleMainLooper();
+        assertEquals(Global.APPLIST_DONE, Global.appListState);
+    }
+
+    @Test
+    public void listIsCompleteIfTheUserSortsItDuringAScan() {
+        for (int i = 0; i < 6; i++) {
+            installAllowed("app" + i, 11000 + i);
+        }
+        ActivityMain screen = mainScreen();
+        ListView list = screen.findViewById(R.id.listViewApps);
+        waitForAppList();
+        assertEquals(6, list.getCount());
+
+        scan(() -> {
+            screen.updateAppListCopy(); // so do "Sort View" and "View System Apps"
+            assertEquals(6, list.getCount());
+        });
+
+        assertEquals(6, list.getCount());
+    }
+
+    @Test
+    public void listIsCompleteIfTheUserLooksAroundDuringTheFirstScan() {
+        for (int i = 0; i < 6; i++) {
+            installAllowed("app" + i, 11000 + i);
+        }
+        newProcess();
+        Global.appListState = Global.APPLIST_DOING;
+        ActivityMain screen = Robolectric.buildActivity(ActivityMain.class).setup().get();
+        Global.appListState = 0;
+
+        scan(() -> {
+            tapMenu(screen, R.id.action_apps_system);
+            tapMenu(screen, R.id.action_apps_system); // and back
+        });
+
+        assertEquals(6, ((ListView) screen.findViewById(R.id.listViewApps)).getCount());
+    }
+
+    @Test
+    public void uninstalledAppLeavesTheAppsItSharedAUidWith() {
+        install("alpha.app", ALPHA, "Alpha");
+        install("beta.app", ALPHA, "Beta");
+        ActivityMain screen = mainScreen();
+        waitForAppList();
+        assertEquals("_Apps (UID " + ALPHA + ")", text(row(screen, ALPHA), R.id.activity_main_row_app_name));
+
+        uninstall("beta.app");
+        Global.getAppList();
+        ShadowLooper.idleMainLooper();
+
+        assertEquals("Alpha", text(row(screen, ALPHA), R.id.activity_main_row_app_name));
+        assertEquals(Collections.singleton("alpha.app"), Global.appListFW.get(ALPHA).appInfoExtra.keySet());
+    }
+
+    /** Like Android: an exception if no app can show it. */
+    private void nothingCanOpen() {
+        ((ShadowApplication) Shadow.extract(app)).checkActivities(true);
+        ShadowToast.reset();
+    }
+
+    private void assertSaysThatItCannotOpen() {
+        ShadowLooper.idleMainLooper();
+        assertEquals(app.getString(R.string.cannot_open), ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void phoneWithoutVpnSettingsDoesNotCrash() {
+        prefs.edit().putBoolean("settingsFirewallOnBoot", false).commit();
+        ActivityMain screen = mainScreen();
+        Global.getSettings();
+        for (int item : new int[]{R.id.action_boot, R.id.action_always}) {
+            Dialog dialog = choose(screen, item);
+            nothingCanOpen();
+            dialog.findViewById(R.id.infoButton).performClick();
+            assertSaysThatItCannotOpen();
+        }
+    }
+
+    @Test
+    public void phoneThatDoesNotAllowVpnsDoesNotCrash() {
+        ActivityMain screen = mainScreen();
+        ShadowVpnService.setPrepareResult(new Intent("consent"));
+        nothingCanOpen();
+
+        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
+        ShadowDialog.getLatestDialog().findViewById(R.id.yesButton).performClick();
+
+        assertSaysThatItCannotOpen();
+        assertFalse(Global.getFirewallState());
+    }
+
+    @Test
+    public void phoneWithoutAppsToShareWithDoesNotCrash() {
+        nothingCanOpen();
+
+        Logs.shareLogcat();
+
+        assertSaysThatItCannotOpen();
+    }
+
+    // Unless the user says no. Other settings must not decide it for them
+    @Test
+    public void firewallOnBootIsOnUntilTheUserTurnsItOff() {
+        assertTrue(Global.settingsEnableBoot);
+        ActivityMain screen = mainScreen();
+        tapMenu(screen, R.id.action_apps_system);
+        assertFalse(prefs.contains("settingsFirewallOnBoot"));
+
+        tapMenu(screen, R.id.action_boot);
+        Global.getSettings();
+
+        assertFalse(Global.settingsEnableBoot);
+        assertFalse(prefs.getBoolean("settingsFirewallOnBoot", true));
     }
 }

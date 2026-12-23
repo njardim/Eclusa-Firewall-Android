@@ -3,6 +3,7 @@ package com.cristallumnis.eclusa;
 
 import androidx.core.content.ContextCompat;
 import androidx.core.app.PendingIntentCompat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -22,6 +23,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
+import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -38,12 +40,14 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.preference.PreferenceManager;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.core.app.NotificationCompat;
 
@@ -64,7 +68,7 @@ public class Global extends Application {
 	private static boolean appListOutdated = false; // an app was installed: scan (again)
 
 	// This can only be reset by the GUI
-	static boolean rebuildGUIappList = true;
+	static volatile boolean rebuildGUIappList = true;
 
 	// to update the GUI
 	static volatile int packageMax = 0;
@@ -78,7 +82,7 @@ public class Global extends Application {
 	// Settings variables
 	static Boolean settingsEnableExpert;
 	private static Boolean settingsFirewallStateOn = false;
-	static Boolean settingsEnableBoot = false;
+	static Boolean settingsEnableBoot = true;
 	static String settingsSubnet = "";
 	static int settingsLoggingLevel = 0;
 	static int settingsSortOption = 0;
@@ -114,9 +118,9 @@ public class Global extends Application {
 
 		notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
 
-		createNotificationChannel(CHANNEL_START_STOP, "Non-interactive Start/Stop Alert");
-		createNotificationChannel(CHANNEL_NEW_APPS, "New App Alert");
-		createNotificationChannel(CHANNEL_ABORT, "FW Abort Alert");
+		createNotificationChannel(CHANNEL_START_STOP, R.string.channel_state);
+		createNotificationChannel(CHANNEL_NEW_APPS, R.string.new_apps);
+		createNotificationChannel(CHANNEL_ABORT, R.string.channel_problems);
 
 		Global.getSettings();
 
@@ -241,7 +245,7 @@ public class Global extends Application {
 	{
 		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
 
-		settingsEnableBoot = p.getBoolean("settingsEnableBoot", false);
+		settingsEnableBoot = p.getBoolean("settingsFirewallOnBoot", true);
 		// settingsDetailedLogs = p.getBoolean("settingsDetailedLogs", false);
 		settingsLoggingLevel = p.getInt("settingsLoggingLevel", 1);
 		settingsSortOption = p.getInt("settingsSortOption", 0);
@@ -250,12 +254,21 @@ public class Global extends Application {
 
 	}
 
+	//
+	// Only stored if the user chooses it, so not in saveSetings(). An earlier build did, as
+	// "settingsEnableBoot", and then it was off for users who had never touched it.
+	//
+	static void setEnableBoot(boolean enable)
+	{
+		settingsEnableBoot = enable;
+		PreferenceManager.getDefaultSharedPreferences(mContext).edit().putBoolean("settingsFirewallOnBoot", enable).apply();
+	}
+
 	public static void saveSetings()
 	{
 		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
 
 		p.edit().putInt("settingsLoggingLevel", settingsLoggingLevel).commit();
-		p.edit().putBoolean("settingsEnableBoot", settingsEnableBoot).apply();
 		p.edit().putInt("settingsSortOption", settingsSortOption).apply();
 		p.edit().putString("settingsSubnet", settingsSubnet).apply();
 	}
@@ -437,20 +450,7 @@ public class Global extends Application {
 			appListOutdated = false;
 		}
 
-		// better than iterator?
-		// for(int i = 0, l = appListFW.size(); i < l; i++)
-
-		Iterator<Integer> it = Global.appListFW.keySet().iterator();
-
-		while (it.hasNext())
-		{
-			int key = it.next();
-			AppInfo app = Global.appListFW.get(key);
-			app.flush = true;
-			app.enabled = false; // reset
-			// app.expandView = false;
-			// app.appInfoExtra = null; // these may have changed...
-		}
+		Logs.checkLogSize(); // the firewall can run for months without the GUI
 
 		PackageInfo packageInfo;
 		List<PackageInfo> packageInfoList = Global.getContext().getPackageManager().getInstalledPackages(0);
@@ -466,6 +466,7 @@ public class Global extends Application {
 
 		Global.packageMax = packageInfoList.size();
 		Global.packageCurrent = 0;
+		Map<Integer, AppInfo> found = new HashMap<>();
 
 		for (int i = 0; i < packageInfoList.size(); i++)
 		{
@@ -478,28 +479,16 @@ public class Global extends Application {
 				continue;
 			}
 
-			getAppDetail(packageInfo);
+			getAppDetail(packageInfo, found);
 
 			// Logs.myLog(id + "added: " + app.name + " " + appList.size(), 1);
 
 			// Logs.myLog("-------------------", 3);
 		}
 
+		updateAppList(found);
+
 		Logs.myLog("getAppList() = " +  Global.appListFW.size() + " (user + system)", 2);
-
-		// Tidy up deleted apps
-
-		it = Global.appListFW.keySet().iterator();
-		while (it.hasNext()) {
-			int uid = it.next();
-			AppInfo app = Global.appListFW.get(uid);
-			if (app.flush == true)
-			{
-				Logs.myLog("App Removed via Flush: " + uid + " " + app.name, 2);
-				Global.appListFW.remove(uid);
-				rebuildGUIappList = true;
-			}
-		}
 
 		Set<String> installed = new HashSet<>();
 		for (PackageInfo info : packageInfoList) {
@@ -510,9 +499,9 @@ public class Global extends Application {
 		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
 
 		// Notify new apps
-		String newAppText = "";
+		List<String> newApps = new ArrayList<>();
 
-		it = Global.appListFW.keySet().iterator();
+		Iterator<Integer> it = Global.appListFW.keySet().iterator();
 
 		//
 		// Now we have all the apps - store their rules
@@ -531,7 +520,7 @@ public class Global extends Application {
 			{
 				rebuildGUIappList = true;
 				Logs.myLog("Notify App: " +  thisApp.name, 3);
-				newAppText = newAppText + thisApp.name + "\n";
+				newApps.add(thisApp.name);
 				// Change so does not notify again, but still new
 				thisApp.fw = 20;
 				Rules.set(thisApp.UID2, 20);
@@ -540,7 +529,7 @@ public class Global extends Application {
 			{
 				rebuildGUIappList = true;
 				Logs.myLog("Notify App: " +  thisApp.name, 3);
-				newAppText = newAppText + thisApp.name + "\n";
+				newApps.add(thisApp.name);
 				// Change so does not notify again, but still new
 				thisApp.fw = 40;
 				Rules.set(thisApp.UID2, 40);
@@ -548,8 +537,8 @@ public class Global extends Application {
 		}
 
 
-		if (!newAppText.isEmpty()) {
-			notifyNewApp(newAppText);
+		if (!newApps.isEmpty()) {
+			notifyNewApps(newApps);
 		}
 
 		new Handler(Looper.getMainLooper()).post(new Runnable() {
@@ -593,11 +582,46 @@ public class Global extends Application {
 				&& Arrays.asList(packageInfo.requestedPermissions).contains(android.Manifest.permission.INTERNET);
 	}
 
-	public static void getAppDetail(PackageInfo packageInfo) {
+	//
+	// The result of a scan, in one go: the screens can read the app list at any time, and must not
+	// find half of it. They hold on to our AppInfo objects, so we keep the ones we have.
+	//
+	private static void updateAppList(Map<Integer, AppInfo> found)
+	{
+		for (AppInfo old : appListFW.values()) {
+			if (!found.containsKey(old.UID2)) {
+				Logs.myLog("App Removed: " + old.UID2 + " " + old.name, 2);
+				appListFW.remove(old.UID2);
+				rebuildGUIappList = true;
+			}
+		}
+
+		for (AppInfo app : found.values()) {
+			AppInfo old = appListFW.get(app.UID2);
+			if (old == null) {
+				app.fw = getRule(app.UID2);
+				appListFW.put(app.UID2, app);
+				rebuildGUIappList = true;
+				continue;
+			}
+			boolean changed = !old.name.equals(app.name) || (old.system != app.system)
+					|| !old.appInfoExtra.keySet().equals(app.appInfoExtra.keySet());
+			old.name = app.name;
+			old.system = app.system;
+			old.enabled = app.enabled;
+			old.push = app.push;
+			old.icon = app.icon;
+			old.appInfoExtra = app.appInfoExtra;
+			if (changed) {
+				rebuildGUIappList = true;
+			}
+		}
+	}
+
+	// Adds a package to the apps that a scan found, if it uses the Internet
+	private static void getAppDetail(PackageInfo packageInfo, Map<Integer, AppInfo> found) {
 
 		Logs.myLog("========= getAppDetail()", 3 );
-
-		AppInfo app = new AppInfo();
 
 		ApplicationInfo applicationInfo = packageInfo.applicationInfo;
 
@@ -605,128 +629,71 @@ public class Global extends Application {
 
 		String packageName = packageInfo.packageName;
 
+		int uid = applicationInfo.uid;
 
-		Logs.myLog("Package: " + packageName + " UID = " + applicationInfo.uid, 3 );
+		Logs.myLog("Package: " + packageName + " UID = " + uid, 3 );
 
-
-		app.internet = false;
+		boolean internet = false;
 		try {
-			packageInfo = Global.getContext().getPackageManager().getPackageInfo(packageName, PackageManager.GET_PERMISSIONS);
-
-			app.internet = usesInternet(packageInfo);
-
-		} catch (PackageManager.NameNotFoundException e) {
-			if (Global.settingsLoggingLevel > 2) {
-				e.printStackTrace();
-			}
+			internet = usesInternet(pManager.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS));
 		} catch (Exception e) {
-			if (Global.settingsLoggingLevel > 2) {
-				e.printStackTrace();
-			}
+			Logs.myLog("Cannot get permissions: " + e, 3);
 		}
 
-		if (app.internet == false)
+		if (!internet)
 		{
 			// We are not interested in package
 			Logs.myLog("No Internet - Ignore!", 3 );
 			return;
 		}
 
-		app.name = pManager.getApplicationLabel(applicationInfo).toString();
-		if (app.name == null)
-		{
-			app.name = packageName;
-		}
+		AppInfoExtra extra = new AppInfoExtra();
+		extra.packageFQDN = packageName;
+		extra.packageName = pManager.getApplicationLabel(applicationInfo).toString();
+		extra.packageEnabled = applicationInfo.enabled; // we care about disabled apps now
 
-		app.enabled = applicationInfo.enabled;
-
-		app.UID2 = applicationInfo.uid; // change to a string??
-
-		// String[] parts = applicationInfo.processName.split(":");
-		// app.processName = parts[0];
-
-		app.system = false;
 		// Is it a system apps
-		if (!((applicationInfo.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) == 0)) {
-			app.system = true;
-		}
+		boolean system = (applicationInfo.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
 
 		try {
 			// override system app if the app has a launcher
-			if (pManager.getLaunchIntentForPackage(packageInfo.packageName) != null)
+			if (pManager.getLaunchIntentForPackage(packageName) != null)
 			{
-				app.system = false;
+				system = false;
 			}
 		} catch (Exception e) {
-			if (Global.settingsLoggingLevel > 2) {
-				e.printStackTrace();
-			}
+			Logs.myLog("Cannot look for a launcher: " + e, 3);
 		}
 
 		// override system app if the app has a UID of 1000 or smaller
-		if (app.UID2 <= 1000)
+		if (uid <= 1000)
 		{
-			app.system = true;
+			system = true;
 		}
 
+		// We can only block a UID, and more than one package can have it
+		AppInfo app = found.get(uid);
+		if (app == null) {
+			app = new AppInfo();
+			app.name = extra.packageName;
+			app.UID2 = uid;
+			app.internet = true;
+			app.enabled = false;
+			app.appInfoExtra = new HashMap<>();
+			found.put(uid, app);
+		}
+		app.appInfoExtra.put(packageName, extra);
+		app.enabled |= extra.packageEnabled;
+		app.system |= system;
 
-		// if ( (app.internet == true) && (app.enabled == true) )
-		if (app.internet == true) // we care about disabled apps now
-		{
-			AppInfo appFW;
-
-			AppInfoExtra appInfoExtra = new AppInfoExtra();
-			appInfoExtra.packageEnabled = app.enabled;
-			appInfoExtra.packageFQDN = packageName;
-			appInfoExtra.packageName = app.name;
-
-
-			if (appListFW.containsKey(app.UID2)) {
-				appFW = appListFW.get(app.UID2);
-				Logs.myLog("Existing UID " + app.UID2 + " " + packageName, 4 );
-				appFW.enabled = appFW.enabled | app.enabled;
-				appFW.system = appFW.system | app.system;
-			} else {
-				Logs.myLog("New UID " + app.UID2 + " " + packageName, 4 );
-				appFW = new AppInfo();
-				appFW.name = app.name;
-				appFW.UID2 = app.UID2;
-				appFW.enabled = app.enabled;
-				appFW.system = app.system;
-				appFW.appInfoExtra = new HashMap<String, AppInfoExtra>();
-				appListFW.put(app.UID2,appFW); // replacing?
-			}
-
-			if (!(appFW.appInfoExtra.containsKey(appInfoExtra.packageFQDN)))
-			{
-				appFW.appInfoExtra.put(appInfoExtra.packageFQDN,appInfoExtra);
-			}
-
-			if (packageName.equals(AppInfo.PUSH_SERVICE) && ((applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0)) {
-				appFW.push = true; // the real one: anybody can use the name on a phone without it
-				appFW.name = app.name;
-			} else if ( (appFW.appInfoExtra.size() > 1) && !appFW.push ) {
-				appFW.name = "_Apps (UID " + app.UID2 + ")";
-			}
-
-			appFW.internet = true;
-
-			getIcon(pManager,appFW); // assigns it to app
-
-/*
-			Logs.myLog("App Name:      " + app.name, 3);
-			Logs.myLog("Package Name:  " + packageName, 3);
-			// Logs.myLog("Process Name:  " + app.processName, 3);
-			Logs.myLog("App UID2:      " + app.UID2, 3);
-			Logs.myLog("System:        " + app.system, 3);
-			Logs.myLog("Enabled:        " + app.enabled, 3);
-*/
-			appFW.flush = false;
-
+		if (packageName.equals(AppInfo.PUSH_SERVICE) && ((applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0)) {
+			app.push = true; // the real one: anybody can use the name on a phone without it
+			app.name = extra.packageName;
+		} else if ( (app.appInfoExtra.size() > 1) && !app.push ) {
+			app.name = "_Apps (UID " + uid + ")";
 		}
 
-
-		return;
+		app.icon = getIcon(pManager, app, packageName);
 	}
 
 	//
@@ -755,36 +722,27 @@ public class Global extends Application {
 		return bitmap;
 	}
 
-	public static void getIcon (PackageManager pManager, AppInfo apps)
+	private static Drawable getIcon(PackageManager pManager, AppInfo app, String packageName)
 	{
-
-		// Logs.myLog("App get icon: " + apps.name, 1);
-		if ( (apps.icon == null) && (apps.appInfoExtra.size() > 2) )
-		{
-			// More than two packages share same UID so we have
-			// already assigned the system icon.
-			return;
+		if (app.appInfoExtra.size() > 1) {
+			return ContextCompat.getDrawable(mContext, R.drawable.ic_apps);
 		}
-
-		if (apps.appInfoExtra.size() > 1) {
-			apps.icon = getContext().getResources().getDrawable(R.drawable.ic_apps);
-		} else {
-			if (apps.icon == null) {
-				try {
-					apps.icon = pManager.getApplicationIcon(apps.appInfoExtra.get(apps.appInfoExtra.keySet().toArray()[0]).packageFQDN);
-				} catch (Exception e) {
-					apps.icon = getContext().getResources().getDrawable(R.drawable.ic_alert);
-					Logs.myLog("Cannot get icon: " + apps.appInfoExtra.get(apps.appInfoExtra.keySet().toArray()[0]).packageFQDN, 3);
-				}
-			}
+		AppInfo old = appListFW.get(app.UID2);
+		if ( (old != null) && (old.icon != null) && old.appInfoExtra.keySet().equals(app.appInfoExtra.keySet()) ) {
+			return old.icon; // loading one is slow
 		}
-
+		try {
+			return pManager.getApplicationIcon(packageName);
+		} catch (Exception e) {
+			Logs.myLog("Cannot get icon: " + packageName, 3);
+			return ContextCompat.getDrawable(mContext, R.drawable.ic_alert);
+		}
 	}
 
 	// Android 8 and up need one, and with it the user can choose what to see
-	private static void createNotificationChannel(String channelId, String channelName) {
+	private static void createNotificationChannel(String channelId, int channelName) {
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-			NotificationChannel notificationChannel = new NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_DEFAULT);
+			NotificationChannel notificationChannel = new NotificationChannel(channelId, mContext.getString(channelName), NotificationManager.IMPORTANCE_DEFAULT);
 			notificationChannel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
 			notificationManager.createNotificationChannel(notificationChannel);
 		}
@@ -806,13 +764,30 @@ public class Global extends Application {
 				.setContentIntent(openGUI());
 	}
 
-	static void notifyNewApp(String myText) {
+	static void notifyNewApps(List<String> names) {
 
-		Logs.myLog("Notify New App: " + myText , 2);
+		Logs.myLog("Notify New Apps: " + names , 2);
 
 		notificationManager.notify(200, // we overwrite the current notification
-				notification(CHANNEL_NEW_APPS, blocksNewApps() ? "New Apps Blocked!" : "New Apps Found!")
-						.setStyle(new NotificationCompat.BigTextStyle().bigText(myText)).build());
+				notification(CHANNEL_NEW_APPS, TextUtils.join(", ", names))
+						.setContentTitle(mContext.getString(blocksNewApps() ? R.string.new_apps_blocked : R.string.new_apps_found))
+						.setStyle(new NotificationCompat.BigTextStyle().bigText(TextUtils.join("\n", names))).build());
+	}
+
+	// Not every phone has a screen or an app for everything. Say so: a crash would let the blocked apps out
+	static void open(Context context, Intent intent)
+	{
+		try {
+			context.startActivity(intent);
+		} catch (ActivityNotFoundException e) {
+			cannotOpen(context, e);
+		}
+	}
+
+	static void cannotOpen(Context context, ActivityNotFoundException e)
+	{
+		Logs.myLog("Cannot open: " + e.getMessage(), 1);
+		Toast.makeText(context, R.string.cannot_open, Toast.LENGTH_LONG).show();
 	}
 
 

@@ -115,7 +115,7 @@ public class PlatformTest extends FirewallTestCase {
 
         new Widget1Provider().updateGUI(app, 11, false);
         new Widget2Provider().updateGUI(app, 12);
-        Global.notifyNewApp("New");
+        Global.notifyNewApps(Arrays.asList("New"));
 
         assertImmutable(tap(Widget1Provider.class, Global.TOGGLE, 11));
         assertImmutable(tap(Widget2Provider.class, Global.TOGGLEAPP, 12));

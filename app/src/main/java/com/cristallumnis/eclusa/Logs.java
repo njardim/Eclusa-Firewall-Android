@@ -65,7 +65,7 @@ public class Logs {
 
 	}
 	
-	public static int getLoggingLevel()
+	public static synchronized int getLoggingLevel()
 	{
 
 		Global.getSettings();
@@ -98,7 +98,7 @@ public class Logs {
 	
 
 
-	public static void checkLogSize()
+	public static synchronized void checkLogSize()
 	{
 		File file = new File(Global.getContext().getFilesDir(), FILE_LOG);
 
@@ -111,7 +111,7 @@ public class Logs {
 		}
 	}
 
-	public static void clearLog()
+	public static synchronized void clearLog()
 	{
 		Time time = new Time(Time.getCurrentTimezone());
 		time.setToNow();
@@ -205,7 +205,7 @@ public class Logs {
 		intent2.setType("text/plain"); // default!
 		intent2.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 		intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-		Global.getContext().startActivity(intent2);
+		Global.open(Global.getContext(), intent2);
 
 	}
 
@@ -227,7 +227,7 @@ public class Logs {
 	//
 	// Logs are very important!
 	//
-	public static void myLog(String buf,int level)
+	public static synchronized void myLog(String buf,int level)
 	{
 		// Log.w(TAG, "LOG = " + level + " : " + Global.settingsLoggingLevel);
 

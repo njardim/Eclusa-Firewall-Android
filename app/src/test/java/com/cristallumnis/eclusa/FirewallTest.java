@@ -12,6 +12,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
 
 import org.junit.Test;
@@ -21,6 +22,7 @@ import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowNotificationManager;
+import org.robolectric.shadows.ShadowVpnService;
 
 import java.util.Arrays;
 
@@ -149,6 +151,75 @@ public class FirewallTest extends FirewallTestCase {
         assertNull(nextCommand());
     }
 
+    private String commandAfterBoot() {
+        newProcess();
+        drainStartedServices();
+        new BroadcastReceiverBoot().onReceive(app, new Intent(Intent.ACTION_BOOT_COMPLETED));
+        return nextCommand();
+    }
+
+    @Test
+    public void firewallComesBackWhenThePhoneStarts() {
+        startedFirewall();
+
+        assertEquals(Global.FIREWALL_BOOT, commandAfterBoot());
+        send(service(), Global.FIREWALL_BOOT);
+        assertBlocking();
+    }
+
+    /** Versions before 1.1 stored "off" with any other setting, also if the user never chose it. */
+    @Test
+    public void firewallComesBackAfterAnUpdateFromVersion1() {
+        startedFirewall();
+        prefs.edit().putBoolean("settingsEnableBoot", false).commit();
+
+        assertEquals(Global.FIREWALL_BOOT, commandAfterBoot());
+    }
+
+    /** Android would even let us take the VPN back from the app that the user chose instead. */
+    @Test
+    public void phoneDoesNotStartAFirewallThatWasOff() {
+        assertNull("never used", commandAfterBoot());
+        send(startedFirewall(), Global.FIREWALL_STOP);
+        assertNull("turned off", commandAfterBoot());
+        send(service(), Global.FIREWALL_START);
+        service().onRevoke();
+        assertNull("another VPN", commandAfterBoot());
+    }
+
+    @Test
+    public void userCanKeepTheFirewallOffWhenThePhoneStarts() {
+        startedFirewall();
+        Global.setEnableBoot(false);
+
+        assertNull(commandAfterBoot());
+
+        // It is off and the user knows, so nothing else may turn it on later
+        assertFalse(Global.isFirewallWanted());
+    }
+
+    @Test
+    public void alwaysOnVpnStaysOnWithoutFirewallOnBoot() {
+        startedFirewall(); // by Android, before it tells us that the phone has started
+        Global.setEnableBoot(false);
+
+        new BroadcastReceiverBoot().onReceive(app, new Intent(Intent.ACTION_BOOT_COMPLETED));
+
+        assertTrue(Global.getFirewallState());
+        assertTrue(Global.isFirewallWanted()); // or it would not come back if the process dies
+    }
+
+    @Test
+    public void userIsToldIfTheFirewallCannotStartWithThePhone() {
+        startedFirewall();
+        ShadowVpnService.setPrepareResult(new Intent("consent"));
+
+        assertNull(commandAfterBoot());
+
+        assertEquals(app.getString(R.string.notify_firewall_fail3),
+                notification(555).extras.getString(Notification.EXTRA_TEXT));
+    }
+
     @Test
     public void newTunnelIsUpBeforeTheOldOneCloses() {
         ServiceFW service = startedFirewall();
@@ -249,9 +320,18 @@ public class FirewallTest extends FirewallTestCase {
         assertEquals(Rules.ALLOWED, Rules.get(10124));
     }
 
-    private String newAppNotification() {
+    private Notification notification(int id) {
         ShadowNotificationManager notifications = Shadow.extract(app.getSystemService(NotificationManager.class));
-        return notifications.getNotification(200).extras.getString(Notification.EXTRA_TEXT);
+        return notifications.getNotification(id);
+    }
+
+    // Folded or not, the user has to see which app it is, and what happened to it
+    private void assertNewAppNotification(int title) {
+        Bundle extras = notification(200).extras;
+        assertEquals(app.getString(title), extras.getString(Notification.EXTRA_TITLE));
+        assertEquals(app.getString(title), extras.getString(Notification.EXTRA_TITLE_BIG, app.getString(title)));
+        assertEquals("New", extras.getString(Notification.EXTRA_TEXT));
+        assertEquals("New", extras.getString(Notification.EXTRA_BIG_TEXT));
     }
 
     @Test
@@ -262,7 +342,7 @@ public class FirewallTest extends FirewallTestCase {
         packageAdded("new.app");
         waitForAppList();
 
-        assertEquals("New Apps Blocked!", newAppNotification());
+        assertNewAppNotification(R.string.new_apps_blocked);
     }
 
     @Test
@@ -276,7 +356,7 @@ public class FirewallTest extends FirewallTestCase {
 
         assertNull(nextCommand());
         assertEquals(20, Rules.get(10125));
-        assertEquals("New Apps Found!", newAppNotification());
+        assertNewAppNotification(R.string.new_apps_found);
     }
 
     @Test

@@ -9,7 +9,9 @@ import android.widget.TextView;
 
 import org.junit.Test;
 
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 
 /** App names end up in the log, and any app can pick its own name. */
@@ -30,6 +32,25 @@ public class LogsTest extends FirewallTestCase {
 
         assertEquals(before + 1, Logs.getLogBufferList().size());
         assertTrue(Logs.getLogBufferList().get(before).endsWith("Block App: Game 1  x y"));
+    }
+
+    // The firewall can run for months without anybody opening the app
+    @Test
+    public void logDoesNotGrowForeverInTheBackground() {
+        Logs.clearLog();
+        File log = new File(app.getFilesDir(), Logs.FILE_LOG);
+        char[] line = new char[1_000_000];
+        Arrays.fill(line, 'x');
+        for (int i = 0; i < 6; i++) {
+            Logs.myLog(new String(line), 1);
+        }
+
+        assertTrue(log.length() > 6_000_000);
+
+        Global.getAppList();
+
+        assertTrue(log.length() < 1_000_000);
+        Logs.clearLog();
     }
 
     @Test

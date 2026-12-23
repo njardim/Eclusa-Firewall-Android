@@ -16,7 +16,6 @@ import android.widget.ListView;
 import android.widget.PopupMenu;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 
 import static com.cristallumnis.eclusa.Global.APPLIST_DOING;
 import static com.cristallumnis.eclusa.Global.getContext;
@@ -98,13 +97,10 @@ public class Widget2Configure extends BaseActivity implements ActivityMainListen
         Logs.myLog("Widget2Configure - updateAppListWidgetListView()", 2);
 
         // rebuild the app list
-        Iterator<Integer> it = Global.appListFW.keySet().iterator();
         appListWidget = new ArrayList<AppInfo>();
 
-        while (it.hasNext())
+        for (AppInfo thisApp : Global.appListFW.values())
         {
-            int key = it.next();
-            AppInfo thisApp = Global.appListFW.get(key);
             if (thisApp.system == enableExpert) {
                 appListWidget.add(thisApp);
                 // Log.w("FWWidget2", "Add GUI app: " + thisApp.name);

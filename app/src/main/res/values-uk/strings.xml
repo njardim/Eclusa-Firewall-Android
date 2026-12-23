@@ -68,4 +68,16 @@
     <string name="dialog_toggleAll_push">%s не блокується разом з іншими, бо доставляє сповіщення більшості додатків. Щоб заблокувати, натисніть на нього у списку.</string>
     <string name="dialog_enable_always_on_info">Увімкніть «Постійну VPN» у налаштуваннях Android...</string>
     <string name="dialog_enable_boot_info">Можливо, також потрібно ввімкнути «Постійну VPN» у налаштуваннях Android...</string>
+
+    <string name="cannot_open">На цьому телефоні немає відповідного додатка або екрана</string>
+    <string name="new_apps">Нові додатки</string>
+    <string name="new_apps_blocked">Нові додатки заблоковано</string>
+    <string name="new_apps_found">Знайдено нові додатки</string>
+    <string name="notify_firewall_on">Брандмауер увімкнено</string>
+    <string name="notify_firewall_off">Брандмауер вимкнено</string>
+    <string name="notify_firewall_lost">Брандмауер вимкнено! Його замінила інша VPN або зупинила система Android.</string>
+    <string name="channel_state">Увімкнення та вимкнення брандмауера</string>
+    <string name="channel_problems">Проблеми з брандмауером</string>
+    <string name="subnet_none">немає</string>
+    <string name="dialog_subnet_invalid">Неприпустима підмережа</string>
 </resources>
