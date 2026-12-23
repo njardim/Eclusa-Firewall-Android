@@ -13,8 +13,10 @@ import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.graphics.RectF;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -228,6 +230,31 @@ public class GuiTest extends FirewallTestCase {
 
         assertEquals(Rules.BLOCKED, Rules.get(ALPHA));
         assertEquals(View.VISIBLE, widgets().getViewFor(11).findViewById(R.id.widgit2_deny).getVisibility());
+    }
+
+    @Test
+    public void theBadgeOfAWidgetIsOnItsTileInACellOfAnyShape() {
+        for (int[] cell : new int[][]{{200, 200}, {200, 300}, {300, 200}}) {
+            View widget = View.inflate(Global.getContext(), R.layout.widget2_layout, null);
+            widget.measure(View.MeasureSpec.makeMeasureSpec(cell[0], View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(cell[1], View.MeasureSpec.EXACTLY));
+            widget.layout(0, 0, cell[0], cell[1]);
+
+            RectF tile = drawnAt(widget, R.id.widgit2_wall);
+            for (int badge : new int[]{R.id.widgit2_allow, R.id.widgit2_deny}) {
+                assertEquals(tile.right, drawnAt(widget, badge).right, 1);
+                assertEquals(tile.bottom, drawnAt(widget, badge).bottom, 1);
+            }
+        }
+    }
+
+    /** Where the drawing of an image ends up in its widget */
+    private static RectF drawnAt(View widget, int id) {
+        ImageView image = widget.findViewById(id);
+        RectF at = new RectF(image.getDrawable().getBounds());
+        image.getImageMatrix().mapRect(at);
+        at.offset(image.getLeft() + image.getPaddingLeft(), image.getTop() + image.getPaddingTop());
+        return at;
     }
 
     /** Google Play services, that share their UID with others. All apps get their notifications through them. */

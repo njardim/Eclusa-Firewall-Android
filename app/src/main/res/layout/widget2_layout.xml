@@ -29,20 +29,15 @@
 
     <ImageView
         android:id="@+id/widgit2_allow"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentBottom="true"
-        android:layout_centerInParent="true"
-        android:src="@drawable/state_allowed" />
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/widget2_allowed" />
 
     <ImageView
         android:id="@+id/widgit2_deny"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentBottom="true"
-        android:src="@drawable/state_blocked" />
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/widget2_blocked" />
 
 
 </RelativeLayout>
