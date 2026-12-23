@@ -418,6 +418,28 @@ public class GuiTest extends FirewallTestCase {
         return dialog;
     }
 
+    /** 10.0.0.0/24 must not become 24/0.0.0.10, although everything else is the other way round in Arabic. */
+    @Test
+    @Config(qualifiers = "ar-ldrtl-w360dp-h640dp")
+    public void addressesReadFromLeftToRight() {
+        View dialog = choose(mainScreen(), R.id.action_subnet).getWindow().getDecorView();
+        ShadowLooper.idleMainLooper(); // draws it
+        assertEquals(View.LAYOUT_DIRECTION_RTL, dialog.getLayoutDirection());
+        int before = 0;
+        for (int id : new int[]{R.id.subnet1, R.id.subnet2, R.id.subnet3, R.id.subnet4, R.id.subnetMask}) {
+            int left = dialog.findViewById(id).getLeft();
+            assertTrue(left + " after " + before, left > before);
+            before = left;
+        }
+    }
+
+    /** Android cuts a title after one line, and many languages need two. */
+    @Test
+    public void longTitlesAreNotCut() {
+        Dialog dialog = choose(mainScreen(), R.id.action_apps_toggle);
+        assertTrue(((TextView) dialog.findViewById(android.R.id.title)).getMaxLines() > 1);
+    }
+
     @Test
     public void subnetHasToBeComplete() {
         for (String[] wrong : new String[][]{
@@ -435,7 +457,7 @@ public class GuiTest extends FirewallTestCase {
     @Test
     @Config(qualifiers = "uk-rUA")
     public void speaksUkrainian() {
-        assertEquals("Додатки брандмауера",
+        assertEquals("Додатки",
                 app.getString(R.string.activity_main_menu_title));
     }
 

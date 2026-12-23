@@ -1,7 +1,7 @@
 <!-- Changed from the original version: see README.md -->
 <resources>
 
-    <string name="activity_main_menu_title">Додатки брандмауера</string>
+    <string name="activity_main_menu_title">Додатки</string>
 
     <string name="activity_main_menu_apps_system">Показати системні додатки</string>
     <string name="activity_main_menu_apps_toggle">Дозволити/Блокувати всі</string>

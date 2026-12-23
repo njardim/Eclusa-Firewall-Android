@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aplicacions al tallafoc</string>
+    <string name="activity_main_menu_title">Aplicacions</string>
 
     <string name="activity_main_menu_apps_system">Mostra les aplicacions del sistema</string>
     <string name="activity_main_menu_apps_toggle">Permet/bloqueja-ho tot</string>

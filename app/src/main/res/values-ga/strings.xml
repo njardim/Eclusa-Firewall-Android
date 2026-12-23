@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aipeanna sa bhalla dóiteáin</string>
+    <string name="activity_main_menu_title">Aipeanna</string>
 
     <string name="activity_main_menu_apps_system">Taispeáin aipeanna an chórais</string>
     <string name="activity_main_menu_apps_toggle">Ceadaigh/coisc gach ceann</string>

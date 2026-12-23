@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Апликације у заштитном зиду</string>
+    <string name="activity_main_menu_title">Апликације</string>
 
     <string name="activity_main_menu_apps_system">Прикажи системске апликације</string>
     <string name="activity_main_menu_apps_toggle">Дозволи/блокирај све</string>

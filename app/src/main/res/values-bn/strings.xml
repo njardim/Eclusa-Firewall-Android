@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">ফায়ারওয়ালে থাকা অ্যাপ</string>
+    <string name="activity_main_menu_title">অ্যাপ</string>
 
     <string name="activity_main_menu_apps_system">সিস্টেম অ্যাপ দেখুন</string>
     <string name="activity_main_menu_apps_toggle">সব অনুমোদন/ব্লক করুন</string>

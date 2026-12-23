@@ -15,10 +15,14 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.net.VpnService;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ImageSpan;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -102,12 +106,30 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
     void updateFirewallStateDisplay(boolean fromService)
     {
         if (Global.getFirewallState() == false) {
-            findViewById(R.id.activity_main_firewall_message).setVisibility(View.VISIBLE);
+            TextView message = (TextView) findViewById(R.id.activity_main_firewall_message);
+            message.setText(getFirewallOffMessage());
+            message.setVisibility(View.VISIBLE);
             setFirewallColor(R.color.firewall_off);
         } else {
             findViewById(R.id.activity_main_firewall_message).setVisibility(View.GONE);
             setFirewallColor(R.color.firewall_on);
         }
+    }
+
+    // The shield is part of the text, so that it can go on in a second line in any language
+    private CharSequence getFirewallOffMessage()
+    {
+        int size = Math.round(24 * getResources().getDisplayMetrics().density);
+        Drawable shield = ContextCompat.getDrawable(this, R.drawable.ic_shield).mutate();
+        shield.setTint(ContextCompat.getColor(this, R.color.firewall_off));
+        shield.setBounds(0, 0, size, size);
+
+        SpannableStringBuilder message = new SpannableStringBuilder(getString(R.string.firewall_start_part1));
+        message.append("  ");
+        int position = message.length();
+        message.append("\uFFFC  ").append(getString(R.string.firewall_start_part2));
+        message.setSpan(new ImageSpan(shield), position, position + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return message;
     }
 
     private void setFirewallColor(int color)
@@ -334,7 +356,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                     Global.setEnableBoot(!Global.settingsEnableBoot);
                     if (Global.settingsEnableBoot) {
                         // Global.infoMessage(myContext,"Start on Boot","You may also need to enable Always-on VPN in Android settings");
-                        final Dialog info = new Dialog(myContext);
+                        final Dialog info = new MessageDialog(myContext);
 
                         info.setContentView(R.layout.dialog_info);
                         info.setTitle(R.string.activity_main_menu_boot);
@@ -358,7 +380,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                     }
                     return false;
                 } else if (id == R.id.action_always) {
-                    final Dialog info = new Dialog(myContext);
+                    final Dialog info = new MessageDialog(myContext);
 
                     info.setContentView(R.layout.dialog_info);
                     info.setTitle(R.string.activity_main_menu_always);
@@ -567,7 +589,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
         Context c = myContext;
 
-        final Dialog info = new Dialog(c);
+        final Dialog info = new MessageDialog(c);
         // final AppInfo thisApp = app;
 
         info.setContentView(R.layout.dialog_confirm_subnet);
@@ -720,7 +742,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
     // Display a popup info screen
     //
     public void confirmFirewallStateChange(Context c) {
-        final Dialog info = new Dialog(c);
+        final Dialog info = new MessageDialog(c);
 
         // final AppInfo thisApp = app;
 
@@ -778,7 +800,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
         Logs.myLog("ActivityMain - toggleAll()", 2);
 
-        final Dialog info = new Dialog(c);
+        final Dialog info = new MessageDialog(c);
 
         // final AppInfo thisApp = app;
 
@@ -944,7 +966,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         NotificationManager notificationManager = (NotificationManager) getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.cancel(200);
 
-        dialogNewApps = new Dialog(myContext);
+        dialogNewApps = new MessageDialog(myContext);
 
         newAppsAdaptor = new AppInfoAdapterNew(myContext, newApps);
 

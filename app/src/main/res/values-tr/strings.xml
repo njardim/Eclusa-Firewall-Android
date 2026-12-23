@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Güvenlik duvarındaki uygulamalar</string>
+    <string name="activity_main_menu_title">Uygulamalar</string>
 
     <string name="activity_main_menu_apps_system">Sistem uygulamalarını göster</string>
     <string name="activity_main_menu_apps_toggle">Tümüne izin ver/engelle</string>

@@ -260,7 +260,7 @@ public class Global extends Application {
 	//
 	public static void infoMessage(final Context context, String header, String message)
 	{
-		final Dialog info = new Dialog(context);
+		final Dialog info = new MessageDialog(context);
 
 		info.setContentView(R.layout.dialog_info);
 		info.setTitle(header);
@@ -385,7 +385,7 @@ public class Global extends Application {
 			return;
 		}
 
-		final Dialog info = new Dialog(context);
+		final Dialog info = new MessageDialog(context);
 		info.setContentView(R.layout.dialog_confirm);
 		info.setTitle(R.string.dialog_warning);
 		TextView text = (TextView) info.findViewById(R.id.confirmMessage);
