@@ -7,6 +7,8 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.preference.PreferenceManager;
 
+import androidx.core.content.FileProvider;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.runner.RunWith;
@@ -19,9 +21,11 @@ import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowPackageManager;
 import org.robolectric.shadows.ShadowVpnService;
+import org.robolectric.util.ReflectionHelpers;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Map;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = {24, 31, 34, 37}, shadows = {ShadowVpnBuilder.class})
@@ -38,6 +42,7 @@ public abstract class FirewallTestCase {
         // Android grants an app the permissions it defines itself, but Robolectric does not
         ((ShadowApplication) Shadow.extract(app)).grantPermissions(
                 app.getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION");
+        ReflectionHelpers.<Map<?, ?>>getStaticField(FileProvider.class, "sCache").clear(); // the folders of another test
         waitForAppList(); // Global.onCreate() starts one
         newProcess();
         drainStartedServices();
