@@ -1,9 +1,13 @@
 package net.stargw.karma;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
 import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -13,6 +17,8 @@ import android.window.OnBackInvokedDispatcher;
  * What newer versions of Android expect from every screen.
  */
 abstract class BaseActivity extends Activity {
+
+    private EditText searchField;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,10 +46,58 @@ abstract class BaseActivity extends Activity {
         }
     }
 
-    // Ask for the keyboard of this field: Android 17 ignores toggleSoftInput()
-    void showKeyboard(EditText field) {
-        field.setFocusableInTouchMode(true);
-        field.requestFocus();
-        ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(field, 0);
+    // Every screen has a list to search, and an icon that shows and hides the field for that
+    void setUpSearch(int fieldId, int iconId) {
+        searchField = findViewById(fieldId);
+        searchField.setVisibility(View.GONE);
+        searchField.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                search(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        findViewById(iconId).setOnClickListener(v -> {
+            if (!closeSearch()) {
+                searchField.setVisibility(View.VISIBLE);
+                searchField.setFocusableInTouchMode(true);
+                searchField.requestFocus();
+                // Of this field: Android 17 ignores toggleSoftInput()
+                keyboard().showSoftInput(searchField, 0);
+            }
+        });
+    }
+
+    abstract void search(String text);
+
+    // Returns false if it was not open
+    boolean closeSearch() {
+        if (searchField.getVisibility() != View.VISIBLE) {
+            return false;
+        }
+        keyboard().hideSoftInputFromWindow(searchField.getWindowToken(), 0);
+        searchField.setVisibility(View.GONE);
+        searchField.setText("");
+        return true;
+    }
+
+    private InputMethodManager keyboard() {
+        return (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+    }
+
+    @SuppressLint("GestureBackNavigation") // see onCreate()
+    @Override
+    public void onBackPressed() {
+        if (!closeSearch()) {
+            super.onBackPressed();
+        }
     }
 }

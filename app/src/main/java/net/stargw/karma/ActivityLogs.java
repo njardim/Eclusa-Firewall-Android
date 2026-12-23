@@ -1,7 +1,5 @@
 package net.stargw.karma;
 
-import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -9,13 +7,9 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.PopupMenu;
@@ -32,8 +26,6 @@ public class ActivityLogs extends BaseActivity {
 
     private BroadcastListener mReceiver;
 
-    private boolean viewBlocked = true;
-    boolean debugLog = false;
     Context myContext;
 
 
@@ -83,64 +75,13 @@ public class ActivityLogs extends BaseActivity {
 
 
 
-        EditText myFilter = (EditText) findViewById(R.id.activity_logs_filter_text);
-        myFilter.setVisibility(View.GONE);
-
-        ImageView mySearch = (ImageView) findViewById(R.id.activity_logs_search_icon);
-
-        mySearch.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-
-                //v.getId() will give you the image id
-
-                EditText myFilter = (EditText) findViewById(R.id.activity_logs_filter_text);
-
-                if (myFilter.getVisibility() == View.GONE) {
-
-                    myFilter.setVisibility(View.VISIBLE);
-                    showKeyboard(myFilter);
-
-                    myFilter.addTextChangedListener(new TextWatcher() {
-
-                        public void afterTextChanged(Editable s) {
-                        }
-
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-                            adapter.getFilter().filter(s.toString());
-                        }
-                    });
-                } else {
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.hideSoftInputFromWindow(myFilter.getWindowToken(), 0);
-
-                    myFilter.setVisibility(View.GONE);
-                    myFilter.setText("");
-                }
-
-            }
-        });
-
-
+        setUpSearch(R.id.activity_logs_filter_text, R.id.activity_logs_search_icon);
     }
 
-
-
-    @SuppressLint("GestureBackNavigation") // see BaseActivity
     @Override
-    public void onBackPressed()
+    void search(String text)
     {
-        EditText myFilter = (EditText) findViewById(R.id.activity_logs_filter_text);
-
-        // override back if we are showing the search filter. Dismiss this first
-        if (myFilter.getVisibility() == View.VISIBLE) {
-            myFilter.setVisibility(View.GONE);
-            myFilter.setText("");
-        } else {
-            super.onBackPressed();
-        }
+        adapter.getFilter().filter(text);
     }
 
     void refreshLogs()
@@ -150,22 +91,6 @@ public class ActivityLogs extends BaseActivity {
         if (Global.settingsLoggingLevel < 5)
         {
             ArrayList<String> logBuffer = Logs.getLogBufferList();
-
-            /*
-            for (int i = logBuffer.size() -1; i >= 0; i--)
-            {
-                String logLine = logBuffer.get(i);
-                if (Build.VERSION.SDK_INT > 28)
-                {
-                    if (!viewBlocked && !(logLine.contains(getString(R.string.allowed)))) {
-                        logBuffer.remove(i);
-                    }
-                    if (viewBlocked && !(logLine.contains(getString(R.string.blocked)))) {
-                        logBuffer.remove(i);
-                    }
-                }
-            }
-            */
 
             adapter = new LogAdapter(this, logBuffer);
 
@@ -254,7 +179,6 @@ public class ActivityLogs extends BaseActivity {
                     refreshLogs();
                     return true;
                 } else if (id == R.id.action_share) {
-                    // Logs.shareLog();
                     Logs.shareLogcat(); // Shares Karma log as well
                     return true;
                 } else if (id == R.id.action_logcat) {
@@ -333,8 +257,6 @@ public class ActivityLogs extends BaseActivity {
         mIntentFilter.addAction(Global.REBUILD_APPS_DONE);
         Global.registerInternal(this, mReceiver, mIntentFilter);
 
-        viewBlocked = true;
-        debugLog = false;
 
         refreshLogs();
 

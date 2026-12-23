@@ -17,17 +17,6 @@ import static net.stargw.karma.Global.getContext;
 public class Widget2Provider extends AppWidgetProvider {
     
 
-    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
-        Logs.myLog("Widget2 - onUpdate()",4);
-        // We update manually
-    }
-
-
-    public int getView() {
-        // Log.w("KarmaWidget2","getView R.layout.widget2_layout");
-        return R.layout.widget2_layout;
-    }
-
     public void updateGUIAll(Context context)
     {
         Logs.myLog("Widget2 - updateGUIAll()", 4);
@@ -57,7 +46,7 @@ public class Widget2Provider extends AppWidgetProvider {
         int uid = Rules.getWidget(appWidgetId);
 
         // Gets info on itself somehow!
-        RemoteViews views = new RemoteViews(context.getPackageName(), getView());
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget2_layout);
 
         if (Global.getFirewallState() == true) {
             views.setViewVisibility(R.id.widgit2_wall, View.VISIBLE);
@@ -67,25 +56,12 @@ public class Widget2Provider extends AppWidgetProvider {
             views.setViewVisibility(R.id.widgit2_wall, View.INVISIBLE);
         }
 
-        if (uid == -1)
+        // -1 if we have no record of the widget, or its app has been deleted
+        int state = (uid == Rules.NONE) ? Rules.NONE : Rules.get(uid);
+
+        if (state == Rules.NONE)
         {
-            // Means we have no record of the Widget, or its app has been deleted
-            Logs.myLog("Widget2 - updateGUI() - [a] Could not get UID of app!",4);
-
-            views.setImageViewBitmap(R.id.widgit2_icon, Global.drawableToBitmap(getContext().getResources().getDrawable(R.drawable.alert)));
-            views.setViewVisibility(R.id.widgit2_deny, View.INVISIBLE);
-            views.setViewVisibility(R.id.widgit2_allow, View.INVISIBLE);
-            // This may remove the pressable intent
-            manager.updateAppWidget(appWidgetId, views);
-            return;
-        }
-
-        int state = Rules.get(uid);
-
-        if (state == -1)
-        {
-            // Widget exists but app has been deleted
-            Logs.myLog("Widget2 - updateGUI() - [a] App no longer exists: " + uid,4);
+            Logs.myLog("Widget2 - updateGUI() - No app: " + uid,4);
 
             views.setImageViewBitmap(R.id.widgit2_icon, Global.drawableToBitmap(getContext().getResources().getDrawable(R.drawable.alert)));
             views.setViewVisibility(R.id.widgit2_deny, View.INVISIBLE);
@@ -99,30 +75,12 @@ public class Widget2Provider extends AppWidgetProvider {
         // May not have icon in App list yet list
         views.setImageViewBitmap(R.id.widgit2_icon, Global.drawableToBitmap(getIcon2(uid)));
 
-
-
-        if (state >= 30) {
+        if (state >= Rules.BLOCKED) {
             views.setViewVisibility(R.id.widgit2_deny, View.VISIBLE);
             views.setViewVisibility(R.id.widgit2_allow, View.INVISIBLE);
         } else {
             views.setViewVisibility(R.id.widgit2_allow, View.VISIBLE);
             views.setViewVisibility(R.id.widgit2_deny, View.INVISIBLE);
-        }
-
-        if (Global.getFirewallState() == true) {
-            views.setViewVisibility(R.id.widgit2_wall, View.VISIBLE);
-            views.setViewVisibility(R.id.widgit2_disabled, View.INVISIBLE);
-        } else {
-            views.setViewVisibility(R.id.widgit2_disabled, View.VISIBLE);
-            views.setViewVisibility(R.id.widgit2_wall, View.INVISIBLE);
-        }
-
-        if (Global.getFirewallState() == true) {
-            views.setViewVisibility(R.id.widgit2_wall, View.VISIBLE);
-            views.setViewVisibility(R.id.widgit2_disabled, View.INVISIBLE);
-        } else {
-            views.setViewVisibility(R.id.widgit2_disabled, View.VISIBLE);
-            views.setViewVisibility(R.id.widgit2_wall, View.INVISIBLE);
         }
 
         // Create an Intent to launch Activity
@@ -147,100 +105,25 @@ public class Widget2Provider extends AppWidgetProvider {
     {
         super.onReceive(context, intent);
 
-        Logs.myLog("Widget2 - onReceive()",4);
-
-        if ((intent.getAction() != null)) {
-            Logs.myLog("Widget2 - onReceive() - Action = " + intent.getAction(),4);
-        } else {
-            Logs.myLog("Widget2 - onReceive() - No Action, doing nothing!",4);
-            return;
-        }
-
+        Logs.myLog("Widget2 - onReceive() - Action = " + intent.getAction(),4);
 
         // Receive update from the service - update icon - may just set to not firewalled...
-        if ((intent.getAction() != null) && (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(intent.getAction())))
+        if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(intent.getAction()))
         {
-            String action = intent.getStringExtra(Global.WIDGET_ACTION);
-            Logs.myLog("Widget2 - onReceive() - getStringExtra: " + action,4);
-
             updateGUIAll(context);
-            /*
-            if ( (action!= null) && (action.equals("ALL")) ) {
-                updateGUIAll(context);
-            }
-            */
-
         }
 
         // These come direct from Intents, not Broadcasts
-        if ( (intent.getAction() != null) && (intent.getAction().equals(Global.TOGGLEAPP))) {
-            Logs.myLog("Widget2 - onReceive() - Action TOGGLEAPP",4);
-            // Loop through all Widgets of this class - toggling?
-            // do we need to - if two of same app widgets!
+        if (Global.TOGGLEAPP.equals(intent.getAction())) {
+            int uid = Rules.getWidget(intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
+                    AppWidgetManager.INVALID_APPWIDGET_ID));
 
-            // Need to check that apps still exist?
-            int appWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
-                    AppWidgetManager.INVALID_APPWIDGET_ID);
-
-            if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) {
-                Logs.myLog("Widget2 - onReceive() - Cannot proceed without Widget ID",4);
-            }
-
-            int uid = Rules.getWidget(appWidgetId);
-
-            if (uid == -1) {
-                // Means we have no record of the Widget
-                // Not sure we would ever get here
-                Logs.myLog("Widget2 - onReceive() - [b] Could not get UID of app!",4);
-
-                updateGUIAll(context);
-                return;
-            }
-
-            int state = Rules.get(uid);
-
-            if (state == -1)
-            {
-                // Widget exists but app has been deleted
-                Logs.myLog("Widget2 - onReceive() - [b] App no longer exists: " + uid,4);
-
-                updateGUIAll(context);
-                return;
-            }
-            if (state >= 30) {
-                // Write to the file
-                Rules.set(uid, 10);
-                // And update the list held in memory
-                AppInfo app = Global.appListFW.get(uid);
-                if (app != null) {
-                    Logs.myLog("Widget2 - onReceive() - Toggle App: " + app.name,4);
-                    app.fw = 10;
-                } else {
-                    Logs.myLog("Widget2 - onReceive() - Toggle App - AppList Not Available!",4);
-                }
+            if ((uid != Rules.NONE) && (Rules.get(uid) != Rules.NONE)) {
+                Global.toggleApp(uid); // updates the widgets too
             } else {
-                // Write to the file
-                Rules.set(uid, 30);
-                // And update the list held in memory
-                AppInfo app = Global.appListFW.get(uid);
-                if (app != null) {
-                    Logs.myLog("Widget2 - onReceive() - Toggle App: " + app.name,4);
-                    app.fw = 30;
-                } else {
-                    Logs.myLog("Widget2 - onReceive() - Toggle App - AppList Not Available!",4);
-                }
-            }
-
-            updateGUIAll(context);
-
-            // Restart the firewall for changes to take effect
-            if (Global.getFirewallState() == true) {
-                Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-                serviceIntent.putExtra("command", Global.FIREWALL_RESTART); // can we pass app
-                Global.getContext().startService(serviceIntent);
+                updateGUIAll(context); // the app is gone
             }
         }
-
     }
 
 

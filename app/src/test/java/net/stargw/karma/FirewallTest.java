@@ -22,6 +22,8 @@ import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowNotificationManager;
 
+import java.util.Arrays;
+
 /** The firewall must stay on, and must not leak, whatever Android or other apps do to it. */
 public class FirewallTest extends FirewallTestCase {
 
@@ -351,5 +353,46 @@ public class FirewallTest extends FirewallTestCase {
         send(service(), Global.FIREWALL_START);
 
         assertFalse(Global.getFirewallState());
+    }
+
+    @Test
+    public void nothingIsLeftOfADestroyedFirewall() throws Exception {
+        installBlocked(EVIL, 10123);
+        ServiceController<ServiceFW> service = Robolectric.buildService(ServiceFW.class).create();
+        send(service.get(), Global.FIREWALL_START);
+        ParcelFileDescriptor tunnel = ServiceFW.vpnInterface;
+        Thread scanner = scanner();
+        assertTrue(tunnel.getFileDescriptor().valid());
+
+        service.destroy();
+
+        assertFalse(tunnel.getFileDescriptor().valid());
+        assertNull(ServiceFW.vpnInterface);
+        assertFalse(Global.getFirewallState());
+        scanner.join(5000);
+        assertFalse(scanner.isAlive());
+    }
+
+    /** The thread that looks for new apps now and then. */
+    private Thread scanner() {
+        Thread newest = null;
+        for (Thread thread : Thread.getAllStackTraces().keySet()) {
+            if (thread.getName().equals(app.getString(R.string.app_name))
+                    && (newest == null || thread.getId() > newest.getId())) {
+                newest = thread;
+            }
+        }
+        assertNotNull(newest);
+        return newest;
+    }
+
+    // SharedPreferences does not return the same string that it stored: "" is not always ""
+    @Test
+    public void noSubnetMeansOneRoute() {
+        prefs.edit().putString("settingsSubnet", new String("")).commit();
+
+        startedFirewall();
+
+        assertEquals(Arrays.asList("0.0.0.0/0", "0:0:0:0:0:0:0:0/0"), ShadowVpnBuilder.last().routes);
     }
 }

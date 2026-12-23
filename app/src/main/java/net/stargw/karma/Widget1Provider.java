@@ -8,155 +8,69 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.view.View;
-import android.widget.Button;
 import android.widget.RemoteViews;
 
 
 public class Widget1Provider extends AppWidgetProvider {
 
-
-    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
-        Logs.myLog("Widget1 - onUpdate()",4);
-        // We update manually
-    }
-
-
-    public int getView() {
-        // Log.w("KarmaWidget1","getView R.layout.widget1_layout");
-        return R.layout.widget1_layout;
-    }
-
-    public void updateGUI(Context context, int appWidgetId)
-    {
-        Logs.myLog("Widget1 - updateGUI() - Widget ID = " + appWidgetId,4);
-
-        // Gets info on itself somehow! Via context?
-        RemoteViews views = new RemoteViews(context.getPackageName(), getView());
-
-        if (Global.getFirewallState() == true) {
-            views.setImageViewResource(R.id.widgit1_switch, R.drawable.fw_w_on);
-            views.setViewVisibility(R.id.widgit1_disabled, View.INVISIBLE);
-            views.setViewVisibility(R.id.widgit1_wall, View.VISIBLE);
-        } else {
-            views.setImageViewResource(R.id.widgit1_switch, R.drawable.fw_w_off);
-            views.setViewVisibility(R.id.widgit1_disabled, View.VISIBLE);
-            views.setViewVisibility(R.id.widgit1_wall, View.INVISIBLE);
-        }
-
-
-
-        // Create an Intent to launch Activity
-        Intent intent = new Intent(context, Widget1Provider.class);
-        intent.setAction(Global.TOGGLE);
-        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
-        intent.putExtra("VIEW", R.layout.widget1_layout);
-
-        PendingIntent pendingIntent = PendingIntentCompat.getBroadcast(context, appWidgetId, intent, 0, false);
-        //PendingIntent pendingIntent = PendingIntent.getActivity(context, appWidgetId, intent, 0);
-
-        // Attach an on-click listener to the button
-        views.setOnClickPendingIntent(R.id.widgit1_switch, pendingIntent);
-
-
-
-        // Tell the AppWidgetManager to perform an update on the current app widget
-        AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        manager.updateAppWidget(appWidgetId, views);
-
-    }
-
-
     @Override
     public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
 
-        Logs.myLog("Widget1 - onReceive()",4);
-
-
-        if ((intent.getAction() != null)) {
-            Logs.myLog("Widget1 - onReceive() - Action = " + intent.getAction(),4);
-        } else {
-            Logs.myLog("Widget1 - onReceive() - No Action, doing nothing!",4);
-            return;
-        }
+        Logs.myLog("Widget1 - onReceive() - Action = " + intent.getAction(),4);
 
         // Toggle the firewall - via specific targeted Intent
-        if ((intent.getAction() != null) && (intent.getAction().equals(Global.TOGGLE))) {
-            Logs.myLog("Widget1 - onReceive() - Action TOGGLE",4);
-
+        if (Global.TOGGLE.equals(intent.getAction())) {
             // Do the ACTION - do not care which widget1 instance triggered it
-            if (Global.getFirewallState() == true) {
-                Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-                serviceIntent.putExtra("command", Global.FIREWALL_STOP);
-                Global.getContext().startService(serviceIntent);
-                // Log.w("KarmaWidget1", "Action - Turn off");
+            if (Global.getFirewallState()) {
                 Logs.myLog("Widget1 - onReceive() - Action - Turn off",4);
-
+                Global.sendCommand(Global.FIREWALL_STOP);
             } else {
                 Logs.myLog("Widget1 - onReceive() - Action - Start as a foreground service",4);
                 if (ServiceFW.start(context, Global.FIREWALL_WIDGET)) {
-                    showWaiting(context);
+                    updateGUIAll(context, true);
                 }
             }
             // No need to update widgets - firewall state change will update
         }
 
         // Receive update from the service - update icon
-        if ((intent.getAction() != null) && (intent.getAction().equals(AppWidgetManager.ACTION_APPWIDGET_UPDATE))) {
-            // Loop through all Widgets of this class - updating
-            AppWidgetManager man = AppWidgetManager.getInstance(context);
-            int[] ids = man.getAppWidgetIds(
-                    new ComponentName(context, Widget1Provider.class));
-            Logs.myLog("Widget1 - onReceive() - Number of Widgets = " + ids.length,4);
-            for (int i = 0; i < ids.length; i++) {
-                // Log.w("KarmaWidget1", "Updating Widget: " + ids[i]);
-                Logs.myLog("Widget1 - onReceive() - Updating Widget: " + ids[i],4);
-
-                updateGUI(context, ids[i]);
-            }
+        if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(intent.getAction())) {
+            updateGUIAll(context, false);
         }
-
-
     }
 
-    void showWaiting(Context context)
+    // Loop through all Widgets of this class - updating
+    private void updateGUIAll(Context context, boolean starting)
     {
-        AppWidgetManager man = AppWidgetManager.getInstance(context);
-        int[] ids = man.getAppWidgetIds(
+        int[] ids = AppWidgetManager.getInstance(context).getAppWidgetIds(
                 new ComponentName(context, Widget1Provider.class));
-        Logs.myLog("Widget1 - showWaiting() - Number of Widgets = " + ids.length,4);
-        for (int i = 0; i < ids.length; i++) {
-            // Log.w("KarmaWidget1", "Updating Widget: " + ids[i]);
-            Logs.myLog("Widget1 - showWaiting() - Updating Widget: " + ids[i],4);
-
-            // Gets info on itself somehow! Via context?
-            RemoteViews views = new RemoteViews(context.getPackageName(), getView());
-
-            if (Global.getFirewallState() == false) {
-                views.setImageViewResource(R.id.widgit1_switch, R.drawable.fw_w_wait);
-                views.setViewVisibility(R.id.widgit1_disabled, View.INVISIBLE);
-                views.setViewVisibility(R.id.widgit1_wall, View.VISIBLE);
-            }
-
-            // Create an Intent to launch Activity
-            Intent intent = new Intent(context, Widget1Provider.class);
-            intent.setAction(Global.TOGGLE);
-            intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, ids[i]);
-            intent.putExtra("VIEW", R.layout.widget1_layout);
-
-            PendingIntent pendingIntent = PendingIntentCompat.getBroadcast(context, ids[i], intent, 0, false);
-            //PendingIntent pendingIntent = PendingIntent.getActivity(context, appWidgetId, intent, 0);
-
-            // Attach an on-click listener to the button
-            views.setOnClickPendingIntent(R.id.widgit1_switch, pendingIntent);
-
-
-
-            // Tell the AppWidgetManager to perform an update on the current app widget
-            AppWidgetManager manager = AppWidgetManager.getInstance(context);
-            manager.updateAppWidget(ids[i], views);
-
+        Logs.myLog("Widget1 - updateGUIAll() - Number of Widgets = " + ids.length,4);
+        for (int id : ids) {
+            updateGUI(context, id, starting);
         }
     }
 
+    void updateGUI(Context context, int appWidgetId, boolean starting)
+    {
+        Logs.myLog("Widget1 - updateGUI() - Widget ID = " + appWidgetId,4);
+
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget1_layout);
+
+        boolean on = Global.getFirewallState();
+        views.setImageViewResource(R.id.widgit1_switch,
+                on ? R.drawable.fw_w_on : starting ? R.drawable.fw_w_wait : R.drawable.fw_w_off);
+        views.setViewVisibility(R.id.widgit1_disabled, on || starting ? View.INVISIBLE : View.VISIBLE);
+        views.setViewVisibility(R.id.widgit1_wall, on || starting ? View.VISIBLE : View.INVISIBLE);
+
+        // Attach an on-click listener to the button
+        Intent intent = new Intent(context, Widget1Provider.class);
+        intent.setAction(Global.TOGGLE);
+        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
+        PendingIntent pendingIntent = PendingIntentCompat.getBroadcast(context, appWidgetId, intent, 0, false);
+        views.setOnClickPendingIntent(R.id.widgit1_switch, pendingIntent);
+
+        // Tell the AppWidgetManager to perform an update on the current app widget
+        AppWidgetManager.getInstance(context).updateAppWidget(appWidgetId, views);
+    }
 }

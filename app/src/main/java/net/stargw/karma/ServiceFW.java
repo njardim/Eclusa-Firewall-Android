@@ -1,25 +1,19 @@
 package net.stargw.karma;
 
 
-import android.app.Notification;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.BitmapFactory;
 import android.net.VpnService;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
 import android.preference.PreferenceManager;
-import android.util.Log;
 
-import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 
 import java.io.IOException;
@@ -33,8 +27,6 @@ import java.util.Set;
 
 
 public class ServiceFW extends VpnService implements Runnable {
-
-    private static final String TAG = "KarmaLog";
 
     private Thread mThread;
 
@@ -90,84 +82,25 @@ public class ServiceFW extends VpnService implements Runnable {
     //
     // Notification required to start a foreground service in Oreo+
     //
-    public void sendNotificationServiceStart(String message) {
+    private void sendNotificationServiceStart(String message) {
 
         Logs.myLog("ServiceFW - sendNotificationServiceStart(): " + message, 2);
 
-        notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-
-        int icon = R.drawable.ic_lock_idle_lock2;
-
-        PendingIntent pIntent = Global.openGUI();
-
-        // For Oreo+
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel notificationChannel = Global.createNotificationChannel("FW1","Non-GUI FW Start/Stop Alert");
-
-            Notification n = new Notification.Builder(this, notificationChannel.getId())
-                    .setContentTitle(Global.getContext().getString(R.string.app_name))
-                    .setContentText(message)
-                    .setSmallIcon(icon)
-                    .setAutoCancel(true)
-                    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.fw7))
-                    .setContentIntent(pIntent).build();
-
-            startForeground(100, n);
-            // Log.w(TAG, "foreground notification");
-        } else {
-            /*
-            Notification n = new Notification.Builder(this)
-                    .setContentTitle(Global.getContext().getString(R.string.app_name))
-                    .setContentText(message)
-                    .setSmallIcon(icon)
-                    .setAutoCancel(true)
-                    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.fw7))
-                    .setContentIntent(pIntent).build();
-            notificationManager.notify(100, n);
-            */
+            startForeground(100, Global.notification(Global.CHANNEL_START_STOP, message).build());
         }
-
     }
 
     //
     // We cannot cancel a service notification so replace it
     //
-    void sendNotificationServiceStop(String message) {
+    private void sendNotificationServiceStop(String message) {
 
         Logs.myLog("ServiceFW - sendNotificationServiceStop(): " + message, 2);
 
-        int icon = R.drawable.ic_lock_idle_lock2;
-
-        PendingIntent pIntent = Global.openGUI();
-
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-
-            NotificationChannel notificationChannel = Global.createNotificationChannel("FW1", "Non-GUI FW Start/Stop Alert");
-
-            Notification n =
-                new Notification.Builder(this, notificationChannel.getId())
-                    .setContentTitle(Global.getContext().getString(R.string.app_name))
-                    .setContentText(message)
-                    .setSmallIcon(icon)
-                    .setAutoCancel(true)
-                    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.fw7))
-                    .setContentIntent(pIntent).build();
-
-            notificationManager.notify(100, n);
-
-        } else {
-            /*
-            Notification n = new Notification.Builder(this)
-                    .setContentTitle(Global.getContext().getString(R.string.app_name))
-                    .setContentText(message)
-                    .setSmallIcon(icon)
-                    .setAutoCancel(true)
-                    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.fw7))
-                    .setContentIntent(pIntent).build();
-            notificationManager.notify(100, n);
-            */
+        if (Build.VERSION.SDK_INT >= 26) {
+            notificationManager.notify(100, Global.notification(Global.CHANNEL_START_STOP, message).build());
         }
-
     }
 
 
@@ -207,7 +140,7 @@ public class ServiceFW extends VpnService implements Runnable {
         Global.settingsSubnet = p.getString("settingsSubnet", "");
 
         // Add an IPv4 subnet
-        if (Global.settingsSubnet != "")
+        if (!Global.settingsSubnet.isEmpty())
         {
             addSubnet(builder);
         } else {
@@ -436,7 +369,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
             Logs.myLog("ServiceFW - Created VPN interface", 3);
 
-            closeVPN();
+            closeVPN(); // the old one
             vpnInterface = newInterface;
             blockedUids = uids;
             namedTwice = nameTwice;
@@ -475,11 +408,6 @@ public class ServiceFW extends VpnService implements Runnable {
             }
 
 
-            // Stop the previous session by interrupting the thread.
-            if (mThread != null) {
-                mThread.interrupt();
-            }
-
             // Start a new session by creating a new thread.
             mThread = new Thread(this, getString(R.string.app_name));
             mThread.start();
@@ -494,6 +422,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
     }
 
+    // The tunnel, and the thread that looks for new apps while it is up
     private void closeVPN()
     {
         if (vpnInterface != null)
@@ -501,10 +430,13 @@ public class ServiceFW extends VpnService implements Runnable {
             try {
                 vpnInterface.close();
             } catch (IOException e) {
-                e.printStackTrace();
                 Logs.myLog("ServiceFW - Problem closing VPN interface:" + e, 2);
             }
             vpnInterface = null;
+        }
+        if (mThread != null) {
+            mThread.interrupt();
+            mThread = null;
         }
     }
 
@@ -514,11 +446,6 @@ public class ServiceFW extends VpnService implements Runnable {
 
         Global.setFirewallState(false);
         closeVPN();
-        // Stop the previous session by interrupting the thread.
-        if (mThread != null) {
-            mThread.interrupt();
-            mThread = null;
-        }
 
         // STEVE -  dismiss notifications
         // Cancel the notifications
@@ -604,14 +531,6 @@ public class ServiceFW extends VpnService implements Runnable {
                     stopVPN();
                     Logs.myLog("ServiceFW - Firewall Disabled!" , 1);
                 }
-                if (command.equals(Global.FIREWALL_STATUS)) {
-                    Logs.myLog("ServiceFW - received status intent. Status: " + Global.getFirewallState(), 2);
-                    if (vpnInterface == null) {
-                        Global.setFirewallState(false);
-                    } else {
-                        Global.setFirewallState(true);
-                    }
-                }
             } else {
                 // Android starts us like this if we are the Always-on VPN
                 Logs.myLog("ServiceFW - received Always-on VPN intent", 2);
@@ -637,11 +556,10 @@ public class ServiceFW extends VpnService implements Runnable {
         if (Global.getFirewallState() == true) {
             notifyFirewallState("Firewall destroyed by Android!");
         }
+        closeVPN();
         Global.setFirewallState(false);
 
         sendAppBroadcast(Global.FIREWALL_STATE_CHANGE);
-
-        Global.updateMyWidgets();
 
         super.onDestroy();
     }
@@ -666,47 +584,10 @@ public class ServiceFW extends VpnService implements Runnable {
 
     private static void notifyFirewallState(String message)
     {
-        Context context = Global.getContext();
-
         Logs.myLog("ServiceFW - notifyFirewallState: " + message, 2);
-
-        PendingIntent pIntent = Global.openGUI();
-
         Logs.myLog(message , 1);
 
-        int icon = R.drawable.alert;
-        if(Global.getFirewallState()) {
-            icon = R.drawable.ic_lock_idle_lock2;
-        }
-
-        if (Build.VERSION.SDK_INT >= 26) {
-
-            NotificationChannel notificationChannel = Global.createNotificationChannel("FW3", "FW Abort Alert");
-
-            Notification n = new Notification.Builder(context, notificationChannel.getId())
-                    .setContentTitle(Global.getContext().getString(R.string.app_name))
-                    .setContentText(message)
-                    .setSmallIcon(icon)
-                    .setAutoCancel(true)
-                    .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.drawable.fw7))
-                    .setContentIntent(pIntent).build();
-
-            Global.notificationManager.notify(555, n);
-
-        } else {
-            Notification n = new Notification.Builder(context)
-                    .setContentTitle(Global.getContext().getString(R.string.app_name))
-                    .setContentText(message)
-                    .setSmallIcon(icon)
-                    .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.drawable.fw7))
-                    .setAutoCancel(true)
-                    .setContentIntent(pIntent).build();
-
-            Global.notificationManager.notify(555, n);
-
-        }
-
+        Global.notificationManager.notify(555, Global.notification(Global.CHANNEL_ABORT, message)
+                .setSmallIcon(Global.getFirewallState() ? R.drawable.ic_lock_idle_lock2 : R.drawable.alert).build());
     }
-
-
 }

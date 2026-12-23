@@ -1,6 +1,9 @@
 package net.stargw.karma;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.service.quicksettings.Tile;
@@ -11,79 +14,54 @@ import androidx.annotation.RequiresApi;
 @RequiresApi(api = Build.VERSION_CODES.N)
 public class MyQSTileService extends TileService {
 
-    // Called when the user adds your tile.
-    @Override
-    public void onTileAdded() {
-        super.onTileAdded();
+    private final BroadcastReceiver firewallState = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            showState();
+        }
+    };
 
-    }
-
-    // Called when your app can update your tile.
+    // The user can see the tile
     @Override
     public void onStartListening() {
         super.onStartListening();
-        Tile tile = getQsTile();
-
-        if (Global.getFirewallState() == false) {
-            tile.setState(Tile.STATE_INACTIVE);
-            Icon icon = Icon.createWithResource(Global.getContext(),R.drawable.vpn_connected2);
-            tile.setIcon(icon);
-            tile.setLabel("FW OFF");
-        } else {
-            Icon icon = Icon.createWithResource(Global.getContext(),R.drawable.vpn_connected2);
-            tile.setIcon(icon);
-            tile.setState(Tile.STATE_ACTIVE);
-            tile.setLabel("FW ON");
-        }
-        tile.updateTile();
+        Global.registerInternal(this, firewallState, new IntentFilter(Global.FIREWALL_STATE_CHANGE));
+        showState();
     }
 
-    // Called when your app can no longer update your tile.
     @Override
     public void onStopListening() {
+        unregisterReceiver(firewallState);
         super.onStopListening();
+    }
 
+    // Only ever what the firewall really does: it can take a while to start, or fail
+    private void showState() {
+        boolean on = Global.getFirewallState();
         Tile tile = getQsTile();
-        tile.setState(Tile.STATE_INACTIVE);
-        Icon icon = Icon.createWithResource(Global.getContext(),R.drawable.vpn_connected2);
-        tile.setIcon(icon);
-        tile.setLabel("FW OFF");
+        tile.setState(on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
+        tile.setLabel(on ? "FW ON" : "FW OFF");
+        tile.setIcon(Icon.createWithResource(this, R.drawable.vpn_connected2));
         tile.updateTile();
     }
 
-    // Called when the user taps on your tile in an active or inactive state.
     @Override
     public void onClick() {
         super.onClick();
 
-        Tile tile = getQsTile();
-
-        if (Global.getFirewallState() == true) {
-            Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-            serviceIntent.putExtra("command", Global.FIREWALL_STOP);
-            Global.getContext().startService(serviceIntent);
-            // Log.w("FWWidget1", "FWWidget1 Action Turn off");
-            tile.setState(Tile.STATE_INACTIVE);
-            tile.setLabel("FW OFF");
-            Icon icon = Icon.createWithResource(Global.getContext(),R.drawable.vpn_connected2);
-            tile.setIcon(icon);
+        if (!Global.getFirewallState()) {
+            ServiceFW.start(this, Global.FIREWALL_QS);
+        } else if (isLocked()) {
+            // Not everybody who holds the phone can let the blocked apps out
+            unlockAndRun(this::stopFirewall);
         } else {
-            if (!ServiceFW.start(this, Global.FIREWALL_QS)) {
-                return; // the tile still says that we are off
-            }
-            Icon icon = Icon.createWithResource(Global.getContext(),R.drawable.vpn_connected2);
-            tile.setIcon(icon);
-            tile.setLabel("FW ON");
-            tile.setState(Tile.STATE_ACTIVE);
+            stopFirewall();
         }
-        tile.updateTile();
-
     }
 
-    // Called when the user removes your tile.
-    @Override
-    public void onTileRemoved() {
-        super.onTileRemoved();
+    private void stopFirewall() {
+        if (Global.getFirewallState()) {
+            Global.sendCommand(Global.FIREWALL_STOP);
+        }
     }
 }
-

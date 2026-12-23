@@ -36,13 +36,6 @@ public class Logs {
 
 	}
 
-	public static File getLogFile()
-	{
-		File file = new File(Global.getContext().getFilesDir(), FILE_LOG);
-		
-		return file;
-	}
-	
 	public static ArrayList<String> getLogBufferList()
 	{
 		ArrayList<String> logBuffer = new ArrayList<String>();
@@ -68,53 +61,6 @@ public class Logs {
 		return logBuffer;
 
 	}
-	
-	public static String getLogBuffer()
-	{
-		Time time = new Time(Time.getCurrentTimezone());
-		time.setToNow();
-		
-		try {
-			logFile.close();
-		} catch (Exception e) {
-			Log.w(TAG, time.format("%H:%M:%S") + ": Error closing log file");
-		}
-		
-		File file = new File(Global.getContext().getFilesDir(), FILE_LOG);
-		
-		byte[] buffer = null;
-		FileInputStream is;
-		
-		try {
-			is = new FileInputStream(file);
-			int size = is.available();
-			
-			buffer = new byte[size];
-			is.read(buffer);
-			is.close();
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			Log.w(TAG, time.format("%H:%M:%S") + ": Error opening log file: " + e);
-		}
-		
-		try {
-			logFile = new FileOutputStream(file, true);
-		} catch (Exception e) {
-			Log.w(TAG, time.format("%H:%M:%S") + ": Error appending to log file: " + file.getAbsolutePath() + " - " + e);
-		}
-		
-		return new String(buffer);
-	}
-
-
-	public static void setLoggingLevel(int i)
-	{
-		Global.settingsLoggingLevel = i;
-
-		Global.saveSetings();
-
-	}
-
 	
 	public static int getLoggingLevel()
 	{
@@ -189,27 +135,6 @@ public class Logs {
 			Log.w(TAG, time.format("%H:%M:%S") + ": Error creating log file: " + file.getAbsolutePath()+ " - " + e);
 			// e.printStackTrace();
 		}
-	}
-
-	// share log
-	public static void shareLog()
-	{
-		File f = new File(Global.getContext().getFilesDir(),FILE_LOG);
-
-		myLog("Log Path = " + f.toString(),3);
-
-		// This provides a read only content:// for other apps
-		Uri uri2 = FileProvider.getUriForFile(Global.getContext(),Global.getContext().getPackageName() + ".fileprovider",f);
-
-		myLog("URI Path = " + uri2.toString(),3);
-
-		Intent intent2 = new Intent(Intent.ACTION_SEND);
-		intent2.putExtra(Intent.EXTRA_STREAM, uri2);
-		intent2.setType("text/plain");
-		intent2.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-		intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-		Global.getContext().startActivity(intent2);
-
 	}
 
 	public static void shareLogcat()

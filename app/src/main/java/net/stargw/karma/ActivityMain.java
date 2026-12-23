@@ -1,6 +1,5 @@
 package net.stargw.karma;
 
-import android.annotation.SuppressLint;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -21,15 +20,12 @@ import android.net.VpnService;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -40,8 +36,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Iterator;
 
 import static net.stargw.karma.Global.APPLIST_DOING;
@@ -179,9 +173,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         {
             Logs.myLog("Result Code Received: " + resultCode, 2);
             if (resultCode == RESULT_OK) {
-                Intent serviceIntent = new Intent(myContext, ServiceFW.class);
-                serviceIntent.putExtra("command", Global.FIREWALL_START);
-                myContext.startService(serviceIntent);
+                Global.sendCommand(Global.FIREWALL_START);
             }
         } else {
             super.onActivityResult(requestCode, resultCode, data);
@@ -207,8 +199,6 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         mIntentFilter.addAction(Global.FIREWALL_STATE_CHANGE);
 
         mIntentFilter.addAction(Global.REBUILD_APPS_DONE);
-
-        mIntentFilter.addAction(Global.TOGGLEAPP_REFRESH);
 
         Global.registerInternal(this, mReceiver, mIntentFilter);
 
@@ -252,12 +242,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         popup.inflate(R.menu.menu_main);
         // getMenuInflater().inflate(R.menu.menu_main, menu);
 
-        EditText myFilter = (EditText) findViewById(R.id.activity_main_filter_text);
-        if (myFilter.getVisibility() == View.VISIBLE) {
-            myFilter.setVisibility(View.GONE);
-            myFilter.setText("");
-        }
-
+        closeSearch();
 
         Menu m = popup.getMenu();
         MenuItem item = m.findItem(R.id.action_apps_system);
@@ -281,7 +266,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
         Global.settingsSubnet = p.getString("settingsSubnet", "");
 
-        if (Global.settingsSubnet != "")
+        if (!Global.settingsSubnet.isEmpty())
         {
             item.setTitle(getResources().getString(R.string.activity_main_menu_subnet) + Global.settingsSubnet);
         } else {
@@ -313,13 +298,8 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                     updateAppListCopy();
                     return true;
                 } else if (id == R.id.action_apps_toggle) {
-                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
-                    {
-                        // nothing
-                    } else {
-                        toggleAll(myContext);
-                        updateAppListCopyListView();
-                    }
+                    toggleAll(myContext);
+                    updateAppListCopyListView();
                     return true;
                 } else if (id == R.id.action_boot) {
                     if(Global.settingsEnableBoot)
@@ -443,22 +423,20 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         super.onPause();
     }
 
-    @SuppressLint("GestureBackNavigation") // see BaseActivity
     @Override
-    public void onBackPressed()
+    void search(String text)
     {
-        Logs.myLog("ActivityMain - onBackPressed()", 2);
+        appListCopyAdaptor.getFilter().filter(text);
+    }
 
-        EditText myFilter = (EditText) findViewById(R.id.activity_main_filter_text);
-
-        if (myFilter.getVisibility() == View.VISIBLE) {
-            myFilter.setVisibility(View.GONE);
-            myFilter.setText("");
+    @Override
+    boolean closeSearch()
+    {
+        boolean closed = super.closeSearch();
+        if (closed) {
             appListCopyAdaptor.clearExpanded();
-
-        } else {
-            super.onBackPressed();
         }
+        return closed;
     }
 
     public void updateAppListCopyListView()
@@ -518,20 +496,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
         }
 
-        switch (Global.settingsSortOption) {
-            case 0:
-                mySort0(appListCopy);
-                break;
-            case 1:
-                mySort1(appListCopy);
-                break;
-            case 2:
-                mySort2(appListCopy);
-                break;
-            default:
-                mySort0(appListCopy);
-                break;
-        }
+        AppInfo.sort(appListCopy, Global.settingsSortOption);
 
         appListCopyAdaptor = new AppInfoAdapterMain(myContext, appListCopy);
 
@@ -568,62 +533,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         });
 
 
-        EditText myFilter = (EditText) findViewById(R.id.activity_main_filter_text);
-        myFilter.setVisibility(View.GONE);
-
-        ImageView mySearch = (ImageView) findViewById(R.id.activity_main_filter_icon);
-
-        mySearch.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-
-                //v.getId() will give you the image id
-
-                EditText myFilter = (EditText) findViewById(R.id.activity_main_filter_text);
-
-                if (myFilter.getVisibility() == View.GONE) {
-
-                    myFilter.setVisibility(View.VISIBLE);
-                    showKeyboard(myFilter);
-
-                    myFilter.addTextChangedListener(new TextWatcher() {
-
-                        public void afterTextChanged(Editable s) {
-                        }
-
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-                            // Logs.myLog("Filter on text: " + s , 3);
-                            appListCopyAdaptor.getFilter().filter(s.toString());
-                        }
-                    });
-/*
-                    myFilter.setOnKeyListener((z, keyCode, event) -> {
-                        if(event.getAction() == KeyEvent.ACTION_DOWN) {
-                            switch (keyCode) {
-                                case KeyEvent.KEYCODE_BACK:
-                                    appListCopyAdaptor.clearExpanded();
-                                    break;
-                            }
-                        }
-                        return false;
-                    });
-*/
-                } else {
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.hideSoftInputFromWindow(myFilter.getWindowToken(), 0);
-
-                    myFilter.setVisibility(View.GONE);
-                    myFilter.setText("");
-
-                    appListCopyAdaptor.clearExpanded();
-
-                }
-
-            }
-        });
+        setUpSearch(R.id.activity_main_filter_text, R.id.activity_main_filter_icon);
 
         findViewById(R.id.activity_main_firewall_icon).setVisibility(View.VISIBLE);
 
@@ -711,7 +621,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         int v4 = 0;
         int v5 = 24;
 
-        if (Global.settingsSubnet != "")
+        if (!Global.settingsSubnet.isEmpty())
         {
             Logs.myLog("Read Subnet: " + Global.settingsSubnet, 2);
             String[] parts = Global.settingsSubnet.split("\\.");
@@ -768,19 +678,19 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
             public void onClick(View v) {
 
                 EditText et1 = (EditText) info.findViewById(R.id.subnet1);
-                String s1 = isNumber(et1.getText().toString(),255);
+                String s1 = toNumber(et1, 0, 255);
 
                 EditText et2 = (EditText) info.findViewById(R.id.subnet2);
-                String s2 = isNumber(et2.getText().toString(),255);
+                String s2 = toNumber(et2, 0, 255);
 
                 EditText et3 = (EditText) info.findViewById(R.id.subnet3);
-                String s3 = isNumber(et3.getText().toString(),255);
+                String s3 = toNumber(et3, 0, 255);
 
                 EditText et4 = (EditText) info.findViewById(R.id.subnet4);
-                String s4 = isNumber(et4.getText().toString(),255);
+                String s4 = toNumber(et4, 0, 255);
 
                 EditText et5 = (EditText) info.findViewById(R.id.subnetMask);
-                String s5 = isNumber(et5.getText().toString(),32);
+                String s5 = toNumber(et5, 1, 32);
 
                 if ( (s1 == null) || (s2 == null)  || (s3 == null)  || (s4 == null)  || (s5 == null) )
                 {
@@ -796,11 +706,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
                     info.cancel();
 
-                    if (Global.getFirewallState() == true) {
-                        Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-                        serviceIntent.putExtra("command", Global.FIREWALL_RESTART); // can we pass app
-                        Global.getContext().startService(serviceIntent);
-                    }
+                    Global.restartFirewall();
                 }
             }
 
@@ -816,11 +722,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                 Global.settingsSubnet = "";
                 Global.saveSetings();
                 info.cancel();
-                if (Global.getFirewallState() == true) {
-                    Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-                    serviceIntent.putExtra("command", Global.FIREWALL_RESTART); // can we pass app
-                    Global.getContext().startService(serviceIntent);
-                }
+                Global.restartFirewall();
             }
 
         });
@@ -830,68 +732,21 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
     }
 
-    private String isNumber(String s, int max)
+    // Returns null if it is blank or out of range. A mask of 0 would exclude everything
+    private static String toNumber(EditText field, int min, int max)
     {
-
         try {
-            int i = Integer.parseInt(s.toString());
-            if ( (i < 0) || (i > max))
-            {
-                return null;
-            }
-            return s;
+            int i = Integer.parseInt(field.getText().toString());
+            return ( (i < min) || (i > max) ) ? null : Integer.toString(i); // without leading zeros
         } catch (NumberFormatException nfe) {
-            // usually a blank cell - we check for this later
-            Logs.myLog("Cannot convert to num: " + s.toString(), 3);
-            return "0";
+            return null;
         }
-
     }
 
     public void changeSelectedItem(int position) {
         AppInfo thisApp = appListCopyAdaptor.getItem(position);
-        toggleFirewallApp(thisApp);
+        Global.toggleApp(thisApp.UID2);
         updateAppListCopyListView();
-    }
-
-
-    private void toggleFirewallApp(AppInfo thisApp)
-    {
-        Logs.myLog("ActivityMain - toggleFirewallApp()", 2);
-
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
-        {
-            // old version - apps cannot be changed
-            return;
-        }
-
-        Logs.myLog("toggleFirewallApp: " + thisApp.name, 2);
-
-        // If we want to use 40 for new blocked then 40 becomes 20 here...
-        if (thisApp.fw == 30) {
-            thisApp.fw = 10;
-        } else {
-            thisApp.fw = 30;
-        }
-
-        // change the global - checking app is still there
-        if (Global.appListFW.containsKey(thisApp.UID2)) {
-            Global.appListFW.get(thisApp.UID2).fw = thisApp.fw;
-        }
-
-        // Save the change
-        Rules.set(thisApp.UID2, thisApp.fw);
-
-        if (Global.getFirewallState() == true) {
-
-            Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-            serviceIntent.putExtra("command", Global.FIREWALL_RESTART); // can we pass app
-            Global.getContext().startService(serviceIntent);
-         } else {
-            Global.updateMyWidgets();
-
-        }
-
     }
 
 
@@ -937,9 +792,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
                 // notificationCancel(context);
 
                 if (Global.getFirewallState() == true) {
-                    Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-                    serviceIntent.putExtra("command", Global.FIREWALL_STOP);
-                    Global.getContext().startService(serviceIntent);
+                    Global.sendCommand(Global.FIREWALL_STOP);
                 } else {
                     ImageView toggle = (ImageView) findViewById(R.id.activity_main_firewall_icon);
                     toggle.setColorFilter(Color.YELLOW);
@@ -1006,7 +859,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
             public void onClick(View v) {
                 // notificationCancel(context);
                 // loop through all apps...
-                toggleApps(10);
+                toggleApps(Rules.ALLOWED);
                 info.cancel();
                 updateAppListCopyListView();
             }
@@ -1020,7 +873,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
             public void onClick(View v) {
                 // notificationCancel(context);
                 // loop through all apps...
-                toggleApps(30);
+                toggleApps(Rules.BLOCKED);
                 info.cancel();
                 updateAppListCopyListView();
             }
@@ -1034,33 +887,14 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
     private void toggleApps(int state) {
         Logs.myLog("ActivityMain - toggleApps(): " + state, 2);
 
-        Iterator<Integer> it = Global.appListFW.keySet().iterator();
-
-        while (it.hasNext()) {
-            int key = it.next();
-            AppInfo app = Global.appListFW.get(key);
-
+        ArrayList<Integer> uids = new ArrayList<>();
+        for (AppInfo app : Global.appListFW.values()) {
             // check system is viewable now...
             if ( (app.internet) && (app.system == Global.settingsEnableExpert) ) {
-                app.fw = state;
-                Rules.set(app.UID2, app.fw);
-
-                Logs.myLog(app.name + ": done!" ,3);
-
-                appListCopyAdaptor.notifyDataSetChanged(); // maybe need this
-
-
+                uids.add(app.UID2);
             }
         }
-
-        if (Global.getFirewallState() == true) {
-
-            Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-            serviceIntent.putExtra("command", Global.FIREWALL_RESTART); // can we pass app
-            Global.getContext().startService(serviceIntent);
-
-        }
-
+        Global.setApps(uids, state);
     }
 
     //
@@ -1092,95 +926,6 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
     }
 
 
-    // Sort all alphabetically
-    void mySort0( ArrayList<AppInfo> appInfo2)
-    {
-        Collections.sort(appInfo2, new Comparator<AppInfo>() {
-            public int compare(AppInfo appInfoA, AppInfo appInfoB) {
-                return appInfoA.name.compareToIgnoreCase(appInfoB.name);
-            }
-        });
-    }
-
-
-
-
-
-
-    // Sort accept and deny into two alpha lists
-    void mySort1( ArrayList<AppInfo> appInfo2)
-    {
-
-        ArrayList<AppInfo> appList1 = new ArrayList<AppInfo>();
-        ArrayList<AppInfo> appList2 = new ArrayList<AppInfo>();
-
-        for (int i =0 ; i < appInfo2.size(); i++ )
-        {
-            AppInfo app = appInfo2.get(i);
-            if (app.fw >= 30)
-            {
-                appList1.add(app);
-            } else {
-                appList2.add(app);
-            }
-        }
-
-        Collections.sort(appList1, new Comparator<AppInfo>() {
-            public int compare(AppInfo appInfoA, AppInfo appInfoB) {
-                return appInfoA.name.compareToIgnoreCase(appInfoB.name);
-            }
-        });
-
-        Collections.sort(appList2, new Comparator<AppInfo>() {
-            public int compare(AppInfo appInfoA, AppInfo appInfoB) {
-                return appInfoA.name.compareToIgnoreCase(appInfoB.name);
-            }
-        });
-
-        appInfo2.clear();
-        appInfo2.addAll(appList2);
-        appInfo2.addAll(appList1);
-
-    }
-
-    // Sort accept and deny into two alpha lists
-    void mySort2( ArrayList<AppInfo> appInfo2)
-    {
-
-        ArrayList<AppInfo> appList1 = new ArrayList<AppInfo>();
-        ArrayList<AppInfo> appList2 = new ArrayList<AppInfo>();
-
-        for (int i =0 ; i < appInfo2.size(); i++ )
-        {
-            AppInfo app = appInfo2.get(i);
-            if (app.fw >= 30)
-            {
-                appList1.add(app);
-            } else {
-                appList2.add(app);
-            }
-        }
-
-        Collections.sort(appList1, new Comparator<AppInfo>() {
-            public int compare(AppInfo appInfoA, AppInfo appInfoB) {
-                return appInfoA.name.compareToIgnoreCase(appInfoB.name);
-            }
-        });
-
-        Collections.sort(appList2, new Comparator<AppInfo>() {
-            public int compare(AppInfo appInfoA, AppInfo appInfoB) {
-                return appInfoA.name.compareToIgnoreCase(appInfoB.name);
-            }
-        });
-
-        appInfo2.clear();
-        appInfo2.addAll(appList1);
-        appInfo2.addAll(appList2);
-
-
-
-    }
-
     private void showNewApps()
     {
         Logs.myLog("ActivityMain - showNewApps()", 2);
@@ -1196,7 +941,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
             return;
         }
 
-        final ArrayList newApps = new ArrayList<AppInfo>();
+        final ArrayList<AppInfo> newApps = new ArrayList<>();
         AppInfoAdapterNew newAppsAdaptor;
 
         Iterator<Integer> it = Global.appListFW.keySet().iterator();
@@ -1232,7 +977,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         Logs.myLog("New apps = " + newApps.size(), 2);
 
 
-        mySort0(newApps);
+        AppInfo.sort(newApps, AppInfo.SORT_NAME);
 
         // Cancel the notifications
         NotificationManager notificationManager = (NotificationManager) getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);

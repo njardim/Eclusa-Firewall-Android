@@ -39,6 +39,7 @@ import org.robolectric.shadows.ShadowVpnService;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.TreeSet;
 
 /** What Android demands from an app that targets a newer version. */
 public class PlatformTest extends FirewallTestCase {
@@ -52,13 +53,22 @@ public class PlatformTest extends FirewallTestCase {
         return notifications.getNotification(id);
     }
 
-    // Android 11 hides other apps, and we forget the rule of an app that seems uninstalled
+    // All we ask for. Without INTERNET nothing we see can leave the phone, not even through a library
     @Test
-    public void canSeeEveryApp() throws Exception {
+    public void asksForNothingElse() throws Exception {
         String[] permissions = app.getPackageManager()
                 .getPackageInfo(app.getPackageName(), PackageManager.GET_PERMISSIONS).requestedPermissions;
 
-        assertTrue(Arrays.asList(permissions).contains(Manifest.permission.QUERY_ALL_PACKAGES));
+        assertEquals(new TreeSet<>(Arrays.asList(
+                // Android 11 hides other apps, and we can only block the ones that we see
+                Manifest.permission.QUERY_ALL_PACKAGES,
+                Manifest.permission.FOREGROUND_SERVICE,
+                "android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED",
+                Manifest.permission.POST_NOTIFICATIONS,
+                Manifest.permission.RECEIVE_BOOT_COMPLETED,
+                // Our own, that androidx.core adds: other apps cannot send us broadcasts
+                app.getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")),
+                new TreeSet<>(Arrays.asList(permissions)));
     }
 
     // Android 14 throws an exception in startForeground() without this
@@ -103,7 +113,7 @@ public class PlatformTest extends FirewallTestCase {
         installAllowed("alpha.app", 10300);
         Rules.setWidget(12, 10300);
 
-        new Widget1Provider().updateGUI(app, 11);
+        new Widget1Provider().updateGUI(app, 11, false);
         new Widget2Provider().updateGUI(app, 12);
         Global.notifyNewApp("New");
 
@@ -199,7 +209,7 @@ public class PlatformTest extends FirewallTestCase {
     public void sharesLogsUnderItsOwnName() {
         Logs.myLog("Test", 1);
 
-        Logs.shareLog();
+        Logs.shareLogcat();
 
         Intent share = ((ShadowApplication) Shadow.extract(app)).getNextStartedActivity();
         Uri log = share.getParcelableExtra(Intent.EXTRA_STREAM);

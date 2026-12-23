@@ -3,11 +3,9 @@ package net.stargw.karma;
 import android.graphics.drawable.Drawable;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class AppInfo implements Cloneable, Serializable {
 
@@ -47,6 +45,22 @@ public class AppInfo implements Cloneable, Serializable {
     public boolean expandView = false;
 
     public boolean flush = false;
+
+    // How the user wants to see the list: see sortOptionsNew
+    static final int SORT_NAME = 0;
+    static final int SORT_ALLOWED = 1; // and then the blocked ones
+    static final int SORT_BLOCKED = 2; // and then the allowed ones
+
+    static void sort(List<AppInfo> apps, int option)
+    {
+        Collections.sort(apps, (a, b) -> {
+            boolean blocked = a.fw >= Rules.BLOCKED;
+            if ( (option == SORT_ALLOWED || option == SORT_BLOCKED) && (blocked != (b.fw >= Rules.BLOCKED)) ) {
+                return blocked == (option == SORT_BLOCKED) ? -1 : 1;
+            }
+            return a.name.compareToIgnoreCase(b.name);
+        });
+    }
 
     public Object clone()
     {

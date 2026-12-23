@@ -32,6 +32,7 @@ public class ShadowVpnBuilder {
     Set<Integer> uids;
     final List<String> addresses = new ArrayList<>();
     final List<String> dns = new ArrayList<>();
+    final List<String> routes = new ArrayList<>();
 
     @RealObject
     VpnService.Builder real;
@@ -65,11 +66,13 @@ public class ShadowVpnBuilder {
 
     @Implementation
     protected VpnService.Builder addRoute(String address, int prefix) {
+        routes.add(address + "/" + prefix);
         return real;
     }
 
     @Implementation
     protected VpnService.Builder addRoute(InetAddress address, int prefix) {
+        routes.add(address.getHostAddress() + "/" + prefix);
         return real;
     }
 

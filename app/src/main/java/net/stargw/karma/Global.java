@@ -3,6 +3,8 @@ package net.stargw.karma;
 import androidx.core.content.ContextCompat;
 import androidx.core.app.PendingIntentCompat;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -36,7 +38,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.preference.PreferenceManager;
-import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -69,15 +70,15 @@ public class Global extends Application {
 	static volatile int packageMax = 0;
 	static volatile int packageCurrent = 0;
 
-	static NotificationChannel newAppNotificationChannel;
+	static final String CHANNEL_START_STOP = "FW1";
+	static final String CHANNEL_NEW_APPS = "FW2";
+	static final String CHANNEL_ABORT = "FW3";
 	static NotificationManager notificationManager;
 
 	// Settings variables
 	static Boolean settingsEnableExpert;
 	private static Boolean settingsFirewallStateOn = false;
-	static Boolean settingsEnableNotifications = true;
 	static Boolean settingsEnableBoot = false;
-	static Boolean settingsEnableRestart = false;
 	static String settingsSubnet = "";
 	static int settingsLoggingLevel = 0;
 	static int settingsSortOption = 0;
@@ -92,7 +93,6 @@ public class Global extends Application {
 
 	static final String TOGGLE = "net.stargw.karma.TOGGLE";
 	static final String TOGGLEAPP = "net.stargw.karma.TOGGLEAPP";
-	static final String TOGGLEAPP_REFRESH = "net.stargw.karma.TOGGLEAPP_REFRESH";
 
 	static final String FIREWALL_START = "fw_start";
 	static final String FIREWALL_RESTART = "fw_restart";
@@ -103,11 +103,6 @@ public class Global extends Application {
 	static final String FIREWALL_ALWAYS_ON = "fw_always_on";
 	static final String FIREWALL_RECOVER = "fw_recover";
 	static final String FIREWALL_STOP = "fw_stop";
-	static final String FIREWALL_STATUS = "fw_status";
-
-	static final String WIDGET_ACTION = "widget_action";
-
-
 
 
 	@Override
@@ -117,9 +112,9 @@ public class Global extends Application {
 
 		notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
 
-		Global.createNotificationChannel("FW1", "Non-interactive Start/Stop Alert");
-		Global.createNotificationChannel("FW2", "New App Alert");
-		Global.createNotificationChannel("FW3", "FW Abort Alert");
+		createNotificationChannel(CHANNEL_START_STOP, "Non-interactive Start/Stop Alert");
+		createNotificationChannel(CHANNEL_NEW_APPS, "New App Alert");
+		createNotificationChannel(CHANNEL_ABORT, "FW Abort Alert");
 
 		Global.getSettings();
 
@@ -162,18 +157,6 @@ public class Global extends Application {
 	public static Context getContext(){
 		return mContext;
 	}
-
-	public static void infoMessageLeft(final Context context, String header, String message)
-	{
-		infoMessageDo(context, header, message, Gravity.LEFT);
-	}
-
-	public static void infoMessage(final Context context, String header, String message)
-	{
-		infoMessageDo(context, header, message, Gravity.CENTER_HORIZONTAL);
-
-	}
-
 
 	public static Boolean getFirewallState()
 	{
@@ -223,7 +206,7 @@ public class Global extends Application {
 	//
 	// Display a popup info screen
 	//
-	public static void infoMessageDo(final Context context, String header, String message, int i)
+	public static void infoMessage(final Context context, String header, String message)
 	{
 		final Dialog info = new Dialog(context);
 
@@ -232,7 +215,7 @@ public class Global extends Application {
 		
 		TextView text = (TextView) info.findViewById(R.id.infoMessage);
 		text.setText(message);
-		text.setGravity(i);
+		text.setGravity(Gravity.CENTER_HORIZONTAL);
 		
 		Button dialogButton = (Button) info.findViewById(R.id.infoButton);
 
@@ -256,10 +239,8 @@ public class Global extends Application {
 	{
 		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
 
-		settingsEnableNotifications = p.getBoolean("settingsEnableNotifications", true);
 		settingsEnableBoot = p.getBoolean("settingsEnableBoot", false);
 		// settingsDetailedLogs = p.getBoolean("settingsDetailedLogs", false);
-		settingsEnableRestart = p.getBoolean("settingsEnableRestart", false);
 		settingsLoggingLevel = p.getInt("settingsLoggingLevel", 1);
 		settingsSortOption = p.getInt("settingsSortOption", 0);
 		settingsSubnet = p.getString("settingsSubnet", "");
@@ -271,10 +252,8 @@ public class Global extends Application {
 	{
 		SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(Global.getContext());
 
-		p.edit().putBoolean("settingsEnableNotifications", settingsEnableNotifications).apply();
 		p.edit().putInt("settingsLoggingLevel", settingsLoggingLevel).commit();
 		p.edit().putBoolean("settingsEnableBoot", settingsEnableBoot).apply();
-		p.edit().putBoolean("settingsEnableRestart", settingsEnableRestart).apply();
 		p.edit().putInt("settingsSortOption", settingsSortOption).apply();
 		p.edit().putString("settingsSubnet", settingsSubnet).apply();
 	}
@@ -316,11 +295,38 @@ public class Global extends Application {
 		return Global.getFirewallState() && (fw >= Rules.BLOCKED) && !ServiceFW.isBlocking(uid);
 	}
 
-	private static void restartFirewall()
+	// The service is there already, or we are in the foreground. If not: see ServiceFW.start()
+	static void sendCommand(String command)
 	{
-		Intent serviceIntent = new Intent(Global.getContext(), ServiceFW.class);
-		serviceIntent.putExtra("command", Global.FIREWALL_RESTART);
-		Global.getContext().startService(serviceIntent);
+		mContext.startService(new Intent(mContext, ServiceFW.class).putExtra("command", command));
+	}
+
+	// Rules and settings only count once the firewall has read them
+	static void restartFirewall()
+	{
+		if (getFirewallState()) {
+			sendCommand(FIREWALL_RESTART);
+		}
+	}
+
+	// The user wants to block an app, or to allow it if it was blocked: from any screen or widget
+	static void toggleApp(int uid)
+	{
+		setApps(Collections.singletonList(uid), Rules.get(uid) >= Rules.BLOCKED ? Rules.ALLOWED : Rules.BLOCKED);
+	}
+
+	static void setApps(Collection<Integer> uids, int fw)
+	{
+		for (int uid : uids) {
+			Rules.set(uid, fw);
+			AppInfo app = appListFW.get(uid); // may not be ready yet
+			if (app != null) {
+				app.fw = fw;
+			}
+			Logs.myLog("User sets u" + uid + " = " + fw, 2);
+		}
+		updateMyWidgets();
+		restartFirewall();
 	}
 
 	private static void restartOutdatedFirewall()
@@ -747,20 +753,12 @@ public class Global extends Application {
 
 	}
 
-	public static NotificationChannel createNotificationChannel(String channelId, String channelName) {
-		// Create the NotificationChannel, but only on API 26+ because
-		// the NotificationChannel class is new and not in the support library
+	// Android 8 and up need one, and with it the user can choose what to see
+	private static void createNotificationChannel(String channelId, String channelName) {
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-			// String channelId = "FW2";
-			// String channelName = "New App Alert";
-			NotificationChannel notificationChannel = new NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_HIGH);
-			// omitted the LED color
-			notificationChannel.setImportance(NotificationManager.IMPORTANCE_DEFAULT);
+			NotificationChannel notificationChannel = new NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_DEFAULT);
 			notificationChannel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
 			notificationManager.createNotificationChannel(notificationChannel);
-			return notificationChannel;
-		} else {
-			return null;
 		}
 	}
 
@@ -770,51 +768,23 @@ public class Global extends Application {
 				new Intent(mContext, ActivityMain.class), PendingIntent.FLAG_UPDATE_CURRENT, false);
 	}
 
-	public static void notifyNewApp(String myText) {
+	static NotificationCompat.Builder notification(String channelId, String text) {
+		return new NotificationCompat.Builder(mContext, channelId)
+				.setContentTitle(mContext.getString(R.string.app_name))
+				.setContentText(text)
+				.setSmallIcon(R.drawable.ic_lock_idle_lock2)
+				.setLargeIcon(BitmapFactory.decodeResource(mContext.getResources(), R.drawable.fw7))
+				.setAutoCancel(true)
+				.setContentIntent(openGUI());
+	}
+
+	static void notifyNewApp(String myText) {
 
 		Logs.myLog("Notify New App: " + myText , 2);
-		String title = blocksNewApps() ? "New Apps Blocked!" : "New Apps Found!";
 
-		PendingIntent contentIntent = openGUI();
-
-		if (Build.VERSION.SDK_INT >= 26) {
-
-			if (newAppNotificationChannel == null) {
-				newAppNotificationChannel = createNotificationChannel("FW2","New App Alert");
-			}
-
-			Notification n = new NotificationCompat.Builder(mContext, newAppNotificationChannel.getId())
-					.setContentTitle(Global.getContext().getString(R.string.app_name))
-					.setContentText(title)
-					.setSmallIcon(R.drawable.ic_lock_idle_lock2)
-					.setLargeIcon(BitmapFactory.decodeResource(mContext.getResources(), R.drawable.fw7))
-					.setStyle(new NotificationCompat.BigTextStyle()
-							.bigText(myText))
-					.setAutoCancel(true)
-					.setContentIntent(contentIntent)
-					.setAutoCancel(true).build();
-			notificationManager.notify(200, n); // we overwrite the current notitication
-
-
-
-		} else {
-
-			// build notification
-			// the addAction re-use the same intent to keep the example short
-			Notification n = new NotificationCompat.Builder(mContext)
-					.setContentTitle(Global.getContext().getString(R.string.app_name))
-					.setContentText(title)
-					.setStyle(new NotificationCompat.BigTextStyle()
-							.bigText(myText))
-					.setSmallIcon(R.drawable.ic_lock_idle_lock2)
-					.setLargeIcon(BitmapFactory.decodeResource(mContext.getResources(), R.drawable.fw7))
-					.setAutoCancel(true)
-					.setContentIntent(contentIntent).build();
-			notificationManager.notify(200, n); // we overwrite the current notitication
-		}
-
-
-
+		notificationManager.notify(200, // we overwrite the current notification
+				notification(CHANNEL_NEW_APPS, blocksNewApps() ? "New Apps Blocked!" : "New Apps Found!")
+						.setStyle(new NotificationCompat.BigTextStyle().bigText(myText)).build());
 	}
 
 
@@ -833,7 +803,6 @@ public class Global extends Application {
 		// Action has to be a ACTION_APPWIDGET_* otherwise Widgets
 		// will not receive
 		updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-		updateIntent.putExtra(WIDGET_ACTION, "ALL"); // Do I need?
 		sendInternal(updateIntent);
 
 	}

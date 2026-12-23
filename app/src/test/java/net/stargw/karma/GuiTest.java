@@ -18,12 +18,17 @@ import android.widget.ProgressBar;
 import org.junit.Test;
 import org.robolectric.Robolectric;
 import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.Config;
+import org.robolectric.fakes.RoboMenuItem;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowAppWidgetManager;
 import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowPopupMenu;
+import org.robolectric.util.ReflectionHelpers;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -160,5 +165,135 @@ public class GuiTest extends FirewallTestCase {
     @Test
     public void widgetScreenShowsScanProgress() {
         showsScanProgress(Widget2Configure.class);
+    }
+
+    private ActivityMain mainScreen() {
+        Global.getAppList();
+        return Robolectric.buildActivity(ActivityMain.class).setup().get();
+    }
+
+    private Dialog choose(ActivityMain screen, int menuItem) {
+        screen.findViewById(R.id.activity_main_menu_icon).performClick();
+        ShadowPopupMenu menu = Shadow.extract(ShadowPopupMenu.getLatestPopupMenu());
+        menu.getOnMenuItemClickListener().onMenuItemClick(new RoboMenuItem(menuItem));
+        return ShadowDialog.getLatestDialog();
+    }
+
+    private void tap(ActivityMain screen, int uid) {
+        ListView list = screen.findViewById(R.id.listViewApps);
+        for (int i = 0; i < list.getCount(); i++) {
+            if (((AppInfo) list.getItemAtPosition(i)).UID2 == uid) {
+                screen.changeSelectedItem(i);
+                return;
+            }
+        }
+        throw new AssertionError("Not in the list: " + uid);
+    }
+
+    @Test
+    public void firstTapAllowsANewAppThatIsBlocked() {
+        install("alpha.app", ALPHA, "Alpha");
+        ActivityMain screen = mainScreen();
+        assertEquals(40, Rules.get(ALPHA)); // new
+
+        tap(screen, ALPHA);
+        assertEquals(Rules.ALLOWED, Rules.get(ALPHA));
+        assertEquals(Rules.ALLOWED, Global.appListFW.get(ALPHA).fw);
+
+        tap(screen, ALPHA);
+        assertEquals(Rules.BLOCKED, Rules.get(ALPHA));
+        assertEquals(Rules.BLOCKED, Global.appListFW.get(ALPHA).fw);
+    }
+
+    @Test
+    public void blockingEveryAppUpdatesTheWidgets() {
+        installAllowed("alpha.app", ALPHA);
+        addWidget(11);
+        configureWidget(11, ALPHA);
+        assertEquals(View.INVISIBLE, widgets().getViewFor(11).findViewById(R.id.widgit2_deny).getVisibility());
+
+        // The firewall is off, so it does not do this for us
+        choose(mainScreen(), R.id.action_apps_toggle).findViewById(R.id.blockButton).performClick();
+        ShadowLooper.idleMainLooper();
+
+        assertEquals(Rules.BLOCKED, Rules.get(ALPHA));
+        assertEquals(View.VISIBLE, widgets().getViewFor(11).findViewById(R.id.widgit2_deny).getVisibility());
+    }
+
+    private void opensSearchWithoutLeaks(Class<? extends Activity> screen, int icon, int field) {
+        Activity activity = Robolectric.buildActivity(screen).setup().get();
+        EditText text = activity.findViewById(field);
+        int before = listeners(text);
+        for (int i = 0; i < 3; i++) {
+            activity.findViewById(icon).performClick();
+            assertEquals(View.VISIBLE, text.getVisibility());
+            activity.findViewById(icon).performClick();
+            assertEquals(View.GONE, text.getVisibility());
+        }
+        assertEquals(before, listeners(text));
+    }
+
+    private int listeners(EditText text) {
+        Collection<?> listeners = ReflectionHelpers.getField(text, "mListeners");
+        return listeners == null ? 0 : listeners.size();
+    }
+
+    @Test
+    public void searchDoesNotAddAListenerEachTime() {
+        opensSearchWithoutLeaks(ActivityMain.class, R.id.activity_main_filter_icon, R.id.activity_main_filter_text);
+        opensSearchWithoutLeaks(Widget2Configure.class, R.id.activity_main_filter_icon, R.id.activity_main_filter_text);
+        opensSearchWithoutLeaks(ActivityLogs.class, R.id.activity_logs_search_icon, R.id.activity_logs_filter_text);
+    }
+
+    @Test
+    public void searchFindsApps() {
+        installAllowed("alpha.app", ALPHA);
+        installAllowed("beta.app", BETA);
+        ActivityMain screen = mainScreen();
+        ListView list = screen.findViewById(R.id.listViewApps);
+        screen.findViewById(R.id.activity_main_filter_icon).performClick();
+
+        type(screen, "beta");
+        ShadowLooper.idleMainLooper();
+        assertEquals(1, list.getCount());
+        assertEquals(BETA, ((AppInfo) list.getItemAtPosition(0)).UID2);
+
+        screen.onBackPressed(); // closes the search
+        ShadowLooper.idleMainLooper();
+        assertEquals(2, list.getCount());
+        assertFalse(screen.isFinishing());
+        screen.onBackPressed();
+        assertTrue(screen.isFinishing());
+    }
+
+    private Dialog enterSubnet(String... parts) {
+        Dialog dialog = choose(mainScreen(), R.id.action_subnet);
+        int[] fields = {R.id.subnet1, R.id.subnet2, R.id.subnet3, R.id.subnet4, R.id.subnetMask};
+        for (int i = 0; i < fields.length; i++) {
+            ((EditText) dialog.findViewById(fields[i])).setText(parts[i]);
+        }
+        dialog.findViewById(R.id.subnetAllowButton).performClick();
+        return dialog;
+    }
+
+    @Test
+    public void subnetHasToBeComplete() {
+        for (String[] wrong : new String[][]{
+                {"192", "168", "1", "0", ""}, {"192", "168", "1", "0", "0"}, {"192", "168", "1", "0", "33"},
+                {"192", "168", "", "0", "24"}, {"192", "168", "256", "0", "24"}}) {
+            assertTrue(String.join(".", wrong), enterSubnet(wrong).isShowing());
+            assertEquals("", prefs.getString("settingsSubnet", ""));
+        }
+
+        assertFalse(enterSubnet("192", "168", "001", "0", "24").isShowing());
+        assertEquals("192.168.1.0/24", prefs.getString("settingsSubnet", "")); // Java cannot parse 001
+    }
+
+    // The folder of a translation has to have the code of the language, not of the country
+    @Test
+    @Config(qualifiers = "uk-rUA")
+    public void speaksUkrainian() {
+        assertEquals("Додатки брандмауера",
+                app.getString(R.string.activity_main_menu_title));
     }
 }

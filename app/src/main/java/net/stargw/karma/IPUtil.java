@@ -8,10 +8,6 @@ import java.util.List;
 
 public class IPUtil {
 
-    public static List<CIDR> toCIDR(String start, String end) throws UnknownHostException {
-        return toCIDR(InetAddress.getByName(start), InetAddress.getByName(end));
-    }
-
     public static List<CIDR> toCIDR(InetAddress start, InetAddress end) throws UnknownHostException {
         List<CIDR> listResult = new ArrayList<>();
 
@@ -95,74 +91,6 @@ public class IPUtil {
             }
         }
 
-
-        private static long ipToLong(InetAddress ip) {
-            byte[] octets = ip.getAddress();
-            long result = 0;
-            for (byte octet : octets) {
-                result <<= 8;
-                result |= octet & 0xff;
-            }
-            return result;
-        }
-
-        public static String hextoIPString(String hexValue) {
-            String ip = "";
-
-            for (int i = hexValue.length() - 2 ; i >= 0 ; i = i - 2) {
-                ip = ip + Integer.valueOf(hexValue.substring(i, i + 2), 16) + ".";
-            }
-
-            ip = ip.substring(0,ip.length()-1);
-            // System.out.println("Ip = " + ip);
-            Logs.myLog("Hex To IP: " + ip, 3);
-
-            return ip;
-        }
-
-        private static InetAddress hextoIP(String hexValue) {
-            String ip = "";
-
-            for (int i = hexValue.length() - 2 ; i >= 0 ; i = i - 2) {
-                ip = ip + Integer.valueOf(hexValue.substring(i, i + 2), 16) + ".";
-            }
-
-            ip = ip.substring(0,ip.length()-1);
-            // System.out.println("Ip = " + ip);
-            Logs.myLog("Hex To IP: " + ip, 3);
-
-            try {
-                return(InetAddress.getByName(ip));
-            } catch (Exception ex) {
-                // Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
-                Logs.myLog("Exception getting IP: " + ex, 3);
-                return null;
-            }
-        }
-
-        public boolean compare(String i) {
-
-            InetAddress start = long2inet(inet2long(this.address) & prefix2mask(this.prefix));
-            InetAddress stop = long2inet((inet2long(this.address) & prefix2mask(this.prefix)) + (1L << (32 - this.prefix)) - 1);
-
-            InetAddress ip = hextoIP(i);
-
-            if (ip == null)
-            {
-                return false;
-
-            }
-
-            if ( (ipToLong(ip) < ipToLong(start)) || (ipToLong(ip) > ipToLong(stop)) )
-            {
-                Logs.myLog("Not local IP", 3);
-                return false;
-            } else {
-                Logs.myLog("Local IP", 2);
-                return true;
-            }
-
-        }
 
         public InetAddress getStart() {
             return long2inet(inet2long(this.address) & prefix2mask(this.prefix));

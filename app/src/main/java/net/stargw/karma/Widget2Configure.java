@@ -7,20 +7,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Iterator;
 
 import static net.stargw.karma.Global.APPLIST_DOING;
@@ -77,50 +71,13 @@ public class Widget2Configure extends BaseActivity implements ActivityMainListen
         // When dialog starts show user apps
         enableExpert = false;
 
-        EditText myFilter = (EditText) findViewById(R.id.activity_main_filter_text);
-        myFilter.setVisibility(View.GONE);
+        setUpSearch(R.id.activity_main_filter_text, R.id.activity_main_filter_icon);
+    }
 
-        ImageView mySearch = (ImageView) findViewById(R.id.activity_main_filter_icon);
-
-        mySearch.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-
-                //v.getId() will give you the image id
-
-                EditText myFilter = (EditText) findViewById(R.id.activity_main_filter_text);
-
-                if (myFilter.getVisibility() == View.GONE) {
-
-                    myFilter.setVisibility(View.VISIBLE);
-                    showKeyboard(myFilter);
-
-                    myFilter.addTextChangedListener(new TextWatcher() {
-
-                        public void afterTextChanged(Editable s) {
-                        }
-
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                        }
-
-                        public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-                            // Logs.myLog("Filter on text: " + s , 3);
-                            appListWidgetAdapter.getFilter().filter(s.toString());
-                        }
-                    });
-                } else {
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.hideSoftInputFromWindow(myFilter.getWindowToken(), 0);
-
-                    myFilter.setVisibility(View.GONE);
-                    myFilter.setText("");
-                    // adapter.getFilter().filter(null);
-                }
-
-            }
-        });
-
-
+    @Override
+    void search(String text)
+    {
+        appListWidgetAdapter.getFilter().filter(text);
     }
 
     @Override
@@ -154,7 +111,7 @@ public class Widget2Configure extends BaseActivity implements ActivityMainListen
         }
 
 
-        mySort0(appListWidget);
+        AppInfo.sort(appListWidget, AppInfo.SORT_NAME);
 
         appListWidgetAdapter = new AppInfoAdapterWidget(myContext, appListWidget);
         appListWidgetAdapter.updateFull();
@@ -164,16 +121,6 @@ public class Widget2Configure extends BaseActivity implements ActivityMainListen
 
     }
 
-
-    // Sort all alphabetically
-    void mySort0( ArrayList<AppInfo> appInfo2)
-    {
-        Collections.sort(appInfo2, new Comparator<AppInfo>() {
-            public int compare(AppInfo appInfoA, AppInfo appInfoB) {
-                return appInfoA.name.compareToIgnoreCase(appInfoB.name);
-            }
-        });
-    }
 
     public void changeSelectedItem(int pos)
     {
@@ -245,7 +192,6 @@ public class Widget2Configure extends BaseActivity implements ActivityMainListen
         mIntentFilter.addAction(Global.FIREWALL_STATE_CHANGE);
 
         mIntentFilter.addAction(Global.REBUILD_APPS_DONE);
-        mIntentFilter.addAction(Global.TOGGLEAPP_REFRESH);
 
         Global.registerInternal(this, mReceiver, mIntentFilter);
 
@@ -277,12 +223,7 @@ public class Widget2Configure extends BaseActivity implements ActivityMainListen
         popup.inflate(R.menu.menu_widget);
         // getMenuInflater().inflate(R.menu.menu_main, menu);
 
-        EditText myFilter = (EditText) findViewById(R.id.activity_main_filter_text);
-        if (myFilter.getVisibility() == View.VISIBLE) {
-            myFilter.setVisibility(View.GONE);
-            myFilter.setText("");
-        }
-
+        closeSearch();
 
         Menu m = popup.getMenu();
         MenuItem item = m.findItem(R.id.action_apps_system);
