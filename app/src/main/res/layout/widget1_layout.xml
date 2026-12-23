@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Changed from the original version: see README.md -->
 <RelativeLayout  xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -8,18 +9,18 @@
         android:id="@+id/widgit1_wall"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/wall" />
+        android:src="@drawable/widget_on" />
 
     <ImageView
         android:id="@+id/widgit1_disabled"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/disabled" />
+        android:src="@drawable/widget_off" />
 
     <ImageView
         android:id="@+id/widgit1_switch"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/fw_w_wait" />
+        android:src="@drawable/switch_wait" />
 
 </RelativeLayout>

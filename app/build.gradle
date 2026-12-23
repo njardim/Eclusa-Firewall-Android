@@ -1,4 +1,4 @@
-// Changed since version 66 of Karma Firewall: see README.md
+// Changed from the original version: see README.md
 import com.android.build.api.artifact.SingleArtifact
 
 plugins {
@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace = 'net.stargw.karma'
+    namespace = 'com.cristallumnis.eclusa'
     compileSdk = 37
 
     defaultConfig {
-        applicationId = 'net.stargw.fok'
+        applicationId = 'com.cristallumnis.eclusa'
         minSdk = 21
         targetSdk = 37
-        versionCode = 66
-        versionName = '66'
+        versionCode = 1
+        versionName = '1.0'
     }
     buildTypes {
         release {

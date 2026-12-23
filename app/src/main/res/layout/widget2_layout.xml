@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Changed from the original version: see README.md -->
 <RelativeLayout  xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,14 +10,14 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_centerInParent="true"
-        android:src="@drawable/wall" />
+        android:src="@drawable/widget_on" />
 
     <ImageView
         android:id="@+id/widgit2_disabled"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_centerInParent="true"
-        android:src="@drawable/disabled" />
+        android:src="@drawable/widget_off" />
 
     <ImageView
         android:id="@+id/widgit2_icon"
@@ -24,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:padding="8dp"
-        android:src="@drawable/fw_w_app" />
+        android:src="@drawable/ic_app" />
 
     <ImageView
         android:id="@+id/widgit2_allow"
@@ -33,7 +34,7 @@
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
         android:layout_centerInParent="true"
-        android:src="@drawable/fw_app_on" />
+        android:src="@drawable/state_allowed" />
 
     <ImageView
         android:id="@+id/widgit2_deny"
@@ -41,7 +42,7 @@
         android:layout_height="30dp"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
-        android:src="@drawable/fw_app_off" />
+        android:src="@drawable/state_blocked" />
 
 
 </RelativeLayout>

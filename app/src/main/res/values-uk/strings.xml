@@ -1,4 +1,4 @@
-<!-- Changed since version 66 of Karma Firewall: see README.md -->
+<!-- Changed from the original version: see README.md -->
 <resources>
 
     <string name="activity_main_menu_title">Додатки брандмауера</string>
@@ -62,6 +62,10 @@
 
     <string name="activity_main_menu_autofw">Блокувати нові додатки</string>
     <string name="notify_autofw">Нові додатки блокуються під час встановлення, доки ви їх не дозволите.\n\nЦе відбувається не миттєво, тому новий додаток може ненадовго отримати доступ до Інтернету.</string>
+    <string name="push_service">Доставляє сповіщення більшості додатків</string>
+    <string name="push_service_blocked">Заблоковано: сповіщення можуть не надходити</string>
+    <string name="push_service_block">%s доставляє сповіщення більшості додатків. Якщо заблокувати, їх можуть не отримувати й дозволені додатки.\n\nЗаблокувати?</string>
+    <string name="dialog_toggleAll_push">%s не блокується разом з іншими, бо доставляє сповіщення більшості додатків. Щоб заблокувати, натисніть на нього у списку.</string>
     <string name="dialog_enable_always_on_info">Увімкніть «Постійну VPN» у налаштуваннях Android...</string>
     <string name="dialog_enable_boot_info">Можливо, також потрібно ввімкнути «Постійну VPN» у налаштуваннях Android...</string>
 </resources>

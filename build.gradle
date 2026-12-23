@@ -1,4 +1,4 @@
-// Changed since version 66 of Karma Firewall: see README.md
+// Changed from the original version: see README.md
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 plugins {
     id 'com.android.application' version '9.5.3' apply false

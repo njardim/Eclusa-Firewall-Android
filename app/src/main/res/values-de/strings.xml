@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Changed since version 66 of Karma Firewall: see README.md -->
+<!-- Changed from the original version: see README.md -->
 <resources>
     <string name="activity_main_menu_title">Apps in der Firewall</string>
     <string name="activity_main_menu_apps_system">Zeige System-Apps</string>
@@ -42,6 +42,10 @@
     <string name="notify_firewall_fail3">Konnte Firewall beim Booten nicht starten! Manuell starten...</string>
     <string name="notify_firewall_fail4">Konnte Firewall nach Beendigung nicht starten!  Manuell starten...</string>
     <string name="notify_autofw">Neue Apps werden bei der Installation blockiert, bis Sie sie erlauben.\n\nDas dauert einen Moment. Eine neue App kann daher kurz auf das Internet zugreifen.</string>
+    <string name="push_service">Liefert die Benachrichtigungen der meisten Apps</string>
+    <string name="push_service_blocked">Blockiert: Benachrichtigungen anderer Apps können fehlen</string>
+    <string name="push_service_block">%s liefert die Benachrichtigungen der meisten Apps. Wenn Sie es blockieren, können sie auch bei erlaubten Apps fehlen.\n\nBlockieren?</string>
+    <string name="dialog_toggleAll_push">%s wird nicht mit den anderen blockiert, weil es die Benachrichtigungen der meisten Apps liefert. Zum Blockieren in der Liste darauf tippen.</string>
     <string name="LoadingApps">Lade App-Liste</string>
     <string name="cleared">Protokoll geleert</string>
     <string name="BuildingApps">Erstelle App-Liste</string>

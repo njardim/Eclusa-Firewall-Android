@@ -1,4 +1,8 @@
-# Karma Firewall
+<img src="metadata/en-US/images/icon.png" alt="" height="96">
+
+# Eclusa Firewall
+
+*Eclusa* is Portuguese for the lock on a canal: a gate that only opens when you say so.
 
 Blocks apps from the Internet, on any Android phone from Android 5 to 17. No root, no ads, no accounts.
 
@@ -10,16 +14,16 @@ Blocks apps from the Internet, on any Android phone from Android 5 to 17. No roo
 
 ## How it works
 
-Android lets one app act as a VPN. This one puts the apps that you block in a tunnel that leads nowhere, and leaves the others alone. That is why Android shows a VPN key while the firewall is on, although there is no VPN server.
+Android lets one app act as a VPN. This one puts the apps that you block in a tunnel that leads nowhere, and leaves the others alone. That is why Android shows a VPN icon while the firewall is on, although there is no VPN server.
 
 ## How to use it
 
-Tap the circle next to an app: green is allowed, red is blocked. Tap the key at the top to turn the firewall on or off. The apps you already had are allowed until you block them.
+Tap the circle next to an app: a green check is allowed, a red bar is blocked. Tap the shield at the top to turn the firewall on or off. The apps you already had are allowed until you block them.
 
 | Menu | What it does |
 |---|---|
 | View System Apps | Shows the apps that came with the phone. Some of them need the network for the phone to work |
-| Allow/Block All | Allows or blocks every app in the list |
+| Allow/Block All | Allows or blocks every app in the list. Blocking leaves out Google Play services, see *Notifications* |
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
 | Sort View | By name, or with the allowed or the blocked apps first |
 | Firewall on Boot | Turns the firewall on when the phone starts |
@@ -32,6 +36,12 @@ There are two widgets, one for the firewall and one for a single app, and a tile
 
 **Leave *Block connections without VPN* off** in the settings of Android. The apps that you allow do not use the VPN, so Android would block them too.
 
+## Notifications
+
+Most apps do not fetch their own notifications: Google Play services does it for all of them. If it is blocked, the apps that you allow go silent too. So *Block All* leaves it out, the list says what it is for, and the firewall asks before it blocks it. It is under *View System Apps*, and you can still block it.
+
+It gives blocked apps no Internet access. They may still show a notification that Google Play services received for them.
+
 ## What it cannot do
 
 No firewall without root can do everything. This one:
@@ -41,7 +51,7 @@ No firewall without root can do everything. This one:
 - blocks apps that share an Android user ID together;
 - only covers the profile where you install it, not a work profile;
 - lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
-- cannot stop what others fetch for a blocked app. Notifications, for instance, come through Google Play services;
+- cannot stop what others fetch for a blocked app. Google Play services, for instance, gets notifications and ads for many apps;
 - cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
 
 It keeps ordinary apps off the network. Do not count on it against an app that was made to get around it.
@@ -69,4 +79,4 @@ The APK ends up in `app/apks`.
 
 ## Licence and origin
 
-[Apache License 2.0](LICENSE). This is a continuation of Karma Firewall by StarGW, whose last version was 66, from August 2024. Files that have changed since then say so at the top. Translations by hevesij (Hungarian), khwolf (German), Calvineries (French) and others.
+[Apache License 2.0](LICENSE). Based on version 66 of Karma Firewall by StarGW, from August 2024. Files that have changed since then say so at the top. Translations by hevesij (Hungarian), khwolf (German), Calvineries (French) and others.

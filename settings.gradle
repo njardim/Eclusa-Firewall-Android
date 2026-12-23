@@ -1,4 +1,4 @@
-// Changed since version 66 of Karma Firewall: see README.md
+// Changed from the original version: see README.md
 pluginManagement {
     repositories {
         google()
@@ -15,5 +15,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'karma-firewall'
+rootProject.name = 'eclusa-firewall'
 include ':app'

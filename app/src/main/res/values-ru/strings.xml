@@ -1,4 +1,4 @@
-<!-- Changed since version 66 of Karma Firewall: see README.md -->
+<!-- Changed from the original version: see README.md -->
 <resources>
 
     <string name="activity_main_menu_title">брандмауэра</string>
@@ -61,6 +61,10 @@
 
     <string name="activity_main_menu_autofw">Блокировать новые приложения</string>
     <string name="notify_autofw">Новые приложения блокируются при установке, пока вы их не разрешите.\n\nЭто происходит не мгновенно, поэтому новое приложение может ненадолго получить доступ в Интернет.</string>
+    <string name="push_service">Доставляет уведомления большинства приложений</string>
+    <string name="push_service_blocked">Заблокировано: уведомления могут не приходить</string>
+    <string name="push_service_block">%s доставляет уведомления большинства приложений. Если заблокировать, их могут не получать и разрешённые приложения.\n\nЗаблокировать?</string>
+    <string name="dialog_toggleAll_push">%s не блокируется вместе с остальными, так как доставляет уведомления большинства приложений. Чтобы заблокировать, нажмите на него в списке.</string>
     <string name="dialog_enable_always_on_info">Включите «Постоянную VPN» в настройках Android...</string>
     <string name="dialog_enable_boot_info">Возможно, также потребуется включить «Постоянную VPN» в настройках Android...</string>
 </resources>

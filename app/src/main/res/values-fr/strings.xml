@@ -1,4 +1,4 @@
-<!-- Changed since version 66 of Karma Firewall: see README.md -->
+<!-- Changed from the original version: see README.md -->
 <resources>
 
     <string name="activity_main_menu_title">Apps Pare-feu</string>
@@ -54,6 +54,10 @@
     <string name="notify_firewall_fail3">Impossible de démarrer le pare-feu au démarrage ! Démarrez manuellement...</string>
     <string name="notify_firewall_fail4">Impossible de redémarrer le pare-feu après l\'arrêt ! Démarrez manuellement...</string>
     <string name="notify_autofw">Les nouvelles applications sont bloquées dès leur installation, jusqu\'à ce que vous les autorisiez.\n\nCela prend un instant : une nouvelle application peut donc accéder brièvement à Internet.</string>
+    <string name="push_service">Transmet les notifications de la plupart des applications</string>
+    <string name="push_service_blocked">Bloqué : des notifications peuvent manquer</string>
+    <string name="push_service_block">%s transmet les notifications de la plupart des applications. Si vous le bloquez, même les applications autorisées peuvent ne plus en recevoir.\n\nBloquer ?</string>
+    <string name="dialog_toggleAll_push">%s n\'est pas bloqué avec les autres, car il transmet les notifications de la plupart des applications. Pour le bloquer, touchez-le dans la liste.</string>
 
     <string name="LoadingApps">Chargement de la liste des applications</string>
     <string name="cleared">Log effacé</string>

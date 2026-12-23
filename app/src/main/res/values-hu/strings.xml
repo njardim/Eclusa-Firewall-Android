@@ -1,4 +1,4 @@
-<!-- Changed since version 66 of Karma Firewall: see README.md -->
+<!-- Changed from the original version: see README.md -->
 <resources>
 	<string name="activity_main_menu_title">Alkalmazások</string>
 	<string name="activity_main_menu_apps_system">Rendszer alkalmazások</string>
@@ -50,6 +50,10 @@
 
 	<string name="activity_main_menu_autofw">Új alkalmazások tiltása</string>
 	<string name="notify_autofw">Az új alkalmazásokat a tűzfal telepítéskor letiltja, amíg Ön nem engedélyezi őket.\n\nEz eltart egy pillanatig, ezért egy új alkalmazás rövid ideig elérheti az internetet.</string>
+	<string name="push_service">A legtöbb alkalmazás értesítéseit kézbesíti</string>
+	<string name="push_service_blocked">Letiltva: más alkalmazások értesítései elmaradhatnak</string>
+	<string name="push_service_block">A legtöbb alkalmazás értesítéseit ez kézbesíti: %s. Ha letiltja, az engedélyezett alkalmazások értesítései is elmaradhatnak.\n\nLetiltja?</string>
+	<string name="dialog_toggleAll_push">Nem lesz letiltva a többivel együtt, mert a legtöbb alkalmazás értesítéseit kézbesíti: %s. A letiltásához koppintson rá a listában.</string>
 	<string name="dialog_enable_always_on_info">Kapcsolja be a mindig bekapcsolt VPN-t az Android beállításaiban...</string>
 	<string name="dialog_enable_boot_info">Lehet, hogy a mindig bekapcsolt VPN-t is be kell kapcsolnia az Android beállításaiban...</string>
 </resources>

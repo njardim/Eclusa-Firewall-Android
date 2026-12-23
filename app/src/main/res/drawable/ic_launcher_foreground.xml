@@ -1,0 +1,13 @@
+<!-- ic_shield in color -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="3.15" android:scaleY="3.15" android:translateX="16.2" android:translateY="16.7">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M11.1,2.31L3.75,4.86V11.84C3.75,16.7 6.9,19.9 11.1,21.62Z" />
+    <path android:fillColor="@color/brand"
+        android:pathData="M3.75,10.6q1.8375,-1.7 3.675,0t3.675,0V21.62C6.9,19.9 3.75,16.7 3.75,11.84Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M12.9,2.31L20.25,4.86V11.84C20.25,16.7 17.1,19.9 12.9,21.62Z" />
+    </group>
+</vector>

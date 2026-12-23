@@ -1,0 +1,5 @@
+First version of Eclusa Firewall
+• Works on Android 5 to 17
+• Blocks new apps until you allow them
+• Turns itself on again if Android stops it
+• New icons and widgets

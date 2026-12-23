@@ -1,0 +1,9 @@
+<resources>
+    <color name="brand">#35B8C6</color>
+    <color name="brand_dark">#0E2C48</color>
+
+    <!-- The firewall, or an app -->
+    <color name="firewall_on">#2FB67C</color>
+    <color name="firewall_off">#E5484D</color>
+    <color name="firewall_wait">#FFC247</color>
+</resources>

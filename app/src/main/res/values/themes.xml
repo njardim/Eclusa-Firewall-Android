@@ -1,16 +1,16 @@
-<!-- Changed since version 66 of Karma Firewall: see README.md -->
+<!-- Changed from the original version: see README.md -->
 <resources>
 
     <color name="core_grey_95">#121212</color>
 
-    <style name="SWTheme" parent="android:Theme.Material.NoActionBar">
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
         <item name="android:statusBarColor">@color/core_grey_95</item>
         <item name="android:navigationBarColor">@color/core_grey_95</item>
         <item name="android:windowBackground">@color/core_grey_95</item>
-        <item name="android:dialogTheme">@style/SWDialog</item>
+        <item name="android:dialogTheme">@style/AppDialog</item>
     </style>
 
-    <style name="SWDialog" parent="android:Theme.Holo.Dialog">
+    <style name="AppDialog" parent="android:Theme.Holo.Dialog">
         <item name="android:windowMinWidthMajor">90%</item>
         <item name="android:windowMinWidthMinor">90%</item>
     </style>
