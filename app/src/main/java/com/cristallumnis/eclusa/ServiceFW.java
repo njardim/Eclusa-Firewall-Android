@@ -1,38 +1,34 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 package com.cristallumnis.eclusa;
 
-
-import android.app.NotificationManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.InetAddresses;
+import android.net.IpPrefix;
 import android.net.VpnService;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 
 import java.io.IOException;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-
-public class ServiceFW extends VpnService implements Runnable {
-
-    private Thread mThread;
-
-    static ParcelFileDescriptor vpnInterface = null;
+/** The firewall: a VPN that leads nowhere, and that only the blocked apps are in. */
+public class ServiceFW extends VpnService {
 
     private static final String VPN_ADDRESS = "10.6.6.6";
-
     private static final int PHONE_START_WAIT = 1000; // milliseconds, once each time the phone starts
+    private static final int SCAN_INTERVAL = 3600000; // milliseconds
+
+    static ParcelFileDescriptor vpnInterface = null;
 
     // What the running VPN was created with
     private static Set<Integer> blockedUids = Collections.emptySet();
@@ -46,9 +42,16 @@ public class ServiceFW extends VpnService implements Runnable {
     // The tunnel is up, but no service was started that looks after it: see phoneStarted()
     private static boolean unattended = false;
 
-    // ArrayList<AppInfo> appInfo;
-
-    NotificationManager notificationManager;
+    // Android tells us about new apps, and this finds any that we missed. It restarts the VPN only
+    // if a blocked app is not in it. While the phone sleeps, so does this.
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable scan = new Runnable() {
+        @Override
+        public void run() {
+            Global.getAppListBackground();
+            handler.postDelayed(this, SCAN_INTERVAL);
+        }
+    };
 
     //
     // Android binds to us while the VPN is up. When our process dies, Android 17 can remove that
@@ -69,88 +72,38 @@ public class ServiceFW extends VpnService implements Runnable {
     @Override
     public void onCreate() {
         super.onCreate();
-
-        Global.getSettings();
-        Logs.getLoggingLevel(); // gets level + housekeeping
-
-        Logs.myLog("ServiceFW - OnCreate()", 2);
-
-        notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        Logs.myLog("ServiceFW - onCreate()", 2);
 
         // No BIND_AUTO_CREATE: it must not keep us running once we are stopped
         bindService(new Intent(SERVICE_INTERFACE).setClass(this, ServiceFW.class), ownBinding, 0);
     }
 
-
-    //
-    // Notification required to start a foreground service
-    //
-    private void sendNotificationServiceStart() {
-
-        Logs.myLog("ServiceFW - sendNotificationServiceStart()", 2);
-
-        startForeground(100, Global.notification(Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_on)).build());
-    }
-
-    //
-    // We cannot cancel a service notification so replace it
-    //
-    private void sendNotificationServiceStop() {
-
-        Logs.myLog("ServiceFW - sendNotificationServiceStop()", 2);
-
-        notificationManager.notify(100, Global.notification(Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_off)).build());
-    }
-
-
-    private void sendAppBroadcast(String message) {
-
-        Logs.myLog("ServiceFW - sendAppBroadcast(): " + message, 2);
-
-        Global.sendInternal(new Intent(message));
-
-        Global.updateMyWidgets();
-
-    }
-
-    static boolean isBlocking(int uid)
-    {
+    static boolean isBlocking(int uid) {
         return blockedUids.contains(uid);
     }
 
-    // Also puts the UIDs that this VPN will block in uids
-    private static Builder buildVPN(Set<Integer> uids)
-    {
-        Logs.myLog("ServiceFW - buildVPN()", 2);
+    // Only the user can choose that, in the settings of Android
+    static boolean isAlwaysOnVpn() {
+        return new ServiceFW().isAlwaysOn();
+    }
 
+    // Also puts the UIDs that this VPN will block in uids
+    private static Builder buildVPN(Set<Integer> uids) {
         Context context = Global.getContext();
 
         // It only wants to know the class of the service, so there does not have to be one yet
         Builder builder = new ServiceFW().new Builder();
-
         builder.setSession(context.getString(R.string.app_name));
-
-        // VPN address
-        builder.addAddress(VPN_ADDRESS, 32); // could be a prob??
+        builder.addAddress(VPN_ADDRESS, 32);
         builder.addAddress("fd00:1:fd00:1:fd00:1:fd00:1", 128);
 
         // Without a DNS server Android sends the queries of blocked apps to the normal network.
         // Nothing listens on our own address, and an excluded subnet cannot route it elsewhere.
         builder.addDnsServer(VPN_ADDRESS);
 
-        SharedPreferences p = Global.prefs();
-        Global.settingsSubnet = p.getString("settingsSubnet", "");
-
-        // Add an IPv4 subnet
-        if (!Global.settingsSubnet.isEmpty())
-        {
-            addSubnet(builder);
-        } else {
-            builder.addRoute("0.0.0.0", 0);
-        }
-
-        // IPv6
-        builder.addRoute("0:0:0:0:0:0:0:0", 0);
+        builder.addRoute("0.0.0.0", 0);
+        builder.addRoute("::", 0);
+        excludeSubnet(builder, Global.getSubnet());
 
         // Add our app to make sure at least one app is blocked. With none, Android blocks them all
         addOurselves(builder);
@@ -159,13 +112,11 @@ public class ServiceFW extends VpnService implements Runnable {
         // Straight from the stored rules: the app list may not be ready yet, and building it
         // takes too long to wait for here.
         List<String> blocked = Rules.blocked();
-
-        Logs.myLog("Start VPN with number of blocked apps = " + blocked.size(), 1);
-
+        Logs.myLog("Number of blocked apps = " + blocked.size(), 1);
         for (String packageName : blocked) {
             // App is firewalled by package name, but in reality it is by UID
             try {
-                int uid = context.getPackageManager().getApplicationInfo(packageName, 0).uid;
+                int uid = context.getPackageManager().getPackageUid(packageName, 0);
                 builder.addAllowedApplication(packageName);
                 uids.add(uid);
                 Logs.myLog("Block App: " + getAppName(packageName, uid) + " [" + packageName + "] u" + uid, 1);
@@ -176,8 +127,7 @@ public class ServiceFW extends VpnService implements Runnable {
         return builder;
     }
 
-    private static void addOurselves(Builder builder)
-    {
+    private static void addOurselves(Builder builder) {
         try {
             builder.addAllowedApplication(Global.getContext().getPackageName());
         } catch (PackageManager.NameNotFoundException e) {
@@ -186,76 +136,25 @@ public class ServiceFW extends VpnService implements Runnable {
     }
 
     // The name from the app list, if we have it already
-    private static String getAppName(String packageName, int uid)
-    {
+    private static String getAppName(String packageName, int uid) {
         AppInfo app = Global.appListFW.get(uid);
-        AppInfoExtra extra = (app == null) ? null : app.appInfoExtra.get(packageName);
-        return (extra == null) ? packageName : extra.packageName;
+        AppInfo.Package info = (app == null) ? null : app.packages.get(packageName);
+        return (info == null) ? packageName : info.name;
     }
 
-    public static void addSubnet(Builder builder)
-    {
-        Logs.myLog("ServiceFW - addSubnet()", 2);
-
-        Logs.myLog("Trying to Exclude Local Subnet: " + Global.settingsSubnet, 2);
-
-        boolean error = false;
-
-        String[] parts2 = Global.settingsSubnet.split("/");
-        int mask = 24;
-        try {
-            mask = Integer.parseInt(parts2[1]);
-        } catch (Exception e) {
-            error = true;
+    // If it is not valid the blocked apps cannot use it: better than no firewall
+    private static void excludeSubnet(Builder builder, String subnet) {
+        if (subnet.isEmpty()) {
+            return;
         }
-
-        List<IPUtil.CIDR> listExclude = new ArrayList<>();
-        // listExclude.add(new IPUtil.CIDR("10.0.0.0", 24)); // localhost
-        listExclude.add(new IPUtil.CIDR(parts2[0], mask));
-
-        Collections.sort(listExclude);
-
-
         try {
-            InetAddress start = InetAddress.getByName("0.0.0.0");
-            for (IPUtil.CIDR exclude : listExclude) {
-                for (IPUtil.CIDR include : IPUtil.toCIDR(start, IPUtil.minus1(exclude.getStart()))) {
-                    try {
-                        Logs.myLog("Include: " + include.address + "/" + include.prefix, 3);
-                        builder.addRoute(include.address, include.prefix);
-                    } catch (Throwable ex) {
-                        Logs.myLog("Include Fail: " + ex.toString(), 2);
-                        error = true;
-                    }
-                }
-                Logs.myLog("Exclude: " + exclude.getStart().getHostAddress() + "..." + exclude.getEnd().getHostAddress(), 3);
-                start = IPUtil.plus1(exclude.getEnd());
-                InetAddress end = InetAddress.getByName("255.255.255.255");
-                for (IPUtil.CIDR include : IPUtil.toCIDR(start, IPUtil.minus1(end))) {
-                    try {
-                        Logs.myLog("Include: " + include.address + "/" + include.prefix, 3);
-                        builder.addRoute(include.address, include.prefix);
-                    } catch (Throwable ex) {
-                        Logs.myLog("Include Fail: " + ex.toString(), 2);
-                        error = true;
-                    }
-                }
-            }
-
-            if (error == true)
-            {
-                // safety
-                Logs.myLog("Exclude Error: " + Global.settingsSubnet, 2);
-                Logs.myLog("Excluding nothing!", 2);
-                builder.addRoute("0.0.0.0", 0);
-            } else {
-                Logs.myLog("Exclude Local Subnet: " + parts2[0] + "/" + mask, 2);
-            }
-        } catch (UnknownHostException ex) {
-            Logs.myLog("Exclude Error: " + ex.toString(), 2);
+            String[] parts = subnet.split("/");
+            builder.excludeRoute(new IpPrefix(InetAddresses.parseNumericAddress(parts[0]), Integer.parseInt(parts[1])));
+            Logs.myLog("Allow Local: " + subnet, 1);
+        } catch (RuntimeException e) {
+            Logs.myLog("Cannot allow local: " + subnet + ": " + e, 1);
         }
     }
-
 
     //
     // The first thing that we do after the phone starts, and before Global.onCreate() returns.
@@ -266,7 +165,7 @@ public class ServiceFW extends VpnService implements Runnable {
     // by then, those apps have no time without the firewall. A service would start too late for that.
     //
     static void phoneStarted() {
-        if (!Global.isFirewallWanted() || !Global.settingsEnableBoot || (VpnService.prepare(Global.getContext()) != null)) {
+        if (!Global.isFirewallWanted() || !Global.settingsEnableBoot || (prepare(Global.getContext()) != null)) {
             return; // boot() does the rest
         }
         try {
@@ -289,12 +188,10 @@ public class ServiceFW extends VpnService implements Runnable {
     }
 
     //
-    // Hook to start FW from BOOT: only if it was on. If the user chose another VPN since, Android
-    // would let us take it back without asking.
+    // The phone has started. Turn the firewall on, but only if it was on. If the user chose
+    // another VPN since, Android would let us take it back without asking.
     //
-    public static void boot(Context context) {
-        Logs.myLog("ServiceFW - boot() called", 2);
-
+    static void boot(Context context) {
         if (attend(context)) {
             return;
         }
@@ -309,12 +206,8 @@ public class ServiceFW extends VpnService implements Runnable {
         }
     }
 
-    // Hook to replace if running and new package installed
-    public static void replace(Context context) {
-
-        Logs.myLog("ServiceFW - replace() called", 2);
-
-        // The upgrade killed the process, so the firewall state is always off by now
+    // We were upgraded. That killed the process, so the firewall state is always off by now
+    static void replace(Context context) {
         if (Global.isFirewallWanted()) {
             start(context, Global.FIREWALL_REPLACE);
         }
@@ -325,10 +218,9 @@ public class ServiceFW extends VpnService implements Runnable {
     // Android throw an exception if the user has not let us be the VPN, so check that first.
     //
     static boolean start(Context context, String command) {
-        if (VpnService.prepare(context) != null) {
+        if (prepare(context) != null) {
             Logs.myLog("ServiceFW - no consent to be the VPN", 1);
-            notifyFirewallState(noVPN(command));
-            Global.updateMyWidgets();
+            notifyProblem(noVPN(command));
             return false;
         }
         context.startForegroundService(new Intent(context, ServiceFW.class).putExtra("command", command));
@@ -348,17 +240,9 @@ public class ServiceFW extends VpnService implements Runnable {
 
     // Returns false if Android does not let us be the VPN. It can also throw an exception
     private static boolean openTunnel(Builder builder, Set<Integer> uids) {
-
         boolean nameTwice = uids.equals(blockedUids) ? namedTwice : !namedTwice;
         if (nameTwice) {
             addOurselves(builder);
-        }
-
-        if (VpnService.prepare(Global.getContext()) == null)
-        {
-            Logs.myLog("ServiceFW - VPNService prepared.",2);
-        } else {
-            Logs.myLog("ServiceFW - VPNService Not prepared",1);
         }
 
         // An old VPN stays up until the new one has replaced it. Closing it first would let
@@ -373,289 +257,139 @@ public class ServiceFW extends VpnService implements Runnable {
         vpnInterface = newInterface;
         blockedUids = uids;
         namedTwice = nameTwice;
-        excludedSubnet = Global.settingsSubnet;
+        excludedSubnet = Global.getSubnet();
         return true;
     }
 
-    private void startVPN(String firewallCommand) {
-
-        Logs.myLog("ServiceFW - startVPN()", 2);
-
-        Set<Integer> uids = new HashSet<>();
-        Builder builder = buildVPN(uids);
-
-        // Replacing the VPN lets blocked apps out for a moment: see openTunnel()
-        boolean up = Global.getFirewallState() && uids.equals(blockedUids) && Global.settingsSubnet.equals(excludedSubnet);
-        if (up && !unattended) {
-            Logs.myLog("ServiceFW - VPN already up to date", 2);
-            return;
-        }
-
-        String errorText = "";
-        try {
-            up = up || openTunnel(builder, uids);
-        } catch (SecurityException ex) {
-            errorText = "ServiceFW - Firewall Security Exception:" + ex;
-            Logs.myLog(errorText + ": " + ex, 1);
-            // Logs.myLog("This is a KNOWN Android bug :-( ", 2);
-        } catch (IllegalStateException ex2) {
-            errorText = "ServiceFW - Firewall State Exception: " + ex2;
-            Logs.myLog(errorText + ": " + ex2, 1);
-        } catch (IllegalArgumentException ex3) {
-            errorText = "ServiceFW - Firewall Argument Exception: " + ex3;
-            Logs.myLog(errorText + ": " + ex3, 1);
-        } catch (Exception ex4) {
-            errorText = "ServiceFW - Firewall Argument Exception: " + ex4;
-            Logs.myLog(errorText + ": " + ex4, 1);
-        }
-
-        // Sometimes the VPN will return null even when prepared.
-        // this is usually when trying to claim the VPN back from another service
-        // only option is to start the activity again!
-
-        if (!up) {
-            Logs.myLog("ServiceFW - VPN interface null.",2);
-            // Logs.myLog("Cannot Start Firewall!" , 0);
-            if (errorText.equals("")) { // if boot...
-                // Another app is the VPN now, so the one we had is dead: do not say that we are on
-                if (vpnInterface != null) {
-                    stopVPN();
-                }
-                notifyFirewallState(noVPN(firewallCommand));
-            } else {
-                notifyFirewallState(String.format(Global.getContext().getString(R.string.notify_firewall_fail2),errorText));
-            }
-        } else {
-
-            Logs.myLog("ServiceFW - Created VPN interface", 3);
-
-            unattended = false;
-
-            if (firewallCommand.equals(Global.FIREWALL_START)) {
-                Logs.myLog("Firewall Enabled!", 1);
-            }
-
-            if (firewallCommand.equals(Global.FIREWALL_BOOT)) {
-                Logs.myLog("Firewall Enabled On Boot!", 1);
-            }
-
-            if (firewallCommand.equals(Global.FIREWALL_WIDGET)) {
-                Logs.myLog("Firewall Enabled By Widget!", 1);
-            }
-
-            if (firewallCommand.equals(Global.FIREWALL_QS)) {
-                Logs.myLog("Firewall Enabled By Quick Panel!", 1);
-            }
-
-            if (firewallCommand.equals(Global.FIREWALL_REPLACE)) {
-                Logs.myLog("Firewall Enabled By Upgrade!", 1);
-            }
-
-            if (firewallCommand.equals(Global.FIREWALL_ALWAYS_ON)) {
-                Logs.myLog("Firewall Enabled By Always-on VPN!", 1);
-            }
-
-            if (firewallCommand.equals(Global.FIREWALL_RECOVER)) {
-                Logs.myLog("Firewall Enabled After Termination!", 1);
-            }
-
-            if (firewallCommand.equals(Global.FIREWALL_RESTART)) {
-                Logs.myLog("Firewall Restarted due to config change!", 2);
-            }
-
-
-            // Start a new session by creating a new thread.
-            stopThread(); // the old one
-            mThread = new Thread(this, getString(R.string.app_name));
-            mThread.start();
-            if (notificationManager != null) {
-                notificationManager.cancel(100);
-            }
-
-            Global.setFirewallState(true);
-            Global.setFirewallWanted(true);
-        }
-        sendAppBroadcast(Global.FIREWALL_STATE_CHANGE);
-
-    }
-
-    private static void closeTunnel()
-    {
+    private static void closeTunnel() {
         unattended = false;
-        if (vpnInterface != null)
-        {
+        if (vpnInterface != null) {
             try {
                 vpnInterface.close();
             } catch (IOException e) {
-                Logs.myLog("ServiceFW - Problem closing VPN interface:" + e, 2);
+                Logs.myLog("ServiceFW - Problem closing VPN interface: " + e, 2);
             }
             vpnInterface = null;
         }
     }
 
-    // It looks for new apps while the tunnel is up
-    private void stopThread()
-    {
-        if (mThread != null) {
-            mThread.interrupt();
-            mThread = null;
+    private void startVPN(String command) {
+        Set<Integer> uids = new HashSet<>();
+        Builder builder = buildVPN(uids);
+
+        // Replacing the VPN lets blocked apps out for a moment: see openTunnel()
+        boolean upToDate = Global.getFirewallState() && uids.equals(blockedUids)
+                && Global.getSubnet().equals(excludedSubnet);
+        if (upToDate && !unattended) {
+            Logs.myLog("ServiceFW - VPN already up to date", 2);
+            return;
         }
+
+        try {
+            if (!upToDate && !openTunnel(builder, uids)) {
+                // Another app is the VPN now, so if we had a tunnel it is dead: do not say that we are on
+                closeVPN();
+                notifyProblem(noVPN(command));
+                return;
+            }
+        } catch (RuntimeException e) {
+            Logs.myLog("ServiceFW - Cannot start: " + e, 1);
+            notifyProblem(getString(R.string.notify_firewall_fail2, e.toString()));
+            return;
+        }
+
+        Logs.myLog("Firewall Enabled: " + command, 1);
+        unattended = false;
+        handler.removeCallbacks(scan);
+        handler.postDelayed(scan, SCAN_INTERVAL);
+        Global.notificationManager.cancel(Global.NOTIFICATION_OFF);
+        Global.setFirewallWanted(true);
+        Global.setFirewallState(true);
     }
 
-    private void closeVPN()
-    {
+    private void closeVPN() {
+        handler.removeCallbacks(scan);
         closeTunnel();
-        stopThread();
+        if (Global.getFirewallState()) {
+            Global.setFirewallState(false);
+        }
     }
 
-    private void stopVPN()
-    {
-        Logs.myLog("ServiceFW - stopVPN()", 2);
-
-        Global.setFirewallState(false);
+    // Not by the user
+    private void lostVPN(String reason) {
+        boolean wasOn = Global.getFirewallState();
         closeVPN();
-
-        if (notificationManager != null) {
-            // notificationManager.cancel(100);
-            // do not seem to be able to cancel foreground
-            // notifications. User needs to dismiss these
-            // But can replace
-            sendNotificationServiceStop();
+        if (wasOn) {
+            Logs.myLog(reason, 1);
+            notifyProblem(getString(R.string.notify_firewall_lost));
         }
-        sendAppBroadcast(Global.FIREWALL_STATE_CHANGE);
-
     }
 
     @Override
     public void onRevoke() {
-        Logs.myLog("ServiceFW - OnRevoke()", 2);
-
         // The user chose another VPN: do not take it back
         Global.setFirewallWanted(false);
-
-        if (Global.getFirewallState() == true)
-        {
-            Logs.myLog("Firewall revoked by Android!", 1);
-            Global.setFirewallState(false);
-            notifyFirewallState(getString(R.string.notify_firewall_lost));
-
-            // Logs.myLog("Firewall Terminated!" , 0);
-
-            stopVPN();
-
-        }
+        lostVPN("Firewall revoked by Android!");
         super.onRevoke();
     }
 
     @Override
+    public void onDestroy() {
+        unbindService(ownBinding);
+        lostVPN("Firewall destroyed by Android!");
+        super.onDestroy();
+    }
+
+    @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-
-        Logs.myLog("ServiceFW - onStartCommand()", 2);
-
+        String command = Global.FIREWALL_RECOVER; // Android restarts us like this after our process was killed
         if (intent != null) {
-            String command = intent.getStringExtra("command");
-            if (command != null) {
-                Logs.myLog("ServiceFW - received intent: " + command, 2);
-
-                //
-                // Service NOT running - notify required
-                //
-                if (command.equals(Global.FIREWALL_BOOT)) {
-                    Logs.myLog("ServiceFW - received boot intent", 2);
-                    sendNotificationServiceStart();
-                    startVPN(command);
-                }
-                if (command.equals(Global.FIREWALL_WIDGET)) {
-                    Logs.myLog("ServiceFW - received widget intent", 2);
-                    sendNotificationServiceStart();
-                    startVPN(command);
-                }
-                if (command.equals(Global.FIREWALL_QS)) {
-                    Logs.myLog("ServiceFW - received Quick Panel intent", 2);
-                    sendNotificationServiceStart();
-                    startVPN(command);
-                }
-                if (command.equals(Global.FIREWALL_REPLACE)) {
-                    Logs.myLog("ServiceFW - received Replace restart intent", 2);
-                    sendNotificationServiceStart();
-                    startVPN(command);
-                }
-                //
-                // GUI or Service already running - no notify required
-                //
-                if (command.equals(Global.FIREWALL_START)) { // Only possible via GUI
-                    Logs.myLog("ServiceFW - received start intent", 2);
-                    startVPN(command);
-                }
-                if (command.equals(Global.FIREWALL_RESTART)) {
-                    Logs.myLog("ServiceFW -  received restart intent", 2);
-                    startVPN(command);
-                }
-
-                if (command.equals(Global.FIREWALL_STOP)) { // close an old VPN
-                    Logs.myLog("ServiceFW - received stop intent", 2);
-                    Global.setFirewallWanted(false);
-                    stopVPN();
-                    Logs.myLog("ServiceFW - Firewall Disabled!" , 1);
-                }
-            } else {
-                // Android starts us like this if we are the Always-on VPN
-                Logs.myLog("ServiceFW - received Always-on VPN intent", 2);
-                startVPN(Global.FIREWALL_ALWAYS_ON);
+            command = intent.getStringExtra("command");
+            if (command == null) {
+                command = Global.FIREWALL_ALWAYS_ON; // Android starts the Always-on VPN like this
             }
-        } else {
-            // Android restarts us like this (START_STICKY) after our process was killed
-            Logs.myLog("ServiceFW - received no intent", 2);
-            if (Global.isFirewallWanted()) {
-                startVPN(Global.FIREWALL_RECOVER);
-            }
+        }
+        Logs.myLog("ServiceFW - onStartCommand(): " + command, 2);
+
+        switch (command) {
+            case Global.FIREWALL_STOP:
+                Global.setFirewallWanted(false);
+                closeVPN();
+                Logs.myLog("Firewall Disabled!", 1);
+                Global.notificationManager.notify(Global.NOTIFICATION_OFF, Global.notification(
+                        Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_off)).build());
+                break;
+            case Global.FIREWALL_RECOVER:
+            case Global.FIREWALL_RESTART: // the user may have turned it off since
+                if (Global.isFirewallWanted()) {
+                    startVPN(command);
+                }
+                break;
+            case Global.FIREWALL_BOOT:
+            case Global.FIREWALL_WIDGET:
+            case Global.FIREWALL_QS:
+            case Global.FIREWALL_REPLACE:
+                // Android wants this from everybody who uses start()
+                startForeground(Global.NOTIFICATION_ON, Global.notification(
+                        Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_on)).build());
+                startVPN(command);
+                break;
+            default:
+                startVPN(command);
+        }
+
+        if (!Global.getFirewallState()) {
+            // Nothing to look after, and nobody should read that the firewall is on
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            stopSelf(startId);
         }
         return START_STICKY;
     }
 
-
-    @Override
-    public void onDestroy() {
-        Logs.myLog("ServiceFW - onDestroy()", 2);
-
-        unbindService(ownBinding);
-
-        if (Global.getFirewallState() == true) {
-            Logs.myLog("Firewall destroyed by Android!", 1);
-            Global.setFirewallState(false);
-            notifyFirewallState(getString(R.string.notify_firewall_lost));
-        }
-        closeVPN();
-
-        sendAppBroadcast(Global.FIREWALL_STATE_CHANGE);
-
-        super.onDestroy();
-    }
-
-    public void run() {
-        Logs.myLog("ServiceFW - run()", 2);
-
-        while (!(Thread.currentThread().isInterrupted())) {
-            try {
-                // Sleep
-                Thread.sleep(300000); // 300 secs
-                // Logs.myLog("ServiceFW - Checking apps...", 2);
-                Logs.myLog("ServiceFW -> run() -> Global.getAppList()", 2);
-                Global.getAppList(); // restarts the VPN only if a blocked app is not in it
-            } catch (InterruptedException e) {
-                Logs.myLog("ServiceFW - Thread Interrupted.", 2);
-                return; // actually leave the thread!!
-            }
-        }
-    }
-
-
-    private static void notifyFirewallState(String message)
-    {
-        Logs.myLog("ServiceFW - notifyFirewallState: " + message, 2);
-        Logs.myLog(message , 1);
-
-        Global.notificationManager.notify(555, Global.notification(Global.CHANNEL_ABORT, message)
-                .setSmallIcon(Global.getFirewallState() ? R.drawable.ic_shield : R.drawable.ic_alert).build());
+    private static void notifyProblem(String message) {
+        Logs.myLog("Problem: " + message, 1);
+        Global.notificationManager.notify(Global.NOTIFICATION_PROBLEM,
+                Global.notification(Global.CHANNEL_ABORT, message)
+                        .setSmallIcon(Global.getFirewallState() ? R.drawable.ic_shield : R.drawable.ic_alert).build());
     }
 }

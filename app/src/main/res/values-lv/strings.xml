@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Lietotnes ugunsmūrī</string>
+    <string name="apps_to_block">Bloķējamās lietotnes</string>
 
     <string name="activity_main_menu_apps_system">Rādīt sistēmas lietotnes</string>
     <string name="activity_main_menu_apps_toggle">Atļaut/bloķēt visas</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Bloķēt jaunas lietotnes</string>
     <string name="activity_main_menu_help">Palīdzība</string>
     <string name="activity_main_menu_refresh">Atsvaidzināt lietotnes</string>
-    <string name="activity_main_menu_always">Vienmēr ieslēgts...</string>
+    <string name="activity_main_menu_always">Vienmēr ieslēgts VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Notīrīt žurnālu</string>
     <string name="activity_logs_menu_share_logs">Kopīgot žurnālu</string>
-    <string name="activity_logs_menu_log_level">Žurnāla līmenis</string>
     <string name="activity_logs_menu_refresh">Atsvaidzināt</string>
 
     <string name="log_level_set">Izvēlieties žurnāla līmeni</string>
-    <string name="log_level_message1">Jaunais žurnāla līmenis ir spēkā no šī brīža.</string>
 
     <string name="sort_option_set">Izvēlieties kārtošanu</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Notiek lietotņu saraksta ielāde</string>
     <string name="cleared">Žurnāls notīrīts</string>
 
-    <string name="BuildingApps">Notiek lietotņu saraksta izveide</string>
     <string name="InfoLoadingApps">Tiek rādītas tikai lietotnes ar piekļuvi internetam</string>
-    <string name="dialog_enable_always_on_info">Ieslēdziet vienmēr ieslēgtu VPN Android iestatījumos...</string>
-    <string name="dialog_enable_boot_info">Iespējams, Android iestatījumos jāieslēdz arī vienmēr ieslēgts VPN...</string>
+    <string name="always_on_info">Android ļauj to ieslēgt tikai jums pašam. Pēc tam neviena cita VPN lietotne nevar aizstāt ugunsmūri.\n\n1. Pieskarieties Labi un pēc tam zobratam blakus Eclusa Firewall.\n2. Ieslēdziet “Vienmēr ieslēgts VPN”.\n3. Atstājiet “Bloķēt savienojumus bez VPN” izslēgtu, citādi arī atļautās lietotnes paliks bez interneta.</string>
 
     <string name="cannot_open">Šajā tālrunī nav tam paredzētas lietotnes vai ekrāna</string>
     <string name="new_apps">Jaunas lietotnes</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Šis nav derīgs apakštīkls</string>
     <string name="select_app">Izvēlieties lietotni</string>
     <string name="widget_app">Lietotne ugunsmūrī</string>
-    <string name="no_date">NAV DATUMA</string>
+    <string name="logs_off">Žurnāli ir izslēgti. Lai tos ieslēgtu, izvēlnē izvēlieties līmeni: no 1, ko ugunsmūris dara, līdz 4, visa detalizētā informācija.</string>
+    <string name="menu">Izvēlne</string>
+    <string name="show_details">Detalizēta informācija</string>
+    <string name="state_allowed">Atļauta</string>
+    <string name="state_blocked">Bloķēta</string>
     <string name="activity_logs_menu_logcat">Rakstīt Logcat</string>
 </resources>

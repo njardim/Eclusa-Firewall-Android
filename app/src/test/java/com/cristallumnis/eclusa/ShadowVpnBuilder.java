@@ -1,6 +1,7 @@
 package com.cristallumnis.eclusa;
 
 import android.content.pm.PackageManager;
+import android.net.IpPrefix;
 import android.net.VpnService;
 import android.os.ParcelFileDescriptor;
 
@@ -10,7 +11,6 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.annotation.RealObject;
 
 import java.io.IOException;
-import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -33,6 +33,7 @@ public class ShadowVpnBuilder {
     final List<String> addresses = new ArrayList<>();
     final List<String> dns = new ArrayList<>();
     final List<String> routes = new ArrayList<>();
+    final List<String> excluded = new ArrayList<>();
 
     @RealObject
     VpnService.Builder real;
@@ -71,8 +72,8 @@ public class ShadowVpnBuilder {
     }
 
     @Implementation
-    protected VpnService.Builder addRoute(InetAddress address, int prefix) {
-        routes.add(address.getHostAddress() + "/" + prefix);
+    protected VpnService.Builder excludeRoute(IpPrefix prefix) {
+        excluded.add(prefix.toString());
         return real;
     }
 

@@ -1,0 +1,15 @@
+<!-- Goes on the corner of the icon of an app, in a widget. The white ring keeps it visible on any icon. On: the app is blocked -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="42dp" android:top="42dp">
+        <shape android:shape="oval">
+            <solid android:color="#FFFFFF" />
+            <size android:width="30dp" android:height="30dp" />
+        </shape>
+    </item>
+    <item android:left="43.5dp" android:top="43.5dp" android:right="1.5dp" android:bottom="1.5dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/brand_dark" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_shield_on" android:left="47dp" android:top="47.5dp" android:right="5dp" android:bottom="4.5dp" />
+</layer-list>

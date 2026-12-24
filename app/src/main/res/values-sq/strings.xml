@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aplikacionet</string>
+    <string name="apps_to_block">Aplikacionet për t\'u bllokuar</string>
 
     <string name="activity_main_menu_apps_system">Shfaq aplikacionet e sistemit</string>
     <string name="activity_main_menu_apps_toggle">Lejo/blloko të gjitha</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blloko aplikacionet e reja</string>
     <string name="activity_main_menu_help">Ndihmë</string>
     <string name="activity_main_menu_refresh">Rifresko aplikacionet</string>
-    <string name="activity_main_menu_always">Gjithmonë aktiv...</string>
+    <string name="activity_main_menu_always">Rrjeti VPN gjithmonë aktiv</string>
 
     <string name="activity_logs_menu_clear_logs">Pastro regjistrin</string>
     <string name="activity_logs_menu_share_logs">Ndaj regjistrin</string>
-    <string name="activity_logs_menu_log_level">Niveli i regjistrit</string>
     <string name="activity_logs_menu_refresh">Rifresko</string>
 
     <string name="log_level_set">Zgjidhni nivelin e regjistrit</string>
-    <string name="log_level_message1">Niveli i ri i regjistrit vlen që tani.</string>
 
     <string name="sort_option_set">Zgjidhni renditjen</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Po ngarkohet lista e aplikacioneve</string>
     <string name="cleared">Regjistri u pastrua</string>
 
-    <string name="BuildingApps">Po krijohet lista e aplikacioneve</string>
     <string name="InfoLoadingApps">Shfaqen vetëm aplikacionet me qasje në internet</string>
-    <string name="dialog_enable_always_on_info">Aktivizoni VPN-në gjithmonë aktive te cilësimet e Android...</string>
-    <string name="dialog_enable_boot_info">Mund t\'ju duhet të aktivizoni edhe VPN-në gjithmonë aktive te cilësimet e Android...</string>
+    <string name="always_on_info">Android ju lejon vetëm ju ta aktivizoni këtë. Pas kësaj asnjë aplikacion tjetër VPN nuk mund ta zëvendësojë murin mbrojtës.\n\n1. Trokitni te OK dhe pastaj te ingranazhi pranë Eclusa Firewall.\n2. Aktivizoni “Rrjeti VPN gjithmonë aktiv”.\n3. Lëreni “Blloko lidhjet pa rrjetin VPN” të çaktivizuar, përndryshe edhe aplikacionet që lejoni mbeten pa internet.</string>
 
     <string name="cannot_open">Ky telefon nuk ka aplikacion ose ekran për këtë</string>
     <string name="new_apps">Aplikacione të reja</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Ky nuk është nënrrjet i vlefshëm</string>
     <string name="select_app">Zgjidhni aplikacionin</string>
     <string name="widget_app">Aplikacion në murin mbrojtës</string>
-    <string name="no_date">PA DATË</string>
+    <string name="logs_off">Regjistrat janë të çaktivizuar. Për t\'i aktivizuar, zgjidhni një nivel te menyja: nga 1, çfarë bën muri mbrojtës, deri te 4, të gjitha detajet.</string>
+    <string name="menu">Menyja</string>
+    <string name="show_details">Detajet</string>
+    <string name="state_allowed">Lejohet</string>
+    <string name="state_blocked">Bllokuar</string>
     <string name="activity_logs_menu_logcat">Shkruaj në Logcat</string>
 </resources>

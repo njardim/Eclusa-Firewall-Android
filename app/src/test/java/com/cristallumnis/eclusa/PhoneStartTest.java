@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
@@ -15,6 +16,7 @@ import android.provider.Settings;
 import org.junit.Test;
 import org.robolectric.shadows.ShadowVpnService;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -99,12 +101,26 @@ public class PhoneStartTest extends FirewallTestCase {
 
     /** After a "Force stop" Android 14 does not tell us that the phone has started. */
     @Test
-    public void serviceAlsoStartsWithTheScreen() {
+    public void serviceAlsoStartsWithAScreen() {
+        for (Class<? extends Activity> screen : Arrays.asList(ActivityMain.class, Widget2Configure.class)) {
+            useFirewall();
+            restartPhone();
+            drainStartedServices();
+
+            screen(screen);
+
+            assertEquals(Global.FIREWALL_BOOT, nextCommand());
+        }
+    }
+
+    /** The widget was still gray, so the user meant to turn it on. */
+    @Test
+    public void tapOnTheWidgetThatStartsUsDoesNotTurnItOff() {
         useFirewall();
         restartPhone();
         drainStartedServices();
 
-        screen(ActivityMain.class);
+        new Widget1Provider().onReceive(app, new Intent(Global.TOGGLE));
 
         assertEquals(Global.FIREWALL_BOOT, nextCommand());
     }

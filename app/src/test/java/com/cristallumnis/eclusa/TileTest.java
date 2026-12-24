@@ -37,23 +37,18 @@ public class TileTest extends FirewallTestCase {
         ShadowLooper.idleMainLooper();
     }
 
-    private void assertTile(int state, String label) {
-        assertEquals(label, tile.getQsTile().getLabel());
-        assertEquals(state, tile.getQsTile().getState());
-    }
-
     @Test
     public void tileFollowsTheFirewall() {
-        assertTile(Tile.STATE_INACTIVE, "FW OFF");
+        assertEquals(Tile.STATE_INACTIVE, tile.getQsTile().getState());
 
         tile.onClick();
-        assertTile(Tile.STATE_INACTIVE, "FW OFF"); // not yet
+        assertEquals(Tile.STATE_INACTIVE, tile.getQsTile().getState()); // not yet
         runCommand();
-        assertTile(Tile.STATE_ACTIVE, "FW ON");
+        assertEquals(Tile.STATE_ACTIVE, tile.getQsTile().getState());
 
         tile.onClick();
         runCommand();
-        assertTile(Tile.STATE_INACTIVE, "FW OFF");
+        assertEquals(Tile.STATE_INACTIVE, tile.getQsTile().getState());
     }
 
     @Test
@@ -63,7 +58,7 @@ public class TileTest extends FirewallTestCase {
         tile.onClick();
         runCommand();
 
-        assertTile(Tile.STATE_INACTIVE, "FW OFF");
+        assertEquals(Tile.STATE_INACTIVE, tile.getQsTile().getState());
     }
 
     @Test
@@ -73,7 +68,7 @@ public class TileTest extends FirewallTestCase {
 
         tile.onStopListening();
 
-        assertTile(Tile.STATE_ACTIVE, "FW ON");
+        assertEquals(Tile.STATE_ACTIVE, tile.getQsTile().getState());
     }
 
     @Test

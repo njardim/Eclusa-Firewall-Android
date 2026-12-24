@@ -23,12 +23,10 @@ import org.robolectric.shadows.ShadowPackageManager;
 import org.robolectric.shadows.ShadowVpnService;
 import org.robolectric.util.ReflectionHelpers;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Map;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = {34, 35, 36, 37}, shadows = {ShadowVpnBuilder.class})
+@Config(sdk = {34, 35, 36, 37}, shadows = {ShadowVpnBuilder.class, ShadowFirewall.class})
 public abstract class FirewallTestCase {
 
     Application app;
@@ -39,6 +37,7 @@ public abstract class FirewallTestCase {
         app = RuntimeEnvironment.getApplication();
         prefs = Global.prefs();
         ShadowVpnService.setPrepareResult(null); // the user lets us be the VPN
+        ShadowFirewall.alwaysOn = false;
         // Android grants an app the permissions it defines itself, but Robolectric does not
         ((ShadowApplication) Shadow.extract(app)).grantPermissions(
                 app.getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION");
@@ -78,7 +77,7 @@ public abstract class FirewallTestCase {
         do {
             found = false;
             for (Thread thread : Thread.getAllStackTraces().keySet()) {
-                if (thread.getClass().getName().startsWith(Global.class.getName())) {
+                if (thread.getName().equals("AppList")) {
                     try {
                         thread.join();
                     } catch (InterruptedException e) {
@@ -112,7 +111,7 @@ public abstract class FirewallTestCase {
 
     /** Tap an app in the GUI to block it, or to allow it if it was blocked. */
     void toggle(int uid) {
-        new AppInfoAdapterNew(app, new ArrayList<>(Collections.singletonList(Global.appListFW.get(uid)))).action(0);
+        Global.toggleApp(uid);
         drainStartedServices();
     }
 

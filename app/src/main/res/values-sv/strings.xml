@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Appar i brandväggen</string>
+    <string name="apps_to_block">Appar att blockera</string>
 
     <string name="activity_main_menu_apps_system">Visa systemappar</string>
     <string name="activity_main_menu_apps_toggle">Tillåt/blockera alla</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blockera nya appar</string>
     <string name="activity_main_menu_help">Hjälp</string>
     <string name="activity_main_menu_refresh">Uppdatera appar</string>
-    <string name="activity_main_menu_always">Alltid på...</string>
+    <string name="activity_main_menu_always">Alltid på-VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Rensa loggen</string>
     <string name="activity_logs_menu_share_logs">Dela loggen</string>
-    <string name="activity_logs_menu_log_level">Ange loggnivå</string>
     <string name="activity_logs_menu_refresh">Uppdatera</string>
 
     <string name="log_level_set">Välj loggnivå</string>
-    <string name="log_level_message1">Den nya loggnivån gäller från och med nu.</string>
 
     <string name="sort_option_set">Välj sortering</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Läser in applistan</string>
     <string name="cleared">Loggen har rensats</string>
 
-    <string name="BuildingApps">Skapar applistan</string>
     <string name="InfoLoadingApps">Endast appar med internetåtkomst visas</string>
-    <string name="dialog_enable_always_on_info">Aktivera Always-on VPN i Android-inställningarna...</string>
-    <string name="dialog_enable_boot_info">Du kan också behöva aktivera Always-on VPN i Android-inställningarna...</string>
+    <string name="always_on_info">Android låter bara dig själv aktivera detta. Sedan kan ingen annan VPN-app ersätta brandväggen.\n\n1. Tryck på OK och sedan på kugghjulet bredvid Eclusa Firewall.\n2. Aktivera ”Alltid på-VPN”.\n3. Låt ”Blockera anslutningar utan VPN” vara avstängt, annars förlorar även apparna du tillåter internet.</string>
 
     <string name="cannot_open">Den här telefonen har ingen app eller skärm för det</string>
     <string name="new_apps">Nya appar</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Detta är inte ett giltigt undernät</string>
     <string name="select_app">Välj app</string>
     <string name="widget_app">App i brandväggen</string>
-    <string name="no_date">INGET DATUM</string>
+    <string name="logs_off">Loggarna är avstängda. Välj en nivå i menyn för att aktivera dem: från 1, vad brandväggen gör, till 4, alla detaljer.</string>
+    <string name="menu">Meny</string>
+    <string name="show_details">Detaljer</string>
+    <string name="state_allowed">Tillåten</string>
+    <string name="state_blocked">Blockerad</string>
     <string name="activity_logs_menu_logcat">Skriv till Logcat</string>
 </resources>

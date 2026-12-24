@@ -1,6 +1,6 @@
-<!-- Changed from the original version: see README.md -->
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
-	<string name="activity_main_menu_title">Alkalmazások</string>
+	<string name="apps_to_block">Tiltandó alkalmazások</string>
 	<string name="activity_main_menu_apps_system">Rendszer alkalmazások</string>
 	<string name="activity_main_menu_apps_toggle">Összes Engedélyezése/Letiltása</string>
 	<string name="activity_main_menu_apps_user">Felhasználói alkalmazások</string>
@@ -11,13 +11,11 @@
 	<string name="activity_main_menu_help">Súgó</string>
 
 	<string name="activity_main_menu_refresh">Alkalmazások frissítése</string>
-	<string name="activity_main_menu_always">Mindig Bekapcsolva...</string>
+	<string name="activity_main_menu_always">Mindig bekapcsolt VPN</string>
 	<string name="activity_logs_menu_clear_logs">Napló törlése</string>
 	<string name="activity_logs_menu_share_logs">Share Logs</string>
-	<string name="activity_logs_menu_log_level">Naplózás szint beállítása</string>
 	<string name="activity_logs_menu_refresh">Frissítés</string>
 	<string name="log_level_set">Naplózás szint kiválasztása</string>
-	<string name="log_level_message1">Az új naplószint mostantól alkalmazva.</string>
 	<string name="sort_option_set">Rendezés kiválasztása</string>
 	<string name="dialog_warning">Figyelem!</string>
 	<string name="dialog_blockAll">Összes letiltása</string>
@@ -45,7 +43,6 @@
 	<string name="LoadingApps">Alkalmazás lista betöltése</string>
 	<string name="cleared">Napló törölve</string>
 
-	<string name="BuildingApps">Alkalmazás lista létrehozása</string>
 	<string name="InfoLoadingApps">Csak az internet hozzáféréssel rendelkező alkalmazások jelennek meg</string>
 
 	<string name="activity_main_menu_autofw">Új alkalmazások tiltása</string>
@@ -54,8 +51,7 @@
 	<string name="push_service_blocked">Letiltva: más alkalmazások értesítései elmaradhatnak</string>
 	<string name="push_service_block">A legtöbb alkalmazás értesítéseit ez kézbesíti: %s. Ha letiltja, az engedélyezett alkalmazások értesítései is elmaradhatnak.\n\nLetiltja?</string>
 	<string name="dialog_toggleAll_push">Nem lesz letiltva a többivel együtt, mert a legtöbb alkalmazás értesítéseit kézbesíti: %s. A letiltásához koppintson rá a listában.</string>
-	<string name="dialog_enable_always_on_info">Kapcsolja be a mindig bekapcsolt VPN-t az Android beállításaiban...</string>
-	<string name="dialog_enable_boot_info">Lehet, hogy a mindig bekapcsolt VPN-t is be kell kapcsolnia az Android beállításaiban...</string>
+	<string name="always_on_info">Ezt az Android csak Önnek engedi bekapcsolni. Ezután más VPN-alkalmazás nem veheti át a tűzfal helyét.\n\n1. Koppintson az OK gombra, majd az Eclusa Firewall melletti fogaskerékre.\n2. Kapcsolja be: „Mindig bekapcsolt VPN”.\n3. Hagyja kikapcsolva: „VPN nélküli csatlakozások letiltása”, különben az engedélyezett alkalmazások is internet nélkül maradnak.</string>
 
 	<string name="cannot_open">Ezen a telefonon nincs ehhez alkalmazás vagy képernyő</string>
 	<string name="new_apps">Új alkalmazások</string>
@@ -70,6 +66,10 @@
 	<string name="dialog_subnet_invalid">Ez nem érvényes alhálózat</string>
     <string name="select_app">Alkalmazás kiválasztása</string>
     <string name="widget_app">Alkalmazás a tűzfalban</string>
-    <string name="no_date">NINCS DÁTUM</string>
+	<string name="logs_off">A naplók ki vannak kapcsolva. Bekapcsolásukhoz válasszon szintet a menüben: 1, amit a tűzfal tesz, egészen 4-ig, minden részlet.</string>
+	<string name="menu">Menü</string>
+	<string name="show_details">Részletek</string>
+	<string name="state_allowed">Engedélyezve</string>
+	<string name="state_blocked">Letiltva</string>
     <string name="activity_logs_menu_logcat">Írás a Logcatbe</string>
 </resources>

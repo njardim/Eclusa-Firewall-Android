@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">アプリ</string>
+    <string name="apps_to_block">ブロックするアプリ</string>
 
     <string name="activity_main_menu_apps_system">システムアプリを表示</string>
     <string name="activity_main_menu_apps_toggle">すべて許可/ブロック</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">新しいアプリをブロック</string>
     <string name="activity_main_menu_help">ヘルプ</string>
     <string name="activity_main_menu_refresh">アプリを更新</string>
-    <string name="activity_main_menu_always">常時接続...</string>
+    <string name="activity_main_menu_always">常時接続 VPN</string>
 
     <string name="activity_logs_menu_clear_logs">ログを消去</string>
     <string name="activity_logs_menu_share_logs">ログを共有</string>
-    <string name="activity_logs_menu_log_level">ログレベル</string>
     <string name="activity_logs_menu_refresh">更新</string>
 
     <string name="log_level_set">ログレベルを選択</string>
-    <string name="log_level_message1">新しいログレベルは今から有効になります。</string>
 
     <string name="sort_option_set">並べ替え方法を選択</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">アプリの一覧を読み込み中</string>
     <string name="cleared">ログを消去しました</string>
 
-    <string name="BuildingApps">アプリの一覧を作成中</string>
     <string name="InfoLoadingApps">インターネットにアクセスできるアプリのみが表示されます</string>
-    <string name="dialog_enable_always_on_info">Android の設定で常時接続 VPN を有効にしてください...</string>
-    <string name="dialog_enable_boot_info">Android の設定で常時接続 VPN を有効にする必要がある場合もあります...</string>
+    <string name="always_on_info">Android では、これを有効にできるのは自分だけです。有効にすると、他の VPN アプリがファイアウォールに取って代わることはできません。\n\n1. [OK] をタップし、Eclusa Firewall の横にある歯車をタップします。\n2. 「常時接続 VPN」を有効にします。\n3. 「VPN 以外の接続のブロック」は無効のままにします。有効にすると、許可したアプリもインターネットを使えなくなります。</string>
 
     <string name="cannot_open">このスマートフォンには、この操作に対応するアプリや画面がありません</string>
     <string name="new_apps">新しいアプリ</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">有効なサブネットではありません</string>
     <string name="select_app">アプリを選択</string>
     <string name="widget_app">ファイアウォールのアプリ</string>
-    <string name="no_date">日付なし</string>
+    <string name="logs_off">ログは無効です。有効にするには、メニューでレベルを選択してください。1 はファイアウォールの動作、4 はすべての詳細です。</string>
+    <string name="menu">メニュー</string>
+    <string name="show_details">詳細</string>
+    <string name="state_allowed">許可</string>
+    <string name="state_blocked">ブロック中</string>
     <string name="activity_logs_menu_logcat">Logcat に書き込む</string>
 </resources>

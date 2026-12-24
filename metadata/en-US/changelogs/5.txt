@@ -1,0 +1,6 @@
+• New widgets: the icon of the app, with a small shield that shows if it is blocked
+• The shield is in color when the firewall is on, and gray when it is off
+• Logs are off until you turn them on
+• The app shows how to turn on Always-on VPN
+• Widgets cannot be used on the lock screen, where a tap would not need your PIN
+• A much smaller download, and less memory

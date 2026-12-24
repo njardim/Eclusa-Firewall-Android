@@ -1,7 +1,7 @@
-<!-- Changed from the original version: see README.md -->
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="activity_main_menu_title">Apps Pare-feu</string>
+    <string name="apps_to_block">Applications à bloquer</string>
 
     <string name="activity_main_menu_apps_system">Afficher les applications système</string>
     <string name="activity_main_menu_apps_toggle">Autoriser/Bloquer tout</string>
@@ -14,15 +14,13 @@
     <string name="activity_main_menu_autofw">Pare-feu pour nouvelles applications</string>
     <string name="activity_main_menu_help">Aide</string>
     <string name="activity_main_menu_refresh">Rafraîchir les applications</string>
-    <string name="activity_main_menu_always">Toujours activé...</string>
+    <string name="activity_main_menu_always">VPN permanent</string>
 
     <string name="activity_logs_menu_clear_logs">Effacer les logs</string>
     <string name="activity_logs_menu_share_logs">Partager les logs</string>
-    <string name="activity_logs_menu_log_level">Définir le niveau de logs</string>
     <string name="activity_logs_menu_refresh">Rafraîchir</string>
 
     <string name="log_level_set">Sélectionnez le niveau de logs</string>
-    <string name="log_level_message1">Le nouveau niveau de logs prendra effet dès maintenant.</string>
   
     <string name="sort_option_set">Sélectionnez l\'option de tri</string>
 
@@ -62,10 +60,8 @@
     <string name="LoadingApps">Chargement de la liste des applications</string>
     <string name="cleared">Log effacé</string>
 
-    <string name="BuildingApps">Construction de la liste des applications</string>
     <string name="InfoLoadingApps">Seules les applications ayant accès à Internet seront affichées</string>
-    <string name="dialog_enable_always_on_info">Veuillez activer l\'option "VPN toujours activé" dans les paramètres Android...</string>
-    <string name="dialog_enable_boot_info">Vous devrez peut-être aussi activer l\'option "VPN toujours activé" dans les paramètres Android...</string>
+    <string name="always_on_info">Android ne laisse que vous activer cette option. Ensuite, aucune autre application VPN ne peut remplacer le pare-feu.\n\n1. Appuyez sur OK, puis sur la roue dentée à côté d\'Eclusa Firewall.\n2. Activez « VPN permanent ».\n3. Laissez « Bloquer les connexions sans VPN » désactivé, sinon les applications que vous autorisez perdent aussi Internet.</string>
 
     <string name="cannot_open">Ce téléphone n\'a ni application ni écran pour cela</string>
     <string name="new_apps">Nouvelles applications</string>
@@ -80,6 +76,10 @@
     <string name="dialog_subnet_invalid">Ce sous-réseau n\'est pas valide</string>
     <string name="select_app">Choisissez l\'application</string>
     <string name="widget_app">Application du pare-feu</string>
-    <string name="no_date">SANS DATE</string>
+    <string name="logs_off">Les logs sont désactivés. Pour les activer, choisissez un niveau dans le menu : de 1, ce que fait le pare-feu, à 4, tous les détails.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Détails</string>
+    <string name="state_allowed">Autorisée</string>
+    <string name="state_blocked">Bloquée</string>
     <string name="activity_logs_menu_logcat">Écrire dans Logcat</string>
 </resources>

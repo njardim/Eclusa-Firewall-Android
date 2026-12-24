@@ -1,2 +1,2 @@
-# Changed from the original version: see README.md
-# Nothing special to keep. See proguardFiles in build.gradle
+# Names are no secret in open source, and with them a log that a user shares says where a crash was
+-dontobfuscate

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Apps fil-firewall</string>
+    <string name="apps_to_block">Apps x\'timblokka</string>
 
     <string name="activity_main_menu_apps_system">Uri l-apps tas-sistema</string>
     <string name="activity_main_menu_apps_toggle">Ħalli/imblokka kollox</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Imblokka apps ġodda</string>
     <string name="activity_main_menu_help">Għajnuna</string>
     <string name="activity_main_menu_refresh">Aġġorna l-apps</string>
-    <string name="activity_main_menu_always">Dejjem mixgħul...</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Ħassar il-log</string>
     <string name="activity_logs_menu_share_logs">Ixxerja l-log</string>
-    <string name="activity_logs_menu_log_level">Livell tal-log</string>
     <string name="activity_logs_menu_refresh">Aġġorna</string>
 
     <string name="log_level_set">Agħżel il-livell tal-log</string>
-    <string name="log_level_message1">Il-livell il-ġdid tal-log japplika minn issa.</string>
 
     <string name="sort_option_set">Agħżel l-ordni</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Il-lista tal-apps qed titgħabba</string>
     <string name="cleared">Il-log tħassar</string>
 
-    <string name="BuildingApps">Il-lista tal-apps qed tinħoloq</string>
     <string name="InfoLoadingApps">Jintwerew biss l-apps b\'aċċess għall-internet</string>
-    <string name="dialog_enable_always_on_info">Ixgħel il-VPN dejjem mixgħul fis-settings ta\' Android...</string>
-    <string name="dialog_enable_boot_info">Jista\' jkollok bżonn tixgħel ukoll il-VPN dejjem mixgħul fis-settings ta\' Android...</string>
+    <string name="always_on_info">Android iħalli biss lilek tixgħel dan. Wara, l-ebda app oħra tal-VPN ma tista\' tieħu post il-firewall.\n\n1. Agħfas OK, u mbagħad ir-rota tas-snien ħdejn Eclusa Firewall.\n2. Ixgħel “Always-on VPN”.\n3. Ħalli “Block connections without VPN” mitfi, inkella l-apps li tippermetti jitilfu l-Internet ukoll.</string>
 
     <string name="cannot_open">Dan it-telefown m\'għandux app jew skrin għal dan</string>
     <string name="new_apps">Apps ġodda</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Din mhijiex subnet valida</string>
     <string name="select_app">Agħżel app</string>
     <string name="widget_app">App fil-firewall</string>
-    <string name="no_date">BLA DATA</string>
+    <string name="logs_off">Ir-reġistri huma mitfija. Biex tixgħelhom, agħżel livell fil-menu: minn 1, dak li jagħmel il-firewall, sa 4, kull dettall.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Dettalji</string>
+    <string name="state_allowed">Permessa</string>
+    <string name="state_blocked">Mblukkata</string>
     <string name="activity_logs_menu_logcat">Ikteb f\'Logcat</string>
 </resources>

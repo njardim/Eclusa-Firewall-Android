@@ -1,5 +1,4 @@
-// Changed from the original version: see README.md
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
+// Modified for Eclusa Firewall: see LICENSE
 plugins {
     id 'com.android.application' version '9.5.3' apply false
 }

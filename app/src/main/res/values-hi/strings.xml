@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">फ़ायरवॉल में ऐप्लिकेशन</string>
+    <string name="apps_to_block">ब्लॉक करने के लिए ऐप्लिकेशन</string>
 
     <string name="activity_main_menu_apps_system">सिस्टम ऐप्लिकेशन देखें</string>
     <string name="activity_main_menu_apps_toggle">सभी को अनुमति दें/ब्लॉक करें</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">नए ऐप्लिकेशन ब्लॉक करें</string>
     <string name="activity_main_menu_help">सहायता</string>
     <string name="activity_main_menu_refresh">ऐप्लिकेशन रीफ़्रेश करें</string>
-    <string name="activity_main_menu_always">हमेशा चालू...</string>
+    <string name="activity_main_menu_always">वीपीएन हमेशा चालू रखें</string>
 
     <string name="activity_logs_menu_clear_logs">लॉग मिटाएँ</string>
     <string name="activity_logs_menu_share_logs">लॉग शेयर करें</string>
-    <string name="activity_logs_menu_log_level">लॉग का स्तर</string>
     <string name="activity_logs_menu_refresh">रीफ़्रेश करें</string>
 
     <string name="log_level_set">लॉग का स्तर चुनें</string>
-    <string name="log_level_message1">लॉग का नया स्तर अभी से लागू है।</string>
 
     <string name="sort_option_set">क्रम चुनें</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">ऐप्लिकेशन की सूची लोड हो रही है</string>
     <string name="cleared">लॉग मिटाया गया</string>
 
-    <string name="BuildingApps">ऐप्लिकेशन की सूची बन रही है</string>
     <string name="InfoLoadingApps">सिर्फ़ इंटरनेट इस्तेमाल करने वाले ऐप्लिकेशन दिखाए जाते हैं</string>
-    <string name="dialog_enable_always_on_info">Android की सेटिंग में \"हमेशा चालू VPN\" को चालू करें...</string>
-    <string name="dialog_enable_boot_info">आपको Android की सेटिंग में \"हमेशा चालू VPN\" को भी चालू करना पड़ सकता है...</string>
+    <string name="always_on_info">Android इसे सिर्फ़ आपको चालू करने देता है। इसके बाद कोई दूसरा वीपीएन ऐप्लिकेशन फ़ायरवॉल की जगह नहीं ले सकता।\n\n1. ठीक है पर टैप करें, फिर Eclusa Firewall के बगल में दिए गए गियर पर टैप करें।\n2. “वीपीएन हमेशा चालू रखें” को चालू करें।\n3. “बिना वीपीएन वाले कनेक्शन ब्लॉक करें” को बंद रहने दें, नहीं तो जिन ऐप्लिकेशन को आप अनुमति देते हैं, वे भी इंटरनेट खो देंगे।</string>
 
     <string name="cannot_open">इस फ़ोन में इसके लिए कोई ऐप्लिकेशन या स्क्रीन नहीं है</string>
     <string name="new_apps">नए ऐप्लिकेशन</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">यह मान्य सबनेट नहीं है</string>
     <string name="select_app">ऐप्लिकेशन चुनें</string>
     <string name="widget_app">फ़ायरवॉल में ऐप्लिकेशन</string>
-    <string name="no_date">तारीख नहीं</string>
+    <string name="logs_off">लॉग बंद हैं। उन्हें चालू करने के लिए मेन्यू में एक लेवल चुनें: 1 यानी फ़ायरवॉल क्या करता है, से लेकर 4 यानी हर जानकारी तक।</string>
+    <string name="menu">मेन्यू</string>
+    <string name="show_details">जानकारी</string>
+    <string name="state_allowed">अनुमति है</string>
+    <string name="state_blocked">ब्लॉक है</string>
     <string name="activity_logs_menu_logcat">Logcat में लिखें</string>
 </resources>

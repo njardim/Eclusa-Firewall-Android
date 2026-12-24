@@ -1,7 +1,7 @@
-<!-- Changed from the original version: see README.md -->
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="activity_main_menu_title">Додатки</string>
+    <string name="apps_to_block">Додатки для блокування</string>
 
     <string name="activity_main_menu_apps_system">Показати системні додатки</string>
     <string name="activity_main_menu_apps_toggle">Дозволити/Блокувати всі</string>
@@ -16,11 +16,9 @@
 
     <string name="activity_logs_menu_clear_logs">Очистити журнал</string>
     <string name="activity_logs_menu_share_logs">Share Logs</string>
-    <string name="activity_logs_menu_log_level">Налаштувати рівень журналювання</string>
     <string name="activity_logs_menu_refresh">Оновити</string>
 
     <string name="log_level_set">Выберіть рівень журналювання</string>
-    <string name="log_level_message1">Нові налаштування рівня журналювання зараз вступлять в силу.</string>
 
     <string name="sort_option_set">Оберіть спосіб сортування</string>
 
@@ -52,12 +50,11 @@
     <string name="notify_firewall_fail3">Не вдалося запустити брандмауер при увімкненні! Запустіть його вручну...Неможливо запустити брандмауер при увімкненні! Запустити</string>
     <string name="notify_firewall_fail4">Не вдається запустити брандмауер після вимкнення! Запустити його вручну...</string>
 
-    <string name="activity_main_menu_always">завжди...</string>
+    <string name="activity_main_menu_always">Постійна мережа VPN</string>
 
     <string name="LoadingApps">Завантаження списку додатків</string>
     <string name="cleared">Журнал очищено</string>
 
-    <string name="BuildingApps">Побудова списку додатків</string>
     <string name="InfoLoadingApps">Будуть відображенні тільки додатки у котрих є доступ до мережі Інтернет</string>
 
     <string name="activity_main_menu_autofw">Блокувати нові додатки</string>
@@ -66,8 +63,7 @@
     <string name="push_service_blocked">Заблоковано: сповіщення можуть не надходити</string>
     <string name="push_service_block">%s доставляє сповіщення більшості додатків. Якщо заблокувати, їх можуть не отримувати й дозволені додатки.\n\nЗаблокувати?</string>
     <string name="dialog_toggleAll_push">%s не блокується разом з іншими, бо доставляє сповіщення більшості додатків. Щоб заблокувати, натисніть на нього у списку.</string>
-    <string name="dialog_enable_always_on_info">Увімкніть «Постійну VPN» у налаштуваннях Android...</string>
-    <string name="dialog_enable_boot_info">Можливо, також потрібно ввімкнути «Постійну VPN» у налаштуваннях Android...</string>
+    <string name="always_on_info">Android дозволяє ввімкнути це лише вам. Після цього жоден інший додаток VPN не зможе замінити брандмауер.\n\n1. Натисніть OK, а потім на шестірню поруч із Eclusa Firewall.\n2. Увімкніть «Постійна мережа VPN».\n3. Не вмикайте «Блокувати підключення не через VPN», інакше дозволені додатки також залишаться без інтернету.</string>
 
     <string name="cannot_open">На цьому телефоні немає відповідного додатка або екрана</string>
     <string name="new_apps">Нові додатки</string>
@@ -82,6 +78,10 @@
     <string name="dialog_subnet_invalid">Неприпустима підмережа</string>
     <string name="select_app">Виберіть програму</string>
     <string name="widget_app">Програма у брандмауері</string>
-    <string name="no_date">БЕЗ ДАТИ</string>
+    <string name="logs_off">Журнали вимкнено. Щоб увімкнути їх, виберіть рівень у меню: від 1, що робить брандмауер, до 4, усі подробиці.</string>
+    <string name="menu">Меню</string>
+    <string name="show_details">Подробиці</string>
+    <string name="state_allowed">Дозволено</string>
+    <string name="state_blocked">Заблоковано</string>
     <string name="activity_logs_menu_logcat">Записувати в Logcat</string>
 </resources>

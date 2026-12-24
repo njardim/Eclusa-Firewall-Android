@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aplikácie vo firewalle</string>
+    <string name="apps_to_block">Aplikácie na blokovanie</string>
 
     <string name="activity_main_menu_apps_system">Zobraziť systémové aplikácie</string>
     <string name="activity_main_menu_apps_toggle">Povoliť/blokovať všetko</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blokovať nové aplikácie</string>
     <string name="activity_main_menu_help">Pomocník</string>
     <string name="activity_main_menu_refresh">Obnoviť aplikácie</string>
-    <string name="activity_main_menu_always">Vždy zapnuté...</string>
+    <string name="activity_main_menu_always">Vždy zapnutá VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Vymazať denník</string>
     <string name="activity_logs_menu_share_logs">Zdieľať denník</string>
-    <string name="activity_logs_menu_log_level">Úroveň denníka</string>
     <string name="activity_logs_menu_refresh">Obnoviť</string>
 
     <string name="log_level_set">Vyberte úroveň denníka</string>
-    <string name="log_level_message1">Nová úroveň denníka platí odteraz.</string>
 
     <string name="sort_option_set">Vyberte zoradenie</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Načítava sa zoznam aplikácií</string>
     <string name="cleared">Denník je vymazaný</string>
 
-    <string name="BuildingApps">Vytvára sa zoznam aplikácií</string>
     <string name="InfoLoadingApps">Zobrazujú sa len aplikácie s prístupom k internetu</string>
-    <string name="dialog_enable_always_on_info">Zapnite trvalú VPN v nastaveniach Androidu...</string>
-    <string name="dialog_enable_boot_info">Možno bude potrebné zapnúť aj trvalú VPN v nastaveniach Androidu...</string>
+    <string name="always_on_info">Android dovolí zapnúť toto len vám. Potom už firewall nemôže nahradiť žiadna iná aplikácia VPN.\n\n1. Klepnite na OK a potom na ozubené koliesko vedľa Eclusa Firewall.\n2. Zapnite „Vždy zapnutá VPN“.\n3. „Blokovať pripojenia bez siete VPN“ nechajte vypnuté, inak prídu o internet aj povolené aplikácie.</string>
 
     <string name="cannot_open">Tento telefón na to nemá aplikáciu ani obrazovku</string>
     <string name="new_apps">Nové aplikácie</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Toto nie je platná podsieť</string>
     <string name="select_app">Vyberte aplikáciu</string>
     <string name="widget_app">Aplikácia vo firewalle</string>
-    <string name="no_date">BEZ DÁTUMU</string>
+    <string name="logs_off">Denníky sú vypnuté. Ak ich chcete zapnúť, vyberte v ponuke úroveň: od 1, čo firewall robí, po 4, všetky podrobnosti.</string>
+    <string name="menu">Ponuka</string>
+    <string name="show_details">Podrobnosti</string>
+    <string name="state_allowed">Povolené</string>
+    <string name="state_blocked">Blokované</string>
     <string name="activity_logs_menu_logcat">Zapisovať do Logcatu</string>
 </resources>

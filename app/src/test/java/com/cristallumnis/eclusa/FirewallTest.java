@@ -22,9 +22,12 @@ import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowNotificationManager;
+import org.robolectric.shadows.ShadowService;
 import org.robolectric.shadows.ShadowVpnService;
 
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.concurrent.TimeUnit;
 
 /** The firewall must stay on, and must not leak, whatever Android or other apps do to it. */
 public class FirewallTest extends FirewallTestCase {
@@ -263,6 +266,18 @@ public class FirewallTest extends FirewallTestCase {
         assertEquals(ShadowVpnBuilder.established.get(0).allowed, ShadowVpnBuilder.last().allowed);
     }
 
+    /** The two commands can overtake the state of the firewall. */
+    @Test
+    public void changeOfARuleDoesNotUndoTurningItOff() {
+        ServiceFW service = startedFirewall();
+
+        toggle(10124);
+        send(service, Global.FIREWALL_STOP);
+        send(service, Global.FIREWALL_RESTART);
+
+        assertFalse(Global.getFirewallState());
+    }
+
     @Test
     public void newAppsAreBlockedInARunningFirewall() {
         startedFirewall();
@@ -441,7 +456,6 @@ public class FirewallTest extends FirewallTestCase {
         ServiceController<ServiceFW> service = Robolectric.buildService(ServiceFW.class).create();
         send(service.get(), Global.FIREWALL_START);
         ParcelFileDescriptor tunnel = ServiceFW.vpnInterface;
-        Thread scanner = scanner();
         assertTrue(tunnel.getFileDescriptor().valid());
 
         service.destroy();
@@ -449,30 +463,72 @@ public class FirewallTest extends FirewallTestCase {
         assertFalse(tunnel.getFileDescriptor().valid());
         assertNull(ServiceFW.vpnInterface);
         assertFalse(Global.getFirewallState());
-        scanner.join(5000);
-        assertFalse(scanner.isAlive());
+        assertFalse(scansNowAndThen());
     }
 
-    /** The thread that looks for new apps now and then. */
-    private Thread scanner() {
-        Thread newest = null;
-        for (Thread thread : Thread.getAllStackTraces().keySet()) {
-            if (thread.getName().equals(app.getString(R.string.app_name))
-                    && (newest == null || thread.getId() > newest.getId())) {
-                newest = thread;
-            }
-        }
-        assertNotNull(newest);
-        return newest;
-    }
-
-    // SharedPreferences does not return the same string that it stored: "" is not always ""
+    /** An app that we missed for any reason must not stay out of the firewall. */
     @Test
-    public void noSubnetMeansOneRoute() {
-        prefs.edit().putString("settingsSubnet", new String("")).commit();
+    public void runningFirewallScansNowAndThen() {
+        ServiceFW service = startedFirewall();
+        assertTrue(scansNowAndThen());
 
+        send(service, Global.FIREWALL_STOP);
+        assertFalse(scansNowAndThen());
+    }
+
+    private boolean scansNowAndThen() {
+        waitForAppList();
+        ShadowLooper.idleMainLooper();
+        int before = Global.appListFW.size();
+        install("missed.app" + before, 10500 + before, "Missed");
+        ShadowLooper.idleMainLooper(2, TimeUnit.HOURS);
+        waitForAppList();
+        return Global.appListFW.size() > before;
+    }
+
+    /** Android would show that it is on for as long as the service runs, and it would use memory for nothing. */
+    @Test
+    public void serviceStopsWithTheFirewall() {
+        ServiceFW service = startedFirewall();
+        send(service, Global.FIREWALL_WIDGET);
+        assertFalse(((ShadowService) Shadow.extract(service)).isStoppedBySelf());
+
+        send(service, Global.FIREWALL_STOP);
+
+        assertTrue(((ShadowService) Shadow.extract(service)).isStoppedBySelf());
+        assertTrue(((ShadowService) Shadow.extract(service)).isForegroundStopped());
+        assertEquals(app.getString(R.string.notify_firewall_off),
+                notification(Global.NOTIFICATION_OFF).extras.getString(Notification.EXTRA_TEXT));
+    }
+
+    @Test
+    public void everythingGoesIntoTheTunnel() {
         startedFirewall();
 
-        assertEquals(Arrays.asList("0.0.0.0/0", "0:0:0:0:0:0:0:0/0"), ShadowVpnBuilder.last().routes);
+        assertEquals(Arrays.asList("0.0.0.0/0", "::/0"), ShadowVpnBuilder.last().routes);
+        assertTrue(ShadowVpnBuilder.last().excluded.isEmpty());
+    }
+
+    @Test
+    public void onlyTheSubnetOfTheUserStaysOut() {
+        for (String subnet : new String[]{"192.168.1.0/24", "255.255.255.0/24", "10.6.6.6/32"}) {
+            prefs.edit().putString("settingsSubnet", subnet).commit();
+            startedFirewall();
+
+            assertEquals(Arrays.asList("0.0.0.0/0", "::/0"), ShadowVpnBuilder.last().routes);
+            assertEquals(Collections.singletonList(subnet), ShadowVpnBuilder.last().excluded);
+        }
+    }
+
+    /** Better no local network than no firewall. */
+    @Test
+    public void firewallStartsWithoutAnInvalidSubnet() {
+        for (String subnet : new String[]{"192.168.1.0", "192.168.1.0/33", "/"}) {
+            prefs.edit().putString("settingsSubnet", subnet).commit();
+            startedFirewall();
+
+            assertBlocking();
+            assertTrue(ShadowVpnBuilder.last().excluded.isEmpty());
+        }
     }
 }

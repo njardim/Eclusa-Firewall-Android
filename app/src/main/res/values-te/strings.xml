@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">ఫైర్‌వాల్‌లోని యాప్‌లు</string>
+    <string name="apps_to_block">బ్లాక్ చేయాల్సిన యాప్‌లు</string>
 
     <string name="activity_main_menu_apps_system">సిస్టమ్ యాప్‌లను చూడండి</string>
     <string name="activity_main_menu_apps_toggle">అన్నింటినీ అనుమతించండి/బ్లాక్ చేయండి</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">కొత్త యాప్‌లను బ్లాక్ చేయండి</string>
     <string name="activity_main_menu_help">సహాయం</string>
     <string name="activity_main_menu_refresh">యాప్‌లను రిఫ్రెష్ చేయండి</string>
-    <string name="activity_main_menu_always">ఎల్లప్పుడూ ఆన్...</string>
+    <string name="activity_main_menu_always">ఎల్లప్పుడూ-ఆన్‌లో ఉండే VPN</string>
 
     <string name="activity_logs_menu_clear_logs">లాగ్‌ను తొలగించండి</string>
     <string name="activity_logs_menu_share_logs">లాగ్‌ను షేర్ చేయండి</string>
-    <string name="activity_logs_menu_log_level">లాగ్ స్థాయి</string>
     <string name="activity_logs_menu_refresh">రిఫ్రెష్ చేయండి</string>
 
     <string name="log_level_set">లాగ్ స్థాయిని ఎంచుకోండి</string>
-    <string name="log_level_message1">కొత్త లాగ్ స్థాయి ఇప్పటి నుండి అమల్లోకి వస్తుంది.</string>
 
     <string name="sort_option_set">క్రమాన్ని ఎంచుకోండి</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">యాప్‌ల లిస్ట్ లోడ్ అవుతోంది</string>
     <string name="cleared">లాగ్ తొలగించబడింది</string>
 
-    <string name="BuildingApps">యాప్‌ల లిస్ట్ తయారవుతోంది</string>
     <string name="InfoLoadingApps">ఇంటర్నెట్ యాక్సెస్ ఉన్న యాప్‌లు మాత్రమే చూపబడతాయి</string>
-    <string name="dialog_enable_always_on_info">Android సెట్టింగ్‌లలో ఎల్లప్పుడూ ఆన్‌లో ఉండే VPNను ఆన్ చేయండి...</string>
-    <string name="dialog_enable_boot_info">మీరు Android సెట్టింగ్‌లలో ఎల్లప్పుడూ ఆన్‌లో ఉండే VPNను కూడా ఆన్ చేయాల్సి రావచ్చు...</string>
+    <string name="always_on_info">దీన్ని ఆన్ చేయడానికి Android మిమ్మల్ని మాత్రమే అనుమతిస్తుంది. ఆ తర్వాత వేరే ఏ VPN యాప్ కూడా ఫైర్‌వాల్ స్థానాన్ని తీసుకోలేదు.\n\n1. సరేను ట్యాప్ చేసి, ఆపై Eclusa Firewall పక్కన ఉన్న గేర్‌ను ట్యాప్ చేయండి.\n2. “ఎల్లప్పుడూ-ఆన్‌లో ఉండే VPN”ను ఆన్ చేయండి.\n3. “VPN లేని కనెక్షన్‌లను బ్లాక్ చేయండి”ను ఆఫ్‌లో ఉంచండి, లేదంటే మీరు అనుమతించిన యాప్‌లు కూడా ఇంటర్నెట్‌ను కోల్పోతాయి.</string>
 
     <string name="cannot_open">ఈ ఫోన్‌లో దీని కోసం యాప్ లేదా స్క్రీన్ లేదు</string>
     <string name="new_apps">కొత్త యాప్‌లు</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">ఇది చెల్లుబాటు అయ్యే సబ్‌నెట్ కాదు</string>
     <string name="select_app">యాప్‌ను ఎంచుకోండి</string>
     <string name="widget_app">ఫైర్‌వాల్‌లోని యాప్</string>
-    <string name="no_date">తేదీ లేదు</string>
+    <string name="logs_off">లాగ్‌లు ఆఫ్‌లో ఉన్నాయి. వాటిని ఆన్ చేయడానికి మెనూలో స్థాయిని ఎంచుకోండి: 1 అంటే ఫైర్‌వాల్ చేసే పని, 4 అంటే ప్రతి వివరం.</string>
+    <string name="menu">మెనూ</string>
+    <string name="show_details">వివరాలు</string>
+    <string name="state_allowed">అనుమతించబడింది</string>
+    <string name="state_blocked">బ్లాక్ చేయబడింది</string>
     <string name="activity_logs_menu_logcat">Logcatకు రాయండి</string>
 </resources>

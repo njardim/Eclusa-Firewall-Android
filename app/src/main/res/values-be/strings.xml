@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Праграмы</string>
+    <string name="apps_to_block">Праграмы для блакіравання</string>
 
     <string name="activity_main_menu_apps_system">Паказаць сістэмныя праграмы</string>
     <string name="activity_main_menu_apps_toggle">Дазволіць/заблакіраваць усе</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Блакіраваць новыя праграмы</string>
     <string name="activity_main_menu_help">Даведка</string>
     <string name="activity_main_menu_refresh">Абнавіць праграмы</string>
-    <string name="activity_main_menu_always">Заўсёды ўключана...</string>
+    <string name="activity_main_menu_always">Заўсёды ўключаная VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Ачысціць журнал</string>
     <string name="activity_logs_menu_share_logs">Падзяліцца журналам</string>
-    <string name="activity_logs_menu_log_level">Узровень журнала</string>
     <string name="activity_logs_menu_refresh">Абнавіць</string>
 
     <string name="log_level_set">Выберыце ўзровень журнала</string>
-    <string name="log_level_message1">Новы ўзровень журнала дзейнічае з гэтага моманту.</string>
 
     <string name="sort_option_set">Выберыце сартаванне</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Загрузка спіса праграм</string>
     <string name="cleared">Журнал ачышчаны</string>
 
-    <string name="BuildingApps">Стварэнне спіса праграм</string>
     <string name="InfoLoadingApps">Паказваюцца толькі праграмы з доступам да інтэрнэту</string>
-    <string name="dialog_enable_always_on_info">Уключыце пастаянную VPN у наладах Android...</string>
-    <string name="dialog_enable_boot_info">Магчыма, таксама трэба ўключыць пастаянную VPN у наладах Android...</string>
+    <string name="always_on_info">Android дазваляе ўключыць гэта толькі вам. Пасля гэтага ніякая іншая праграма VPN не зможа замяніць брандмаўар.\n\n1. Націсніце OK, а потым шасцярэньку побач з Eclusa Firewall.\n2. Уключыце «Заўсёды ўключаная VPN».\n3. Не ўключайце «Блакіраваць злучэнні без VPN», інакш дазволеныя праграмы таксама страцяць доступ да інтэрнэту.</string>
 
     <string name="cannot_open">На гэтым тэлефоне няма праграмы або экрана для гэтага</string>
     <string name="new_apps">Новыя праграмы</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Гэта няправільная падсетка</string>
     <string name="select_app">Выберыце праграму</string>
     <string name="widget_app">Праграма ў брандмаўары</string>
-    <string name="no_date">БЕЗ ДАТЫ</string>
+    <string name="logs_off">Журналы выключаны. Каб уключыць іх, выберыце ўзровень у меню: ад 1, што робіць брандмаўар, да 4, усе падрабязнасці.</string>
+    <string name="menu">Меню</string>
+    <string name="show_details">Падрабязнасці</string>
+    <string name="state_allowed">Дазволена</string>
+    <string name="state_blocked">Заблакіравана</string>
     <string name="activity_logs_menu_logcat">Запісваць у Logcat</string>
 </resources>

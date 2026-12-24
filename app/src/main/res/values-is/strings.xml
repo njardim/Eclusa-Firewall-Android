@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Forrit í eldveggnum</string>
+    <string name="apps_to_block">Forrit til að loka á</string>
 
     <string name="activity_main_menu_apps_system">Sýna kerfisforrit</string>
     <string name="activity_main_menu_apps_toggle">Leyfa/loka á allt</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Loka á ný forrit</string>
     <string name="activity_main_menu_help">Hjálp</string>
     <string name="activity_main_menu_refresh">Endurnýja forrit</string>
-    <string name="activity_main_menu_always">Alltaf á...</string>
+    <string name="activity_main_menu_always">VPN alltaf virkt</string>
 
     <string name="activity_logs_menu_clear_logs">Hreinsa annál</string>
     <string name="activity_logs_menu_share_logs">Deila annál</string>
-    <string name="activity_logs_menu_log_level">Stilla annálsstig</string>
     <string name="activity_logs_menu_refresh">Endurnýja</string>
 
     <string name="log_level_set">Veldu annálsstig</string>
-    <string name="log_level_message1">Nýja annálsstigið gildir héðan í frá.</string>
 
     <string name="sort_option_set">Veldu röðun</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Hleð inn forritalista</string>
     <string name="cleared">Annáll hreinsaður</string>
 
-    <string name="BuildingApps">Bý til forritalista</string>
     <string name="InfoLoadingApps">Aðeins forrit með aðgang að internetinu eru sýnd</string>
-    <string name="dialog_enable_always_on_info">Kveiktu á sívirku VPN í stillingum Android...</string>
-    <string name="dialog_enable_boot_info">Þú gætir einnig þurft að kveikja á sívirku VPN í stillingum Android...</string>
+    <string name="always_on_info">Android leyfir aðeins þér að kveikja á þessu. Eftir það getur ekkert annað VPN-forrit komið í stað eldveggjarins.\n\n1. Ýttu á Í lagi og síðan á tannhjólið við hliðina á Eclusa Firewall.\n2. Kveiktu á „VPN alltaf virkt“.\n3. Hafðu slökkt á „Loka á tengingar sem eru ekki með VPN“, annars missa forritin sem þú leyfir líka netið.</string>
 
     <string name="cannot_open">Þessi sími er ekki með forrit eða skjá fyrir það</string>
     <string name="new_apps">Ný forrit</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Þetta er ekki gilt undirnet</string>
     <string name="select_app">Veldu forrit</string>
     <string name="widget_app">Forrit í eldveggnum</string>
-    <string name="no_date">ENGIN DAGSETNING</string>
+    <string name="logs_off">Slökkt er á annálum. Til að kveikja á þeim skaltu velja stig í valmyndinni: frá 1, því sem eldveggurinn gerir, upp í 4, öll smáatriði.</string>
+    <string name="menu">Valmynd</string>
+    <string name="show_details">Nánar</string>
+    <string name="state_allowed">Leyft</string>
+    <string name="state_blocked">Lokað</string>
     <string name="activity_logs_menu_logcat">Skrifa í Logcat</string>
 </resources>

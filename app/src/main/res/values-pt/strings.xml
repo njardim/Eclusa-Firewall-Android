@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aplicações</string>
+    <string name="apps_to_block">Aplicações a bloquear</string>
 
     <string name="activity_main_menu_apps_system">Ver aplicações do sistema</string>
     <string name="activity_main_menu_apps_toggle">Permitir/bloquear tudo</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Bloquear aplicações novas</string>
     <string name="activity_main_menu_help">Ajuda</string>
     <string name="activity_main_menu_refresh">Atualizar aplicações</string>
-    <string name="activity_main_menu_always">Sempre ativa...</string>
+    <string name="activity_main_menu_always">VPN sempre ativa</string>
 
     <string name="activity_logs_menu_clear_logs">Limpar registos</string>
     <string name="activity_logs_menu_share_logs">Partilhar registos</string>
-    <string name="activity_logs_menu_log_level">Nível de registo</string>
     <string name="activity_logs_menu_refresh">Atualizar</string>
 
     <string name="log_level_set">Escolha o nível de registo</string>
-    <string name="log_level_message1">O novo nível de registo aplica-se a partir de agora.</string>
 
     <string name="sort_option_set">Escolha a ordenação</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">A carregar a lista de aplicações</string>
     <string name="cleared">Registo limpo</string>
 
-    <string name="BuildingApps">A criar a lista de aplicações</string>
     <string name="InfoLoadingApps">Só são mostradas as aplicações com acesso à Internet</string>
-    <string name="dialog_enable_always_on_info">Ative a VPN sempre ativa nas definições do Android...</string>
-    <string name="dialog_enable_boot_info">Pode também ser necessário ativar a VPN sempre ativa nas definições do Android...</string>
+    <string name="always_on_info">O Android só deixa que seja o utilizador a ativar esta opção. Depois, nenhuma outra aplicação de VPN pode substituir a firewall.\n\n1. Toque em OK e depois na roda dentada ao lado de Eclusa Firewall.\n2. Ative “VPN sempre ativa”.\n3. Deixe “Bloquear ligações sem VPN” desativada, senão as aplicações que permite também ficam sem Internet.</string>
 
     <string name="cannot_open">Este telemóvel não tem uma aplicação ou um ecrã para isso</string>
     <string name="new_apps">Aplicações novas</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Esta sub-rede não é válida</string>
     <string name="select_app">Escolha a aplicação</string>
     <string name="widget_app">Aplicação na firewall</string>
-    <string name="no_date">SEM DATA</string>
+    <string name="logs_off">Os registos estão desligados. Para os ligar, escolha um nível no menu: de 1, o que a firewall faz, a 4, todos os pormenores.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Pormenores</string>
+    <string name="state_allowed">Permitida</string>
+    <string name="state_blocked">Bloqueada</string>
     <string name="activity_logs_menu_logcat">Escrever no Logcat</string>
 </resources>

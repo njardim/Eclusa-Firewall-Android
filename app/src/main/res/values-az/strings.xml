@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Tətbiqlər</string>
+    <string name="apps_to_block">Bloklanacaq tətbiqlər</string>
 
     <string name="activity_main_menu_apps_system">Sistem tətbiqlərini göstər</string>
     <string name="activity_main_menu_apps_toggle">Hamısına icazə ver/blokla</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Yeni tətbiqləri blokla</string>
     <string name="activity_main_menu_help">Yardım</string>
     <string name="activity_main_menu_refresh">Tətbiqləri yenilə</string>
-    <string name="activity_main_menu_always">Həmişə aktiv...</string>
+    <string name="activity_main_menu_always">VPN həmişə aktiv</string>
 
     <string name="activity_logs_menu_clear_logs">Jurnalı təmizlə</string>
     <string name="activity_logs_menu_share_logs">Jurnalı paylaş</string>
-    <string name="activity_logs_menu_log_level">Jurnal səviyyəsi</string>
     <string name="activity_logs_menu_refresh">Yenilə</string>
 
     <string name="log_level_set">Jurnal səviyyəsini seçin</string>
-    <string name="log_level_message1">Yeni jurnal səviyyəsi indidən qüvvədədir.</string>
 
     <string name="sort_option_set">Sıralamanı seçin</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Tətbiq siyahısı yüklənir</string>
     <string name="cleared">Jurnal təmizləndi</string>
 
-    <string name="BuildingApps">Tətbiq siyahısı yaradılır</string>
     <string name="InfoLoadingApps">Yalnız internetə çıxışı olan tətbiqlər göstərilir</string>
-    <string name="dialog_enable_always_on_info">Android ayarlarında həmişə aktiv VPN-i işə salın...</string>
-    <string name="dialog_enable_boot_info">Android ayarlarında həmişə aktiv VPN-i də işə salmalı ola bilərsiniz...</string>
+    <string name="always_on_info">Android bunu yalnız sizin işə salmağınıza icazə verir. Bundan sonra heç bir başqa VPN tətbiqi təhlükəsizlik divarını əvəz edə bilməz.\n\n1. OK düyməsinə, sonra Eclusa Firewall yanındakı dişli çarxa toxunun.\n2. “VPN həmişə aktiv” seçimini işə salın.\n3. “VPN\'siz bağlantıları blok edin” seçimini söndürülmüş saxlayın, əks halda icazə verdiyiniz tətbiqlər də internetsiz qalar.</string>
 
     <string name="cannot_open">Bu telefonda bunun üçün tətbiq və ya ekran yoxdur</string>
     <string name="new_apps">Yeni tətbiqlər</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Bu, düzgün alt şəbəkə deyil</string>
     <string name="select_app">Tətbiq seçin</string>
     <string name="widget_app">Təhlükəsizlik divarındakı tətbiq</string>
-    <string name="no_date">TARİX YOXDUR</string>
+    <string name="logs_off">Jurnallar söndürülüb. Onları işə salmaq üçün menyudan səviyyə seçin: 1 təhlükəsizlik divarının etdiklərini, 4 isə bütün təfərrüatları göstərir.</string>
+    <string name="menu">Menyu</string>
+    <string name="show_details">Təfərrüatlar</string>
+    <string name="state_allowed">İcazəlidir</string>
+    <string name="state_blocked">Bloklanıb</string>
     <string name="activity_logs_menu_logcat">Logcat-ə yaz</string>
 </resources>

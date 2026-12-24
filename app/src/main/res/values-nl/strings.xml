@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Apps in de firewall</string>
+    <string name="apps_to_block">Te blokkeren apps</string>
 
     <string name="activity_main_menu_apps_system">Systeemapps tonen</string>
     <string name="activity_main_menu_apps_toggle">Alles toestaan/blokkeren</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Nieuwe apps blokkeren</string>
     <string name="activity_main_menu_help">Help</string>
     <string name="activity_main_menu_refresh">Apps vernieuwen</string>
-    <string name="activity_main_menu_always">Altijd aan...</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Logboek wissen</string>
     <string name="activity_logs_menu_share_logs">Logboek delen</string>
-    <string name="activity_logs_menu_log_level">Logniveau instellen</string>
     <string name="activity_logs_menu_refresh">Vernieuwen</string>
 
     <string name="log_level_set">Kies het logniveau</string>
-    <string name="log_level_message1">Het nieuwe logniveau geldt vanaf nu.</string>
 
     <string name="sort_option_set">Kies de volgorde</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Lijst met apps laden</string>
     <string name="cleared">Logboek gewist</string>
 
-    <string name="BuildingApps">Lijst met apps maken</string>
     <string name="InfoLoadingApps">Alleen apps met internettoegang worden getoond</string>
-    <string name="dialog_enable_always_on_info">Schakel Always-on VPN in bij de Android-instellingen...</string>
-    <string name="dialog_enable_boot_info">Mogelijk moet je ook Always-on VPN inschakelen bij de Android-instellingen...</string>
+    <string name="always_on_info">Android laat alleen uzelf dit inschakelen. Daarna kan geen andere VPN-app de firewall vervangen.\n\n1. Tik op OK en daarna op het tandwiel naast Eclusa Firewall.\n2. Schakel ‘Always-on VPN’ in.\n3. Laat ‘Verbindingen zonder VPN blokkeren’ uitgeschakeld, anders hebben ook de apps die u toestaat geen internet meer.</string>
 
     <string name="cannot_open">Deze telefoon heeft daar geen app of scherm voor</string>
     <string name="new_apps">Nieuwe apps</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Dit is geen geldig subnet</string>
     <string name="select_app">Kies een app</string>
     <string name="widget_app">App in de firewall</string>
-    <string name="no_date">GEEN DATUM</string>
+    <string name="logs_off">De logboeken staan uit. Kies in het menu een niveau om ze aan te zetten: van 1, wat de firewall doet, tot 4, alle details.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Details</string>
+    <string name="state_allowed">Toegestaan</string>
+    <string name="state_blocked">Geblokkeerd</string>
     <string name="activity_logs_menu_logcat">Naar Logcat schrijven</string>
 </resources>

@@ -1,4 +1,4 @@
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Only the log that the user shares: see Logs.shareLogcat() -->
+    <!-- Only the log that the user shares: see Logs.share() -->
     <cache-path name="temp_files" path="temp/"/>
 </paths>

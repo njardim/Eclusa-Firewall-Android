@@ -1,39 +1,23 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 package com.cristallumnis.eclusa;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-
 public class BroadcastReceiverBoot extends BroadcastReceiver {
 
     @Override
-    public void onReceive(Context myContext, Intent intent) {
-
+    public void onReceive(Context context, Intent intent) {
         Global.moveStorage(); // this can come before Global hears that the phone is unlocked
         Global.getSettings();
-        Logs.getLoggingLevel(); // gets level + housekeeping
+        Logs.myLog("BroadcastReceiver - " + intent.getAction(), 2);
 
-        Logs.myLog("BroadcastReceiver - onReceive()", 2);
-
-        if ( (intent.getAction() != null))
-        {
-            Logs.myLog("BroadcastReceiver - Action = " + intent.getAction(),2);
-            // The first one comes before the user unlocks the phone
-            if (intent.getAction().equals("android.intent.action.LOCKED_BOOT_COMPLETED")
-                    || intent.getAction().equals("android.intent.action.BOOT_COMPLETED"))
-            {
-                ServiceFW.boot(myContext);
-                return;
-            }
-            if (intent.getAction().equals("android.intent.action.MY_PACKAGE_REPLACED"))
-            {
-                ServiceFW.replace(myContext);
-            }
+        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
+            ServiceFW.replace(context);
+        } else if (Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(intent.getAction()) // before the user unlocks the phone
+                || Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+            ServiceFW.boot(context);
         }
-
     }
-
-
 }

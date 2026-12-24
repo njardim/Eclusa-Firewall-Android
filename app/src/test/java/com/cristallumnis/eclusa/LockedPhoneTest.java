@@ -144,19 +144,22 @@ public class LockedPhoneTest extends FirewallTestCase {
         assertEquals(Rules.ALLOWED, Rules.get(10124));
     }
 
+    /** Nobody had asked for a log. */
     @Test
-    public void logOfAnOlderVersionIsKept() throws Exception {
-        File log = new File(Global.storage().getFilesDir(), Logs.FILE_LOG);
-        assertTrue(!log.exists() || log.delete());
-        File old = new File(app.getFilesDir(), Logs.FILE_LOG);
-        try (FileOutputStream out = new FileOutputStream(old)) {
-            out.write("an old line\n".getBytes("UTF-8"));
+    public void logOfAnOlderVersionIsDeleted() throws Exception {
+        prefs.edit().putInt("settingsLoggingLevel", 1).commit(); // so did version 1.3 by itself
+        File[] logs = {new File(app.getFilesDir(), Logs.FILE_LOG), new File(Global.storage().getFilesDir(), Logs.FILE_LOG)};
+        for (File log : logs) {
+            try (FileOutputStream out = new FileOutputStream(log)) {
+                out.write("an old line\n".getBytes("UTF-8"));
+            }
         }
 
-        Global.moveStorage();
+        startApp();
 
-        assertFalse(old.exists());
-        assertEquals("an old line", Logs.getLogBufferList().get(0));
-        Logs.clearLog();
+        for (File log : logs) {
+            assertFalse(log.getPath(), log.exists());
+        }
+        assertEquals(0, Global.settingsLogLevel);
     }
 }

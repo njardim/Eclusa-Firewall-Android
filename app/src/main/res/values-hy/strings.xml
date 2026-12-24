@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Հավելվածներ</string>
+    <string name="apps_to_block">Արգելափակվող հավելվածներ</string>
 
     <string name="activity_main_menu_apps_system">Ցույց տալ համակարգի հավելվածները</string>
     <string name="activity_main_menu_apps_toggle">Թույլատրել/արգելափակել բոլորը</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Արգելափակել նոր հավելվածները</string>
     <string name="activity_main_menu_help">Օգնություն</string>
     <string name="activity_main_menu_refresh">Թարմացնել հավելվածները</string>
-    <string name="activity_main_menu_always">Միշտ միացված...</string>
+    <string name="activity_main_menu_always">Միշտ ակտիվ VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Մաքրել մատյանը</string>
     <string name="activity_logs_menu_share_logs">Կիսվել մատյանով</string>
-    <string name="activity_logs_menu_log_level">Մատյանի մակարդակ</string>
     <string name="activity_logs_menu_refresh">Թարմացնել</string>
 
     <string name="log_level_set">Ընտրեք մատյանի մակարդակը</string>
-    <string name="log_level_message1">Մատյանի նոր մակարդակը գործում է այս պահից։</string>
 
     <string name="sort_option_set">Ընտրեք դասավորությունը</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Հավելվածների ցանկը բեռնվում է</string>
     <string name="cleared">Մատյանը մաքրված է</string>
 
-    <string name="BuildingApps">Հավելվածների ցանկը կազմվում է</string>
     <string name="InfoLoadingApps">Ցուցադրվում են միայն ինտերնետից օգտվող հավելվածները</string>
-    <string name="dialog_enable_always_on_info">Միացրեք մշտապես միացված VPN-ը Android-ի կարգավորումներում...</string>
-    <string name="dialog_enable_boot_info">Գուցե նաև անհրաժեշտ լինի միացնել մշտապես միացված VPN-ը Android-ի կարգավորումներում...</string>
+    <string name="always_on_info">Android-ը թույլ է տալիս միայն ձեզ միացնել սա։ Դրանից հետո ոչ մի այլ VPN հավելված չի կարող փոխարինել հրապատին։\n\n1. Հպեք «Եղավ» կոճակին, ապա ատամնանիվին Eclusa Firewall-ի կողքին։\n2. Միացրեք «Միշտ ակտիվ VPN»։\n3. Թողեք «Արգելափակել առանց VPN-ի միացումները» անջատված, այլապես թույլատրված հավելվածները նույնպես կմնան առանց ինտերնետի։</string>
 
     <string name="cannot_open">Այս հեռախոսում դրա համար հավելված կամ էկրան չկա</string>
     <string name="new_apps">Նոր հավելվածներ</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Սա վավեր ենթացանց չէ</string>
     <string name="select_app">Ընտրեք հավելված</string>
     <string name="widget_app">Հավելված հրապատում</string>
-    <string name="no_date">ԱՄՍԱԹԻՎ ՉԿԱ</string>
+    <string name="logs_off">Մատյաններն անջատված են։ Դրանք միացնելու համար ընտրեք մակարդակ ընտրացանկում՝ 1-ից, ինչ է անում հրապատը, մինչև 4, բոլոր մանրամասները։</string>
+    <string name="menu">Ընտրացանկ</string>
+    <string name="show_details">Մանրամասներ</string>
+    <string name="state_allowed">Թույլատրված է</string>
+    <string name="state_blocked">Արգելափակված է</string>
     <string name="activity_logs_menu_logcat">Գրել Logcat-ում</string>
 </resources>

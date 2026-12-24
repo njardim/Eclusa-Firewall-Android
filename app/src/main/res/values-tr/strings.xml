@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Uygulamalar</string>
+    <string name="apps_to_block">Engellenecek uygulamalar</string>
 
     <string name="activity_main_menu_apps_system">Sistem uygulamalarını göster</string>
     <string name="activity_main_menu_apps_toggle">Tümüne izin ver/engelle</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Yeni uygulamaları engelle</string>
     <string name="activity_main_menu_help">Yardım</string>
     <string name="activity_main_menu_refresh">Uygulamaları yenile</string>
-    <string name="activity_main_menu_always">Her zaman açık...</string>
+    <string name="activity_main_menu_always">Her zaman açık VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Günlüğü temizle</string>
     <string name="activity_logs_menu_share_logs">Günlüğü paylaş</string>
-    <string name="activity_logs_menu_log_level">Günlük düzeyi</string>
     <string name="activity_logs_menu_refresh">Yenile</string>
 
     <string name="log_level_set">Günlük düzeyini seçin</string>
-    <string name="log_level_message1">Yeni günlük düzeyi şu andan itibaren geçerlidir.</string>
 
     <string name="sort_option_set">Sıralamayı seçin</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Uygulama listesi yükleniyor</string>
     <string name="cleared">Günlük temizlendi</string>
 
-    <string name="BuildingApps">Uygulama listesi oluşturuluyor</string>
     <string name="InfoLoadingApps">Yalnızca internet erişimi olan uygulamalar gösterilir</string>
-    <string name="dialog_enable_always_on_info">Android ayarlarında her zaman açık VPN\'i etkinleştirin...</string>
-    <string name="dialog_enable_boot_info">Android ayarlarında her zaman açık VPN\'i de etkinleştirmeniz gerekebilir...</string>
+    <string name="always_on_info">Android bunu yalnızca sizin açmanıza izin verir. Sonrasında başka hiçbir VPN uygulaması güvenlik duvarının yerini alamaz.\n\n1. Tamam\'a, ardından Eclusa Firewall\'un yanındaki dişliye dokunun.\n2. “Her zaman açık VPN” seçeneğini açın.\n3. “VPN\'si olmayan bağlantıları engelle” seçeneğini kapalı bırakın, yoksa izin verdiğiniz uygulamalar da internetsiz kalır.</string>
 
     <string name="cannot_open">Bu telefonda bunun için bir uygulama veya ekran yok</string>
     <string name="new_apps">Yeni uygulamalar</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Bu geçerli bir alt ağ değil</string>
     <string name="select_app">Uygulama seçin</string>
     <string name="widget_app">Güvenlik duvarındaki uygulama</string>
-    <string name="no_date">TARİH YOK</string>
+    <string name="logs_off">Günlükler kapalı. Açmak için menüden bir düzey seçin: güvenlik duvarının yaptıkları için 1, tüm ayrıntılar için 4.</string>
+    <string name="menu">Menü</string>
+    <string name="show_details">Ayrıntılar</string>
+    <string name="state_allowed">İzin verildi</string>
+    <string name="state_blocked">Engellendi</string>
     <string name="activity_logs_menu_logcat">Logcat\'e yaz</string>
 </resources>

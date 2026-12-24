@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aplicații în firewall</string>
+    <string name="apps_to_block">Aplicații de blocat</string>
 
     <string name="activity_main_menu_apps_system">Afișează aplicațiile de sistem</string>
     <string name="activity_main_menu_apps_toggle">Permite/blochează tot</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blochează aplicațiile noi</string>
     <string name="activity_main_menu_help">Ajutor</string>
     <string name="activity_main_menu_refresh">Actualizează aplicațiile</string>
-    <string name="activity_main_menu_always">Mereu activ...</string>
+    <string name="activity_main_menu_always">VPN activat permanent</string>
 
     <string name="activity_logs_menu_clear_logs">Șterge jurnalul</string>
     <string name="activity_logs_menu_share_logs">Trimite jurnalul</string>
-    <string name="activity_logs_menu_log_level">Nivelul jurnalului</string>
     <string name="activity_logs_menu_refresh">Actualizează</string>
 
     <string name="log_level_set">Alegeți nivelul jurnalului</string>
-    <string name="log_level_message1">Noul nivel al jurnalului se aplică de acum.</string>
 
     <string name="sort_option_set">Alegeți sortarea</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Se încarcă lista de aplicații</string>
     <string name="cleared">Jurnal șters</string>
 
-    <string name="BuildingApps">Se creează lista de aplicații</string>
     <string name="InfoLoadingApps">Sunt afișate doar aplicațiile cu acces la internet</string>
-    <string name="dialog_enable_always_on_info">Activați VPN-ul permanent în setările Android...</string>
-    <string name="dialog_enable_boot_info">Este posibil să fie necesar să activați și VPN-ul permanent în setările Android...</string>
+    <string name="always_on_info">Android vă lasă doar pe dvs. să activați această opțiune. După aceea, nicio altă aplicație VPN nu poate înlocui firewallul.\n\n1. Atingeți OK, apoi rotița de lângă Eclusa Firewall.\n2. Activați „VPN activat permanent”.\n3. Lăsați „Blochează conexiunile fără VPN” dezactivat, altfel și aplicațiile permise rămân fără internet.</string>
 
     <string name="cannot_open">Acest telefon nu are o aplicație sau un ecran pentru asta</string>
     <string name="new_apps">Aplicații noi</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Aceasta nu este o subrețea validă</string>
     <string name="select_app">Alegeți aplicația</string>
     <string name="widget_app">Aplicație în firewall</string>
-    <string name="no_date">FĂRĂ DATĂ</string>
+    <string name="logs_off">Jurnalele sunt dezactivate. Pentru a le activa, alegeți un nivel din meniu: de la 1, ce face firewallul, la 4, toate detaliile.</string>
+    <string name="menu">Meniu</string>
+    <string name="show_details">Detalii</string>
+    <string name="state_allowed">Permisă</string>
+    <string name="state_blocked">Blocată</string>
     <string name="activity_logs_menu_logcat">Scrie în Logcat</string>
 </resources>

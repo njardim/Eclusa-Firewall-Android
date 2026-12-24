@@ -1,4 +1,4 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 import com.android.build.api.artifact.SingleArtifact
 
 plugins {
@@ -13,23 +13,22 @@ android {
         applicationId = 'com.cristallumnis.eclusa'
         minSdk = 34
         targetSdk = 37
-        versionCode = 4
-        versionName = '1.3'
+        versionCode = 5
+        versionName = '1.4'
+    }
+    // Leaves out what we do not use of the libraries, which is nearly all of them
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
     }
     // One version of each language, a new translation has to be here too. The libraries bring others, such as pt-BR
     androidResources {
         localeFilters += ['en', 'ar', 'az', 'be', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'es', 'et', 'fi', 'fr', 'ga',
                           'hi', 'hr', 'hu', 'hy', 'in', 'is', 'it', 'ja', 'ka', 'lb', 'lt', 'lv', 'mk', 'mr', 'mt', 'nb', 'nl',
                           'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'te', 'tr', 'uk', 'ur', 'vi', 'zh']
-    }
-    buildTypes {
-        release {
-            minifyEnabled = false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
-    lint {
-        abortOnError = false
     }
     testOptions {
         unitTests {

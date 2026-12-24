@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aplikacije</string>
+    <string name="apps_to_block">Aplikacije za blokiranje</string>
 
     <string name="activity_main_menu_apps_system">Pokaži sistemske aplikacije</string>
     <string name="activity_main_menu_apps_toggle">Dovoli/blokiraj vse</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blokiraj nove aplikacije</string>
     <string name="activity_main_menu_help">Pomoč</string>
     <string name="activity_main_menu_refresh">Osveži aplikacije</string>
-    <string name="activity_main_menu_always">Vedno vklopljeno...</string>
+    <string name="activity_main_menu_always">Stalno vklopljen VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Počisti dnevnik</string>
     <string name="activity_logs_menu_share_logs">Deli dnevnik</string>
-    <string name="activity_logs_menu_log_level">Raven dnevnika</string>
     <string name="activity_logs_menu_refresh">Osveži</string>
 
     <string name="log_level_set">Izberite raven dnevnika</string>
-    <string name="log_level_message1">Nova raven dnevnika velja od zdaj.</string>
 
     <string name="sort_option_set">Izberite razvrščanje</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Nalaganje seznama aplikacij</string>
     <string name="cleared">Dnevnik je počiščen</string>
 
-    <string name="BuildingApps">Ustvarjanje seznama aplikacij</string>
     <string name="InfoLoadingApps">Prikazane so samo aplikacije z dostopom do interneta</string>
-    <string name="dialog_enable_always_on_info">V nastavitvah Androida vklopite stalno vklopljen VPN...</string>
-    <string name="dialog_enable_boot_info">Morda boste morali v nastavitvah Androida vklopiti tudi stalno vklopljen VPN...</string>
+    <string name="always_on_info">Android to dovoli vklopiti samo vam. Potem nobena druga aplikacija VPN ne more nadomestiti požarnega zidu.\n\n1. Dotaknite se možnosti V redu in nato zobnika ob Eclusa Firewall.\n2. Vklopite »Stalno vklopljen VPN«.\n3. Možnost »Blokiraj povezave brez omrežja VPN« pustite izklopljeno, sicer tudi dovoljene aplikacije ostanejo brez interneta.</string>
 
     <string name="cannot_open">Ta telefon nima aplikacije ali zaslona za to</string>
     <string name="new_apps">Nove aplikacije</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">To ni veljavno podomrežje</string>
     <string name="select_app">Izberite aplikacijo</string>
     <string name="widget_app">Aplikacija v požarnem zidu</string>
-    <string name="no_date">BREZ DATUMA</string>
+    <string name="logs_off">Dnevniki so izklopljeni. Če jih želite vklopiti, v meniju izberite raven: od 1, kaj počne požarni zid, do 4, vse podrobnosti.</string>
+    <string name="menu">Meni</string>
+    <string name="show_details">Podrobnosti</string>
+    <string name="state_allowed">Dovoljeno</string>
+    <string name="state_blocked">Blokirano</string>
     <string name="activity_logs_menu_logcat">Zapisuj v Logcat</string>
 </resources>

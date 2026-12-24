@@ -1,6 +1,7 @@
 package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -71,6 +72,21 @@ public class RulesTest extends FirewallTestCase {
         Global.getAppList();
 
         assertEquals(NEW, rule(10201));
+    }
+
+    /** A backup brings back that we asked, but Android has forgotten the answer. */
+    @Test
+    public void restoredPhoneSuggestsTheAlwaysOnVpnAgain() {
+        installedAt(1000);
+        startApp();
+        prefs.edit().putBoolean("settingsAlwaysOnAsked", true).commit();
+        startApp();
+        assertTrue(prefs.contains("settingsAlwaysOnAsked"));
+
+        installedAt(2000);
+        startApp();
+
+        assertFalse(prefs.contains("settingsAlwaysOnAsked"));
     }
 
     private void installedAt(long time) {

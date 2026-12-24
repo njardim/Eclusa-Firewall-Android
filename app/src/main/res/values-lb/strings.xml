@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Appen</string>
+    <string name="apps_to_block">Appen fir ze spären</string>
 
     <string name="activity_main_menu_apps_system">System-Appen uweisen</string>
     <string name="activity_main_menu_apps_toggle">Alles erlaben/spären</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Nei Appen spären</string>
     <string name="activity_main_menu_help">Hëllef</string>
     <string name="activity_main_menu_refresh">Appen aktualiséieren</string>
-    <string name="activity_main_menu_always">Ëmmer un...</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Protokoll läschen</string>
     <string name="activity_logs_menu_share_logs">Protokoll deelen</string>
-    <string name="activity_logs_menu_log_level">Protokollstuf</string>
     <string name="activity_logs_menu_refresh">Aktualiséieren</string>
 
     <string name="log_level_set">Protokollstuf auswielen</string>
-    <string name="log_level_message1">Déi nei Protokollstuf gëllt vun elo un.</string>
 
     <string name="sort_option_set">Zortéierung auswielen</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">D\'Lëscht vun den Appe gëtt gelueden</string>
     <string name="cleared">Protokoll geläscht</string>
 
-    <string name="BuildingApps">D\'Lëscht vun den Appe gëtt erstallt</string>
     <string name="InfoLoadingApps">Nëmmen Appe mat Internetzougang ginn ugewisen</string>
-    <string name="dialog_enable_always_on_info">Schalt den ëmmer aktive VPN an den Android-Astellungen an...</string>
-    <string name="dialog_enable_boot_info">Dir musst eventuell och den ëmmer aktive VPN an den Android-Astellungen aschalten...</string>
+    <string name="always_on_info">Android léisst nëmmen Iech selwer dëst aschalten. Duerno kann keng aner VPN-App d\'Firewall ersetzen.\n\n1. Tippt op OK an dann op d\'Zännrad nieft Eclusa Firewall.\n2. Schalt „Always-on VPN“ an.\n3. Loosst „Block connections without VPN“ ausgeschalt, soss verléieren och déi erlaabten Appen den Internet.</string>
 
     <string name="cannot_open">Dësen Telefon huet dofir keng App a keen Ecran</string>
     <string name="new_apps">Nei Appen</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Dëst ass kee gültegt Subnetz</string>
     <string name="select_app">App auswielen</string>
     <string name="widget_app">App an der Firewall</string>
-    <string name="no_date">KEEN DATUM</string>
+    <string name="logs_off">D\'Protokoller sinn ausgeschalt. Fir se anzeschalten, wielt eng Stuf am Menü: vun 1, wat d\'Firewall mécht, bis 4, all Detailer.</string>
+    <string name="menu">Menü</string>
+    <string name="show_details">Detailer</string>
+    <string name="state_allowed">Erlaabt</string>
+    <string name="state_blocked">Gespaart</string>
     <string name="activity_logs_menu_logcat">A Logcat schreiwen</string>
 </resources>

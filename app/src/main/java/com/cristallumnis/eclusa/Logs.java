@@ -1,285 +1,156 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 package com.cristallumnis.eclusa;
-
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.GregorianCalendar;
-import java.util.regex.Pattern;
 
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.text.format.Time;
 import android.util.Log;
 
 import androidx.core.content.FileProvider;
 
-public class Logs {
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-	static final String FILE_LOG = "Eclusa-log.txt";
-	static final String FILE_LOGCAT = "Eclusa-logcat.txt";
-	
-	static final String SEPARATOR = " @@ "; // between the date and the message
+/** What the firewall did. Only if the user wants to know: there is no log until then. */
+final class Logs {
 
-	private static final String TAG = "Eclusa";
-	private static final Pattern CONTROL_CHARS = Pattern.compile("[\\p{Cntrl}\\u0085\\u2028\\u2029]");
-	private static FileOutputStream logFile = null;
-	
-	public Logs() {
-		// TODO Auto-generated constructor stub
+    static final String FILE_LOG = "Eclusa-log.txt"; // not in a backup, see data_extraction_rules.xml
+    static final String SEPARATOR = " @@ "; // between the date and the message
 
-	}
+    private static final String TAG = "Eclusa";
+    private static final int MAX_SIZE = 5_000_000; // bytes
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("HH:mm:ss EEE dd/MM/yyyy", Locale.ENGLISH);
+    private static final Pattern CONTROL_CHARS = Pattern.compile("[\\p{Cntrl}\\u0085\\u2028\\u2029]");
 
-	public static ArrayList<String> getLogBufferList()
-	{
-		ArrayList<String> logBuffer = new ArrayList<String>();
-		
-		File file = new File(Global.storage().getFilesDir(), FILE_LOG);
-		
-		try {
-			BufferedReader br = new BufferedReader(new FileReader(file));
-			String line;
-	
-			while ((line = br.readLine()) != null) {
-				logBuffer.add(line);
-			}
-			Logs.myLog("Loaded log file: " + file, 2);
-			br.close();
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			Log.w(TAG, "Error opening log file: " + e);
-		}
+    private static OutputStream logFile = null;
 
-		// Do not reverse sort
-		// Collections.reverse(logBuffer);
-		return logBuffer;
+    private Logs() {
+    }
 
-	}
-	
-	public static synchronized int getLoggingLevel()
-	{
+    // From 1, what the firewall does, to 4, every detail. With 0 it does nothing
+    static synchronized void myLog(String text, int level) {
+        if (level > Global.settingsLogLevel) {
+            return;
+        }
+        if (Global.settingsEnableLogcat) {
+            Log.w(TAG, text);
+        }
+        // Any app can choose its own name: do not let it add lines to the log
+        String line = CONTROL_CHARS.matcher(DATE.format(LocalDateTime.now()) + SEPARATOR + text).replaceAll(" ") + "\n";
+        try {
+            if (logFile == null) {
+                logFile = new FileOutputStream(file(), true);
+            }
+            logFile.write(line.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            Log.w(TAG, "Cannot write to the log: " + e);
+        }
+    }
 
-		Global.getSettings();
+    // Only stored if the user chooses it. Turning the logs off keeps what is there
+    static void setLevel(int level) {
+        Global.settingsLogLevel = level;
+        Global.prefs().edit().putInt("settingsLogLevel", level).apply();
+    }
 
-		if (logFile == null)
-		{
-			Time time = new Time(Time.getCurrentTimezone());
-			time.setToNow();
+    static void setLogcat(boolean enable) {
+        Global.settingsEnableLogcat = enable;
+        Global.prefs().edit().putBoolean("settingsEnableLogcat", enable).apply();
+    }
 
-			File file = new File(Global.storage().getFilesDir(), FILE_LOG);
+    // Until version 1.3 they were on, although nobody had asked for them
+    static void forgetUnwanted() {
+        if (!Global.prefs().contains("settingsLogLevel")) {
+            deleteFiles();
+            new File(Global.getContext().getFilesDir(), FILE_LOG).delete(); // version 1.1 used another storage
+        }
+    }
 
-			try {
-				// file.createNewFile();
-				if (file.length() > 100000)
-				{
-					logFile = new FileOutputStream(file, false);
-				} else {
-					logFile = new FileOutputStream(file, true);
-				}
-				// logBuffer = "\n[" + time.format("%A %d %b %Y at %H:%M:%S") + "] App Started.\n";
-				// byte[] data = logBuffer.getBytes();
-				// logFile.write(data);
-			} catch (Exception e) {
-				Log.w(TAG, time.format("%H:%M:%S") + ": Error creating log file: " + file.getAbsolutePath() + " : " + e);
-				// e.printStackTrace();
-			}
-		}
-		return Global.settingsLoggingLevel;
-	}
-	
+    static List<String> read() {
+        if (file().length() > 0) {
+            try {
+                return Arrays.asList(new String(Files.readAllBytes(file().toPath()), StandardCharsets.UTF_8).split("\n"));
+            } catch (IOException e) {
+                Log.w(TAG, "Cannot read the log: " + e);
+            }
+        }
+        return Collections.emptyList();
+    }
 
+    static void checkLogSize() {
+        if (file().length() > MAX_SIZE) {
+            clear();
+        }
+    }
 
-	// The log of a version that stored it elsewhere
-	static void move(Context from, Context to)
-	{
-		File old = new File(from.getFilesDir(), FILE_LOG);
-		if (!old.exists()) {
-			return;
-		}
-		File file = new File(to.getFilesDir(), FILE_LOG);
-		try {
-			if (!file.exists()) {
-				copy(old, file);
-			}
-		} catch (IOException e) {
-			Log.w(TAG, "Error moving log file: " + e);
-		}
-		old.delete();
-	}
+    static void clear() {
+        deleteFiles();
+        myLog(Global.getContext().getString(R.string.cleared), 1);
+    }
 
-	public static synchronized void checkLogSize()
-	{
-		File file = new File(Global.storage().getFilesDir(), FILE_LOG);
+    private static synchronized void deleteFiles() {
+        if (logFile != null) {
+            try {
+                logFile.close();
+            } catch (IOException e) {
+                Log.w(TAG, "Cannot close the log: " + e);
+            }
+            logFile = null;
+        }
+        file().delete();
+        sharedFile().delete();
+    }
 
-		if (file.length() > 5000000)
-		{
-			clearLog();
-			Logs.myLog("Log file too big. Reset.", 1);
-		} else {
-			Logs.myLog("Log size = " + file.length(), 3);
-		}
-	}
+    private static File file() {
+        return new File(Global.storage().getFilesDir(), FILE_LOG);
+    }
 
-	public static synchronized void clearLog()
-	{
-		Time time = new Time(Time.getCurrentTimezone());
-		time.setToNow();
-		
-		File file = new File(Global.storage().getFilesDir(), FILE_LOG);
-		
-		try {
-			logFile.close();
-		} catch (Exception e) {
-			Log.w(TAG, time.format("%H:%M:%S") + ": Error closing log file: " + e);
-		}
-		
-		try {
-			file.createNewFile();
-			logFile = new FileOutputStream(file);
+    // The folder has to be in file_paths.xml
+    private static File sharedFile() {
+        return new File(Global.getContext().getCacheDir(), "temp/Eclusa-logcat.txt");
+    }
 
-			myLog(Global.getContext().getString(R.string.cleared) ,1);
-			/*
-			String logBuffer = "[" + time.format("%A %d %b %Y at %H:%M:%S") + "] " + Global.getContext().getString(R.string.cleared) + ".\n";
-			byte[] data = logBuffer.getBytes(); 
-			logFile.write(data);
-			*/
-		} catch (Exception e) {
-			Log.w(TAG, time.format("%H:%M:%S") + ": Error creating log file: " + file.getAbsolutePath()+ " - " + e);
-			// e.printStackTrace();
-		}
-	}
+    // Our log, and what Android has about us in its own
+    static void share() {
+        Context context = Global.getContext();
+        File shared = sharedFile();
+        shared.getParentFile().mkdirs();
+        try (OutputStream out = new FileOutputStream(shared)) {
+            if (file().exists()) {
+                Files.copy(file().toPath(), out);
+            }
+            out.write("\n\n======= ANDROID LOGCAT =======\n\n".getBytes(StandardCharsets.UTF_8));
+            copyLogcat(out);
+        } catch (IOException e) {
+            Log.w(TAG, "Cannot share the log: " + e);
+        }
 
-	public static void shareLogcat()
-	{
-		Time time = new Time(Time.getCurrentTimezone());
-		time.setToNow();
+        // Other apps can only read this one, and only if the user shares it with them
+        Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", shared);
+        Global.open(context, new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK));
+    }
 
-		File myDirPath = new File(Global.getContext().getCacheDir(), "temp");
-		myDirPath.mkdirs();
-
-		File file = new File(myDirPath, FILE_LOGCAT);
-
-		File log = new File(Global.storage().getFilesDir(),FILE_LOG);
-
-
-		try {
-			copy(log, file);
-		} catch (IOException e) {
-			Log.w(TAG, time.format("%H:%M:%S") + ": Error coping log file: " + e );
-			// e.printStackTrace();
-			Logs.myLog("Cannot share log file: " + e,1);
-		}
-
-		myLog("Logcat Path = " + file.toString(),3);
-
-		FileOutputStream fos;
-		try {
-			fos = new FileOutputStream(file, true); // append
-			fos.write("\n\n=======RAW ANDROID LOGCAT BELOW======\n\n".getBytes() );
-		} catch (IOException e) {
-			// Toast.makeText(Global.getContext(), "Error Exporting to file!", Toast.LENGTH_SHORT).show();
-			Logs.myLog("Error appending to logcat: " + e,2);
-			Logs.myLog("Cannot share log file: " + e,1);
-			return;
-		}
-
-		try {
-			Process process = Runtime.getRuntime().exec("logcat -v time -d");
-			BufferedReader bufferedReader = new BufferedReader(
-					new InputStreamReader(process.getInputStream()));
-
-			String line = "";
-			while ((line = bufferedReader.readLine()) != null) {
-				// write line to file
-				line = line + "\n";
-				fos.write(line.getBytes() );
-			}
-			fos.close();
-		} catch (Exception e) {
-			Logs.myLog("Error running exec to get logcat: " + e,2);
-			try {
-				fos.write(("Error running exec to get logcat: " + e).getBytes());
-			} catch (Exception e2) {
-
-			}
-			// return;
-			// continue
-		}
-
-		// This provides a read only content:// for other apps
-		Uri uri2 = FileProvider.getUriForFile(Global.getContext(),Global.getContext().getPackageName() + ".fileprovider",file);
-
-		Intent intent2 = new Intent(Intent.ACTION_SEND);
-		intent2.putExtra(Intent.EXTRA_STREAM, uri2);
-		intent2.setType("text/plain"); // default!
-		intent2.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-		intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-		Global.open(Global.getContext(), intent2);
-
-	}
-
-	static final int CHUNK = (1024*50);
-
-	public static void copy(File src, File dst) throws IOException {
-		try (InputStream in = new FileInputStream(src)) {
-			try (OutputStream out = new FileOutputStream(dst)) {
-				// Transfer bytes from in to out
-				byte[] buf = new byte[CHUNK];
-				int len;
-				while ((len = in.read(buf)) > 0) {
-					out.write(buf, 0, len);
-				}
-			}
-		}
-	}
-
-	//
-	// Logs are very important!
-	//
-	public static synchronized void myLog(String buf,int level)
-	{
-		// Log.w(TAG, "LOG = " + level + " : " + Global.settingsLoggingLevel);
-
-
-		if (level <= Global.settingsLoggingLevel)
-		{
-			// Log.w(TAG, "LOG = " + level + " : " + Global.settingsLoggingLevel + " " + buf);
-
-			Calendar today = new GregorianCalendar();
-			SimpleDateFormat format = new SimpleDateFormat("HH:mm:ss EEE dd/MM/yyyy");
-			String humanDate = format.format(today.getTime());
-
-			if (logFile != null)
-			{
-				// Any app can choose its own name: do not let it add lines to the log
-				String logBuffer = CONTROL_CHARS.matcher(humanDate + SEPARATOR + buf).replaceAll(" ") + "\n";
-
-				// Log.w(TAG, time.format("%H:%M:%S") + buf);
-				byte[] data = logBuffer.getBytes(); 
-				try {
-					logFile.write(data);
-					if (Global.settingsEnableLogcat == true) {
-						Log.w(TAG, buf);
-					}
-				} catch (Exception e) {
-					Log.w(TAG, humanDate + ": Error writing to log file.");
-				}
-			} else {
-				Log.w(TAG, humanDate + ": Error writing to log file.");
-			}
-		}
-
-	}
-
-
+    private static void copyLogcat(OutputStream out) throws IOException {
+        try (InputStream in = new ProcessBuilder("logcat", "-v", "time", "-d").redirectErrorStream(true)
+                .start().getInputStream()) {
+            in.transferTo(out);
+        } catch (IOException e) {
+            out.write(("Cannot read logcat: " + e).getBytes(StandardCharsets.UTF_8));
+        }
+    }
 }

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Апликације</string>
+    <string name="apps_to_block">Апликације за блокирање</string>
 
     <string name="activity_main_menu_apps_system">Прикажи системске апликације</string>
     <string name="activity_main_menu_apps_toggle">Дозволи/блокирај све</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Блокирај нове апликације</string>
     <string name="activity_main_menu_help">Помоћ</string>
     <string name="activity_main_menu_refresh">Освежи апликације</string>
-    <string name="activity_main_menu_always">Увек укључено...</string>
+    <string name="activity_main_menu_always">Стално укључен VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Обриши евиденцију</string>
     <string name="activity_logs_menu_share_logs">Дели евиденцију</string>
-    <string name="activity_logs_menu_log_level">Ниво евиденције</string>
     <string name="activity_logs_menu_refresh">Освежи</string>
 
     <string name="log_level_set">Изаберите ниво евиденције</string>
-    <string name="log_level_message1">Нови ниво евиденције важи од сада.</string>
 
     <string name="sort_option_set">Изаберите редослед</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Учитавање листе апликација</string>
     <string name="cleared">Евиденција је обрисана</string>
 
-    <string name="BuildingApps">Прављење листе апликација</string>
     <string name="InfoLoadingApps">Приказују се само апликације са приступом интернету</string>
-    <string name="dialog_enable_always_on_info">Укључите увек укључени VPN у подешавањима Android-а...</string>
-    <string name="dialog_enable_boot_info">Можда ћете морати да укључите и увек укључени VPN у подешавањима Android-а...</string>
+    <string name="always_on_info">Android само вама дозвољава да ово укључите. После тога ниједна друга VPN апликација не може да замени заштитни зид.\n\n1. Додирните Потврди, а затим зупчаник поред Eclusa Firewall.\n2. Укључите „Стално укључен VPN“.\n3. Оставите „Блокирај везе без VPN-а“ искључено, иначе ће и дозвољене апликације остати без интернета.</string>
 
     <string name="cannot_open">Овај телефон нема апликацију ни екран за то</string>
     <string name="new_apps">Нове апликације</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Ово није важећа подмрежа</string>
     <string name="select_app">Изаберите апликацију</string>
     <string name="widget_app">Апликација у заштитном зиду</string>
-    <string name="no_date">БЕЗ ДАТУМА</string>
+    <string name="logs_off">Евиденције су искључене. Да бисте их укључили, изаберите ниво у менију: од 1, шта заштитни зид ради, до 4, сви детаљи.</string>
+    <string name="menu">Мени</string>
+    <string name="show_details">Детаљи</string>
+    <string name="state_allowed">Дозвољено</string>
+    <string name="state_blocked">Блокирано</string>
     <string name="activity_logs_menu_logcat">Уписуј у Logcat</string>
 </resources>

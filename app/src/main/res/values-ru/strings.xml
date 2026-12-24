@@ -1,7 +1,7 @@
-<!-- Changed from the original version: see README.md -->
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="activity_main_menu_title">брандмауэра</string>
+    <string name="apps_to_block">Приложения для блокировки</string>
 
     <string name="activity_main_menu_apps_system">Показать системные приложения</string>
     <string name="activity_main_menu_apps_toggle">Разрешить/Блокировать все</string>
@@ -16,12 +16,10 @@
 
     <string name="activity_logs_menu_clear_logs">Очистить журнал</string>
     <string name="activity_logs_menu_share_logs">Share Logs</string>
-    <string name="activity_logs_menu_log_level">Настроить уровень журналирования</string>
     <string name="activity_logs_menu_refresh">Обновить</string>
-    <string name="activity_main_menu_always">всегда включен...</string>
+    <string name="activity_main_menu_always">Постоянная VPN</string>
 
     <string name="log_level_set">Выберите уровень журналирования</string>
-    <string name="log_level_message1">Новые настройки уровня журналирования сейчас вступят в силу.</string>
 
     <string name="sort_option_set">Выберите способ сортировки</string>
 
@@ -56,7 +54,6 @@
     <string name="LoadingApps">Загрузка списка приложений</string>
     <string name="cleared">Журнал очищен</string>
 
-    <string name="BuildingApps">Построение списка приложений</string>
     <string name="InfoLoadingApps">Будут отображены только приложения у которых есть доступ в интернет</string>
 
     <string name="activity_main_menu_autofw">Блокировать новые приложения</string>
@@ -65,8 +62,7 @@
     <string name="push_service_blocked">Заблокировано: уведомления могут не приходить</string>
     <string name="push_service_block">%s доставляет уведомления большинства приложений. Если заблокировать, их могут не получать и разрешённые приложения.\n\nЗаблокировать?</string>
     <string name="dialog_toggleAll_push">%s не блокируется вместе с остальными, так как доставляет уведомления большинства приложений. Чтобы заблокировать, нажмите на него в списке.</string>
-    <string name="dialog_enable_always_on_info">Включите «Постоянную VPN» в настройках Android...</string>
-    <string name="dialog_enable_boot_info">Возможно, также потребуется включить «Постоянную VPN» в настройках Android...</string>
+    <string name="always_on_info">Android позволяет включить это только вам. После этого никакое другое приложение VPN не сможет заменить брандмауэр.\n\n1. Нажмите ОК, а затем на шестерёнку рядом с Eclusa Firewall.\n2. Включите «Постоянная VPN».\n3. Не включайте «Блокировать соединения без VPN», иначе разрешённые приложения тоже останутся без интернета.</string>
 
     <string name="cannot_open">На этом телефоне нет подходящего приложения или экрана</string>
     <string name="new_apps">Новые приложения</string>
@@ -81,6 +77,10 @@
     <string name="dialog_subnet_invalid">Недопустимая подсеть</string>
     <string name="select_app">Выберите приложение</string>
     <string name="widget_app">Приложение в брандмауэре</string>
-    <string name="no_date">БЕЗ ДАТЫ</string>
+    <string name="logs_off">Журналы выключены. Чтобы включить их, выберите уровень в меню: от 1, что делает брандмауэр, до 4, все подробности.</string>
+    <string name="menu">Меню</string>
+    <string name="show_details">Подробности</string>
+    <string name="state_allowed">Разрешено</string>
+    <string name="state_blocked">Заблокировано</string>
     <string name="activity_logs_menu_logcat">Записывать в Logcat</string>
 </resources>

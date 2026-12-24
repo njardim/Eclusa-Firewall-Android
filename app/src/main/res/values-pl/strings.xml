@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aplikacje w zaporze</string>
+    <string name="apps_to_block">Aplikacje do zablokowania</string>
 
     <string name="activity_main_menu_apps_system">Pokaż aplikacje systemowe</string>
     <string name="activity_main_menu_apps_toggle">Zezwól/zablokuj wszystko</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blokuj nowe aplikacje</string>
     <string name="activity_main_menu_help">Pomoc</string>
     <string name="activity_main_menu_refresh">Odśwież aplikacje</string>
-    <string name="activity_main_menu_always">Zawsze włączona...</string>
+    <string name="activity_main_menu_always">Stały VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Wyczyść dziennik</string>
     <string name="activity_logs_menu_share_logs">Udostępnij dziennik</string>
-    <string name="activity_logs_menu_log_level">Poziom dziennika</string>
     <string name="activity_logs_menu_refresh">Odśwież</string>
 
     <string name="log_level_set">Wybierz poziom dziennika</string>
-    <string name="log_level_message1">Nowy poziom dziennika obowiązuje od teraz.</string>
 
     <string name="sort_option_set">Wybierz sortowanie</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Wczytywanie listy aplikacji</string>
     <string name="cleared">Dziennik wyczyszczony</string>
 
-    <string name="BuildingApps">Tworzenie listy aplikacji</string>
     <string name="InfoLoadingApps">Pokazywane są tylko aplikacje z dostępem do internetu</string>
-    <string name="dialog_enable_always_on_info">Włącz stały VPN w ustawieniach Androida...</string>
-    <string name="dialog_enable_boot_info">Być może trzeba też włączyć stały VPN w ustawieniach Androida...</string>
+    <string name="always_on_info">Android pozwala włączyć to tylko Tobie. Potem żadna inna aplikacja VPN nie może zastąpić zapory.\n\n1. Kliknij OK, a potem koło zębate obok Eclusa Firewall.\n2. Włącz „Stały VPN”.\n3. Pozostaw opcję „Blokuj połączenia bez VPN” wyłączoną, bo inaczej dozwolone aplikacje też stracą dostęp do internetu.</string>
 
     <string name="cannot_open">Ten telefon nie ma do tego aplikacji ani ekranu</string>
     <string name="new_apps">Nowe aplikacje</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">To nie jest prawidłowa podsieć</string>
     <string name="select_app">Wybierz aplikację</string>
     <string name="widget_app">Aplikacja w zaporze</string>
-    <string name="no_date">BRAK DATY</string>
+    <string name="logs_off">Dzienniki są wyłączone. Aby je włączyć, wybierz poziom w menu: od 1, czyli co robi zapora, do 4, czyli wszystkie szczegóły.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Szczegóły</string>
+    <string name="state_allowed">Dozwolona</string>
+    <string name="state_blocked">Zablokowana</string>
     <string name="activity_logs_menu_logcat">Zapisuj w Logcat</string>
 </resources>

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">防火墙中的应用</string>
+    <string name="apps_to_block">要阻止的应用</string>
 
     <string name="activity_main_menu_apps_system">显示系统应用</string>
     <string name="activity_main_menu_apps_toggle">全部允许/阻止</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">阻止新应用</string>
     <string name="activity_main_menu_help">帮助</string>
     <string name="activity_main_menu_refresh">刷新应用</string>
-    <string name="activity_main_menu_always">始终开启...</string>
+    <string name="activity_main_menu_always">始终开启的 VPN</string>
 
     <string name="activity_logs_menu_clear_logs">清除日志</string>
     <string name="activity_logs_menu_share_logs">分享日志</string>
-    <string name="activity_logs_menu_log_level">日志级别</string>
     <string name="activity_logs_menu_refresh">刷新</string>
 
     <string name="log_level_set">选择日志级别</string>
-    <string name="log_level_message1">新的日志级别从现在起生效。</string>
 
     <string name="sort_option_set">选择排序方式</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">正在加载应用列表</string>
     <string name="cleared">日志已清除</string>
 
-    <string name="BuildingApps">正在生成应用列表</string>
     <string name="InfoLoadingApps">仅显示可以访问互联网的应用</string>
-    <string name="dialog_enable_always_on_info">请在 Android 设置中启用始终开启的 VPN...</string>
-    <string name="dialog_enable_boot_info">您可能还需要在 Android 设置中启用始终开启的 VPN...</string>
+    <string name="always_on_info">Android 只允许您自己开启此功能。开启后，其他 VPN 应用就无法取代防火墙。\n\n1. 点按“确定”，然后点按 Eclusa Firewall 旁边的齿轮图标。\n2. 开启“始终开启的 VPN”。\n3. 让“屏蔽未使用 VPN 的所有连接”保持关闭，否则您允许的应用也会无法上网。</string>
 
     <string name="cannot_open">此手机没有可执行该操作的应用或界面</string>
     <string name="new_apps">新应用</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">这不是有效的子网</string>
     <string name="select_app">选择应用</string>
     <string name="widget_app">防火墙应用</string>
-    <string name="no_date">无日期</string>
+    <string name="logs_off">日志已关闭。要开启日志，请在菜单中选择一个级别：1 为防火墙的操作，4 为所有详细信息。</string>
+    <string name="menu">菜单</string>
+    <string name="show_details">详细信息</string>
+    <string name="state_allowed">已允许</string>
+    <string name="state_blocked">已阻止</string>
     <string name="activity_logs_menu_logcat">写入 Logcat</string>
 </resources>

@@ -1,0 +1,11 @@
+<!-- ic_shield_on in gray: the firewall is off -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/off_light"
+        android:pathData="M11.1,2.31L3.75,4.86V11.84C3.75,16.7 6.9,19.9 11.1,21.62Z" />
+    <path android:fillColor="@color/off_water"
+        android:pathData="M3.75,10.6q1.8375,-1.7 3.675,0t3.675,0V21.62C6.9,19.9 3.75,16.7 3.75,11.84Z" />
+    <path android:fillColor="@color/off_light"
+        android:pathData="M12.9,2.31L20.25,4.86V11.84C20.25,16.7 17.1,19.9 12.9,21.62Z" />
+</vector>

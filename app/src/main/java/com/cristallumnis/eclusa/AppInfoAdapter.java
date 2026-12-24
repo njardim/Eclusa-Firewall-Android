@@ -1,366 +1,174 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 package com.cristallumnis.eclusa;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.Filter;
-import android.widget.Filterable;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.Consumer;
 
-public class AppInfoAdapter extends ArrayAdapter<AppInfo> implements Filterable {
+/** The apps in a list, each with its rule. */
+class AppInfoAdapter extends ArrayAdapter<AppInfo> {
 
-    ActivityMainListener listener;
+    private final Consumer<AppInfo> tapped;
+    private List<AppInfo> all = new ArrayList<>(); // also the ones that do not match the search
+    private String search = "";
+    private final Set<AppInfo> expanded = new HashSet<>(); // shows its packages
+    private final Map<AppInfo, Drawable> icons = new HashMap<>(); // loading them is slow
 
-    private ArrayList<AppInfo> appsSorted; // for filtering
-    private ArrayList<AppInfo> appsOriginal; // for filtering
-
-    Context mContext;
-
-    public AppInfoAdapter(Context context, ArrayList<AppInfo> apps) {
-        super(context, 0, apps);
-
-        mContext = context;
-        updateFull();
-
+    AppInfoAdapter(Context context, Consumer<AppInfo> tapped) {
+        super(context, 0);
+        this.tapped = tapped;
     }
 
+    void setApps(List<AppInfo> apps) {
+        all = apps;
+        show();
+    }
 
-    // Take a copy of the list when it changes for filtering later
-    public void updateFull()
-    {
-        setNotifyOnChange(false);
-        this.appsOriginal = new ArrayList<AppInfo>();
-
-        for(int i = 0, l = getCount(); i < l; i++) {
-            AppInfo app = getItem(i);
-            this.appsOriginal.add(app);
+    // Keeps the order if they are the same apps
+    void update(List<AppInfo> apps) {
+        icons.clear(); // an app can have a new one
+        if (new HashSet<>(apps).equals(new HashSet<>(all))) {
+            notifyDataSetChanged();
+        } else {
+            setApps(apps);
         }
+    }
 
-        super.notifyDataSetChanged();
+    // By name, or by package. Then we show the packages, or nobody knows why it is there
+    void search(String text) {
+        search = text.toLowerCase(Locale.getDefault());
+        expanded.clear();
+        for (AppInfo app : all) {
+            if (!search.isEmpty() && !matchesName(app) && matchesPackage(app)) {
+                expanded.add(app);
+            }
+        }
+        show();
+    }
+
+    private void show() {
+        setNotifyOnChange(false); // until all are there
+        clear();
+        for (AppInfo app : all) {
+            if (matchesName(app) || matchesPackage(app)) {
+                add(app);
+            }
+        }
+        notifyDataSetChanged();
+    }
+
+    private boolean matchesName(AppInfo app) {
+        return app.name.toLowerCase(Locale.getDefault()).contains(search);
+    }
+
+    private boolean matchesPackage(AppInfo app) {
+        for (String packageName : app.packages.keySet()) {
+            if (packageName.toLowerCase(Locale.getDefault()).contains(search)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
-
-        AppInfo apps = getItem(position);
-
-        if (convertView == null) {
-            convertView = LayoutInflater.from(getContext()).inflate(R.layout.activity_main_row2, parent, false);
+    public View getView(int position, View row, ViewGroup parent) {
+        if (row == null) {
+            row = LayoutInflater.from(getContext()).inflate(R.layout.activity_apps_row, parent, false);
         }
-
-        // Lookup view for data population
-        TextView text1 = (TextView) convertView.findViewById(R.id.activity_main_row_app_name);
-        TextView text2 = (TextView) convertView.findViewById(R.id.activity_main_row_app_traffic);
-
-        if (apps.push) {
-            text2.setText(apps.fw >= Rules.BLOCKED ? R.string.push_service_blocked : R.string.push_service);
-        } else {
-            text2.setText("");
-        }
-        text2.setTypeface(null, Typeface.ITALIC);
-        text2.setTextColor(Color.WHITE);
-
-        ImageView icon = (ImageView) convertView.findViewById(R.id.activity_main_row_app_icon);
-        ImageView tog = (ImageView) convertView.findViewById(R.id.activity_main_row_fwstate_icon);
-
-        // Populate the data into the template view using the data object
-        text1.setText(apps.name);
-
-        if (apps.enabled == false)
-        {
-            text1.setPaintFlags(text1.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-        } else {
-            text1.setPaintFlags( text1.getPaintFlags() & (~ Paint.STRIKE_THRU_TEXT_FLAG));
-        }
-
-        if (apps.icon != null)
-        {
-            icon.setImageDrawable(apps.icon);
-        }
-
-        tog.setVisibility(View.VISIBLE);
-
-        if (apps.fw >= 30)
-        {
-            tog.setImageDrawable(getContext().getResources().getDrawable(R.drawable.state_blocked));
-        } else {
-            tog.setImageDrawable(getContext().getResources().getDrawable(R.drawable.state_allowed));
-        }
-
-        final int pos = position;
-        tog.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                action(pos);
-            }
-        });
-
-        text1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                action(pos);
-            }
-        });
-
-        final View vp = convertView;
-        final LinearLayout expand = (LinearLayout) convertView.findViewById(R.id.activity_main_row_app_expand);
-
-        if (apps.expandView == true)
-        {
-            expand.setVisibility(View.VISIBLE);
-            expandApp(vp, pos);
-        } else {
-            expand.setVisibility(View.GONE);
-        }
-
-        icon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                AppInfo app = getItem(pos);
-                if (app.expandView == true)
-                {
-                    expand.setVisibility(View.GONE);
-                    app.expandView = false;
-                } else {
-                    expand.setVisibility(View.VISIBLE);
-                    app.expandView = true;
-                }
-                expandApp(vp, pos);
-            }
-        });
-
-
-        // Return the completed view to render on screen
-        return convertView;
-
-    }
-
-    public void action(int pos)
-    {
-        listener.changeSelectedItem(pos);
-    }
-
-    private void expandApp(View v, int position) {
-
         AppInfo app = getItem(position);
-        final Map<String, AppInfoExtra> packages = app.appInfoExtra; // a scan can replace it
+        boolean blocked = Rules.isBlocked(app.fw);
 
-        LinearLayout expand = (LinearLayout) v.findViewById(R.id.activity_main_row_app_expand_text);
-        expand.removeAllViews();
+        TextView name = row.findViewById(R.id.activity_main_row_app_name);
+        name.setText(app.name);
+        strikeThrough(name, !app.enabled);
 
-        if (packages.size() == 1)
-        {
-            final AppInfoExtra only = packages.values().iterator().next();
-            TextView text2 = new TextView(Global.getContext());
-            text2.setTextColor(Color.WHITE);
-            text2.setTypeface(null, Typeface.ITALIC);
-            text2.setEllipsize(TextUtils.TruncateAt.END);
-            // text1.setTextSize();
-            text2.setSingleLine(true);
-            text2.setMaxLines(1);
+        TextView note = row.findViewById(R.id.activity_main_row_app_note);
+        note.setText(blocked ? R.string.push_service_blocked : R.string.push_service);
+        note.setVisibility(app.push ? View.VISIBLE : View.GONE);
 
-            text2.setText("(" + only.packageFQDN + ")");
+        ImageView state = row.findViewById(R.id.activity_main_row_fwstate_icon);
+        state.setImageResource(blocked ? R.drawable.state_blocked : R.drawable.state_allowed);
+        state.setContentDescription(getContext().getString(blocked ? R.string.state_blocked : R.string.state_allowed));
+        state.setOnClickListener(v -> tapped.accept(app));
+        row.findViewById(R.id.activity_main_row_app).setOnClickListener(v -> tapped.accept(app));
 
-            if (only.packageEnabled == false)
-            {
-                text2.setPaintFlags(text2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-            } else {
-                text2.setPaintFlags(text2.getPaintFlags() & (~ Paint.STRIKE_THRU_TEXT_FLAG));
+        ImageView icon = row.findViewById(R.id.activity_main_row_app_icon);
+        icon.setImageDrawable(icons.computeIfAbsent(app, Global::getIcon));
+        icon.setOnClickListener(v -> {
+            if (!expanded.remove(app)) {
+                expanded.add(app);
             }
-            text2.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Logs.myLog("Clicked for detail: " + only.packageFQDN,1);
-                    Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                    intent.setData(Uri.parse("package:" + only.packageFQDN));
-                    Global.open(getContext(), intent);
-                }
-            });
-            text2.setOnLongClickListener(new View.OnLongClickListener() {
-                @Override
-                public boolean onLongClick(View v) {
-                    ClipboardManager clipboard = (ClipboardManager) mContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                    ClipData clip = ClipData.newPlainText(mContext.getString(R.string.app_name), only.packageFQDN);
-                    clipboard.setPrimaryClip(clip);
-                    return true;
-                }
-            });
-            expand.addView(text2);
-            TextView text4 = (TextView) v.findViewById(R.id.activity_main_row_app_uid);
-            text4.setText("UID: " + app.UID2);
-        } else {
-            Iterator<String> it = packages.keySet().iterator();
+            notifyDataSetChanged();
+        });
 
-            while (it.hasNext())
-            {
-                String key = it.next();
-
-                TextView text1 = new TextView(Global.getContext());
-                text1.setTextColor(Color.WHITE);
-                text1.setEllipsize(TextUtils.TruncateAt.END);
-                // text1.setTextSize();
-                text1.setSingleLine(true);
-                text1.setMaxLines(1);
-
-                text1.setText(packages.get(key).packageName);
-                expand.addView(text1);
-
-                TextView text2 = new TextView(Global.getContext());
-                text2.setTextColor(Color.WHITE);
-                text2.setTypeface(null, Typeface.ITALIC);
-                text2.setEllipsize(TextUtils.TruncateAt.END);
-                // text1.setTextSize();
-                text2.setSingleLine(true);
-                text2.setMaxLines(1);
-
-                text2.setText("(" + packages.get(key).packageFQDN + ")");
-
-                if (packages.get(key).packageEnabled == false)
-                {
-                    text1.setPaintFlags(text1.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-                    text2.setPaintFlags(text2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-                } else {
-                    text1.setPaintFlags(text1.getPaintFlags() & (~ Paint.STRIKE_THRU_TEXT_FLAG));
-                    text2.setPaintFlags(text2.getPaintFlags() & (~ Paint.STRIKE_THRU_TEXT_FLAG));
-                }
-                final String f = key;
-                text2.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                        intent.setData(Uri.parse("package:" + packages.get(f).packageFQDN));
-                        Global.open(getContext(), intent);
-                    }
-                });
-                text2.setOnLongClickListener(new View.OnLongClickListener() {
-                    @Override
-                    public boolean onLongClick(View v) {
-                        ClipboardManager clipboard = (ClipboardManager) mContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                        ClipData clip = ClipData.newPlainText(mContext.getString(R.string.app_name), packages.get(f).packageFQDN);
-                        clipboard.setPrimaryClip(clip);
-                        return true;
-                    }
-                });
-                expand.addView(text2);
-            }
-            TextView text4 = (TextView) v.findViewById(R.id.activity_main_row_app_uid);
-            text4.setText("");
+        ViewGroup details = row.findViewById(R.id.activity_main_row_app_expand);
+        details.removeAllViews();
+        if (expanded.contains(app)) {
+            showDetails(app, details);
         }
-
-
-
+        return row;
     }
 
-    public void clearExpanded()
-    {
-        if (appsOriginal != null) {
-            for (int i = 0, l = appsOriginal.size(); i < l; i++)
-                appsOriginal.get(i).expandView = false;
+    private void showDetails(AppInfo app, ViewGroup details) {
+        Map<String, AppInfo.Package> packages = app.packages; // a scan can replace it
+        for (Map.Entry<String, AppInfo.Package> entry : packages.entrySet()) {
+            String packageName = entry.getKey();
+            AppInfo.Package info = entry.getValue();
+            if (packages.size() > 1) {
+                strikeThrough(addText(details, info.name), !info.enabled);
+            }
+
+            TextView text = addText(details, "(" + packageName + ")");
+            text.setTypeface(null, Typeface.ITALIC);
+            strikeThrough(text, !info.enabled);
+            text.setOnClickListener(v -> Global.open(getContext(), new Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + packageName))));
+            text.setOnLongClickListener(v -> {
+                getContext().getSystemService(ClipboardManager.class).setPrimaryClip(
+                        ClipData.newPlainText(getContext().getString(R.string.app_name), packageName));
+                return true;
+            });
         }
+        addText(details, "UID: " + app.UID2);
     }
 
-    @Override
-    public Filter getFilter() {
+    private TextView addText(ViewGroup parent, String text) {
+        TextView view = new TextView(getContext());
+        view.setText(text);
+        view.setTextColor(getContext().getColor(android.R.color.white));
+        view.setSingleLine(true);
+        view.setEllipsize(TextUtils.TruncateAt.END);
+        int padding = Math.round(4 * getContext().getResources().getDisplayMetrics().density);
+        view.setPadding(0, padding, 0, padding);
+        parent.addView(view);
+        return view;
+    }
 
-        Filter filter = new Filter() {
-
-            @SuppressWarnings("unchecked")
-            @Override
-            protected void publishResults(CharSequence constraint, FilterResults results) {
-
-                appsSorted = (ArrayList<AppInfo>)results.values;
-                notifyDataSetChanged();
-                clear();
-                for(int i = 0, l = appsSorted.size(); i < l; i++)
-                    add(appsSorted.get(i));
-                notifyDataSetInvalidated();
-
-                notifyDataSetChanged();
-
-            }
-
-
-
-            @Override
-            protected FilterResults performFiltering(CharSequence constraint) {
-
-                constraint = constraint.toString().toLowerCase();
-                FilterResults result = new FilterResults();
-
-                if(constraint != null && constraint.toString().length() > 0)
-                {
-                    ArrayList<AppInfo> filteredItems = new ArrayList<AppInfo>();
-
-                    for(int i = 0, l = appsOriginal.size(); i < l; i++)
-                    {
-                        AppInfo app = appsOriginal.get(i);
-                        // Logs.myLog("Filter match: " + constraint + " v " + app.packageName , 3);
-
-                        app.expandView = false;
-
-                        if( (app.name.toLowerCase().contains(constraint) ) ) {
-                            filteredItems.add(app);
-                        }
-                        // Loop over package names...
-                        Map<String, AppInfoExtra> packages = app.appInfoExtra;
-                        Iterator<String> it = packages.keySet().iterator();
-
-                        while (it.hasNext())
-                        {
-                            String key = it.next();
-                            if( (packages.get(key).packageFQDN.toLowerCase().contains(constraint) ) ) {
-                                // Logs.myLog("Filter match: " + constraint + " v " + packages.get(key).packageFQDN.toLowerCase() , 3);
-
-                                boolean newApp = true;
-                                for(int i4 = 0; i4 < filteredItems.size() ; i4++)
-                                {
-                                    if (filteredItems.get(i4).UID2 == app.UID2)
-                                    {
-                                        newApp = false;
-                                        break;
-                                    }
-                                }
-                                if (newApp == true) {
-                                    app.expandView = true;
-                                    Logs.myLog("Filter Expand: " + app.name , 3);
-                                    filteredItems.add(app);
-                                }
-                            }
-                        }
-                    }
-                    result.count = filteredItems.size();
-                    result.values = filteredItems;
-                }
-                else
-                {
-                    synchronized(this)
-                    {
-                        result.values = appsOriginal;
-                        result.count = appsOriginal.size();
-                    }
-                }
-                return result;
-            }
-
-        };
-
-        return filter;
+    // The user or Android turned it off
+    private static void strikeThrough(TextView view, boolean strike) {
+        int flags = view.getPaintFlags();
+        view.setPaintFlags(strike ? flags | Paint.STRIKE_THRU_TEXT_FLAG : flags & ~Paint.STRIKE_THRU_TEXT_FLAG);
     }
 }

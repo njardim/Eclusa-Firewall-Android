@@ -1,7 +1,6 @@
 package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -14,19 +13,22 @@ import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
+import android.appwidget.AppWidgetProviderInfo;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
 import android.graphics.Bitmap;
 import android.graphics.Insets;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
+import android.util.Xml;
 import android.view.View;
 import android.view.WindowInsets;
 
 import org.junit.Test;
-import org.robolectric.Robolectric;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowActivity;
@@ -36,7 +38,10 @@ import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowNotificationManager;
 import org.robolectric.shadows.ShadowPendingIntent;
 import org.robolectric.shadows.ShadowVpnService;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.TreeSet;
@@ -108,8 +113,9 @@ public class PlatformTest extends FirewallTestCase {
         installAllowed("alpha.app", 10300);
         Rules.setWidget(12, 10300);
 
-        new Widget1Provider().updateGUI(app, 11, false);
-        new Widget2Provider().updateGUI(app, 12);
+        Widget1Provider.update(app, 11);
+        Global.setFirewallState(true); // or it opens the app instead
+        Widget2Provider.update(app, 12);
         Global.notifyNewApps(Arrays.asList("New"));
 
         assertImmutable(tap(Widget1Provider.class, Global.TOGGLE, 11));
@@ -195,12 +201,34 @@ public class PlatformTest extends FirewallTestCase {
     // Another build of this app has another ID, and Android does not install two with one authority
     @Test
     public void sharesLogsUnderItsOwnName() {
-        Logs.myLog("Test", 1);
-
-        Logs.shareLogcat();
+        Logs.share(); // there is no log of our own, but Android has one
 
         Intent share = ((ShadowApplication) Shadow.extract(app)).getNextStartedActivity();
         Uri log = share.getParcelableExtra(Intent.EXTRA_STREAM);
         assertEquals(app.getPackageName() + ".fileprovider", log.getAuthority());
+    }
+
+    // Android 16 can show widgets there, and a tap on one does not ask for the PIN
+    @Test
+    public void widgetsStayOffTheLockScreen() {
+        for (int widget : new int[]{R.xml.widget_1, R.xml.widget_2}) {
+            TypedArray attributes = app.getResources().obtainAttributes(
+                    Xml.asAttributeSet(tag(widget)), new int[]{android.R.attr.widgetCategory});
+
+            assertEquals(AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN
+                    | AppWidgetProviderInfo.WIDGET_CATEGORY_NOT_KEYGUARD, attributes.getInt(0, 0));
+        }
+    }
+
+    private XmlResourceParser tag(int xml) {
+        XmlResourceParser parser = app.getResources().getXml(xml);
+        try {
+            while (parser.next() != XmlPullParser.START_TAG) {
+                // the comment and so on
+            }
+        } catch (IOException | XmlPullParserException e) {
+            throw new AssertionError(e);
+        }
+        return parser;
     }
 }

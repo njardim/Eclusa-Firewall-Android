@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aplikasi di firewall</string>
+    <string name="apps_to_block">Aplikasi untuk diblokir</string>
 
     <string name="activity_main_menu_apps_system">Lihat aplikasi sistem</string>
     <string name="activity_main_menu_apps_toggle">Izinkan/blokir semua</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blokir aplikasi baru</string>
     <string name="activity_main_menu_help">Bantuan</string>
     <string name="activity_main_menu_refresh">Muat ulang aplikasi</string>
-    <string name="activity_main_menu_always">Selalu aktif...</string>
+    <string name="activity_main_menu_always">VPN selalu aktif</string>
 
     <string name="activity_logs_menu_clear_logs">Hapus log</string>
     <string name="activity_logs_menu_share_logs">Bagikan log</string>
-    <string name="activity_logs_menu_log_level">Tingkat log</string>
     <string name="activity_logs_menu_refresh">Muat ulang</string>
 
     <string name="log_level_set">Pilih tingkat log</string>
-    <string name="log_level_message1">Tingkat log yang baru berlaku mulai sekarang.</string>
 
     <string name="sort_option_set">Pilih urutan</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Memuat daftar aplikasi</string>
     <string name="cleared">Log dihapus</string>
 
-    <string name="BuildingApps">Membuat daftar aplikasi</string>
     <string name="InfoLoadingApps">Hanya aplikasi dengan akses internet yang ditampilkan</string>
-    <string name="dialog_enable_always_on_info">Aktifkan VPN selalu aktif di setelan Android...</string>
-    <string name="dialog_enable_boot_info">Anda mungkin juga perlu mengaktifkan VPN selalu aktif di setelan Android...</string>
+    <string name="always_on_info">Android hanya mengizinkan Anda sendiri yang mengaktifkan ini. Setelah itu, tidak ada aplikasi VPN lain yang dapat menggantikan firewall.\n\n1. Ketuk Oke, lalu ikon roda gigi di samping Eclusa Firewall.\n2. Aktifkan “VPN selalu aktif”.\n3. Biarkan “Memblokir koneksi tanpa VPN” nonaktif, atau aplikasi yang Anda izinkan juga kehilangan internet.</string>
 
     <string name="cannot_open">Ponsel ini tidak memiliki aplikasi atau layar untuk itu</string>
     <string name="new_apps">Aplikasi baru</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Ini bukan subnet yang valid</string>
     <string name="select_app">Pilih aplikasi</string>
     <string name="widget_app">Aplikasi di firewall</string>
-    <string name="no_date">TANPA TANGGAL</string>
+    <string name="logs_off">Log nonaktif. Untuk mengaktifkannya, pilih tingkat di menu: dari 1, apa yang dilakukan firewall, sampai 4, semua detail.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Detail</string>
+    <string name="state_allowed">Diizinkan</string>
+    <string name="state_blocked">Diblokir</string>
     <string name="activity_logs_menu_logcat">Tulis ke Logcat</string>
 </resources>

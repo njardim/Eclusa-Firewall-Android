@@ -1,4 +1,4 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 pluginManagement {
     repositories {
         google()

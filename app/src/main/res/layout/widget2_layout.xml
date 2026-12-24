@@ -1,43 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Changed from the original version: see README.md -->
-<RelativeLayout  xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Modified for Eclusa Firewall: see LICENSE -->
+<!-- Both images scale in the same way, so the badge stays on the corner in a cell of any shape -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal">
+    android:layout_height="match_parent">
 
     <ImageView
-        android:id="@+id/widgit2_wall"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:id="@+id/widget2_icon"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
         android:layout_centerInParent="true"
-        android:src="@drawable/widget_on" />
+        android:padding="4dp"
+        android:src="@drawable/ic_app"
+        tools:ignore="ContentDescription"
+        xmlns:tools="http://schemas.android.com/tools" />
 
+    <!-- Says if the app is blocked -->
     <ImageView
-        android:id="@+id/widgit2_disabled"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:id="@+id/widget2_badge"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
         android:layout_centerInParent="true"
-        android:src="@drawable/widget_off" />
-
-    <ImageView
-        android:id="@+id/widgit2_icon"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:padding="8dp"
-        android:src="@drawable/ic_app" />
-
-    <ImageView
-        android:id="@+id/widgit2_allow"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:src="@drawable/widget2_allowed" />
-
-    <ImageView
-        android:id="@+id/widgit2_deny"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:src="@drawable/widget2_blocked" />
-
+        android:contentDescription="@string/state_allowed"
+        android:src="@drawable/badge_off" />
 
 </RelativeLayout>

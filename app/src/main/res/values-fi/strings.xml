@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Sovellukset</string>
+    <string name="apps_to_block">Estettävät sovellukset</string>
 
     <string name="activity_main_menu_apps_system">Näytä järjestelmäsovellukset</string>
     <string name="activity_main_menu_apps_toggle">Salli/estä kaikki</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Estä uudet sovellukset</string>
     <string name="activity_main_menu_help">Ohje</string>
     <string name="activity_main_menu_refresh">Päivitä sovellukset</string>
-    <string name="activity_main_menu_always">Aina päällä...</string>
+    <string name="activity_main_menu_always">Aina käytössä oleva VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Tyhjennä loki</string>
     <string name="activity_logs_menu_share_logs">Jaa loki</string>
-    <string name="activity_logs_menu_log_level">Lokitaso</string>
     <string name="activity_logs_menu_refresh">Päivitä</string>
 
     <string name="log_level_set">Valitse lokitaso</string>
-    <string name="log_level_message1">Uusi lokitaso on voimassa tästä lähtien.</string>
 
     <string name="sort_option_set">Valitse järjestys</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Ladataan sovellusluetteloa</string>
     <string name="cleared">Loki tyhjennetty</string>
 
-    <string name="BuildingApps">Luodaan sovellusluetteloa</string>
     <string name="InfoLoadingApps">Vain sovellukset, joilla on internetyhteys, näytetään</string>
-    <string name="dialog_enable_always_on_info">Ota aina päällä oleva VPN käyttöön Androidin asetuksissa...</string>
-    <string name="dialog_enable_boot_info">Voit joutua ottamaan myös aina päällä olevan VPN:n käyttöön Androidin asetuksissa...</string>
+    <string name="always_on_info">Android antaa vain sinun itse ottaa tämän käyttöön. Sen jälkeen mikään muu VPN-sovellus ei voi korvata palomuuria.\n\n1. Napauta OK ja sitten ratasta kohdan Eclusa Firewall vieressä.\n2. Ota käyttöön ”Aina käytössä oleva VPN”.\n3. Jätä ”Estä yhteydet, jotka eivät käytä VPN:ää” pois käytöstä, muuten sallimasi sovelluksetkin menettävät internetin.</string>
 
     <string name="cannot_open">Tässä puhelimessa ei ole sovellusta tai näyttöä sitä varten</string>
     <string name="new_apps">Uudet sovellukset</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Tämä ei ole kelvollinen aliverkko</string>
     <string name="select_app">Valitse sovellus</string>
     <string name="widget_app">Palomuurin sovellus</string>
-    <string name="no_date">EI PÄIVÄYSTÄ</string>
+    <string name="logs_off">Lokit ovat pois käytöstä. Ota ne käyttöön valitsemalla valikosta taso: 1 on se, mitä palomuuri tekee, ja 4 on kaikki yksityiskohdat.</string>
+    <string name="menu">Valikko</string>
+    <string name="show_details">Tiedot</string>
+    <string name="state_allowed">Sallittu</string>
+    <string name="state_blocked">Estetty</string>
     <string name="activity_logs_menu_logcat">Kirjoita Logcatiin</string>
 </resources>

@@ -1,68 +1,124 @@
 package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import android.app.Activity;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ListView;
 import android.widget.TextView;
 
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
+import org.robolectric.fakes.RoboMenuItem;
+import org.robolectric.shadow.api.Shadow;
+import org.robolectric.shadows.ShadowPopupMenu;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
-/** App names end up in the log, and any app can pick its own name. */
+/** The user decides if there is a log. And app names end up in it, although any app can pick its own name. */
 public class LogsTest extends FirewallTestCase {
 
+    private File log;
+
+    @Before
+    public void useLogs() {
+        log = new File(Global.storage().getFilesDir(), Logs.FILE_LOG);
+        Logs.setLevel(1);
+        Logs.clear();
+    }
+
+    @After
+    public void noLogs() {
+        Logs.setLevel(0);
+        Logs.clear();
+    }
+
     private String shown(String line, int id) {
-        LogAdapter adapter = new LogAdapter(app, new ArrayList<>(Collections.singletonList(line)));
+        LogAdapter adapter = new LogAdapter(app);
+        adapter.setLines(Collections.singletonList(line));
         View row = adapter.getView(0, null, new FrameLayout(app));
         return ((TextView) row.findViewById(id)).getText().toString();
     }
 
     @Test
+    public void nothingIsLoggedUntilTheUserWantsIt() {
+        prefs.edit().remove("settingsLogLevel").commit();
+        Global.getSettings();
+        startApp();
+
+        installBlocked("evil.app", 10123);
+        send(service(), Global.FIREWALL_START);
+
+        assertFalse(log.exists());
+        assertEquals(View.VISIBLE, screen(ActivityLogs.class).findViewById(R.id.activity_logs_off).getVisibility());
+    }
+
+    @Test
+    public void userChoosesTheLevel() {
+        ActivityLogs screen = (ActivityLogs) screen(ActivityLogs.class);
+        int[] items = {R.id.action_log_0, R.id.action_log_1, R.id.action_log_2, R.id.action_log_3, R.id.action_log_4};
+        for (int level = 4; level >= 0; level--) {
+            screen.findViewById(R.id.activity_logs_menu_icon).performClick();
+            ShadowPopupMenu menu = Shadow.extract(ShadowPopupMenu.getLatestPopupMenu());
+            menu.getOnMenuItemClickListener().onMenuItemClick(new RoboMenuItem(items[level]));
+
+            Global.getSettings(); // as in the next process
+            assertEquals(level, Global.settingsLogLevel);
+            assertEquals(level == 0 ? View.VISIBLE : View.GONE, screen.findViewById(R.id.activity_logs_off).getVisibility());
+        }
+    }
+
+    @Test
+    public void screenFindsLinesOfTheLog() {
+        Logs.myLog("Block App: Alpha", 1);
+        Logs.myLog("Block App: Beta", 1);
+        Activity screen = screen(ActivityLogs.class);
+        ListView list = screen.findViewById(R.id.activity_logs_listview);
+        assertTrue(list.getCount() >= 2);
+
+        ((EditText) screen.findViewById(R.id.activity_logs_filter_text)).setText("alpha");
+
+        assertEquals(1, list.getCount());
+    }
+
+    @Test
     public void appNameCannotAddLogLines() {
-        Logs.clearLog();
-        int before = Logs.getLogBufferList().size();
+        int before = Logs.read().size();
 
         Logs.myLog("Block App: Game\n1\r\nx\u2028y", 1);
 
-        assertEquals(before + 1, Logs.getLogBufferList().size());
-        assertTrue(Logs.getLogBufferList().get(before).endsWith("Block App: Game 1  x y"));
+        assertEquals(before + 1, Logs.read().size());
+        assertTrue(Logs.read().get(before).endsWith("Block App: Game 1  x y"));
     }
 
     // The firewall can run for months without anybody opening the app
     @Test
     public void logDoesNotGrowForeverInTheBackground() {
-        Logs.clearLog();
-        File log = new File(Global.storage().getFilesDir(), Logs.FILE_LOG);
         char[] line = new char[1_000_000];
         Arrays.fill(line, 'x');
         for (int i = 0; i < 6; i++) {
             Logs.myLog(new String(line), 1);
         }
-
         assertTrue(log.length() > 6_000_000);
 
         Global.getAppList();
 
         assertTrue(log.length() < 1_000_000);
-        Logs.clearLog();
     }
 
     @Test
-    public void shortLinesDoNotCrashTheLogScreen() {
-        assertEquals("1", shown("1", R.id.activity_logs_row_text));
-        assertEquals("1234567890123456", shown("1234567890123456", R.id.activity_logs_row_text));
-    }
-
-    @Test
-    public void logcatLinesKeepTheirDate() {
-        String line = "12-22 05:11:41.936 E/AndroidRuntime( 2920): FATAL";
-        assertEquals("12-22 05:11:41", shown(line, R.id.activity_logs_row_date));
-        assertEquals("E/AndroidRuntime( 2920): FATAL", shown(line, R.id.activity_logs_row_text));
+    public void everyLineIsShown() {
+        String line = "12:30:00 Thu 24/12/2026" + Logs.SEPARATOR + "Firewall" + Logs.SEPARATOR + "on";
+        assertEquals("12:30:00 Thu 24/12/2026", shown(line, R.id.activity_logs_row_date));
+        assertEquals("Firewall" + Logs.SEPARATOR + "on", shown(line, R.id.activity_logs_row_text));
+        assertEquals("1", shown("1", R.id.activity_logs_row_text)); // not from us
+        assertEquals("", shown("1", R.id.activity_logs_row_date));
     }
 }

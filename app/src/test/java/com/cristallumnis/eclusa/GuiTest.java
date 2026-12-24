@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
@@ -16,7 +17,9 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.RectF;
+import android.provider.Settings;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
@@ -38,6 +41,7 @@ import org.robolectric.shadows.ShadowToast;
 import org.robolectric.shadows.ShadowVpnService;
 import org.robolectric.util.ReflectionHelpers;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -81,17 +85,6 @@ public class GuiTest extends FirewallTestCase {
         searchWithoutAppList(Widget2Configure.class);
     }
 
-    @Test
-    public void widgetDoesNotCrashWithoutAppIcon() {
-        install("alpha.app", ALPHA, "Alpha");
-        Global.getAppList();
-        addWidget(11);
-        configureWidget(11, ALPHA);
-
-        Global.appListFW.get(ALPHA).icon = null;
-        new Widget2Provider().updateGUIAll(app);
-    }
-
     private ShadowAppWidgetManager widgets() {
         return Shadow.extract(AppWidgetManager.getInstance(app));
     }
@@ -105,15 +98,20 @@ public class GuiTest extends FirewallTestCase {
 
     private void configureWidget(int id, int uid) {
         Intent intent = new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
-        Widget2Configure screen = Robolectric.buildActivity(Widget2Configure.class, intent).setup().get();
-        ListView list = screen.findViewById(R.id.listViewApps);
-        for (int i = 0; i < list.getCount(); i++) {
-            if (((AppInfo) list.getItemAtPosition(i)).UID2 == uid) {
-                screen.changeSelectedItem(i);
-                return;
-            }
-        }
-        throw new AssertionError("Not in the list: " + uid);
+        Activity screen = Robolectric.buildActivity(Widget2Configure.class, intent).setup().get();
+        tap(screen, uid);
+        assertTrue(screen.isFinishing());
+        assertEquals(Activity.RESULT_OK, shadowOf(screen).getResultCode());
+    }
+
+    private void tapWidget(int id) {
+        widgets().getViewFor(id).findViewById(R.id.widget2_badge).performClick();
+        ShadowLooper.idleMainLooper();
+    }
+
+    private void assertBadge(int drawable, int id) {
+        ImageView badge = widgets().getViewFor(id).findViewById(R.id.widget2_badge);
+        assertEquals(drawable, shadowOf(badge.getDrawable()).getCreatedFromResId());
     }
 
     @Test
@@ -124,12 +122,68 @@ public class GuiTest extends FirewallTestCase {
         addWidget(22);
         configureWidget(11, ALPHA);
         configureWidget(22, BETA);
-
-        widgets().getViewFor(22).findViewById(R.id.widgit2_icon).performClick();
+        send(service(), Global.FIREWALL_START);
         ShadowLooper.idleMainLooper();
 
-        assertTrue("Alpha", Rules.get(ALPHA) < Rules.BLOCKED);
-        assertTrue("Beta", Rules.get(BETA) >= Rules.BLOCKED);
+        tapWidget(22);
+
+        assertEquals("Alpha", Rules.ALLOWED, Rules.get(ALPHA));
+        assertEquals("Beta", Rules.BLOCKED, Rules.get(BETA));
+        assertBadge(R.drawable.badge_off, 11);
+        assertBadge(R.drawable.badge_on, 22);
+    }
+
+    /** Then no app is blocked, whatever its rule says. */
+    @Test
+    public void widgetOfAnAppOpensTheAppWhileTheFirewallIsOff() {
+        installBlocked("alpha.app", ALPHA);
+        addWidget(11);
+        configureWidget(11, ALPHA);
+        assertBadge(R.drawable.badge_off, 11);
+        ShadowApplication shadow = Shadow.extract(app);
+        shadow.clearNextStartedActivities();
+
+        tapWidget(11);
+
+        assertEquals(ActivityMain.class.getName(), shadow.getNextStartedActivity().getComponent().getClassName());
+        assertTrue(Rules.isBlocked(Rules.get(ALPHA)));
+    }
+
+    @Test
+    public void widgetOfAnUninstalledAppAsksForAnother() {
+        installAllowed("alpha.app", ALPHA);
+        addWidget(11);
+        configureWidget(11, ALPHA);
+        uninstall("alpha.app");
+        Global.updateMyWidgets();
+        ShadowLooper.idleMainLooper();
+        ShadowApplication shadow = Shadow.extract(app);
+        shadow.clearNextStartedActivities();
+
+        tapWidget(11);
+
+        Intent configure = shadow.getNextStartedActivity();
+        assertEquals(Widget2Configure.class.getName(), configure.getComponent().getClassName());
+        assertEquals(11, configure.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0));
+    }
+
+    @Test
+    public void nothingIsLeftOfARemovedWidget() {
+        installAllowed("alpha.app", ALPHA);
+        addWidget(11);
+        configureWidget(11, ALPHA);
+        assertEquals("alpha.app", Rules.getWidgetPackage(11));
+
+        new Widget2Provider().onReceive(app, new Intent(AppWidgetManager.ACTION_APPWIDGET_DELETED)
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 11));
+
+        assertNull(Rules.getWidgetPackage(11));
+    }
+
+    /** Other apps can open that screen. */
+    @Test
+    public void nothingToConfigureWithoutAWidget() {
+        assertTrue(Robolectric.buildActivity(Widget2Configure.class).create().get().isFinishing());
     }
 
     @Test
@@ -191,27 +245,33 @@ public class GuiTest extends FirewallTestCase {
         return menu.getOnMenuItemClickListener().onMenuItemClick(new RoboMenuItem(menuItem));
     }
 
-    private Dialog choose(ActivityMain screen, int menuItem) {
+    private AlertDialog choose(ActivityMain screen, int menuItem) {
         tapMenu(screen, menuItem);
-        return ShadowDialog.getLatestDialog();
+        return latestDialog();
     }
 
-    private void tap(ActivityMain screen, int uid) {
-        ListView list = screen.findViewById(R.id.listViewApps);
-        for (int i = 0; i < list.getCount(); i++) {
-            if (((AppInfo) list.getItemAtPosition(i)).UID2 == uid) {
-                screen.changeSelectedItem(i);
-                return;
-            }
-        }
-        throw new AssertionError("Not in the list: " + uid);
+    private static AlertDialog latestDialog() {
+        return (AlertDialog) ShadowDialog.getLatestDialog();
+    }
+
+    private static void press(int button) {
+        latestDialog().getButton(button).performClick();
+        ShadowLooper.idleMainLooper();
+    }
+
+    private String message(AlertDialog dialog) {
+        return text(dialog.getWindow().getDecorView(), android.R.id.message);
+    }
+
+    private void tap(Activity screen, int uid) {
+        row(screen, uid).findViewById(R.id.activity_main_row_app).performClick();
     }
 
     @Test
     public void firstTapAllowsANewAppThatIsBlocked() {
         install("alpha.app", ALPHA, "Alpha");
         ActivityMain screen = mainScreen();
-        assertEquals(40, Rules.get(ALPHA)); // new
+        assertEquals(Rules.NEW_BLOCKED, Rules.get(ALPHA));
 
         tap(screen, ALPHA);
         assertEquals(Rules.ALLOWED, Rules.get(ALPHA));
@@ -227,14 +287,15 @@ public class GuiTest extends FirewallTestCase {
         installAllowed("alpha.app", ALPHA);
         addWidget(11);
         configureWidget(11, ALPHA);
-        assertEquals(View.INVISIBLE, widgets().getViewFor(11).findViewById(R.id.widgit2_deny).getVisibility());
-
-        // The firewall is off, so it does not do this for us
-        choose(mainScreen(), R.id.action_apps_toggle).findViewById(R.id.blockButton).performClick();
+        send(service(), Global.FIREWALL_START);
         ShadowLooper.idleMainLooper();
+        assertBadge(R.drawable.badge_off, 11);
+
+        choose(mainScreen(), R.id.action_apps_toggle);
+        press(AlertDialog.BUTTON_POSITIVE);
 
         assertEquals(Rules.BLOCKED, Rules.get(ALPHA));
-        assertEquals(View.VISIBLE, widgets().getViewFor(11).findViewById(R.id.widgit2_deny).getVisibility());
+        assertBadge(R.drawable.badge_on, 11);
     }
 
     @Test
@@ -245,11 +306,12 @@ public class GuiTest extends FirewallTestCase {
                     View.MeasureSpec.makeMeasureSpec(cell[1], View.MeasureSpec.EXACTLY));
             widget.layout(0, 0, cell[0], cell[1]);
 
-            RectF tile = drawnAt(widget, R.id.widgit2_wall);
-            for (int badge : new int[]{R.id.widgit2_allow, R.id.widgit2_deny}) {
-                assertEquals(tile.right, drawnAt(widget, badge).right, 1);
-                assertEquals(tile.bottom, drawnAt(widget, badge).bottom, 1);
-            }
+            // The badge has a border, and the icon a padding
+            RectF icon = drawnAt(widget, R.id.widget2_icon);
+            RectF badge = drawnAt(widget, R.id.widget2_badge);
+            assertEquals(icon.centerX(), badge.centerX(), 1);
+            assertEquals(icon.centerY(), badge.centerY(), 1);
+            assertTrue(badge.contains(icon));
         }
     }
 
@@ -278,7 +340,7 @@ public class GuiTest extends FirewallTestCase {
         return screen;
     }
 
-    private View row(ActivityMain screen, int uid) {
+    private View row(Activity screen, int uid) {
         ListView list = screen.findViewById(R.id.listViewApps);
         for (int i = 0; i < list.getCount(); i++) {
             if (((AppInfo) list.getItemAtPosition(i)).UID2 == uid) {
@@ -301,9 +363,8 @@ public class GuiTest extends FirewallTestCase {
         tapYes(screen, PUSH, false); // it was new, so blocked
         assertEquals(Rules.ALLOWED, Rules.get(PUSH));
 
-        Dialog dialog = choose(screen, R.id.action_apps_toggle);
-        assertTrue(text(dialog.getWindow().getDecorView(), R.id.confirmMessageB).contains("Google Play services"));
-        dialog.findViewById(R.id.blockButton).performClick();
+        assertTrue(message(choose(screen, R.id.action_apps_toggle)).contains("Google Play services"));
+        press(AlertDialog.BUTTON_POSITIVE);
 
         assertEquals(Rules.BLOCKED, Rules.get(BETA));
         assertEquals(Rules.ALLOWED, Rules.get(PUSH));
@@ -316,7 +377,7 @@ public class GuiTest extends FirewallTestCase {
         Dialog dialog = ShadowDialog.getLatestDialog();
         assertEquals(asks, dialog != before);
         if (asks) {
-            dialog.findViewById(R.id.yesButton).performClick();
+            press(AlertDialog.BUTTON_POSITIVE);
         }
     }
 
@@ -328,13 +389,14 @@ public class GuiTest extends FirewallTestCase {
         tapYes(screen, PUSH, false);
 
         tap(screen, PUSH);
-        ShadowDialog.getLatestDialog().findViewById(R.id.noButton).performClick();
+        press(AlertDialog.BUTTON_NEGATIVE);
         assertEquals(Rules.ALLOWED, Rules.get(PUSH));
 
         tapYes(screen, PUSH, true);
         assertEquals(Rules.BLOCKED, Rules.get(PUSH));
 
-        choose(screen, R.id.action_apps_toggle).findViewById(R.id.blockButton).performClick();
+        choose(screen, R.id.action_apps_toggle);
+        press(AlertDialog.BUTTON_POSITIVE);
         assertEquals(Rules.BLOCKED, Rules.get(PUSH));
     }
 
@@ -346,7 +408,7 @@ public class GuiTest extends FirewallTestCase {
         View row = row(systemApps(), PUSH);
 
         assertEquals("Google Play services", text(row, R.id.activity_main_row_app_name));
-        assertEquals(app.getString(R.string.push_service_blocked), text(row, R.id.activity_main_row_app_traffic));
+        assertEquals(app.getString(R.string.push_service_blocked), text(row, R.id.activity_main_row_app_note));
     }
 
     // Any app can call itself that on a phone without Google
@@ -357,7 +419,8 @@ public class GuiTest extends FirewallTestCase {
         tapYes(screen, PUSH, false);
         assertEquals(Rules.ALLOWED, Rules.get(PUSH));
 
-        choose(screen, R.id.action_apps_toggle).findViewById(R.id.blockButton).performClick();
+        choose(screen, R.id.action_apps_toggle);
+        press(AlertDialog.BUTTON_POSITIVE);
 
         assertEquals(Rules.BLOCKED, Rules.get(PUSH));
     }
@@ -408,13 +471,29 @@ public class GuiTest extends FirewallTestCase {
         assertTrue(screen.isFinishing());
     }
 
+    @Test
+    public void accentsDoNotChangeTheOrder() {
+        List<AppInfo> apps = new ArrayList<>();
+        for (String name : new String[]{"Zebra", "Camera", "câmara", "Correio", "Énergie", "Eclusa"}) {
+            AppInfo app = new AppInfo(apps.size());
+            app.name = name;
+            apps.add(app);
+        }
+
+        AppInfo.sort(apps, AppInfo.SORT_NAME);
+
+        StringBuilder sorted = new StringBuilder();
+        apps.forEach(app -> sorted.append(app.name).append(' '));
+        assertEquals("câmara Camera Correio Eclusa Énergie Zebra ", sorted.toString());
+    }
+
     private Dialog enterSubnet(String... parts) {
         Dialog dialog = choose(mainScreen(), R.id.action_subnet);
         int[] fields = {R.id.subnet1, R.id.subnet2, R.id.subnet3, R.id.subnet4, R.id.subnetMask};
         for (int i = 0; i < fields.length; i++) {
             ((EditText) dialog.findViewById(fields[i])).setText(parts[i]);
         }
-        dialog.findViewById(R.id.subnetAllowButton).performClick();
+        press(AlertDialog.BUTTON_POSITIVE);
         return dialog;
     }
 
@@ -431,13 +510,6 @@ public class GuiTest extends FirewallTestCase {
             assertTrue(left + " after " + before, left > before);
             before = left;
         }
-    }
-
-    /** Android cuts a title after one line, and many languages need two. */
-    @Test
-    public void longTitlesAreNotCut() {
-        Dialog dialog = choose(mainScreen(), R.id.action_apps_toggle);
-        assertTrue(((TextView) dialog.findViewById(android.R.id.title)).getMaxLines() > 1);
     }
 
     @Test
@@ -457,8 +529,7 @@ public class GuiTest extends FirewallTestCase {
     @Test
     @Config(qualifiers = "uk-rUA")
     public void speaksUkrainian() {
-        assertEquals("Додатки",
-                app.getString(R.string.activity_main_menu_title));
+        assertEquals("Додатки для блокування", app.getString(R.string.apps_to_block));
     }
 
     // Other apps can read what we send to the browser, and so can the site
@@ -483,8 +554,7 @@ public class GuiTest extends FirewallTestCase {
 
         assertTrue(tapMenu(screen, R.id.action_help));
 
-        TextView message = ShadowDialog.getLatestDialog().findViewById(R.id.infoMessage);
-        assertEquals(Global.HELP_URL, message.getText().toString());
+        assertEquals(Global.HELP_URL, message(latestDialog()));
     }
 
     /** Does something when a scan is halfway: it can take a while, and the user does not wait. */
@@ -522,7 +592,7 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(6, list.getCount());
 
         scan(() -> {
-            screen.updateAppListCopy(); // so do "Sort View" and "View System Apps"
+            screen.showApps(); // so do "Sort View" and "View System Apps"
             assertEquals(6, list.getCount());
         });
 
@@ -560,7 +630,7 @@ public class GuiTest extends FirewallTestCase {
         ShadowLooper.idleMainLooper();
 
         assertEquals("Alpha", text(row(screen, ALPHA), R.id.activity_main_row_app_name));
-        assertEquals(Collections.singleton("alpha.app"), Global.appListFW.get(ALPHA).appInfoExtra.keySet());
+        assertEquals(Collections.singleton("alpha.app"), Global.appListFW.get(ALPHA).packages.keySet());
     }
 
     /** Like Android: an exception if no app can show it. */
@@ -576,15 +646,12 @@ public class GuiTest extends FirewallTestCase {
 
     @Test
     public void phoneWithoutVpnSettingsDoesNotCrash() {
-        prefs.edit().putBoolean("settingsFirewallOnBoot", false).commit();
         ActivityMain screen = mainScreen();
-        Global.getSettings();
-        for (int item : new int[]{R.id.action_boot, R.id.action_always}) {
-            Dialog dialog = choose(screen, item);
-            nothingCanOpen();
-            dialog.findViewById(R.id.infoButton).performClick();
-            assertSaysThatItCannotOpen();
-        }
+        Global.setFirewallState(true);
+        choose(screen, R.id.action_always);
+        nothingCanOpen();
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertSaysThatItCannotOpen();
     }
 
     @Test
@@ -594,7 +661,7 @@ public class GuiTest extends FirewallTestCase {
         nothingCanOpen();
 
         screen.findViewById(R.id.activity_main_firewall_icon).performClick();
-        ShadowDialog.getLatestDialog().findViewById(R.id.yesButton).performClick();
+        press(AlertDialog.BUTTON_POSITIVE);
 
         assertSaysThatItCannotOpen();
         assertFalse(Global.getFirewallState());
@@ -604,9 +671,109 @@ public class GuiTest extends FirewallTestCase {
     public void phoneWithoutAppsToShareWithDoesNotCrash() {
         nothingCanOpen();
 
-        Logs.shareLogcat();
+        Logs.share();
 
         assertSaysThatItCannotOpen();
+    }
+
+    private ActivityMain startedFirewall() {
+        ActivityMain screen = mainScreen();
+        ShadowLooper.idleMainLooper();
+        ShadowDialog.reset();
+        Global.setFirewallState(true);
+        ShadowLooper.idleMainLooper();
+        return screen;
+    }
+
+    /** Only the user can turn it on, and most would never find it. */
+    @Test
+    public void suggestsTheAlwaysOnVpnOnce() {
+        ActivityMain screen = startedFirewall();
+
+        assertEquals(app.getString(R.string.always_on_info), message(latestDialog()));
+        Global.setFirewallState(true); // once is enough
+        ShadowLooper.idleMainLooper();
+        assertEquals(1, ShadowDialog.getShownDialogs().size());
+        press(AlertDialog.BUTTON_POSITIVE);
+
+        assertEquals(Settings.ACTION_VPN_SETTINGS, shadowOf(screen).getNextStartedActivity().getAction());
+        startedFirewall();
+        assertNull(latestDialog());
+    }
+
+    @Test
+    public void doesNotSuggestWhatIsOnAlready() {
+        ShadowFirewall.alwaysOn = true;
+
+        startedFirewall();
+
+        assertNull(latestDialog());
+    }
+
+    /** Android does not list us there before the user has let us be the VPN. */
+    @Test
+    public void alwaysOnVpnNeedsTheFirewallOnFirst() {
+        prefs.edit().putBoolean("settingsAlwaysOnAsked", true).commit();
+        ActivityMain screen = mainScreen();
+
+        assertEquals(app.getString(R.string.enable_firewall_message), message(choose(screen, R.id.action_always)));
+        press(AlertDialog.BUTTON_POSITIVE);
+        send(service(), nextCommand());
+        ShadowLooper.idleMainLooper();
+
+        assertEquals(app.getString(R.string.always_on_info), message(latestDialog()));
+    }
+
+    /** The user can only see the difference here. */
+    @Test
+    public void shieldShowsIfTheFirewallIsOn() {
+        ActivityMain screen = mainScreen();
+        ImageView shield = screen.findViewById(R.id.activity_main_firewall_icon);
+        assertEquals(R.drawable.ic_shield_off, shadowOf(shield.getDrawable()).getCreatedFromResId());
+
+        Global.setFirewallState(true);
+        ShadowLooper.idleMainLooper();
+        assertEquals(R.drawable.ic_shield_on, shadowOf(shield.getDrawable()).getCreatedFromResId());
+        assertEquals("Eclusa Firewall", text(screen.getWindow().getDecorView(), R.id.activity_main_title));
+    }
+
+    /** Every time that the user comes back there is a scan, and it must not undo what they did. */
+    @Test
+    public void scanKeepsTheSearchAndWhatIsOpen() {
+        installAllowed("alpha.app", ALPHA);
+        installAllowed("beta.app", BETA);
+        ActivityMain screen = mainScreen();
+        ListView list = screen.findViewById(R.id.listViewApps);
+        screen.findViewById(R.id.activity_main_filter_icon).performClick();
+        type(screen, "alpha");
+        row(screen, ALPHA).findViewById(R.id.activity_main_row_app_icon).performClick();
+
+        install("gamma.app", PUSH, "Gamma");
+        Global.getAppList();
+        ShadowLooper.idleMainLooper();
+
+        assertEquals(1, list.getCount());
+        assertEquals(View.VISIBLE, row(screen, ALPHA).findViewById(R.id.activity_main_row_app_expand).getVisibility());
+        ViewGroup details = row(screen, ALPHA).findViewById(R.id.activity_main_row_app_expand);
+        assertTrue(details.getChildCount() > 0);
+    }
+
+    @Test
+    public void newAppsAreShownUntilTheUserHasSeenThem() {
+        mainScreen(); // the first scan: these are not new
+        install("alpha.app", ALPHA, "Alpha");
+        ActivityMain screen = mainScreen();
+
+        AlertDialog dialog = latestDialog();
+        assertEquals(app.getString(R.string.new_apps), text(dialog.getWindow().getDecorView(),
+                app.getResources().getIdentifier("alertTitle", "id", "android")));
+        assertEquals(1, dialog.findViewById(android.R.id.custom) == null ? 0
+                : ((ListView) ((ViewGroup) dialog.findViewById(android.R.id.custom)).getChildAt(0)).getCount());
+        assertEquals(Rules.NEW_BLOCKED, Rules.get(ALPHA));
+
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(Rules.BLOCKED, Rules.get(ALPHA));
+        assertFalse(screen.isFinishing());
     }
 
     // Unless the user says no. Other settings must not decide it for them

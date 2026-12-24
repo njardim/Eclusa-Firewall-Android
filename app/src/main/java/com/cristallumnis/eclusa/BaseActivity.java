@@ -13,9 +13,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.window.OnBackInvokedDispatcher;
 
-/**
- * What newer versions of Android expect from every screen.
- */
+/** What newer versions of Android expect from every screen, and the search that each has. */
 abstract class BaseActivity extends Activity {
 
     private EditText searchField;
@@ -90,7 +88,7 @@ abstract class BaseActivity extends Activity {
     }
 
     private InputMethodManager keyboard() {
-        return (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        return getSystemService(InputMethodManager.class);
     }
 
     @SuppressLint("GestureBackNavigation") // see onCreate()

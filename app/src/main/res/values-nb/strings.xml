@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Apper i brannmuren</string>
+    <string name="apps_to_block">Apper som skal blokkeres</string>
 
     <string name="activity_main_menu_apps_system">Vis systemapper</string>
     <string name="activity_main_menu_apps_toggle">Tillat/blokker alle</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blokker nye apper</string>
     <string name="activity_main_menu_help">Hjelp</string>
     <string name="activity_main_menu_refresh">Oppdater apper</string>
-    <string name="activity_main_menu_always">Alltid på...</string>
+    <string name="activity_main_menu_always">Alltid-på-VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Tøm loggen</string>
     <string name="activity_logs_menu_share_logs">Del loggen</string>
-    <string name="activity_logs_menu_log_level">Angi loggnivå</string>
     <string name="activity_logs_menu_refresh">Oppdater</string>
 
     <string name="log_level_set">Velg loggnivå</string>
-    <string name="log_level_message1">Det nye loggnivået gjelder fra nå av.</string>
 
     <string name="sort_option_set">Velg sortering</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Laster inn applisten</string>
     <string name="cleared">Loggen er tømt</string>
 
-    <string name="BuildingApps">Lager applisten</string>
     <string name="InfoLoadingApps">Bare apper med internettilgang vises</string>
-    <string name="dialog_enable_always_on_info">Slå på alltid på-VPN i Android-innstillingene...</string>
-    <string name="dialog_enable_boot_info">Du må kanskje også slå på alltid på-VPN i Android-innstillingene...</string>
+    <string name="always_on_info">Android lar bare deg selv slå på dette. Etterpå kan ingen annen VPN-app erstatte brannmuren.\n\n1. Trykk på OK og deretter på tannhjulet ved siden av Eclusa Firewall.\n2. Slå på «Alltid-på-VPN».\n3. La «Blokker tilkoblinger uten VPN» være av, ellers mister også appene du tillater, internett.</string>
 
     <string name="cannot_open">Denne telefonen har ingen app eller skjerm for det</string>
     <string name="new_apps">Nye apper</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Dette er ikke et gyldig subnett</string>
     <string name="select_app">Velg app</string>
     <string name="widget_app">App i brannmuren</string>
-    <string name="no_date">INGEN DATO</string>
+    <string name="logs_off">Loggene er av. Velg et nivå i menyen for å slå dem på: fra 1, det brannmuren gjør, til 4, alle detaljer.</string>
+    <string name="menu">Meny</string>
+    <string name="show_details">Detaljer</string>
+    <string name="state_allowed">Tillatt</string>
+    <string name="state_blocked">Blokkert</string>
     <string name="activity_logs_menu_logcat">Skriv til Logcat</string>
 </resources>

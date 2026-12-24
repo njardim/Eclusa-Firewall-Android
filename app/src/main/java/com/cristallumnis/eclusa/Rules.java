@@ -20,13 +20,25 @@ final class Rules {
 
     static final int NONE = -1;
     static final int ALLOWED = 10;
-    static final int BLOCKED = 30; // or above, see AppInfo.fw
+    static final int NEW_ALLOWED = 20;
+    static final int NOTIFY_ALLOWED = 25; // new, and the user has yet to hear about it
+    static final int BLOCKED = 30;
+    static final int NEW_BLOCKED = 40;
+    static final int NOTIFY_BLOCKED = 45;
 
     private static final String RULE = "RULE-";     // + package name
     private static final String WIDGET = "WIDGET-"; // + widget ID = package name
     private static final String INSTALLED = "settingsInstalled"; // when we were, see checkInstallation()
 
     private Rules() {
+    }
+
+    static boolean isBlocked(int fw) {
+        return fw >= BLOCKED;
+    }
+
+    static boolean isNew(int fw) {
+        return (fw != NONE) && (fw != ALLOWED) && (fw != BLOCKED);
     }
 
     // Packages can share a UID, and then they can only be blocked together
@@ -67,7 +79,7 @@ final class Rules {
     static List<String> blocked() {
         List<String> blocked = new ArrayList<>();
         for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
-            if (entry.getKey().startsWith(RULE) && (Integer) entry.getValue() >= BLOCKED) {
+            if (entry.getKey().startsWith(RULE) && isBlocked((Integer) entry.getValue())) {
                 blocked.add(entry.getKey().substring(RULE.length()));
             }
         }
@@ -81,7 +93,7 @@ final class Rules {
     static synchronized void forgetAllowed(Set<String> installed) {
         SharedPreferences.Editor edit = prefs().edit();
         for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
-            if (entry.getKey().startsWith(RULE) && (Integer) entry.getValue() < BLOCKED
+            if (entry.getKey().startsWith(RULE) && !isBlocked((Integer) entry.getValue())
                     && !installed.contains(entry.getKey().substring(RULE.length()))) {
                 edit.remove(entry.getKey());
             }
@@ -96,12 +108,21 @@ final class Rules {
         }
     }
 
-    // The UID of the app on a widget, or NONE
+    static void removeWidget(int widgetId) {
+        prefs().edit().remove(WIDGET + widgetId).apply();
+    }
+
+    // The app of a widget, or null
+    static String getWidgetPackage(int widgetId) {
+        return prefs().getString(WIDGET + widgetId, null);
+    }
+
+    // Its UID, or NONE if it is gone
     static int getWidget(int widgetId) {
-        String packageName = prefs().getString(WIDGET + widgetId, null);
+        String packageName = getWidgetPackage(widgetId);
         if (packageName != null) {
             try {
-                return packageManager().getApplicationInfo(packageName, 0).uid;
+                return packageManager().getPackageUid(packageName, 0);
             } catch (PackageManager.NameNotFoundException e) {
                 Logs.myLog("Widget app not installed: " + packageName, 4);
             }
@@ -119,6 +140,7 @@ final class Rules {
         long installed = self().firstInstallTime;
         if (prefs().getLong(INSTALLED, installed) != installed) {
             edit.putBoolean("settingsFirstRun", true);
+            edit.remove("settingsAlwaysOnAsked"); // Android does not restore that option
         }
         edit.putLong(INSTALLED, installed).apply();
     }

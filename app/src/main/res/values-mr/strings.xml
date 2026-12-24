@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">फायरवॉलमधील अ‍ॅप्स</string>
+    <string name="apps_to_block">ब्लॉक करायची अ‍ॅप्स</string>
 
     <string name="activity_main_menu_apps_system">सिस्टम अ‍ॅप्स पहा</string>
     <string name="activity_main_menu_apps_toggle">सर्वांना अनुमती द्या/ब्लॉक करा</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">नवीन अ‍ॅप्स ब्लॉक करा</string>
     <string name="activity_main_menu_help">मदत</string>
     <string name="activity_main_menu_refresh">अ‍ॅप्स रिफ्रेश करा</string>
-    <string name="activity_main_menu_always">नेहमी सुरू...</string>
+    <string name="activity_main_menu_always">नेहमी सुरू असलेले VPN</string>
 
     <string name="activity_logs_menu_clear_logs">लॉग साफ करा</string>
     <string name="activity_logs_menu_share_logs">लॉग शेअर करा</string>
-    <string name="activity_logs_menu_log_level">लॉगची पातळी</string>
     <string name="activity_logs_menu_refresh">रिफ्रेश करा</string>
 
     <string name="log_level_set">लॉगची पातळी निवडा</string>
-    <string name="log_level_message1">लॉगची नवीन पातळी आतापासून लागू आहे.</string>
 
     <string name="sort_option_set">क्रम निवडा</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">अ‍ॅप्सची सूची लोड होत आहे</string>
     <string name="cleared">लॉग साफ केला</string>
 
-    <string name="BuildingApps">अ‍ॅप्सची सूची तयार होत आहे</string>
     <string name="InfoLoadingApps">फक्त इंटरनेट वापरणारी अ‍ॅप्स दाखवली जातात</string>
-    <string name="dialog_enable_always_on_info">Android सेटिंग्जमध्ये नेहमी सुरू असलेले VPN सुरू करा...</string>
-    <string name="dialog_enable_boot_info">तुम्हाला Android सेटिंग्जमध्ये नेहमी सुरू असलेले VPN देखील सुरू करावे लागू शकते...</string>
+    <string name="always_on_info">Android हे फक्त तुम्हालाच सुरू करू देते. त्यानंतर दुसरे कोणतेही VPN अ‍ॅप फायरवॉलची जागा घेऊ शकत नाही.\n\n1. ओके वर टॅप करा, नंतर Eclusa Firewall च्या शेजारील गिअरवर टॅप करा.\n2. “नेहमी सुरू असलेले VPN” सुरू करा.\n3. “VPN शिवायची कनेक्शन ब्लॉक करा” बंद ठेवा, नाहीतर तुम्ही परवानगी दिलेली अ‍ॅप्सदेखील इंटरनेट गमावतील.</string>
 
     <string name="cannot_open">या फोनमध्ये त्यासाठी अ‍ॅप किंवा स्क्रीन नाही</string>
     <string name="new_apps">नवीन अ‍ॅप्स</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">हे वैध सबनेट नाही</string>
     <string name="select_app">अ‍ॅप निवडा</string>
     <string name="widget_app">फायरवॉलमधील अ‍ॅप</string>
-    <string name="no_date">तारीख नाही</string>
+    <string name="logs_off">लॉग बंद आहेत. ते सुरू करण्यासाठी मेनूमधून पातळी निवडा: 1 म्हणजे फायरवॉल काय करते, ते 4 म्हणजे सर्व तपशील.</string>
+    <string name="menu">मेनू</string>
+    <string name="show_details">तपशील</string>
+    <string name="state_allowed">परवानगी आहे</string>
+    <string name="state_blocked">ब्लॉक केले आहे</string>
     <string name="activity_logs_menu_logcat">Logcat मध्ये लिहा</string>
 </resources>

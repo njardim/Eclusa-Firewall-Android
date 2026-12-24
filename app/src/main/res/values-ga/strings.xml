@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Aipeanna</string>
+    <string name="apps_to_block">Aipeanna le cosc</string>
 
     <string name="activity_main_menu_apps_system">Taispeáin aipeanna an chórais</string>
     <string name="activity_main_menu_apps_toggle">Ceadaigh/coisc gach ceann</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Coisc aipeanna nua</string>
     <string name="activity_main_menu_help">Cabhair</string>
     <string name="activity_main_menu_refresh">Athnuaigh aipeanna</string>
-    <string name="activity_main_menu_always">Ar siúl i gcónaí...</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Glan an loga</string>
     <string name="activity_logs_menu_share_logs">Comhroinn an loga</string>
-    <string name="activity_logs_menu_log_level">Leibhéal an loga</string>
     <string name="activity_logs_menu_refresh">Athnuaigh</string>
 
     <string name="log_level_set">Roghnaigh leibhéal an loga</string>
-    <string name="log_level_message1">Tá leibhéal nua an loga i bhfeidhm as seo amach.</string>
 
     <string name="sort_option_set">Roghnaigh an t-ord</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Liosta na n-aipeanna á lódáil</string>
     <string name="cleared">Glanadh an loga</string>
 
-    <string name="BuildingApps">Liosta na n-aipeanna á chruthú</string>
     <string name="InfoLoadingApps">Ní thaispeántar ach aipeanna a bhfuil rochtain idirlín acu</string>
-    <string name="dialog_enable_always_on_info">Cuir VPN atá ar siúl i gcónaí ar siúl i socruithe Android...</string>
-    <string name="dialog_enable_boot_info">B\'fhéidir go mbeidh ort VPN atá ar siúl i gcónaí a chur ar siúl i socruithe Android freisin...</string>
+    <string name="always_on_info">Ní ligeann Android ach duitse é seo a chur ar siúl. Ina dhiaidh sin ní féidir le haon aip VPN eile áit an bhalla dóiteáin a ghlacadh.\n\n1. Tapáil OK, agus ansin an giar in aice le Eclusa Firewall.\n2. Cuir “Always-on VPN” ar siúl.\n3. Fág “Block connections without VPN” múchta, nó caillfidh na haipeanna a cheadaíonn tú an tIdirlíon freisin.</string>
 
     <string name="cannot_open">Níl aip ná scáileán ag an bhfón seo chuige sin</string>
     <string name="new_apps">Aipeanna nua</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Ní folíonra bailí é seo</string>
     <string name="select_app">Roghnaigh aip</string>
     <string name="widget_app">Aip sa bhalla dóiteáin</string>
-    <string name="no_date">GAN DÁTA</string>
+    <string name="logs_off">Tá na logaí múchta. Chun iad a chur ar siúl, roghnaigh leibhéal sa roghchlár: ó 1, an méid a dhéanann an balla dóiteáin, go 4, gach sonra.</string>
+    <string name="menu">Roghchlár</string>
+    <string name="show_details">Sonraí</string>
+    <string name="state_allowed">Ceadaithe</string>
+    <string name="state_blocked">Coiscthe</string>
     <string name="activity_logs_menu_logcat">Scríobh chuig Logcat</string>
 </resources>

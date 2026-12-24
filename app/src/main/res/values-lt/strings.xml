@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Programos</string>
+    <string name="apps_to_block">Blokuojamos programos</string>
 
     <string name="activity_main_menu_apps_system">Rodyti sistemos programas</string>
     <string name="activity_main_menu_apps_toggle">Leisti/blokuoti visas</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Blokuoti naujas programas</string>
     <string name="activity_main_menu_help">Pagalba</string>
     <string name="activity_main_menu_refresh">Atnaujinti programas</string>
-    <string name="activity_main_menu_always">Visada įjungta...</string>
+    <string name="activity_main_menu_always">Visada įjungtas VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Išvalyti žurnalą</string>
     <string name="activity_logs_menu_share_logs">Bendrinti žurnalą</string>
-    <string name="activity_logs_menu_log_level">Žurnalo lygis</string>
     <string name="activity_logs_menu_refresh">Atnaujinti</string>
 
     <string name="log_level_set">Pasirinkite žurnalo lygį</string>
-    <string name="log_level_message1">Naujas žurnalo lygis galioja nuo dabar.</string>
 
     <string name="sort_option_set">Pasirinkite rikiavimą</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Įkeliamas programų sąrašas</string>
     <string name="cleared">Žurnalas išvalytas</string>
 
-    <string name="BuildingApps">Sudaromas programų sąrašas</string>
     <string name="InfoLoadingApps">Rodomos tik prieigą prie interneto turinčios programos</string>
-    <string name="dialog_enable_always_on_info">Įjunkite visada įjungtą VPN „Android“ nustatymuose...</string>
-    <string name="dialog_enable_boot_info">Gali reikėti įjungti ir visada įjungtą VPN „Android“ nustatymuose...</string>
+    <string name="always_on_info">„Android“ leidžia tai įjungti tik jums. Po to jokia kita VPN programa negalės pakeisti užkardos.\n\n1. Palieskite „Gerai“, tada krumpliaratį šalia Eclusa Firewall.\n2. Įjunkite „Visada įjungtas VPN“.\n3. „Blokuoti ryšius be VPN“ palikite išjungtą, kitaip be interneto liks ir leidžiamos programos.</string>
 
     <string name="cannot_open">Šiame telefone nėra tam skirtos programos ar ekrano</string>
     <string name="new_apps">Naujos programos</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Tai netinkamas potinklis</string>
     <string name="select_app">Pasirinkite programą</string>
     <string name="widget_app">Programa užkardoje</string>
-    <string name="no_date">NĖRA DATOS</string>
+    <string name="logs_off">Žurnalai išjungti. Norėdami juos įjungti, meniu pasirinkite lygį: nuo 1, ką daro užkarda, iki 4, visa išsami informacija.</string>
+    <string name="menu">Meniu</string>
+    <string name="show_details">Išsami informacija</string>
+    <string name="state_allowed">Leidžiama</string>
+    <string name="state_blocked">Užblokuota</string>
     <string name="activity_logs_menu_logcat">Rašyti į „Logcat“</string>
 </resources>

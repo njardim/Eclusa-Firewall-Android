@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">فائر وال میں ایپس</string>
+    <string name="apps_to_block">بلاک کرنے کے لیے ایپس</string>
 
     <string name="activity_main_menu_apps_system">سسٹم ایپس دیکھیں</string>
     <string name="activity_main_menu_apps_toggle">سب کو اجازت دیں/بلاک کریں</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">نئی ایپس بلاک کریں</string>
     <string name="activity_main_menu_help">مدد</string>
     <string name="activity_main_menu_refresh">ایپس تازہ کریں</string>
-    <string name="activity_main_menu_always">ہمیشہ آن...</string>
+    <string name="activity_main_menu_always">ہمیشہ آن VPN</string>
 
     <string name="activity_logs_menu_clear_logs">لاگ صاف کریں</string>
     <string name="activity_logs_menu_share_logs">لاگ شیئر کریں</string>
-    <string name="activity_logs_menu_log_level">لاگ کی سطح</string>
     <string name="activity_logs_menu_refresh">تازہ کریں</string>
 
     <string name="log_level_set">لاگ کی سطح منتخب کریں</string>
-    <string name="log_level_message1">لاگ کی نئی سطح ابھی سے نافذ ہے۔</string>
 
     <string name="sort_option_set">ترتیب منتخب کریں</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">ایپس کی فہرست لوڈ ہو رہی ہے</string>
     <string name="cleared">لاگ صاف ہو گیا</string>
 
-    <string name="BuildingApps">ایپس کی فہرست بن رہی ہے</string>
     <string name="InfoLoadingApps">صرف انٹرنیٹ تک رسائی والی ایپس دکھائی جاتی ہیں</string>
-    <string name="dialog_enable_always_on_info">Android کی ترتیبات میں ہمیشہ آن VPN کو آن کریں...</string>
-    <string name="dialog_enable_boot_info">آپ کو Android کی ترتیبات میں ہمیشہ آن VPN بھی آن کرنا پڑ سکتا ہے...</string>
+    <string name="always_on_info">Android اسے آن کرنے کی اجازت صرف آپ کو دیتا ہے۔ اس کے بعد کوئی دوسری VPN ایپ فائر وال کی جگہ نہیں لے سکتی۔\n\n1. ٹھیک ہے پر تھپتھپائیں، پھر Eclusa Firewall کے ساتھ والے گیئر پر تھپتھپائیں۔\n2. \"ہمیشہ آن VPN\" کو آن کریں۔\n3. \"بنا VPN والے کنکشنز کو مسدود کریں\" کو آف رہنے دیں، ورنہ جن ایپس کو آپ اجازت دیتے ہیں وہ بھی انٹرنیٹ سے محروم ہو جائیں گی۔</string>
 
     <string name="cannot_open">اس فون میں اس کے لیے کوئی ایپ یا اسکرین نہیں ہے</string>
     <string name="new_apps">نئی ایپس</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">یہ درست سب نیٹ نہیں ہے</string>
     <string name="select_app">ایپ منتخب کریں</string>
     <string name="widget_app">فائر وال میں ایپ</string>
-    <string name="no_date">تاریخ نہیں</string>
+    <string name="logs_off">لاگز آف ہیں۔ انہیں آن کرنے کے لیے مینو میں ایک سطح منتخب کریں: 1 یعنی فائر وال کیا کرتا ہے، سے 4 یعنی تمام تفصیلات تک۔</string>
+    <string name="menu">مینو</string>
+    <string name="show_details">تفصیلات</string>
+    <string name="state_allowed">اجازت ہے</string>
+    <string name="state_blocked">بلاک ہے</string>
     <string name="activity_logs_menu_logcat">Logcat میں لکھیں</string>
 </resources>

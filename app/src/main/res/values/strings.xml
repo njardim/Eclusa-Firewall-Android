@@ -1,7 +1,7 @@
-<!-- Changed from the original version: see README.md -->
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="activity_main_menu_title">Apps to Firewall</string>
+    <string name="apps_to_block">Apps to Firewall</string>
 
     <string name="activity_main_menu_apps_system">View System Apps</string>
     <string name="activity_main_menu_apps_toggle">Allow/Block All</string>
@@ -14,15 +14,13 @@
     <string name="activity_main_menu_autofw">Firewall New Apps</string>
     <string name="activity_main_menu_help">Help</string>
     <string name="activity_main_menu_refresh">Refresh Apps</string>
-    <string name="activity_main_menu_always">Always on...</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Clear Logs</string>
     <string name="activity_logs_menu_share_logs">Share Logs</string>
-    <string name="activity_logs_menu_log_level">Set Log Level</string>
     <string name="activity_logs_menu_refresh">Refresh</string>
 
     <string name="log_level_set">Select Logging Level</string>
-    <string name="log_level_message1">New log level will take affect from now.</string>
 
     <string name="sort_option_set">Select sorting option</string>
 
@@ -62,10 +60,8 @@
     <string name="LoadingApps">Loading App List</string>
     <string name="cleared">Log Cleared</string>
 
-    <string name="BuildingApps">Building App List</string>
     <string name="InfoLoadingApps">Only apps with Internet access will be displayed</string>
-    <string name="dialog_enable_always_on_info">Please enable Always-on VPN in Android settings...</string>
-    <string name="dialog_enable_boot_info">You may also need to enable Always-on VPN in Android settings...</string>
+    <string name="always_on_info">Android only lets you turn this on yourself. Then no other VPN app can replace the firewall.\n\n1. Tap OK, and then the gear next to Eclusa Firewall.\n2. Turn on “Always-on VPN”.\n3. Leave “Block connections without VPN” off, or the apps that you allow lose the Internet too.</string>
 
     <string name="cannot_open">This phone has no app or screen for that</string>
     <string name="new_apps">New Apps</string>
@@ -80,6 +76,10 @@
     <string name="dialog_subnet_invalid">This is not a valid subnet</string>
     <string name="select_app">Select App</string>
     <string name="widget_app">Firewall App</string>
-    <string name="no_date">NO DATE</string>
+    <string name="logs_off">The logs are off. To turn them on, choose a level in the menu: from 1, what the firewall does, to 4, every detail.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Details</string>
+    <string name="state_allowed">Allowed</string>
+    <string name="state_blocked">Blocked</string>
     <string name="activity_logs_menu_logcat">Log to Logcat</string>
 </resources>

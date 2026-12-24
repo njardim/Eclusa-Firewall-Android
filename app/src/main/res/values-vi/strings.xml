@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Ứng dụng</string>
+    <string name="apps_to_block">Ứng dụng cần chặn</string>
 
     <string name="activity_main_menu_apps_system">Xem ứng dụng hệ thống</string>
     <string name="activity_main_menu_apps_toggle">Cho phép/chặn tất cả</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Chặn ứng dụng mới</string>
     <string name="activity_main_menu_help">Trợ giúp</string>
     <string name="activity_main_menu_refresh">Làm mới ứng dụng</string>
-    <string name="activity_main_menu_always">Luôn bật...</string>
+    <string name="activity_main_menu_always">VPN luôn bật</string>
 
     <string name="activity_logs_menu_clear_logs">Xóa nhật ký</string>
     <string name="activity_logs_menu_share_logs">Chia sẻ nhật ký</string>
-    <string name="activity_logs_menu_log_level">Mức nhật ký</string>
     <string name="activity_logs_menu_refresh">Làm mới</string>
 
     <string name="log_level_set">Chọn mức nhật ký</string>
-    <string name="log_level_message1">Mức nhật ký mới có hiệu lực từ bây giờ.</string>
 
     <string name="sort_option_set">Chọn cách sắp xếp</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Đang tải danh sách ứng dụng</string>
     <string name="cleared">Đã xóa nhật ký</string>
 
-    <string name="BuildingApps">Đang tạo danh sách ứng dụng</string>
     <string name="InfoLoadingApps">Chỉ hiển thị các ứng dụng có quyền truy cập Internet</string>
-    <string name="dialog_enable_always_on_info">Vui lòng bật VPN luôn bật trong phần cài đặt Android...</string>
-    <string name="dialog_enable_boot_info">Có thể bạn cũng cần bật VPN luôn bật trong phần cài đặt Android...</string>
+    <string name="always_on_info">Android chỉ cho phép chính bạn bật tùy chọn này. Sau đó, không ứng dụng VPN nào khác có thể thay thế tường lửa.\n\n1. Nhấn OK, sau đó nhấn vào bánh răng bên cạnh Eclusa Firewall.\n2. Bật “VPN luôn bật”.\n3. Để “Chặn các đường kết nối không qua VPN” ở trạng thái tắt, nếu không các ứng dụng bạn cho phép cũng sẽ mất Internet.</string>
 
     <string name="cannot_open">Điện thoại này không có ứng dụng hoặc màn hình cho việc đó</string>
     <string name="new_apps">Ứng dụng mới</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Đây không phải là mạng con hợp lệ</string>
     <string name="select_app">Chọn ứng dụng</string>
     <string name="widget_app">Ứng dụng trong tường lửa</string>
-    <string name="no_date">KHÔNG CÓ NGÀY</string>
+    <string name="logs_off">Nhật ký đang tắt. Để bật, hãy chọn một mức trong menu: từ 1, những gì tường lửa làm, đến 4, mọi chi tiết.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Chi tiết</string>
+    <string name="state_allowed">Được phép</string>
+    <string name="state_blocked">Bị chặn</string>
     <string name="activity_logs_menu_logcat">Ghi vào Logcat</string>
 </resources>

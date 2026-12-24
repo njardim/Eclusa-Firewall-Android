@@ -1,4 +1,4 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 package com.cristallumnis.eclusa;
 
 import android.app.PendingIntent;
@@ -7,70 +7,38 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.view.View;
 import android.widget.RemoteViews;
 
-
+/** Turns the firewall on and off. */
 public class Widget1Provider extends AppWidgetProvider {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        super.onReceive(context, intent);
-
-        Logs.myLog("Widget1 - onReceive() - Action = " + intent.getAction(),4);
-
-        // Toggle the firewall - via specific targeted Intent
         if (Global.TOGGLE.equals(intent.getAction())) {
-            // Do the ACTION - do not care which widget1 instance triggered it
-            if (Global.getFirewallState()) {
-                Logs.myLog("Widget1 - onReceive() - Action - Turn off",4);
+            if (ServiceFW.attend(context)) {
+                Logs.myLog("Widget - the firewall came back when this tap started us", 2);
+            } else if (Global.getFirewallState()) {
                 Global.sendCommand(Global.FIREWALL_STOP);
             } else {
-                Logs.myLog("Widget1 - onReceive() - Action - Start as a foreground service",4);
-                if (ServiceFW.start(context, Global.FIREWALL_WIDGET)) {
-                    updateGUIAll(context, true);
-                }
+                ServiceFW.start(context, Global.FIREWALL_WIDGET);
             }
-            // No need to update widgets - firewall state change will update
-        }
-
-        // Receive update from the service - update icon
-        if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(intent.getAction())) {
-            updateGUIAll(context, false);
-        }
-    }
-
-    // Loop through all Widgets of this class - updating
-    private void updateGUIAll(Context context, boolean starting)
-    {
-        int[] ids = AppWidgetManager.getInstance(context).getAppWidgetIds(
-                new ComponentName(context, Widget1Provider.class));
-        Logs.myLog("Widget1 - updateGUIAll() - Number of Widgets = " + ids.length,4);
-        for (int id : ids) {
-            updateGUI(context, id, starting);
+        } else if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(intent.getAction())) {
+            for (int id : AppWidgetManager.getInstance(context).getAppWidgetIds(
+                    new ComponentName(context, Widget1Provider.class))) {
+                update(context, id);
+            }
         }
     }
 
-    void updateGUI(Context context, int appWidgetId, boolean starting)
-    {
-        Logs.myLog("Widget1 - updateGUI() - Widget ID = " + appWidgetId,4);
-
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget1_layout);
-
+    // What the firewall really does: it can take a while to start, or fail
+    static void update(Context context, int id) {
         boolean on = Global.getFirewallState();
-        views.setImageViewResource(R.id.widgit1_switch,
-                on ? R.drawable.switch_on : starting ? R.drawable.switch_wait : R.drawable.switch_off);
-        views.setViewVisibility(R.id.widgit1_disabled, on || starting ? View.INVISIBLE : View.VISIBLE);
-        views.setViewVisibility(R.id.widgit1_wall, on || starting ? View.VISIBLE : View.INVISIBLE);
-
-        // Attach an on-click listener to the button
-        Intent intent = new Intent(context, Widget1Provider.class);
-        intent.setAction(Global.TOGGLE);
-        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, appWidgetId, intent, PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.widgit1_switch, pendingIntent);
-
-        // Tell the AppWidgetManager to perform an update on the current app widget
-        AppWidgetManager.getInstance(context).updateAppWidget(appWidgetId, views);
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget1_layout);
+        views.setImageViewResource(R.id.widget1_icon, on ? R.mipmap.ic_launcher : R.drawable.widget_off);
+        views.setContentDescription(R.id.widget1_icon,
+                context.getString(on ? R.string.notify_firewall_on : R.string.notify_firewall_off));
+        views.setOnClickPendingIntent(R.id.widget1_icon, PendingIntent.getBroadcast(context, id,
+                new Intent(context, Widget1Provider.class).setAction(Global.TOGGLE), PendingIntent.FLAG_IMMUTABLE));
+        AppWidgetManager.getInstance(context).updateAppWidget(id, views);
     }
 }

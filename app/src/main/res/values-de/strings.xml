@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Changed from the original version: see README.md -->
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
-    <string name="activity_main_menu_title">Apps in der Firewall</string>
+    <string name="apps_to_block">Zu blockierende Apps</string>
     <string name="activity_main_menu_apps_system">Zeige System-Apps</string>
     <string name="activity_main_menu_apps_toggle">Sperre/Erlaube alle</string>
     <string name="activity_main_menu_apps_user">Zeige Nutzer-Apps</string>
@@ -12,13 +12,11 @@
     <string name="activity_main_menu_autofw">"Blockiere neue Apps "</string>
     <string name="activity_main_menu_help">Hilfe</string>
     <string name="activity_main_menu_refresh">Lade Apps neu</string>
-    <string name="activity_main_menu_always">Immer an...</string>
+    <string name="activity_main_menu_always">Durchgehend aktives VPN</string>
     <string name="activity_logs_menu_clear_logs">Lösche Protokolle</string>
     <string name="activity_logs_menu_share_logs">Teile Protokolle</string>
-    <string name="activity_logs_menu_log_level">Setze Protokollgrad</string>
     <string name="activity_logs_menu_refresh">Neu laden</string>
     <string name="log_level_set">Wähle Protokollgrad</string>
-    <string name="log_level_message1">Neuer Protokollgrad ist jetzt aktiv.</string>
     <string name="sort_option_set">Wähle Sortieroption</string>
     <string name="dialog_warning">Warnung!</string>
     <string name="dialog_blockAll">Blockiere alle</string>
@@ -48,12 +46,10 @@
     <string name="dialog_toggleAll_push">%s wird nicht mit den anderen blockiert, weil es die Benachrichtigungen der meisten Apps liefert. Zum Blockieren in der Liste darauf tippen.</string>
     <string name="LoadingApps">Lade App-Liste</string>
     <string name="cleared">Protokoll geleert</string>
-    <string name="BuildingApps">Erstelle App-Liste</string>
     <string name="InfoLoadingApps">Nur Apps mit Internetzugriff werden angezeigt</string>
 
     <string name="dialog_toggleAll_message">Um alle Benutzer-Apps zu sperren oder zu erlauben, wählen Sie unten die entsprechende Schaltfläche.</string>
-    <string name="dialog_enable_always_on_info">Bitte aktivieren Sie „Durchgehend aktives VPN“ in den Android-Einstellungen...</string>
-    <string name="dialog_enable_boot_info">Eventuell müssen Sie auch „Durchgehend aktives VPN“ in den Android-Einstellungen aktivieren...</string>
+    <string name="always_on_info">Android lässt nur Sie selbst dies einschalten. Danach kann keine andere VPN-App die Firewall ersetzen.\n\n1. Tippen Sie auf OK und dann auf das Zahnrad neben Eclusa Firewall.\n2. Schalten Sie „Durchgehend aktives VPN“ ein.\n3. Lassen Sie „Verbindungen ohne VPN blockieren“ ausgeschaltet, sonst haben auch die erlaubten Apps kein Internet mehr.</string>
 
     <string name="cannot_open">Dafür gibt es auf diesem Gerät keine App oder Einstellung</string>
     <string name="new_apps">Neue Apps</string>
@@ -68,6 +64,10 @@
     <string name="dialog_subnet_invalid">Das ist kein gültiges Subnetz</string>
     <string name="select_app">App auswählen</string>
     <string name="widget_app">App in der Firewall</string>
-    <string name="no_date">KEIN DATUM</string>
+    <string name="logs_off">Die Protokolle sind ausgeschaltet. Wählen Sie im Menü eine Stufe, um sie einzuschalten: von 1, was die Firewall tut, bis 4, alle Einzelheiten.</string>
+    <string name="menu">Menü</string>
+    <string name="show_details">Details</string>
+    <string name="state_allowed">Erlaubt</string>
+    <string name="state_blocked">Blockiert</string>
     <string name="activity_logs_menu_logcat">In Logcat schreiben</string>
 </resources>

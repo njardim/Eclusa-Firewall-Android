@@ -1,14 +1,14 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 package com.cristallumnis.eclusa;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.graphics.drawable.Icon;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
+/** The tile in the quick settings of Android, which shows by itself if it is on or off. */
 public class MyQSTileService extends TileService {
 
     private final BroadcastReceiver firewallState = new BroadcastReceiver() {
@@ -37,8 +37,6 @@ public class MyQSTileService extends TileService {
         boolean on = Global.getFirewallState();
         Tile tile = getQsTile();
         tile.setState(on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-        tile.setLabel(on ? "FW ON" : "FW OFF");
-        tile.setIcon(Icon.createWithResource(this, R.drawable.ic_shield));
         tile.updateTile();
     }
 

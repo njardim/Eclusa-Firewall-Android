@@ -1,4 +1,0 @@
-<!-- The app of a widget is blocked: a badge on the corner of the widget, whatever the shape of its cell -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/state_blocked" android:left="42dp" android:top="42dp" android:right="0dp" android:bottom="0dp" />
-</layer-list>

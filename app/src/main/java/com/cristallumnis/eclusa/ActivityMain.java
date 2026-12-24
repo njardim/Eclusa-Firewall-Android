@@ -1,125 +1,91 @@
-// Changed from the original version: see README.md
+// Modified for Eclusa Firewall: see LICENSE
 package com.cristallumnis.eclusa;
 
 import android.Manifest;
-import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
-
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.net.VpnService;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ImageSpan;
-import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
-
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.List;
 
-import static com.cristallumnis.eclusa.Global.APPLIST_DOING;
+public class ActivityMain extends AppListActivity {
 
+    private static final int CONSENT = 1; // to be the VPN
 
-// public class ActivityMain extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener, ActivityMainListener  {
-public class ActivityMain extends BaseActivity implements ActivityMainListener{
+    private AlertDialog newApps = null;
+    private AlertDialog alwaysOn = null;
 
-    // private static long currentProgress = 0;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
-    private Dialog dialogAppRebuildProgress = null;
+        findViewById(R.id.activity_main_firewall_icon).setOnClickListener(v -> confirmFirewallStateChange());
 
-    private Dialog dialogNewApps = null;
-
-    private BroadcastListener mReceiver;
-
-    // Master list of apps - copied from a global list built by the service
-    ArrayList<AppInfo> appListCopy;
-    private AppInfoAdapterMain appListCopyAdaptor;
-    private ListView appListCopyListview;
-
-    Context myContext;
-
-    private class BroadcastListener extends BroadcastReceiver {
-        public void onReceive(Context context, Intent intent) {
-            Logs.myLog("ActivityMain Received intent: " + intent.getAction(), 4);
-
-            if (Global.REBUILD_APPS_DONE.equals(intent.getAction()))
-            {
-                Logs.myLog("Process Global.REBUILD_APPS_DONE", 2);
-                // close dialog just in case we are stil showing it
-                closeAppDialog();
-
-                // Catch for a previous change not processed
-                Logs.myLog("Global.rebuildGUIappList: " + String.valueOf(Global.rebuildGUIappList).toUpperCase(), 2);
-
-                if (Global.rebuildGUIappList == true)
-                {
-                    updateAppListCopy();
-                } else {
-                    if (appListCopy == null)
-                    {
-                        // This can happen if service is running, but GUI has only
-                        // just been created
-                        Logs.myLog("appListCopy = null, so need to build", 2);
-                        updateAppListCopy();
-                    } else {
-                        updateAppListCopyListView();
-                    }
-                }
-
-            }
-
-            if (Global.FIREWALL_STATE_CHANGE.equals(intent.getAction()) ) {
-                Logs.myLog("Process Global.FIREWALL_STATE_CHANGE", 2);
-                updateFirewallStateDisplay(true);
-            }
-
-
+        // Without it nobody hears about new apps, or that the firewall is off. Android shows this
+        // until the user has decided, and at most twice.
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
-    };
+    }
 
-    void updateFirewallStateDisplay(boolean fromService)
-    {
-        if (Global.getFirewallState() == false) {
-            TextView message = (TextView) findViewById(R.id.activity_main_firewall_message);
-            message.setText(getFirewallOffMessage());
-            message.setVisibility(View.VISIBLE);
-            setFirewallColor(R.color.firewall_off);
-        } else {
-            findViewById(R.id.activity_main_firewall_message).setVisibility(View.GONE);
-            setFirewallColor(R.color.firewall_on);
+    @Override
+    int title() {
+        return R.string.app_name;
+    }
+
+    @Override
+    int menu() {
+        return R.menu.menu_main;
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Global.notificationManager.cancel(Global.NOTIFICATION_OFF); // this screen says so too
+    }
+
+    @Override
+    void firewallChanged() {
+        boolean on = Global.getFirewallState();
+        ImageView shield = findViewById(R.id.activity_main_firewall_icon);
+        shield.setImageResource(on ? R.drawable.ic_shield_on : R.drawable.ic_shield_off);
+        shield.setContentDescription(getString(on ? R.string.notify_firewall_on : R.string.notify_firewall_off));
+
+        TextView message = findViewById(R.id.activity_main_firewall_message);
+        message.setText(getFirewallOffMessage());
+        message.setVisibility(on ? View.GONE : View.VISIBLE);
+
+        // Once: it is the choice of the user. And one thing at a time
+        if (on && (newApps == null) && !Global.prefs().getBoolean("settingsAlwaysOnAsked", false)
+                && !ServiceFW.isAlwaysOnVpn()) {
+            suggestAlwaysOn();
         }
     }
 
     // The shield is part of the text, so that it can go on in a second line in any language
-    private CharSequence getFirewallOffMessage()
-    {
+    private CharSequence getFirewallOffMessage() {
         int size = Math.round(24 * getResources().getDisplayMetrics().density);
-        Drawable shield = getDrawable(R.drawable.ic_shield).mutate();
-        shield.setTint(getColor(R.color.firewall_off));
+        Drawable shield = getDrawable(R.drawable.ic_shield_off);
         shield.setBounds(0, 0, size, size);
 
         SpannableStringBuilder message = new SpannableStringBuilder(getString(R.string.firewall_start_part1));
@@ -130,931 +96,248 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
         return message;
     }
 
-    private void setFirewallColor(int color)
-    {
-        ImageView icon = (ImageView) findViewById(R.id.activity_main_firewall_icon);
-        icon.setColorFilter(getColor(color));
-    }
-
-    @Override
-     protected void onCreate(Bundle savedInstanceState){
-        super.onCreate(savedInstanceState);
-
-        // Cancel any start notifications
-        NotificationManager notificationManager = (NotificationManager) getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
-        notificationManager.cancel(100);
-
-        setContentView(R.layout.activity_main2);
-
-        myContext = this;
-
-        Global.getSettings();
-        Logs.getLoggingLevel(); // gets level + housekeeping
-
-        // When app starts show user apps
-        Global.settingsEnableExpert = false;
-
-        Logs.myLog("ActivityMain - onCreate()", 2);
-
-        createGUI();
-
-        // Only if Android has not told us that the phone has started, which it does not after a "Force stop"
-        ServiceFW.attend(this);
-
-        // Without it nobody hears about new apps, or that the firewall is off. Android shows this
-        // until the user has decided, and at most twice.
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
-        }
-    }
-
-    void displayAppDialog()
-    {
-        Logs.myLog("ActivityMain - displayAppDialog()", 2);
-
-        // remove any old dialogs
-        closeAppDialog();
-
-        // Display a loading dialog box until the app list is prepared by the service.
-        dialogAppRebuildProgress = new AppListDialog(myContext);
-        dialogAppRebuildProgress.show();
-    }
-
-    private void closeAppDialog()
-    {
-        if (dialogAppRebuildProgress != null) {
-            Logs.myLog("Close dialog", 3);
-            dialogAppRebuildProgress.dismiss();
-            dialogAppRebuildProgress = null;
-        }
-    }
-
-    // If first time, user interaction required
-    private void startFirewall()
-    {
-        Logs.myLog("VPNService Prepare...", 2);
-        Intent intent = VpnService.prepare(myContext);
-        if (intent == null) {
-            Logs.myLog("VPNService Prepare Intent Null", 2);
-            onActivityResult(666, RESULT_OK, null);
-            return;
-        }
-        Logs.myLog("VPNService Prepare Intent Not Null", 2);
-        try {
-            startActivityForResult(intent, 666); // Add a custom code?
-        } catch (ActivityNotFoundException e) {
-            Global.cannotOpen(myContext, e); // some TVs do not let any app be a VPN
-            updateFirewallStateDisplay(false);
-        }
-    }
-
-    private void openVPNSettings()
-    {
-        Global.open(myContext, new Intent("android.net.vpn.SETTINGS").setFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data)
-    {
-        Logs.myLog("ActivityMain - onActivityResult()", 2);
-
-        // catch the result for FW prep
-
-        Logs.myLog("Request Code Received: " + requestCode, 2);
-        if (requestCode == 666)
-        {
-            Logs.myLog("Result Code Received: " + resultCode, 2);
-            if (resultCode == RESULT_OK) {
-                Global.sendCommand(Global.FIREWALL_START);
-            }
-        } else {
-            super.onActivityResult(requestCode, resultCode, data);
-        }
-
-    }
-
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-
-        Logs.myLog("ActivityMain - onResume()", 2);
-
-        updateAppListCopyListView();
-        updateFirewallStateDisplay(false);
-
-        Logs.checkLogSize();
-
-        // register receiver
-        mReceiver = new BroadcastListener();
-        IntentFilter mIntentFilter = new IntentFilter();
-        mIntentFilter.addAction(Global.FIREWALL_STATE_CHANGE);
-
-        mIntentFilter.addAction(Global.REBUILD_APPS_DONE);
-
-        Global.registerInternal(this, mReceiver, mIntentFilter);
-
-        //
-        // Applist building is kicked off by Global application onCreate
-        //
-        if (Global.appListState == APPLIST_DOING)
-        {
-            displayAppDialog();
-        } else {
-            // Check if we have nothing. Do not display a blank screen
-            if (appListCopy == null)
-            {
-                if ( (Global.appListFW == null) || (Global.appListFW.isEmpty()) )
-                {
-                    displayAppDialog();
-                } else {
-                    // we don't have a copy, but an appListFW exists
-                    updateAppListCopy();
-                }
-            }
-            // A full rebuild in the background
-            Logs.myLog("ActivityMain -> onResume() -> Global.getAppListBackground()", 2);
-            Global.getAppListBackground();
-        }
-
-    }
-
-
-
-    @Override
-    protected void onStop() {
-        super.onStop();  // Always call the superclass method first
-        Logs.myLog("ActivityMain - onStop()", 2);
-
-    }
-
-
-    public void showOptionsMenu(View v) {
-        PopupMenu popup = new PopupMenu(this, v);
-        popup.inflate(R.menu.menu_main);
-        // getMenuInflater().inflate(R.menu.menu_main, menu);
-
-        closeSearch();
-
-        Menu m = popup.getMenu();
-        MenuItem item = m.findItem(R.id.action_apps_system);
-
-
-        if (Global.settingsEnableExpert == true) {
-            item.setTitle(R.string.activity_main_menu_apps_user);
-        } else {
-            item.setTitle(R.string.activity_main_menu_apps_system);
-        }
-
-        item = m.findItem(R.id.action_boot);
-        item.setChecked(Global.settingsEnableBoot);
-
-        SharedPreferences p = Global.prefs();
-
-        item = m.findItem(R.id.action_autofw);
-        item.setChecked(Global.blocksNewApps());
-
-        item = m.findItem(R.id.action_subnet);
-
-        Global.settingsSubnet = p.getString("settingsSubnet", "");
-
-        if (!Global.settingsSubnet.isEmpty())
-        {
-            item.setTitle(getResources().getString(R.string.activity_main_menu_subnet) + Global.settingsSubnet);
-        } else {
-            item.setTitle(getResources().getString(R.string.activity_main_menu_subnet) + getString(R.string.subnet_none));
-        }
-
-
-        // popup.getMenu().findItem(R.id.menu_name).setTitle(text);
-        invalidateOptionsMenu();
-
-
-        popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-
-
-            @Override
-            public boolean onMenuItemClick(MenuItem item) {
-                int id = item.getItemId();
-                if (id == R.id.action_logs) {
-                    Intent intent = new Intent(myContext, ActivityLogs.class);
-                    startActivity(intent);
-                    return true;
-                } else if (id == R.id.action_apps_system) {
-                    if (Global.settingsEnableExpert == true) {
-                        Global.settingsEnableExpert = false;
+    private void confirmFirewallStateChange() {
+        boolean on = Global.getFirewallState();
+        new AlertDialog.Builder(this)
+                .setTitle(on ? R.string.disable_firewall : R.string.enable_firewall)
+                .setMessage(on ? R.string.disable_firewall_message : R.string.enable_firewall_message)
+                .setPositiveButton(android.R.string.ok, (dialog, button) -> {
+                    if (on) {
+                        Global.sendCommand(Global.FIREWALL_STOP);
                     } else {
-                        Global.settingsEnableExpert = true;
-                    }
-                    Global.saveSetings();
-                    updateAppListCopy();
-                    return true;
-                } else if (id == R.id.action_apps_toggle) {
-                    toggleAll(myContext);
-                    updateAppListCopyListView();
-                    return true;
-                } else if (id == R.id.action_boot) {
-                    Global.setEnableBoot(!Global.settingsEnableBoot);
-                    if (Global.settingsEnableBoot) {
-                        // Global.infoMessage(myContext,"Start on Boot","You may also need to enable Always-on VPN in Android settings");
-                        final Dialog info = new MessageDialog(myContext);
-
-                        info.setContentView(R.layout.dialog_info);
-                        info.setTitle(R.string.activity_main_menu_boot);
-
-                        TextView text = (TextView) info.findViewById(R.id.infoMessage);
-                        text.setText(R.string.dialog_enable_boot_info);
-                        // text.setGravity(i);
-
-                        Button dialogButton = (Button) info.findViewById(R.id.infoButton);
-
-
-                        dialogButton.setOnClickListener(new View.OnClickListener() {
-                            // @Override
-                            public void onClick(View v) {
-                                // notificationCancel(context);
-                                info.cancel();
-                                openVPNSettings();
-                            }
-                        });
-                        info.show();
-                    }
-                    return false;
-                } else if (id == R.id.action_always) {
-                    final Dialog info = new MessageDialog(myContext);
-
-                    info.setContentView(R.layout.dialog_info);
-                    info.setTitle(R.string.activity_main_menu_always);
-
-                    TextView text = (TextView) info.findViewById(R.id.infoMessage);
-                    text.setText(R.string.dialog_enable_always_on_info);
-                    // text.setGravity(i);
-
-                    Button dialogButton = (Button) info.findViewById(R.id.infoButton);
-
-
-                    dialogButton.setOnClickListener(new View.OnClickListener() {
-                        // @Override
-                        public void onClick(View v) {
-                            // notificationCancel(context);
-                            info.cancel();
-                            openVPNSettings();
-                        }
-                    });
-                    info.show();
-
-                    if (Global.getFirewallState() == false) {
-                        // turn on the firewall as well..
                         startFirewall();
                     }
-
-
-                    return false;
-                } else if (id == R.id.action_autofw) {
-                    if (Global.blocksNewApps()) {
-                        p.edit().putInt("settingsAutoFW", 0).commit();
-                    } else {
-                        p.edit().putInt("settingsAutoFW", 1).commit();
-                        Global.infoMessage(myContext, getString(R.string.dialog_warning), getString(R.string.notify_autofw));
-
-                    }
-                    return true;
-                } else if (id == R.id.action_refresh) {
-                    displayAppDialog();
-                    Global.rebuildGUIappList = true;
-                    Logs.myLog("ActivityMain -> Menu Force Refresh -> Global.getAppListBackground()", 2);
-                    Global.getAppListBackground();
-                    return true;
-                } else if (id == R.id.action_subnet) {
-                    enterSubnet();
-                    return true;
-                } else if (id == R.id.action_help) {
-                    showHelp();
-                    return true;
-                } else if (id == R.id.action_apps_sort) {
-                    sortOptionPickerDropdown();
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-
-        });
-        popup.show();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
-    @Override
-    protected void onPause() {
-        Logs.myLog("ActivityMain - onPause()", 2);
-
-        if(mReceiver != null) {
-            unregisterReceiver(mReceiver);
-            mReceiver = null;
-        }
-        closeAppDialog(); // onResume() shows it again if we still need it
-        super.onPause();
-    }
-
-    @Override
-    void search(String text)
-    {
-        appListCopyAdaptor.getFilter().filter(text);
-    }
-
-    @Override
-    boolean closeSearch()
-    {
-        boolean closed = super.closeSearch();
-        if (closed) {
-            appListCopyAdaptor.clearExpanded();
-        }
-        return closed;
-    }
-
-    public void updateAppListCopyListView()
-    {
-        Logs.myLog("ActivityMain - updateAppListCopyListView()", 2);
-
-        if (appListCopy == null)
-        {
-            Logs.myLog("updateAppListCopyListView() - appListCopy = null!", 2);
-        } else {
-            Logs.myLog("updateAppListCopyListView() - appListCopy = " + appListCopy.size(), 2);
-        }
-
-        if (appListCopyAdaptor != null) {
-            appListCopyAdaptor.notifyDataSetChanged();
-        } else {
-            Logs.myLog("updateAppListCopyListView() - appListCopyAdaptor = null!", 2);
-        }
-    }
-
-
-    // rebuild the copy and refresh adaptors and listviews
-    public void updateAppListCopy()
-    {
-        Logs.myLog("ActivityMain - updateAppListCopy()", 2);
-
-        if ((Global.appListFW == null) || (Global.appListFW.size() == 0))
-        {
-            Logs.myLog("appListFW empty. Nothing to copy to GUI!", 2);
-
-            // Reset that the GUI has processed
-            Global.rebuildGUIappList = false;
+    // The first time, or after another VPN, Android asks the user first
+    private void startFirewall() {
+        Intent consent = VpnService.prepare(this);
+        if (consent == null) {
+            Global.sendCommand(Global.FIREWALL_START);
             return;
         }
-
-        // The GUI has processed all changes up to now. If a scan adds one while we copy, it asks again
-        Global.rebuildGUIappList = false;
-
-        // rebuild the app list
-        appListCopy = new ArrayList<AppInfo>();
-
-        for (AppInfo thisApp : Global.appListFW.values())
-        {
-            if (thisApp.system == Global.settingsEnableExpert) {
-                appListCopy.add(thisApp);
-                Logs.myLog("Copy app to GUI: " + thisApp.name, 4);
-            }
+        try {
+            startActivityForResult(consent, CONSENT);
+        } catch (ActivityNotFoundException e) {
+            Global.cannotOpen(this, e); // some TVs do not let any app be a VPN
         }
-
-        if (Global.settingsEnableExpert) {
-            Logs.myLog("updateAppListCopy() - Number of apps = " + appListCopy.size() + " (system)", 2);
-        } else {
-            Logs.myLog("updateAppListCopy() - Number of apps = " + appListCopy.size() + " (user)", 2);
-
-        }
-
-        AppInfo.sort(appListCopy, Global.settingsSortOption);
-
-        appListCopyAdaptor = new AppInfoAdapterMain(myContext, appListCopy);
-
-        appListCopyListview = (ListView) findViewById(R.id.listViewApps);
-        appListCopyListview.setAdapter(appListCopyAdaptor);
-
-        // After building a copy check for new apps if any
-        showNewApps();
-
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if ((requestCode == CONSENT) && (resultCode == RESULT_OK)) {
+            Global.sendCommand(Global.FIREWALL_START);
+        }
+    }
 
+    // Android leaves it to the user, and has no screen that goes straight to this option
+    private void suggestAlwaysOn() {
+        if (alwaysOn != null) {
+            return;
+        }
+        alwaysOn = new AlertDialog.Builder(this)
+                .setTitle(R.string.activity_main_menu_always)
+                .setMessage(R.string.always_on_info)
+                .setPositiveButton(android.R.string.ok,
+                        (dialog, button) -> Global.open(this, new Intent(Settings.ACTION_VPN_SETTINGS)))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setOnDismissListener(dialog -> {
+                    Global.prefs().edit().putBoolean("settingsAlwaysOnAsked", true).apply();
+                    alwaysOn = null;
+                })
+                .show();
+    }
 
-    private void createGUI() {
+    @Override
+    void prepareMenu(PopupMenu popup) {
+        Menu menu = popup.getMenu();
+        menu.findItem(R.id.action_boot).setChecked(Global.settingsEnableBoot);
+        menu.findItem(R.id.action_autofw).setChecked(Global.blocksNewApps());
+        menu.findItem(R.id.action_always).setChecked(ServiceFW.isAlwaysOnVpn());
+        String subnet = Global.getSubnet();
+        menu.findItem(R.id.action_subnet).setTitle(getString(R.string.activity_main_menu_subnet)
+                + (subnet.isEmpty() ? getString(R.string.subnet_none) : subnet));
+    }
 
-        Logs.myLog("ActivityMain - createGUI()", 2);
-
-        final Context c = myContext;
-
-        // Until we have the apps: the user can search already
-        appListCopyAdaptor = new AppInfoAdapterMain(myContext, new ArrayList<AppInfo>());
-
-        TextView text1 = (TextView) findViewById(R.id.activity_main_title);
-        text1.setText(R.string.activity_main_menu_title);
-
-        ImageView btn = (ImageView) findViewById(R.id.activity_main_menu_icon);
-        btn.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                showOptionsMenu(v);
+    @Override
+    boolean menuTapped(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_apps_toggle) {
+            toggleAll();
+        } else if (id == R.id.action_boot) {
+            Global.setEnableBoot(!Global.settingsEnableBoot);
+        } else if (id == R.id.action_always) {
+            if (Global.getFirewallState()) {
+                suggestAlwaysOn();
+            } else {
+                // Android only lists apps that the user has let be a VPN. Once it is on, we ask
+                Global.prefs().edit().remove("settingsAlwaysOnAsked").apply();
+                confirmFirewallStateChange();
             }
-        });
-
-
-        setUpSearch(R.id.activity_main_filter_text, R.id.activity_main_filter_icon);
-
-        findViewById(R.id.activity_main_firewall_icon).setVisibility(View.VISIBLE);
-
-        updateFirewallStateDisplay(false);
-
-        findViewById(R.id.activity_main_firewall_icon).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                // Logs.myLog("Toggle Firewall State Prompt", 2);
-                confirmFirewallStateChange(c);
+        } else if (id == R.id.action_autofw) {
+            Global.setBlocksNewApps(!Global.blocksNewApps());
+            if (Global.blocksNewApps()) {
+                Global.infoMessage(this, R.string.dialog_warning, getString(R.string.notify_autofw));
             }
-        });
-
+        } else if (id == R.id.action_subnet) {
+            enterSubnet();
+        } else if (id == R.id.action_apps_sort) {
+            sortOptionPicker();
+        } else if (id == R.id.action_logs) {
+            startActivity(new Intent(this, ActivityLogs.class));
+        } else if (id == R.id.action_help) {
+            showHelp();
+        } else {
+            return super.menuTapped(item);
+        }
+        return true;
     }
 
     // In the browser: we have no Internet permission, and say nothing about the user or the app
-    private void showHelp()
-    {
+    private void showHelp() {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Global.HELP_URL)));
         } catch (ActivityNotFoundException e) {
-            Global.infoMessage(myContext, getString(R.string.activity_main_menu_help), Global.HELP_URL);
+            Global.infoMessage(this, R.string.activity_main_menu_help, Global.HELP_URL);
         }
     }
 
-    private void enterSubnet()
-    {
-        Logs.myLog("ActivityMain - enterSubnet()", 2);
+    private void enterSubnet() {
+        View view = View.inflate(this, R.layout.dialog_subnet, null);
+        EditText[] fields = {view.findViewById(R.id.subnet1), view.findViewById(R.id.subnet2),
+                view.findViewById(R.id.subnet3), view.findViewById(R.id.subnet4), view.findViewById(R.id.subnetMask)};
+        String subnet = Global.getSubnet();
+        String[] numbers = (subnet.isEmpty() ? "10.0.0.0/24" : subnet).split("[./]");
+        for (int i = 0; i < Math.min(fields.length, numbers.length); i++) {
+            fields[i].setText(numbers[i]);
+        }
 
-        Context c = myContext;
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_subnet)
+                .setMessage(R.string.dialog_subnet_message)
+                .setView(view)
+                .setPositiveButton(R.string.dialog_allow, null)
+                .setNeutralButton(R.string.dialog_clear, (d, button) -> Global.setSubnet(""))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+        // Not as above, or the dialog closes although there is a mistake in it
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String entered = readSubnet(fields);
+            if (entered == null) {
+                Toast.makeText(this, R.string.dialog_subnet_invalid, Toast.LENGTH_SHORT).show();
+            } else {
+                Global.setSubnet(entered);
+                dialog.dismiss();
+            }
+        });
+    }
 
-        final Dialog info = new MessageDialog(c);
-        // final AppInfo thisApp = app;
-
-        info.setContentView(R.layout.dialog_confirm_subnet);
-
-        TextView text = (TextView) info.findViewById(R.id.confirmMessageSubnet);
-
-        text.setGravity(Gravity.CENTER_HORIZONTAL);
-
-        text.setText(R.string.dialog_subnet_message);
-        info.setTitle(R.string.dialog_subnet);
-
-        SharedPreferences p = Global.prefs();
-        Global.settingsSubnet = p.getString("settingsSubnet", "");
-
-        int v1 = 10;
-        int v2 = 0;
-        int v3 = 0;
-        int v4 = 0;
-        int v5 = 24;
-
-        if (!Global.settingsSubnet.isEmpty())
-        {
-            Logs.myLog("Read Subnet: " + Global.settingsSubnet, 2);
-            String[] parts = Global.settingsSubnet.split("\\.");
+    // Returns null if a number is missing or out of range. A mask of 0 would let blocked apps go anywhere
+    private static String readSubnet(EditText[] fields) {
+        int[] numbers = new int[fields.length];
+        for (int i = 0; i < fields.length; i++) {
+            boolean mask = i == 4;
             try {
-                v1 = Integer.parseInt(parts[0].toString());
-                v2 = Integer.parseInt(parts[1].toString());
-                v3 = Integer.parseInt(parts[2].toString());
-                String[] parts2 = parts[3].split("/");
-                v4 = Integer.parseInt(parts2[0].toString());
-                v5 = Integer.parseInt(parts2[1].toString());
-            } catch (Exception nfe) {
-                v1 = 10;
-                v2 = 0;
-                v3 = 0;
-                v4 = 0;
-                v5 = 24;
-                Logs.myLog("Cannot convert to num reading subnet!", 2);
+                numbers[i] = Integer.parseInt(fields[i].getText().toString());
+            } catch (NumberFormatException e) {
+                return null;
+            }
+            if ((numbers[i] > (mask ? 32 : 255)) || (mask && (numbers[i] == 0))) {
+                return null;
             }
         }
-
-        EditText et1 = (EditText) info.findViewById(R.id.subnet1);
-        et1.setText(Integer.toString(v1));
-
-        EditText et2 = (EditText) info.findViewById(R.id.subnet2);
-        et2.setText(Integer.toString(v2));
-
-
-        EditText et3 = (EditText) info.findViewById(R.id.subnet3);
-        et3.setText(Integer.toString(v3));
-
-
-        EditText et4 = (EditText) info.findViewById(R.id.subnet4);
-        et4.setText(Integer.toString(v4));
-
-
-        EditText et5 = (EditText) info.findViewById(R.id.subnetMask);
-        et5.setText(Integer.toString(v5));
-
-        Button noButton = (Button) info.findViewById(R.id.subnetCancelButton);
-
-
-        noButton.setOnClickListener(new View.OnClickListener() {
-            // @Override
-            public void onClick(View v) {
-                // notificationCancel(context);
-                info.cancel();
-            }
-        });
-
-        Button allowButton = (Button) info.findViewById(R.id.subnetAllowButton);
-
-        allowButton.setOnClickListener(new View.OnClickListener() {
-            // @Override
-            public void onClick(View v) {
-
-                EditText et1 = (EditText) info.findViewById(R.id.subnet1);
-                String s1 = toNumber(et1, 0, 255);
-
-                EditText et2 = (EditText) info.findViewById(R.id.subnet2);
-                String s2 = toNumber(et2, 0, 255);
-
-                EditText et3 = (EditText) info.findViewById(R.id.subnet3);
-                String s3 = toNumber(et3, 0, 255);
-
-                EditText et4 = (EditText) info.findViewById(R.id.subnet4);
-                String s4 = toNumber(et4, 0, 255);
-
-                EditText et5 = (EditText) info.findViewById(R.id.subnetMask);
-                String s5 = toNumber(et5, 1, 32);
-
-                if ( (s1 == null) || (s2 == null)  || (s3 == null)  || (s4 == null)  || (s5 == null) )
-                {
-                    Toast.makeText(myContext, R.string.dialog_subnet_invalid, Toast.LENGTH_SHORT).show();
-                } else {
-
-                    String subnet = s1 + "." + s2 + "." + s3 + "." + s4 + "/" + s5;
-
-                    Logs.myLog("Write Subnet: " + subnet, 2);
-
-                    Global.settingsSubnet = subnet;
-                    Global.saveSetings();
-
-                    info.cancel();
-
-                    Global.restartFirewall();
-                }
-            }
-
-        });
-
-        Button blockButton = (Button) info.findViewById(R.id.subnetClearButton);
-
-        blockButton.setOnClickListener(new View.OnClickListener() {
-            // @Override
-            public void onClick(View v) {
-                // notificationCancel(context);
-                // loop through all apps...
-                Global.settingsSubnet = "";
-                Global.saveSetings();
-                info.cancel();
-                Global.restartFirewall();
-            }
-
-        });
-
-        info.show();
-        // Logs.myLog(header + ":" + message,3);
-
+        return numbers[0] + "." + numbers[1] + "." + numbers[2] + "." + numbers[3] + "/" + numbers[4];
     }
 
-    // Returns null if it is blank or out of range. A mask of 0 would exclude everything
-    private static String toNumber(EditText field, int min, int max)
-    {
-        try {
-            int i = Integer.parseInt(field.getText().toString());
-            return ( (i < min) || (i > max) ) ? null : Integer.toString(i); // without leading zeros
-        } catch (NumberFormatException nfe) {
-            return null;
-        }
+    @Override
+    void tapped(AppInfo app) {
+        Global.toggleApp(this, app, adapter::notifyDataSetChanged);
     }
 
-    public void changeSelectedItem(int position) {
-        AppInfo thisApp = appListCopyAdaptor.getItem(position);
-        Global.toggleApp(this, thisApp, this::updateAppListCopyListView);
-    }
-
-
-    //
-    // Display a popup info screen
-    //
-    public void confirmFirewallStateChange(Context c) {
-        final Dialog info = new MessageDialog(c);
-
-        // final AppInfo thisApp = app;
-
-        info.setContentView(R.layout.dialog_confirm);
-
-        TextView text = (TextView) info.findViewById(R.id.confirmMessage);
-
-        if (Global.getFirewallState() == true) {
-            text.setText(R.string.disable_firewall_message);
-            info.setTitle(R.string.disable_firewall);
-        } else {
-            text.setText(R.string.enable_firewall_message);
-            info.setTitle(R.string.enable_firewall);
-        }
-
-        text.setGravity(Gravity.CENTER_HORIZONTAL);
-
-        Button noButton = (Button) info.findViewById(R.id.noButton);
-
-
-        noButton.setOnClickListener(new View.OnClickListener() {
-            // @Override
-            public void onClick(View v) {
-                // notificationCancel(context);
-                info.cancel();
-            }
-        });
-
-        Button yesButton = (Button) info.findViewById(R.id.yesButton);
-
-        yesButton.setOnClickListener(new View.OnClickListener() {
-            // @Override
-            public void onClick(View v) {
-                // notificationCancel(context);
-
-                if (Global.getFirewallState() == true) {
-                    Global.sendCommand(Global.FIREWALL_STOP);
-                } else {
-                    setFirewallColor(R.color.firewall_wait);
-
-                    startFirewall();
-                }
-                info.cancel();
-
-            }
-
-        });
-
-        info.show();
-        // Logs.myLog(header + ":" + message,3);
-    }
-
-
-    private void toggleAll(Context c) {
-
-        Logs.myLog("ActivityMain - toggleAll()", 2);
-
-        final Dialog info = new MessageDialog(c);
-
-        // final AppInfo thisApp = app;
-
-        info.setContentView(R.layout.dialog_confirm_toggle);
-
-        TextView text = (TextView) info.findViewById(R.id.confirmMessageB);
-
-        text.setGravity(Gravity.CENTER_HORIZONTAL);
-
-        if (Global.settingsEnableExpert) {
-            text.setText(R.string.dialog_toggleAll_message_system);
-        } else {
-            text.setText(R.string.dialog_toggleAll_message);
-        }
-        for (AppInfo app : Global.appListFW.values()) {
-            if (isInList(app) && app.push) {
-                text.append("\n\n" + getString(R.string.dialog_toggleAll_push, app.name));
+    private void toggleAll() {
+        StringBuilder message = new StringBuilder(getString(
+                systemApps ? R.string.dialog_toggleAll_message_system : R.string.dialog_toggleAll_message));
+        for (AppInfo app : apps()) {
+            if (app.push) {
+                message.append("\n\n").append(getString(R.string.dialog_toggleAll_push, app.name));
             }
         }
-        info.setTitle(R.string.dialog_toggleAll);
-
-        Button noButton = (Button) info.findViewById(R.id.cancelButton);
-
-
-        noButton.setOnClickListener(new View.OnClickListener() {
-            // @Override
-            public void onClick(View v) {
-                // notificationCancel(context);
-                info.cancel();
-            }
-        });
-
-        Button allowButton = (Button) info.findViewById(R.id.allowButton);
-
-        allowButton.setOnClickListener(new View.OnClickListener() {
-            // @Override
-            public void onClick(View v) {
-                // notificationCancel(context);
-                // loop through all apps...
-                toggleApps(Rules.ALLOWED);
-                info.cancel();
-                updateAppListCopyListView();
-            }
-
-        });
-
-        Button blockButton = (Button) info.findViewById(R.id.blockButton);
-
-        blockButton.setOnClickListener(new View.OnClickListener() {
-            // @Override
-            public void onClick(View v) {
-                // notificationCancel(context);
-                // loop through all apps...
-                toggleApps(Rules.BLOCKED);
-                info.cancel();
-                updateAppListCopyListView();
-            }
-
-        });
-
-        info.show();
-        // Logs.myLog(header + ":" + message,3);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_toggleAll)
+                .setMessage(message)
+                .setPositiveButton(R.string.dialog_blockAll, (dialog, button) -> setAll(Rules.BLOCKED))
+                .setNeutralButton(R.string.dialog_allowAll, (dialog, button) -> setAll(Rules.ALLOWED))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
-    // Does the list show it now: the system apps or the others?
-    private boolean isInList(AppInfo app) {
-        return app.internet && (app.system == Global.settingsEnableExpert);
-    }
-
-    private void toggleApps(int state) {
-        Logs.myLog("ActivityMain - toggleApps(): " + state, 2);
-
-        ArrayList<Integer> uids = new ArrayList<>();
-        for (AppInfo app : Global.appListFW.values()) {
+    private void setAll(int fw) {
+        List<Integer> uids = new ArrayList<>();
+        for (AppInfo app : apps()) {
             // The user has to choose that one by itself, see Global.toggleApp()
-            if ( isInList(app) && !(app.push && (state == Rules.BLOCKED)) ) {
+            if (!app.push || !Rules.isBlocked(fw)) {
                 uids.add(app.UID2);
             }
         }
-        Global.setApps(uids, state);
+        Global.setApps(uids, fw);
+        adapter.notifyDataSetChanged();
     }
 
-    //
-    // change the log level
-    //
-    protected void sortOptionPickerDropdown()
-    {
-        AlertDialog.Builder builder = new AlertDialog.Builder(myContext);
-
-        // final String
-        String options[] = myContext.getResources().getStringArray(R.array.sortOptionsNew);
-
-
-        builder.setTitle(myContext.getString(R.string.sort_option_set));
-
-        int selected = Global.settingsSortOption;
-
-        builder.setSingleChoiceItems(options, selected, new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int item) {
-                dialog.cancel();
-                Global.settingsSortOption = item;
-                updateAppListCopy();
-                Logs.myLog("New sort option: " +Global.settingsSortOption,3);
-                SharedPreferences p = Global.prefs();
-                p.edit().putInt("settingsSortOption", Global.settingsSortOption).apply();
-            }});
-
-        builder.show();
+    private void sortOptionPicker() {
+        SharedPreferences prefs = Global.prefs();
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.sort_option_set)
+                .setSingleChoiceItems(R.array.sortOptionsNew, prefs.getInt("settingsSortOption", AppInfo.SORT_NAME),
+                        (dialog, option) -> {
+                            prefs.edit().putInt("settingsSortOption", option).apply();
+                            showApps();
+                            dialog.dismiss();
+                        })
+                .show();
     }
 
+    @Override
+    void appsChanged() {
+        super.appsChanged();
+        showNewApps();
+    }
 
-    private void showNewApps()
-    {
-        Logs.myLog("ActivityMain - showNewApps()", 2);
-
-        if ((Global.appListFW == null) || (Global.appListFW.size() == 0) )
-        {
+    // They stay new until the user closes this
+    private void showNewApps() {
+        List<AppInfo> apps = new ArrayList<>();
+        for (AppInfo app : Global.appListFW.values()) {
+            if (Rules.isNew(app.fw)) {
+                apps.add(app);
+            }
+        }
+        if (apps.isEmpty() || (newApps != null)) {
             return;
         }
+        AppInfo.sort(apps, AppInfo.SORT_NAME);
+        Global.notificationManager.cancel(Global.NOTIFICATION_NEW_APPS);
 
-        if (dialogNewApps != null)
-        {
-            // only open one dialog
-            return;
-        }
-
-        final ArrayList<AppInfo> newApps = new ArrayList<>();
-        AppInfoAdapterNew newAppsAdaptor;
-
-        for (AppInfo thisApp : Global.appListFW.values())
-        {
-            if (thisApp.fw == 20) {
-                newApps.add(thisApp);
-            }
-            if (thisApp.fw == 25) { // probably not see this
-                thisApp.fw = 20;
-                Rules.set(thisApp.UID2, thisApp.fw);
-                newApps.add(thisApp);
-            }
-            if (thisApp.fw == 40) {
-                newApps.add(thisApp);
-            }
-            if (thisApp.fw == 45) { // probably not see this
-                thisApp.fw = 40;
-                Rules.set(thisApp.UID2, thisApp.fw);
-                newApps.add(thisApp);
-            }
-        }
-
-        if ( (newApps == null) || (newApps.size() == 0) )
-        {
-            // No new apps
-            Logs.myLog("No new apps!", 2);
-            return;
-        }
-
-        Logs.myLog("New apps = " + newApps.size(), 2);
-
-
-        AppInfo.sort(newApps, AppInfo.SORT_NAME);
-
-        // Cancel the notifications
-        NotificationManager notificationManager = (NotificationManager) getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
-        notificationManager.cancel(200);
-
-        dialogNewApps = new MessageDialog(myContext);
-
-        newAppsAdaptor = new AppInfoAdapterNew(myContext, newApps);
-
-        dialogNewApps.setContentView(R.layout.dialog_records);
-
-        Window window = dialogNewApps.getWindow();
-        window.setLayout(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-
-        // Show dialog in upper part of screen to stop it jumping when keyboard displayed
-        WindowManager.LayoutParams wmlp = window.getAttributes();
-        // wmlp.gravity = Gravity.TOP | Gravity.LEFT;
-        // wmlp.x = 100;   //x position
-        wmlp.y = 160;   //y position
-
-        dialogNewApps.setTitle(R.string.new_apps);
-
-        dialogNewApps.getWindow().setGravity(Gravity.TOP);
-        dialogNewApps.getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
-
-        // pretty much full screen
-        int width = (int)(getResources().getDisplayMetrics().widthPixels*1);
-        int height = (int)(getResources().getDisplayMetrics().heightPixels*0.93);
-
-        dialogNewApps.getWindow().setLayout(width, height);
-
-        ListView newAppsListView = (ListView) dialogNewApps.findViewById(R.id.recordListView);
-
-        newAppsListView.setAdapter(newAppsAdaptor);
-
-        newAppsListView.setClickable(true);
-
-
-
-        dialogNewApps.setOnCancelListener(new DialogInterface.OnCancelListener() {
-            @Override
-            public void onCancel(DialogInterface dialog) {
-                newAppsAdaptor.clearExpanded();
-                showNewAppsDismiss();
-            }
-
-        });
-
-        Button dialogButton = (Button) dialogNewApps.findViewById(R.id.buttonOK);
-
-        dialogButton.setOnClickListener(new View.OnClickListener() {
-                // @Override
-                public void onClick(View v) {
-                    newAppsAdaptor.clearExpanded();
-                    showNewAppsDismiss();
-                }
-            });
-
-        dialogNewApps.show();
-
+        ListView list = new ListView(this);
+        AppInfoAdapter[] adapter = new AppInfoAdapter[1]; // it needs itself
+        adapter[0] = new AppInfoAdapter(this, app -> Global.toggleApp(this, app, adapter[0]::notifyDataSetChanged));
+        adapter[0].setApps(apps);
+        list.setAdapter(adapter[0]);
+        list.setDivider(null);
+        int padding = Math.round(16 * getResources().getDisplayMetrics().density);
+        list.setPadding(padding, 0, padding, 0);
+        newApps = new AlertDialog.Builder(this)
+                .setTitle(R.string.new_apps)
+                .setView(list)
+                .setPositiveButton(android.R.string.ok, null)
+                .setOnDismissListener(dialog -> {
+                    apps.forEach(Global::setKnown);
+                    newApps = null;
+                    this.adapter.notifyDataSetChanged();
+                    firewallChanged(); // may have something to ask
+                })
+                .show();
     }
-
-    void showNewAppsDismiss ()
-    {
-        Logs.myLog("ActivityMain - showNewAppsDismiss()", 2);
-
-        // reset app so not new, and not shown again
-        Iterator<Integer>  it = Global.appListFW.keySet().iterator();
-
-        while (it.hasNext())
-        {
-            int key = it.next();
-
-            AppInfo app = Global.appListFW.get(key);
-            if (app != null) {
-                if ( (app.fw == 20) || (app.fw == 25) ) {
-                    // reset so not new
-                    app.fw = 10;
-                    Rules.set(app.UID2, app.fw);
-                }
-                if ( (app.fw == 40) || (app.fw == 45) ){
-                    // reset so not new
-                    app.fw = 30;
-                    Rules.set(app.UID2, app.fw);
-                }
-            }
-        }
-
-
-
-        dialogNewApps.dismiss();
-        dialogNewApps = null;
-    }
-
 }
-

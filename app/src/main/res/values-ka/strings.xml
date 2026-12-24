@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">აპები</string>
+    <string name="apps_to_block">დასაბლოკი აპები</string>
 
     <string name="activity_main_menu_apps_system">სისტემური აპების ჩვენება</string>
     <string name="activity_main_menu_apps_toggle">ყველას დაშვება/დაბლოკვა</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">ახალი აპების დაბლოკვა</string>
     <string name="activity_main_menu_help">დახმარება</string>
     <string name="activity_main_menu_refresh">აპების განახლება</string>
-    <string name="activity_main_menu_always">ყოველთვის ჩართული...</string>
+    <string name="activity_main_menu_always">მუდამ VPN-ზე</string>
 
     <string name="activity_logs_menu_clear_logs">ჟურნალის გასუფთავება</string>
     <string name="activity_logs_menu_share_logs">ჟურნალის გაზიარება</string>
-    <string name="activity_logs_menu_log_level">ჟურნალის დონე</string>
     <string name="activity_logs_menu_refresh">განახლება</string>
 
     <string name="log_level_set">აირჩიეთ ჟურნალის დონე</string>
-    <string name="log_level_message1">ჟურნალის ახალი დონე ამიერიდან მოქმედებს.</string>
 
     <string name="sort_option_set">აირჩიეთ დალაგება</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">აპების სია იტვირთება</string>
     <string name="cleared">ჟურნალი გასუფთავდა</string>
 
-    <string name="BuildingApps">აპების სია იქმნება</string>
     <string name="InfoLoadingApps">ნაჩვენებია მხოლოდ აპები, რომლებსაც ინტერნეტზე წვდომა აქვს</string>
-    <string name="dialog_enable_always_on_info">ჩართეთ ყოველთვის ჩართული VPN Android-ის პარამეტრებში...</string>
-    <string name="dialog_enable_boot_info">შეიძლება ასევე დაგჭირდეთ ყოველთვის ჩართული VPN-ის ჩართვა Android-ის პარამეტრებში...</string>
+    <string name="always_on_info">Android ამის ჩართვის უფლებას მხოლოდ თქვენ გაძლევთ. ამის შემდეგ ვერცერთი სხვა VPN აპი ვერ ჩაანაცვლებს ბრანდმაუერს.\n\n1. შეეხეთ „კარგი“-ს, შემდეგ კი კბილანას Eclusa Firewall-ის გვერდით.\n2. ჩართეთ „მუდამ VPN-ზე“.\n3. დატოვეთ „VPN-ის გარეშე კავშირების დაბლოკვა“ გამორთული, თორემ ნებადართული აპებიც ინტერნეტის გარეშე დარჩება.</string>
 
     <string name="cannot_open">ამ ტელეფონს ამისთვის აპი ან ეკრანი არ აქვს</string>
     <string name="new_apps">ახალი აპები</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">ეს არ არის სწორი ქვექსელი</string>
     <string name="select_app">აირჩიეთ აპი</string>
     <string name="widget_app">აპი ბრანდმაუერში</string>
-    <string name="no_date">თარიღის გარეშე</string>
+    <string name="logs_off">ჟურნალები გამორთულია. მათ ჩასართავად აირჩიეთ დონე მენიუში: 1 არის ის, რასაც ბრანდმაუერი აკეთებს, 4 კი ყველა დეტალი.</string>
+    <string name="menu">მენიუ</string>
+    <string name="show_details">დეტალები</string>
+    <string name="state_allowed">ნებადართულია</string>
+    <string name="state_blocked">დაბლოკილია</string>
     <string name="activity_logs_menu_logcat">Logcat-ში ჩაწერა</string>
 </resources>

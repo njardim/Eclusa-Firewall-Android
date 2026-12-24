@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="activity_main_menu_title">Εφαρμογές</string>
+    <string name="apps_to_block">Εφαρμογές προς αποκλεισμό</string>
 
     <string name="activity_main_menu_apps_system">Εμφάνιση εφαρμογών συστήματος</string>
     <string name="activity_main_menu_apps_toggle">Αποδοχή/αποκλεισμός όλων</string>
@@ -13,15 +13,13 @@
     <string name="activity_main_menu_autofw">Αποκλεισμός νέων εφαρμογών</string>
     <string name="activity_main_menu_help">Βοήθεια</string>
     <string name="activity_main_menu_refresh">Ανανέωση εφαρμογών</string>
-    <string name="activity_main_menu_always">Πάντα ενεργό...</string>
+    <string name="activity_main_menu_always">Πάντα ενεργοποιημένο VPN</string>
 
     <string name="activity_logs_menu_clear_logs">Εκκαθάριση αρχείου καταγραφής</string>
     <string name="activity_logs_menu_share_logs">Κοινοποίηση αρχείου καταγραφής</string>
-    <string name="activity_logs_menu_log_level">Επίπεδο καταγραφής</string>
     <string name="activity_logs_menu_refresh">Ανανέωση</string>
 
     <string name="log_level_set">Επιλέξτε επίπεδο καταγραφής</string>
-    <string name="log_level_message1">Το νέο επίπεδο καταγραφής ισχύει από τώρα.</string>
 
     <string name="sort_option_set">Επιλέξτε ταξινόμηση</string>
 
@@ -61,10 +59,8 @@
     <string name="LoadingApps">Φόρτωση λίστας εφαρμογών</string>
     <string name="cleared">Το αρχείο καταγραφής εκκαθαρίστηκε</string>
 
-    <string name="BuildingApps">Δημιουργία λίστας εφαρμογών</string>
     <string name="InfoLoadingApps">Εμφανίζονται μόνο εφαρμογές με πρόσβαση στο διαδίκτυο</string>
-    <string name="dialog_enable_always_on_info">Ενεργοποιήστε το πάντα ενεργό VPN στις ρυθμίσεις του Android...</string>
-    <string name="dialog_enable_boot_info">Ίσως χρειαστεί να ενεργοποιήσετε και το πάντα ενεργό VPN στις ρυθμίσεις του Android...</string>
+    <string name="always_on_info">Το Android επιτρέπει μόνο σε εσάς να το ενεργοποιήσετε. Μετά καμία άλλη εφαρμογή VPN δεν μπορεί να αντικαταστήσει το τείχος προστασίας.\n\n1. Πατήστε ΟΚ και μετά το γρανάζι δίπλα στο Eclusa Firewall.\n2. Ενεργοποιήστε το «Πάντα ενεργοποιημένο VPN».\n3. Αφήστε το «Αποκλεισμός συνδέσεων χωρίς VPN» απενεργοποιημένο, αλλιώς θα μείνουν χωρίς Διαδίκτυο και οι εφαρμογές που επιτρέπετε.</string>
 
     <string name="cannot_open">Αυτό το τηλέφωνο δεν διαθέτει εφαρμογή ή οθόνη για αυτό</string>
     <string name="new_apps">Νέες εφαρμογές</string>
@@ -79,6 +75,10 @@
     <string name="dialog_subnet_invalid">Αυτό δεν είναι έγκυρο υποδίκτυο</string>
     <string name="select_app">Επιλέξτε εφαρμογή</string>
     <string name="widget_app">Εφαρμογή στο τείχος προστασίας</string>
-    <string name="no_date">ΧΩΡΙΣ ΗΜΕΡΟΜΗΝΙΑ</string>
+    <string name="logs_off">Τα αρχεία καταγραφής είναι απενεργοποιημένα. Για να τα ενεργοποιήσετε, επιλέξτε επίπεδο στο μενού: από 1, τι κάνει το τείχος προστασίας, έως 4, όλες οι λεπτομέρειες.</string>
+    <string name="menu">Μενού</string>
+    <string name="show_details">Λεπτομέρειες</string>
+    <string name="state_allowed">Επιτρέπεται</string>
+    <string name="state_blocked">Αποκλεισμένη</string>
     <string name="activity_logs_menu_logcat">Εγγραφή στο Logcat</string>
 </resources>
