@@ -165,7 +165,8 @@ public class ServiceFW extends VpnService {
     // by then, those apps have no time without the firewall. A service would start too late for that.
     //
     static void phoneStarted() {
-        if (!Global.isFirewallWanted() || !Global.settingsEnableBoot || (prepare(Global.getContext()) != null)) {
+        if (!Global.isFirewallWanted() || !Global.settingsEnableBoot || Global.isAskFirst()
+                || (prepare(Global.getContext()) != null)) {
             return; // boot() does the rest
         }
         try {
@@ -188,8 +189,9 @@ public class ServiceFW extends VpnService {
     }
 
     //
-    // The phone has started. Turn the firewall on, but only if it was on. If the user chose
-    // another VPN since, Android would let us take it back without asking.
+    // The phone has started, or Android says so because the user opened us after a "Force stop".
+    // Turn the firewall on, but only if it was on. If the user chose another VPN since, Android
+    // would let us take it back without asking.
     //
     static void boot(Context context) {
         if (attend(context)) {
@@ -199,7 +201,10 @@ public class ServiceFW extends VpnService {
         if (!Global.isFirewallWanted() || Global.getFirewallState()) {
             return;
         }
-        if (Global.settingsEnableBoot) {
+        if (Global.isAskFirst()) {
+            Global.setFirewallWanted(false);
+            notifyProblem(context.getString(R.string.notify_firewall_lost));
+        } else if (Global.settingsEnableBoot) {
             start(context, Global.FIREWALL_BOOT);
         } else {
             Global.setFirewallWanted(false);
@@ -282,12 +287,15 @@ public class ServiceFW extends VpnService {
                 && Global.getSubnet().equals(excludedSubnet);
         if (upToDate && !unattended) {
             Logs.myLog("ServiceFW - VPN already up to date", 2);
+            Global.notificationManager.cancel(Global.NOTIFICATION_PROBLEM);
             return;
         }
 
         try {
             if (!upToDate && !openTunnel(builder, uids)) {
-                // Another app is the VPN now, so if we had a tunnel it is dead: do not say that we are on
+                // Another app is the VPN now, so if we had a tunnel it is dead: do not say that we are
+                // on. Android did not tell us if that happened while it restarted us: do not take it back
+                Global.setFirewallWanted(false);
                 closeVPN();
                 notifyProblem(noVPN(command));
                 return;
@@ -303,6 +311,8 @@ public class ServiceFW extends VpnService {
         handler.removeCallbacks(scan);
         handler.postDelayed(scan, SCAN_INTERVAL);
         Global.notificationManager.cancel(Global.NOTIFICATION_OFF);
+        Global.notificationManager.cancel(Global.NOTIFICATION_PROBLEM);
+        Global.setAskFirst(false);
         Global.setFirewallWanted(true);
         Global.setFirewallState(true);
     }
@@ -325,12 +335,16 @@ public class ServiceFW extends VpnService {
         }
     }
 
+    // Android calls this on another thread, maybe while we start: wait until we have, or we would say
+    // that the firewall is on
     @Override
     public void onRevoke() {
-        // The user chose another VPN: do not take it back
-        Global.setFirewallWanted(false);
-        lostVPN("Firewall revoked by Android!");
-        super.onRevoke();
+        handler.post(() -> {
+            // The user chose another VPN: do not take it back
+            Global.setFirewallWanted(false);
+            lostVPN("Firewall revoked by Android!");
+            super.onRevoke();
+        });
     }
 
     @Override

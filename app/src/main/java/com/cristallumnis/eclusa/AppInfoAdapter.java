@@ -5,9 +5,9 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Paint;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -34,7 +33,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
     private List<AppInfo> all = new ArrayList<>(); // also the ones that do not match the search
     private String search = "";
     private final Set<AppInfo> expanded = new HashSet<>(); // shows its packages
-    private final Map<AppInfo, Drawable> icons = new HashMap<>(); // loading them is slow
+    private final Map<AppInfo, Bitmap> icons = new HashMap<>(); // loading them is slow
 
     AppInfoAdapter(Context context, Consumer<AppInfo> tapped) {
         super(context, 0);
@@ -58,7 +57,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
 
     // By name, or by package. Then we show the packages, or nobody knows why it is there
     void search(String text) {
-        search = text.toLowerCase(Locale.getDefault());
+        search = BaseActivity.simplify(text);
         expanded.clear();
         for (AppInfo app : all) {
             if (!search.isEmpty() && !matchesName(app) && matchesPackage(app)) {
@@ -80,12 +79,12 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
     }
 
     private boolean matchesName(AppInfo app) {
-        return app.name.toLowerCase(Locale.getDefault()).contains(search);
+        return BaseActivity.simplify(app.name).contains(search);
     }
 
     private boolean matchesPackage(AppInfo app) {
         for (String packageName : app.packages.keySet()) {
-            if (packageName.toLowerCase(Locale.getDefault()).contains(search)) {
+            if (BaseActivity.simplify(packageName).contains(search)) {
                 return true;
             }
         }
@@ -115,7 +114,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         row.findViewById(R.id.activity_main_row_app).setOnClickListener(v -> tapped.accept(app));
 
         ImageView icon = row.findViewById(R.id.activity_main_row_app_icon);
-        icon.setImageDrawable(icons.computeIfAbsent(app, Global::getIcon));
+        icon.setImageBitmap(icons.computeIfAbsent(app, Global::getIcon));
         icon.setOnClickListener(v -> {
             if (!expanded.remove(app)) {
                 expanded.add(app);

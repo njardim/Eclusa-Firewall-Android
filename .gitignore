@@ -1,3 +1,4 @@
+# Modified for Eclusa Firewall: see LICENSE
 /app/build
 /app/release
 /app/apks/*.apk

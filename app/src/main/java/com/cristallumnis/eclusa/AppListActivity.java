@@ -38,7 +38,7 @@ abstract class AppListActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Only if Android has not told us that the phone has started, which it does not after a "Force stop"
+        // Only if the user opened us before Android told us that the phone has started
         ServiceFW.attend(this);
 
         setContentView(R.layout.activity_apps);

@@ -13,6 +13,9 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.window.OnBackInvokedDispatcher;
 
+import java.text.Normalizer;
+import java.util.Locale;
+
 /** What newer versions of Android expect from every screen, and the search that each has. */
 abstract class BaseActivity extends Activity {
 
@@ -75,6 +78,18 @@ abstract class BaseActivity extends Activity {
     }
 
     abstract void search(String text);
+
+    // What the user types and what we look in, both without accents and capitals: "camara" finds
+    // "Câmara". In the same way for every language, or "internet" does not find "Internet" in Turkish.
+    static String simplify(String text) {
+        StringBuilder simple = new StringBuilder(text.length());
+        for (char c : Normalizer.normalize(text, Normalizer.Form.NFD).toCharArray()) {
+            if ((c < 0x300) || (c > 0x36F)) { // the accents, which are apart now
+                simple.append(c == 'ı' ? 'i' : c);
+            }
+        }
+        return simple.toString().toLowerCase(Locale.ROOT);
+    }
 
     // Returns false if it was not open
     boolean closeSearch() {

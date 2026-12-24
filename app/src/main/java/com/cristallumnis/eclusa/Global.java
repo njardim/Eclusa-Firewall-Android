@@ -19,7 +19,6 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.UserManager;
 import android.preference.PreferenceManager;
@@ -97,8 +96,10 @@ public class Global extends Application {
         storage = createDeviceProtectedStorageContext();
         notificationManager = getSystemService(NotificationManager.class);
 
-        moveStorage();
         getSettings();
+        if (isFirewallWanted() && wasForceStopped()) {
+            setAskFirst(true);
+        }
 
         // Before anything else: other apps may be waiting to start
         if (isFirstStartSinceBoot()) {
@@ -120,14 +121,21 @@ public class Global extends Application {
         }
 
         // Android does not send this to receivers in the manifest
-        IntentFilter newApps = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
-        newApps.addDataScheme("package");
+        IntentFilter packages = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
+        packages.addAction(Intent.ACTION_PACKAGE_REMOVED);
+        packages.addDataScheme("package");
         registerReceiver(new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                checkNewApp(intent.getData().getSchemeSpecificPart());
+                String packageName = intent.getData().getSchemeSpecificPart();
+                boolean upgraded = intent.getBooleanExtra(Intent.EXTRA_REPLACING, false); // then we get both
+                if (Intent.ACTION_PACKAGE_ADDED.equals(intent.getAction())) {
+                    checkNewApp(packageName, upgraded);
+                } else if (!upgraded) {
+                    Rules.removed(packageName);
+                }
             }
-        }, newApps);
+        }, packages);
 
         Logs.myLog("Global - onCreate()", 2);
 
@@ -151,9 +159,6 @@ public class Global extends Application {
     // Also called if the user has yet to unlock the phone
     private static void unlocked() {
         if (isUserUnlocked()) {
-            moveStorage();
-            getSettings();
-            Logs.forgetUnwanted();
             Rules.checkInstallation();
             getAppListBackground();
         }
@@ -176,13 +181,6 @@ public class Global extends Application {
         return PreferenceManager.getDefaultSharedPreferences(storage);
     }
 
-    // Earlier versions used the normal storage, and a backup of one can still bring that back
-    static void moveStorage() {
-        if (isUserUnlocked()) {
-            storage.moveSharedPreferencesFrom(mContext, PreferenceManager.getDefaultSharedPreferencesName(mContext));
-        }
-    }
-
     static void getSettings() {
         SharedPreferences p = prefs();
         settingsEnableBoot = p.getBoolean("settingsFirewallOnBoot", true);
@@ -190,10 +188,7 @@ public class Global extends Application {
         settingsEnableLogcat = p.getBoolean("settingsEnableLogcat", false);
     }
 
-    //
-    // Only stored if the user chooses it. An earlier build stored it with any other setting, as
-    // "settingsEnableBoot", and then it was off for users who had never touched it.
-    //
+    // Only stored if the user chooses it
     static void setEnableBoot(boolean enable) {
         settingsEnableBoot = enable;
         prefs().edit().putBoolean("settingsFirewallOnBoot", enable).apply();
@@ -239,6 +234,23 @@ public class Global extends Application {
 
     static void setFirewallWanted(boolean wanted) {
         prefs().edit().putBoolean("settingsFirewallWanted", wanted).apply();
+    }
+
+    //
+    // Is this our first process since a "Force stop"? That turned the firewall off, and Android did
+    // not tell us if another app became the VPN since. It would even let us take that back.
+    //
+    private static boolean wasForceStopped() {
+        return (mContext.getApplicationInfo().flags & ApplicationInfo.FLAG_STOPPED) != 0;
+    }
+
+    // Only the user can turn the firewall on now: the main screen asks
+    static boolean isAskFirst() {
+        return prefs().getBoolean("settingsAskFirst", false);
+    }
+
+    static void setAskFirst(boolean ask) {
+        prefs().edit().putBoolean("settingsAskFirst", ask).apply();
     }
 
     //
@@ -322,8 +334,8 @@ public class Global extends Application {
     // The VPN only knows the UIDs that existed when it was created. A blocked app that was
     // installed later is not in it.
     //
-    // Only on the main thread, like the service: if the firewall is starting right now, we have
-    // to wait to see which apps it blocks.
+    // Only on the main thread, like all that the service does: if the firewall is starting right
+    // now, we have to wait to see which apps it blocks.
     //
     private static boolean isLeaking(int uid, int fw) {
         return getFirewallState() && Rules.isBlocked(fw) && !ServiceFW.isBlocking(uid);
@@ -341,7 +353,7 @@ public class Global extends Application {
     //
     // An app was installed or upgraded. Block it now if we have to: a scan takes too long.
     //
-    private static void checkNewApp(String packageName) {
+    private static void checkNewApp(String packageName, boolean upgraded) {
         PackageInfo packageInfo;
         try {
             packageInfo = mContext.getPackageManager().getPackageInfo(packageName, PackageManager.GET_PERMISSIONS);
@@ -359,9 +371,10 @@ public class Global extends Application {
             restartFirewall();
         }
 
-        // The scan does the rest: the app list, the notification and the widgets
+        // The scan does the rest: the app list, the notification and the widgets. If one was faster
+        // than this, it can have found the app with the rule of before it was removed
         AppInfo app = appListFW.get(uid);
-        if ((app == null) || !app.packages.containsKey(packageName)) {
+        if (!upgraded || (app == null) || !app.packages.containsKey(packageName)) {
             synchronized (appListLock) {
                 appListOutdated = true;
             }
@@ -485,7 +498,7 @@ public class Global extends Application {
         PackageManager packageManager = mContext.getPackageManager();
         String packageName = info.packageName;
         String label = packageManager.getApplicationLabel(info).toString();
-        boolean fromSystem = (info.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+        boolean fromSystem = isFromSystem(info);
         boolean first = !found.containsKey(info.uid);
 
         // We can only block a UID, and more than one package can have it
@@ -496,46 +509,55 @@ public class Global extends Application {
         app.system |= (info.uid <= 1000)
                 || (fromSystem && (packageManager.getLaunchIntentForPackage(packageName) == null));
 
-        if (packageName.equals(AppInfo.PUSH_SERVICE) && fromSystem) {
-            app.push = true; // the real one: anybody can use the name on a phone without it
+        if (packageName.equals(AppInfo.PUSH_SERVICE) && fromSystem) { // see isPushService()
+            app.push = true;
             app.name = label;
         } else if (!app.push) {
             app.name = first ? label : "_Apps (UID " + info.uid + ")";
         }
     }
 
+    private static boolean isFromSystem(ApplicationInfo info) {
+        return (info.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+    }
+
+    // The same as AppInfo.push, without the app list. Only the real one: anybody can use the name
+    // on a phone without it
+    static boolean isPushService(int uid) {
+        try {
+            ApplicationInfo info = mContext.getPackageManager().getApplicationInfo(AppInfo.PUSH_SERVICE, 0);
+            return (info.uid == uid) && isFromSystem(info);
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
     // For a list or a widget. Never null
-    static Drawable getIcon(AppInfo app) {
+    static Bitmap getIcon(AppInfo app) {
         if ((app.packages.size() > 1) && !app.push) {
-            return mContext.getDrawable(R.drawable.ic_apps);
+            return toBitmap(mContext.getDrawable(R.drawable.ic_apps));
         }
         return getIcon(app.push ? AppInfo.PUSH_SERVICE : app.packages.keySet().iterator().next());
     }
 
-    static Drawable getIcon(String packageName) {
+    static Bitmap getIcon(String packageName) {
         try {
-            return mContext.getPackageManager().getApplicationIcon(packageName);
-        } catch (PackageManager.NameNotFoundException e) {
-            return mContext.getDrawable(R.drawable.ic_app);
+            return toBitmap(mContext.getPackageManager().getApplicationIcon(packageName));
+        } catch (PackageManager.NameNotFoundException | OutOfMemoryError e) {
+            return toBitmap(mContext.getDrawable(R.drawable.ic_app));
         }
     }
 
     //
-    // For a widget. Android 17 throws an exception if its images are too big, and any app can have
-    // a huge icon. 108dp is the size of an adaptive icon.
+    // Any app can have a huge icon, or a small one with a huge image in it. Android throws an
+    // exception if a screen or a widget shows that, which would turn the firewall off. So we draw
+    // it here, where that is allowed, and only show the result. 108dp is the size of an adaptive icon.
     //
-    static Bitmap drawableToBitmap(Drawable drawable) {
+    private static Bitmap toBitmap(Drawable drawable) {
         int width = Math.max(1, drawable.getIntrinsicWidth()); // -1 = just a color
         int height = Math.max(1, drawable.getIntrinsicHeight());
         float max = 108 * mContext.getResources().getDisplayMetrics().density;
         float scale = Math.min(1, max / Math.max(width, height));
-
-        if ((scale == 1) && (drawable instanceof BitmapDrawable)) {
-            Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
-            if (bitmap != null) {
-                return bitmap;
-            }
-        }
 
         Bitmap bitmap = Bitmap.createBitmap(Math.max(1, (int) (width * scale)), Math.max(1, (int) (height * scale)),
                 Bitmap.Config.ARGB_8888);
@@ -573,7 +595,8 @@ public class Global extends Application {
         Logs.myLog("Notify New Apps: " + names, 2);
         notificationManager.notify(NOTIFICATION_NEW_APPS,
                 notification(CHANNEL_NEW_APPS, TextUtils.join(", ", names))
-                        .setContentTitle(mContext.getString(blocksNewApps() ? R.string.new_apps_blocked : R.string.new_apps_found))
+                        .setContentTitle(mContext.getString(blocksNewApps() && getFirewallState()
+                                ? R.string.new_apps_blocked : R.string.new_apps_found))
                         .setStyle(new Notification.BigTextStyle().bigText(TextUtils.join("\n", names))).build());
     }
 

@@ -45,7 +45,10 @@ public class MyQSTileService extends TileService {
         super.onClick();
 
         if (!Global.getFirewallState()) {
-            ServiceFW.start(this, Global.FIREWALL_QS);
+            if (!ServiceFW.start(this, Global.FIREWALL_QS)) {
+                Global.setAskFirst(true);
+                startActivityAndCollapse(Global.openGUI());
+            }
         } else if (isLocked()) {
             // Not everybody who holds the phone can let the blocked apps out
             unlockAndRun(this::stopFirewall);

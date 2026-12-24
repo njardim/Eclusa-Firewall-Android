@@ -45,6 +45,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 /** A crash in the GUI takes the firewall down with it. */
@@ -400,6 +401,86 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(Rules.BLOCKED, Rules.get(PUSH));
     }
 
+    private void assertAllowed(int uid, boolean allowed) {
+        assertEquals(allowed, !Rules.isBlocked(Rules.get(uid)));
+    }
+
+    /** One tap on a widget must not silence every app. */
+    @Test
+    public void widgetOfThePushServiceAsksBeforeItBlocks() {
+        installPushService(ApplicationInfo.FLAG_SYSTEM);
+        addWidget(11);
+        Global.getAppList();
+        Rules.setWidget(11, PUSH);
+        send(service(), Global.FIREWALL_START);
+        ShadowLooper.idleMainLooper();
+        assertAllowed(PUSH, false); // it was new
+        ShadowApplication shadow = Shadow.extract(app);
+        shadow.clearNextStartedActivities();
+
+        tapWidget(11);
+        assertAllowed(PUSH, true);
+        assertNull(shadow.getNextStartedActivity());
+
+        tapWidget(11);
+        assertAllowed(PUSH, true);
+        Intent ask = shadow.getNextStartedActivity();
+        assertEquals(ActivityMain.class.getName(), ask.getComponent().getClassName());
+
+        prefs.edit().putBoolean("settingsAlwaysOnAsked", true).commit();
+        ActivityController<ActivityMain> main = Robolectric.buildActivity(ActivityMain.class).setup();
+        ShadowLooper.idleMainLooper();
+        ShadowDialog.reset();
+        main.pause().newIntent(ask).resume();
+        ShadowLooper.idleMainLooper();
+        assertEquals(app.getString(R.string.push_service_block, "Google Play services"), message(latestDialog()));
+        press(AlertDialog.BUTTON_NEGATIVE);
+        assertAllowed(PUSH, true);
+
+        main.pause().resume(); // it does not ask again
+        ShadowLooper.idleMainLooper();
+        assertEquals(1, ShadowDialog.getShownDialogs().size());
+
+        main.pause().newIntent(new Intent(ask).putExtras(ask)
+                .putExtra(ActivityMain.EXTRA_BLOCK_PUSH_SERVICE, true)).resume();
+        ShadowLooper.idleMainLooper();
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertAllowed(PUSH, false);
+    }
+
+    /** Two quick taps: the second one comes before the widget shows what the first one did. */
+    @Test
+    public void quickSecondTapDoesNotBlockThePushService() {
+        installPushService(ApplicationInfo.FLAG_SYSTEM);
+        addWidget(11);
+        Global.getAppList();
+        Rules.setWidget(11, PUSH);
+        Intent tap = new Intent(Global.TOGGLEAPP).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 11);
+
+        new Widget2Provider().onReceive(app, tap);
+        new Widget2Provider().onReceive(app, tap);
+
+        assertAllowed(PUSH, true);
+    }
+
+    /** Or nothing would seem to happen if the user does not want notifications. */
+    @Test
+    public void widgetOpensTheAppIfTheUserHasToAgreeFirst() {
+        ShadowVpnService.setPrepareResult(new Intent("consent"));
+        ShadowApplication shadow = Shadow.extract(app);
+        shadow.clearNextStartedActivities();
+
+        new Widget1Provider().onReceive(app, new Intent(Global.TOGGLE));
+
+        assertNull(nextCommand());
+        assertEquals(ActivityMain.class.getName(), shadow.getNextStartedActivity().getComponent().getClassName());
+        ActivityMain screen = mainScreen();
+        ShadowLooper.idleMainLooper();
+        assertEquals(app.getString(R.string.enable_firewall_message), message(latestDialog()));
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals("consent", shadowOf(screen).getNextStartedActivityForResult().intent.getAction());
+    }
+
     // Not as "_Apps (UID 10302)", where nobody would look for it
     @Test
     public void theListSaysWhereNotificationsComeFrom() {
@@ -469,6 +550,36 @@ public class GuiTest extends FirewallTestCase {
         assertFalse(screen.isFinishing());
         screen.onBackPressed();
         assertTrue(screen.isFinishing());
+    }
+
+    /** Many people do not type them, and Turkish has two kinds of i. */
+    @Test
+    public void searchIgnoresAccentsAndCapitals() {
+        String[][] finds = {{"pt", "Câmara", "camara"}, {"pt", "Camara", "Câmara"}, {"pt", "Definições", "DEFINICOES"},
+                {"tr", "Internet Radio", "internet"}, {"az", "Internet Radio", "INTERNET"}, {"tr", "Işık", "ışık"},
+                {"tr", "IŞIK", "isik"}, {"en", "İstanbul", "istanbul"}, {"el", "Κάμερα", "καμερα"}, {"ru", "Йога", "йога"}};
+        Locale before = Locale.getDefault();
+        try {
+            for (String[] find : finds) {
+                Locale.setDefault(Locale.forLanguageTag(find[0]));
+                AppInfo info = new AppInfo(ALPHA);
+                info.name = find[1];
+                AppInfoAdapter apps = new AppInfoAdapter(app, tapped -> {});
+                apps.setApps(Collections.singletonList(info));
+                LogAdapter log = new LogAdapter(app);
+                log.setLines(Collections.singletonList("Block App: " + find[1]));
+
+                apps.search(find[2]);
+                log.search(find[2]);
+                assertEquals(find[2], 1, apps.getCount());
+                assertEquals(find[2], 1, log.getCount());
+
+                apps.search("x");
+                assertEquals(0, apps.getCount());
+            }
+        } finally {
+            Locale.setDefault(before);
+        }
     }
 
     @Test

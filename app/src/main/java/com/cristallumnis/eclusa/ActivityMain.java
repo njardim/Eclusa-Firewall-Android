@@ -32,8 +32,12 @@ public class ActivityMain extends AppListActivity {
 
     private static final int CONSENT = 1; // to be the VPN
 
+    // To block Google Play services, which needs a confirmation: see Widget2Provider
+    static final String EXTRA_BLOCK_PUSH_SERVICE = "blockPushService";
+
     private AlertDialog newApps = null;
     private AlertDialog alwaysOn = null;
+    private AlertDialog firewall = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +50,12 @@ public class ActivityMain extends AppListActivity {
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
     }
 
     @Override
@@ -80,6 +90,9 @@ public class ActivityMain extends AppListActivity {
                 && !ServiceFW.isAlwaysOnVpn()) {
             suggestAlwaysOn();
         }
+        if (!on && (newApps == null) && Global.isAskFirst()) {
+            confirmFirewallStateChange();
+        }
     }
 
     // The shield is part of the text, so that it can go on in a second line in any language
@@ -97,8 +110,11 @@ public class ActivityMain extends AppListActivity {
     }
 
     private void confirmFirewallStateChange() {
+        if (firewall != null) {
+            return;
+        }
         boolean on = Global.getFirewallState();
-        new AlertDialog.Builder(this)
+        firewall = new AlertDialog.Builder(this)
                 .setTitle(on ? R.string.disable_firewall : R.string.enable_firewall)
                 .setMessage(on ? R.string.disable_firewall_message : R.string.enable_firewall_message)
                 .setPositiveButton(android.R.string.ok, (dialog, button) -> {
@@ -109,6 +125,13 @@ public class ActivityMain extends AppListActivity {
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)
+                .setOnDismissListener(dialog -> {
+                    firewall = null;
+                    if (Global.isAskFirst()) {
+                        Global.setAskFirst(false);
+                        Global.setFirewallWanted(false); // until it is on
+                    }
+                })
                 .show();
     }
 
@@ -304,6 +327,19 @@ public class ActivityMain extends AppListActivity {
     void appsChanged() {
         super.appsChanged();
         showNewApps();
+        blockPushService();
+    }
+
+    // The user tapped on its widget
+    private void blockPushService() {
+        for (AppInfo app : Global.appListFW.values()) {
+            if (app.push && getIntent().hasExtra(EXTRA_BLOCK_PUSH_SERVICE)) {
+                getIntent().removeExtra(EXTRA_BLOCK_PUSH_SERVICE); // ask once
+                if (!Rules.isBlocked(app.fw)) {
+                    tapped(app);
+                }
+            }
+        }
     }
 
     // They stay new until the user closes this

@@ -7,11 +7,9 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Notification;
-import android.app.NotificationManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
 
@@ -21,7 +19,6 @@ import org.robolectric.android.controller.ServiceController;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowLooper;
-import org.robolectric.shadows.ShadowNotificationManager;
 import org.robolectric.shadows.ShadowService;
 import org.robolectric.shadows.ShadowVpnService;
 
@@ -125,11 +122,79 @@ public class FirewallTest extends FirewallTestCase {
     @Test
     public void firewallStaysOffWhenAnotherVpnTookOver() {
         startedFirewall().onRevoke();
+        ShadowLooper.idleMainLooper();
         newProcess();
 
         service().onStartCommand(null, 0, 1);
 
         assertTrue(ShadowVpnBuilder.established.isEmpty());
+    }
+
+    /** Android calls it on a thread of its own, here when the new tunnel has just come up. */
+    @Test
+    public void anotherVpnThatTakesOverWhileWeStartIsNoticed() {
+        ServiceFW service = startedFirewall();
+        send(service, Global.FIREWALL_STOP);
+        SharedPreferences.OnSharedPreferenceChangeListener whileStarting = (p, key) -> {
+            if (Global.isFirewallWanted()) {
+                Thread binder = new Thread(service::onRevoke);
+                binder.start();
+                try {
+                    binder.join();
+                } catch (InterruptedException e) {
+                    throw new AssertionError(e);
+                }
+            }
+        };
+        prefs.registerOnSharedPreferenceChangeListener(whileStarting);
+
+        send(service, Global.FIREWALL_START);
+        ShadowLooper.idleMainLooper();
+
+        assertFalse(Global.getFirewallState());
+        assertNull(ServiceFW.vpnInterface);
+        assertFalse(Global.isFirewallWanted());
+    }
+
+    /** Then nobody calls onRevoke(), and Android would let us take it back when the phone starts. */
+    @Test
+    public void vpnThatTookOverWhileAndroidRestartedUsStays() {
+        startedFirewall();
+        newProcess();
+        ShadowVpnBuilder.revoked = true;
+
+        service().onStartCommand(null, 0, 1);
+
+        assertFalse(Global.getFirewallState());
+        assertNull(commandAfterBoot());
+    }
+
+    @Test
+    public void warningGoesAwayOnceTheFirewallIsOn() {
+        ServiceFW service = startedFirewall();
+        service.onRevoke();
+        ShadowLooper.idleMainLooper();
+        assertEquals(app.getString(R.string.notify_firewall_lost), notificationText(Global.NOTIFICATION_PROBLEM));
+
+        send(service, Global.FIREWALL_START);
+
+        assertNull(notification(Global.NOTIFICATION_PROBLEM));
+    }
+
+    /** The old tunnel is still up, and is what the user wants again. */
+    @Test
+    public void warningGoesAwayIfTheUserUndoesTheChange() {
+        ServiceFW service = startedFirewall();
+        ShadowVpnBuilder.failure = new IllegalStateException("Cannot create interface");
+        toggle(10124);
+        send(service, Global.FIREWALL_RESTART);
+        assertNotNull(notification(Global.NOTIFICATION_PROBLEM));
+
+        toggle(10124);
+        send(service, Global.FIREWALL_RESTART);
+
+        assertNull(notification(Global.NOTIFICATION_PROBLEM));
+        assertTrue(Global.getFirewallState());
     }
 
     @Test
@@ -170,15 +235,6 @@ public class FirewallTest extends FirewallTestCase {
         assertBlocking();
     }
 
-    /** Versions before 1.1 stored "off" with any other setting, also if the user never chose it. */
-    @Test
-    public void firewallComesBackAfterAnUpdateFromVersion1() {
-        startedFirewall();
-        prefs.edit().putBoolean("settingsEnableBoot", false).commit();
-
-        assertEquals(Global.FIREWALL_BOOT, commandAfterBoot());
-    }
-
     /** Android would even let us take the VPN back from the app that the user chose instead. */
     @Test
     public void phoneDoesNotStartAFirewallThatWasOff() {
@@ -187,6 +243,7 @@ public class FirewallTest extends FirewallTestCase {
         assertNull("turned off", commandAfterBoot());
         send(service(), Global.FIREWALL_START);
         service().onRevoke();
+        ShadowLooper.idleMainLooper();
         assertNull("another VPN", commandAfterBoot());
     }
 
@@ -290,12 +347,6 @@ public class FirewallTest extends FirewallTestCase {
         assertTrue(ShadowVpnBuilder.last().allowed.contains("new.app"));
     }
 
-    /** What Android tells every running app when an app is installed or upgraded. */
-    private void packageAdded(String packageName) {
-        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_ADDED, Uri.parse("package:" + packageName)));
-        ShadowLooper.idleMainLooper();
-    }
-
     @Test
     public void newAppIsBlockedAsSoonAsItIsInstalled() {
         startedFirewall();
@@ -335,11 +386,6 @@ public class FirewallTest extends FirewallTestCase {
         assertEquals(Rules.ALLOWED, Rules.get(10124));
     }
 
-    private Notification notification(int id) {
-        ShadowNotificationManager notifications = Shadow.extract(app.getSystemService(NotificationManager.class));
-        return notifications.getNotification(id);
-    }
-
     // Folded or not, the user has to see which app it is, and what happened to it
     private void assertNewAppNotification(int title) {
         Bundle extras = notification(200).extras;
@@ -358,6 +404,16 @@ public class FirewallTest extends FirewallTestCase {
         waitForAppList();
 
         assertNewAppNotification(R.string.new_apps_blocked);
+    }
+
+    /** Its rule blocks it, but only once the firewall is on. */
+    @Test
+    public void userIsNotToldThatANewAppIsBlockedWhileTheFirewallIsOff() {
+        install("new.app", 10125, "New");
+        Global.getAppList();
+
+        assertTrue(Rules.isBlocked(Rules.get(10125)));
+        assertNewAppNotification(R.string.new_apps_found);
     }
 
     @Test

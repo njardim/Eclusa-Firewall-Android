@@ -10,7 +10,6 @@ import android.widget.TextView;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 /** The lines of the log in a list. */
 class LogAdapter extends ArrayAdapter<String> {
@@ -28,7 +27,7 @@ class LogAdapter extends ArrayAdapter<String> {
     }
 
     void search(String text) {
-        search = text.toLowerCase(Locale.getDefault());
+        search = BaseActivity.simplify(text);
         show();
     }
 
@@ -36,7 +35,7 @@ class LogAdapter extends ArrayAdapter<String> {
         setNotifyOnChange(false); // until all are there
         clear();
         for (String line : all) {
-            if (search.isEmpty() || line.toLowerCase(Locale.getDefault()).contains(search)) {
+            if (search.isEmpty() || BaseActivity.simplify(line).contains(search)) {
                 add(line);
             }
         }

@@ -1,3 +1,4 @@
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/action_apps_system"
         android:title="@string/activity_main_menu_apps_system" />

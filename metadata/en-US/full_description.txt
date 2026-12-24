@@ -8,6 +8,6 @@ Many apps connect to the Internet although they do not need it, to show ads or t
 • Widgets, and a tile for the quick settings
 • No ads, no accounts, open source
 
-It asks to see all the apps on your phone, because it can only block the ones that it can see. The list stays on your phone.
+It asks to see all the apps on your phone, because it can only block the ones that it can see. The list stays on your phone. It can only leave if you share the logs yourself, or in the backup that Android makes of your settings, if you use that.
 
 It uses the VPN of Android to block apps, so you cannot use it together with another VPN. It blocks all the traffic of an app or none of it, and it cannot stop what other apps, such as Google Play services, fetch for an app that you block.

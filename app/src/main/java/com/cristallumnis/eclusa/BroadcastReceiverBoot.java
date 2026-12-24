@@ -9,8 +9,6 @@ public class BroadcastReceiverBoot extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        Global.moveStorage(); // this can come before Global hears that the phone is unlocked
-        Global.getSettings();
         Logs.myLog("BroadcastReceiver - " + intent.getAction(), 2);
 
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {

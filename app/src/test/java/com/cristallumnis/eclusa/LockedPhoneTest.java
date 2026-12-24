@@ -7,19 +7,15 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.UserManager;
-import android.preference.PreferenceManager;
 
 import org.junit.Test;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowUserManager;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.util.List;
 
 /**
@@ -53,18 +49,6 @@ public class LockedPhoneTest extends FirewallTestCase {
         installAllowed(GOOD, 10124);
         installBlocked(EVIL, 10123);
         send(service(), Global.FIREWALL_START);
-    }
-
-    /** As version 1.1 left it. */
-    private SharedPreferences moveToOldStorage() {
-        SharedPreferences old = PreferenceManager.getDefaultSharedPreferences(app);
-        SharedPreferences.Editor edit = old.edit();
-        for (String key : new String[]{"RULE-" + EVIL, "RULE-" + GOOD}) {
-            edit.putInt(key, Global.prefs().getInt(key, 0));
-        }
-        edit.putBoolean("settingsFirewallWanted", true).putBoolean("settingsFirstRun", false).commit();
-        Global.prefs().edit().clear().commit();
-        return old;
     }
 
     @Test
@@ -109,57 +93,5 @@ public class LockedPhoneTest extends FirewallTestCase {
         assertEquals(2, Global.appListFW.size());
         assertNull(commandAfter(Intent.ACTION_BOOT_COMPLETED)); // it is on already
         assertEquals(1, ShadowVpnBuilder.established.size());
-    }
-
-    @Test
-    public void rulesOfAnOlderVersionStillCount() {
-        useFirewall();
-        SharedPreferences old = moveToOldStorage();
-
-        startApp();
-
-        assertEquals(Global.FIREWALL_REPLACE, commandAfter(Intent.ACTION_MY_PACKAGE_REPLACED));
-        assertTrue(Rules.get(10123) >= Rules.BLOCKED);
-        assertEquals(Rules.ALLOWED, Rules.get(10124));
-        assertTrue(PreferenceManager.getDefaultSharedPreferences(app).getAll().isEmpty());
-        startApp(); // moving them only once must be enough
-        assertTrue(Rules.get(10123) >= Rules.BLOCKED);
-    }
-
-    /** An update that never ran before the phone started again: the rules are out of reach. */
-    @Test
-    public void rulesOfAnOlderVersionSurviveALockedStart() {
-        useFirewall();
-        moveToOldStorage();
-        setUnlocked(false);
-        startApp();
-
-        assertNull(commandAfter(Intent.ACTION_LOCKED_BOOT_COMPLETED));
-        setUnlocked(true);
-
-        // Whatever comes first
-        assertEquals(Global.FIREWALL_BOOT, commandAfter(Intent.ACTION_BOOT_COMPLETED));
-        unlock();
-        assertTrue(Rules.get(10123) >= Rules.BLOCKED);
-        assertEquals(Rules.ALLOWED, Rules.get(10124));
-    }
-
-    /** Nobody had asked for a log. */
-    @Test
-    public void logOfAnOlderVersionIsDeleted() throws Exception {
-        prefs.edit().putInt("settingsLoggingLevel", 1).commit(); // so did version 1.3 by itself
-        File[] logs = {new File(app.getFilesDir(), Logs.FILE_LOG), new File(Global.storage().getFilesDir(), Logs.FILE_LOG)};
-        for (File log : logs) {
-            try (FileOutputStream out = new FileOutputStream(log)) {
-                out.write("an old line\n".getBytes("UTF-8"));
-            }
-        }
-
-        startApp();
-
-        for (File log : logs) {
-            assertFalse(log.getPath(), log.exists());
-        }
-        assertEquals(0, Global.settingsLogLevel);
     }
 }

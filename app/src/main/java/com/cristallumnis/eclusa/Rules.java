@@ -20,6 +20,7 @@ final class Rules {
 
     static final int NONE = -1;
     static final int ALLOWED = 10;
+    private static final int EXPECTED = 11; // allowed, but a restored device has yet to install it
     static final int NEW_ALLOWED = 20;
     static final int NOTIFY_ALLOWED = 25; // new, and the user has yet to hear about it
     static final int BLOCKED = 30;
@@ -48,7 +49,7 @@ final class Rules {
         for (String packageName : packages(uid)) {
             fw = Math.max(fw, p.getInt(RULE + packageName, NONE));
         }
-        return fw;
+        return (fw == EXPECTED) ? ALLOWED : fw; // it is here
     }
 
     static synchronized void set(int uid, int fw) {
@@ -75,7 +76,7 @@ final class Rules {
         return fw;
     }
 
-    // May include apps that are not installed, see forgetAllowed()
+    // May include apps that are not installed, see removed()
     static List<String> blocked() {
         List<String> blocked = new ArrayList<>();
         for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
@@ -87,13 +88,22 @@ final class Rules {
     }
 
     //
-    // Forget the apps that are gone, but only if they were allowed. A blocked app has to stay
-    // blocked if it is installed again, or if a restored device has yet to install it.
+    // An app was uninstalled. Forget it, but only if it was allowed: a blocked app has to stay
+    // blocked if it is installed again.
     //
+    static synchronized void removed(String packageName) {
+        if (!isBlocked(prefs().getInt(RULE + packageName, NONE))) {
+            prefs().edit().remove(RULE + packageName).apply();
+        }
+    }
+
+    // The same for the apps that went while we did not run. Not for those that a restored device
+    // has yet to install
     static synchronized void forgetAllowed(Set<String> installed) {
         SharedPreferences.Editor edit = prefs().edit();
         for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
             if (entry.getKey().startsWith(RULE) && !isBlocked((Integer) entry.getValue())
+                    && ((Integer) entry.getValue() != EXPECTED)
                     && !installed.contains(entry.getKey().substring(RULE.length()))) {
                 edit.remove(entry.getKey());
             }
@@ -133,14 +143,19 @@ final class Rules {
     //
     // Is this another installation than the one that stored the rules? Then they were restored
     // from a backup, maybe of another phone. This one has other system apps: they are not new,
-    // but do not have a rule yet.
+    // but do not have a rule yet. And it may have yet to install the apps of the user.
     //
-    static void checkInstallation() {
+    static synchronized void checkInstallation() {
         SharedPreferences.Editor edit = prefs().edit();
         long installed = self().firstInstallTime;
         if (prefs().getLong(INSTALLED, installed) != installed) {
             edit.putBoolean("settingsFirstRun", true);
             edit.remove("settingsAlwaysOnAsked"); // Android does not restore that option
+            for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
+                if (entry.getKey().startsWith(RULE) && ((Integer) entry.getValue() == ALLOWED)) {
+                    edit.putInt(entry.getKey(), EXPECTED); // until get() finds it
+                }
+            }
         }
         edit.putLong(INSTALLED, installed).apply();
     }

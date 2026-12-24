@@ -1,3 +1,4 @@
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
     <!-- Wide screens, such as a tablet in landscape -->
     <dimen name="activity_horizontal_margin">64dp</dimen>

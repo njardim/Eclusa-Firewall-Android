@@ -74,6 +74,83 @@ public class RulesTest extends FirewallTestCase {
         assertEquals(NEW, rule(10201));
     }
 
+    /** Also before the next scan: it must not depend on how fast the user is. */
+    @Test
+    public void allowedAppIsNewAgainAfterAQuickReinstall() {
+        installAllowed("chat.app", 10200);
+        uninstall("chat.app");
+        packageRemoved("chat.app", false);
+
+        install("chat.app", 10201, "Chat");
+        packageAdded("chat.app");
+        waitForAppList();
+
+        assertEquals(NEW, rule(10201));
+    }
+
+    /** The scan can find it before Android tells us about it. */
+    @Test
+    public void allowedAppIsNewAgainIfAScanWasFaster() {
+        installAllowed("chat.app", 10200);
+        uninstall("chat.app");
+        install("chat.app", 10201, "Chat");
+        Global.getAppList();
+
+        packageRemoved("chat.app", false);
+        packageAdded("chat.app");
+        waitForAppList();
+
+        assertEquals(NEW, rule(10201));
+    }
+
+    @Test
+    public void upgradeKeepsTheRule() {
+        installAllowed("chat.app", 10200);
+        installBlocked("spy.app", 10201);
+
+        for (String packageName : new String[]{"chat.app", "spy.app"}) {
+            packageRemoved(packageName, true);
+            packageAdded(packageName, true);
+        }
+        waitForAppList();
+
+        assertEquals(ALLOWED, rule(10200));
+        assertBlocked(10201);
+    }
+
+    /** Android restores us in between other apps, and the user has made these choices already. */
+    @Test
+    public void restoredPhoneKeepsTheRulesOfAppsThatItHasYetToInstall() {
+        installedAt(1000);
+        startApp();
+        installAllowed("chat.app", 10200);
+        installBlocked("spy.app", 10201);
+        uninstall("chat.app");
+        uninstall("spy.app");
+
+        installedAt(2000);
+        startApp();
+        startApp(); // it can take a while
+        Global.getAppList();
+        for (int uid : new int[]{10302, 10301}) {
+            String packageName = (uid == 10301) ? "chat.app" : "spy.app";
+            install(packageName, uid, packageName);
+            Global.getAppList(); // can be faster than Android
+            packageAdded(packageName);
+            waitForAppList();
+        }
+
+        assertEquals(ALLOWED, rule(10301));
+        assertBlocked(10302);
+
+        // From now on it is an app like any other
+        uninstall("chat.app");
+        Global.getAppList();
+        install("chat.app", 10303, "Chat");
+        Global.getAppList();
+        assertEquals(NEW, rule(10303));
+    }
+
     /** A backup brings back that we asked, but Android has forgotten the answer. */
     @Test
     public void restoredPhoneSuggestsTheAlwaysOnVpnAgain() {

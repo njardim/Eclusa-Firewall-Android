@@ -70,14 +70,6 @@ final class Logs {
         Global.prefs().edit().putBoolean("settingsEnableLogcat", enable).apply();
     }
 
-    // Until version 1.3 they were on, although nobody had asked for them
-    static void forgetUnwanted() {
-        if (!Global.prefs().contains("settingsLogLevel")) {
-            deleteFiles();
-            new File(Global.getContext().getFilesDir(), FILE_LOG).delete(); // version 1.1 used another storage
-        }
-    }
-
     static List<String> read() {
         if (file().length() > 0) {
             try {
@@ -89,18 +81,32 @@ final class Logs {
         return Collections.emptyList();
     }
 
-    static void checkLogSize() {
-        if (file().length() > MAX_SIZE) {
-            clear();
+    // Keeps the newest half, from the start of a line
+    static synchronized void checkLogSize() {
+        if (file().length() <= MAX_SIZE) {
+            return;
+        }
+        close();
+        try {
+            byte[] log = Files.readAllBytes(file().toPath());
+            int start = log.length - MAX_SIZE / 2;
+            while ((start < log.length) && (log[start - 1] != '\n')) {
+                start++;
+            }
+            Files.write(file().toPath(), Arrays.copyOfRange(log, start, log.length));
+        } catch (IOException e) {
+            Log.w(TAG, "Cannot shorten the log: " + e);
         }
     }
 
-    static void clear() {
-        deleteFiles();
+    static synchronized void clear() {
+        close();
+        file().delete();
+        sharedFile().delete();
         myLog(Global.getContext().getString(R.string.cleared), 1);
     }
 
-    private static synchronized void deleteFiles() {
+    private static void close() {
         if (logFile != null) {
             try {
                 logFile.close();
@@ -109,8 +115,6 @@ final class Logs {
             }
             logFile = null;
         }
-        file().delete();
-        sharedFile().delete();
     }
 
     private static File file() {

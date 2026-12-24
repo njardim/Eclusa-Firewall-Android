@@ -19,8 +19,9 @@ public class Widget1Provider extends AppWidgetProvider {
                 Logs.myLog("Widget - the firewall came back when this tap started us", 2);
             } else if (Global.getFirewallState()) {
                 Global.sendCommand(Global.FIREWALL_STOP);
-            } else {
-                ServiceFW.start(context, Global.FIREWALL_WIDGET);
+            } else if (!ServiceFW.start(context, Global.FIREWALL_WIDGET)) {
+                Global.setAskFirst(true);
+                context.startActivity(new Intent(context, ActivityMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             }
         } else if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(intent.getAction())) {
             for (int id : AppWidgetManager.getInstance(context).getAppWidgetIds(

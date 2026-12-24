@@ -8,7 +8,6 @@ import static org.junit.Assert.assertTrue;
 import android.Manifest;
 import android.app.Activity;
 import android.app.Notification;
-import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
@@ -20,13 +19,17 @@ import android.content.pm.ServiceInfo;
 import android.content.res.TypedArray;
 import android.content.res.XmlResourceParser;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Insets;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.util.Xml;
 import android.view.View;
 import android.view.WindowInsets;
+import android.widget.ImageView;
+import android.widget.ListView;
 
 import org.junit.Test;
 import org.robolectric.annotation.Config;
@@ -35,7 +38,6 @@ import org.robolectric.shadows.ShadowActivity;
 import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowAppWidgetManager;
 import org.robolectric.shadows.ShadowLooper;
-import org.robolectric.shadows.ShadowNotificationManager;
 import org.robolectric.shadows.ShadowPendingIntent;
 import org.robolectric.shadows.ShadowVpnService;
 import org.xmlpull.v1.XmlPullParser;
@@ -48,11 +50,6 @@ import java.util.TreeSet;
 
 /** What Android demands from an app that targets a newer version. */
 public class PlatformTest extends FirewallTestCase {
-
-    private Notification notification(int id) {
-        ShadowNotificationManager notifications = Shadow.extract(app.getSystemService(NotificationManager.class));
-        return notifications.getNotification(id);
-    }
 
     // All we ask for. Without INTERNET nothing we see can leave the phone, not even through a library
     @Test
@@ -185,17 +182,62 @@ public class PlatformTest extends FirewallTestCase {
         }
     }
 
-    // Android 17 rejects a widget with bigger images, which would crash us
+    private Bitmap iconOf(Drawable drawable) {
+        packages().setApplicationIcon("some.app", drawable);
+        return Global.getIcon("some.app");
+    }
+
+    // Android rejects bigger images, in a list and since version 17 in a widget too. That would crash us
     @Test
-    public void hugeAppIconFitsInAWidget() {
+    public void hugeAppIconIsMadeSmaller() {
+        installAllowed("some.app", 10300);
         Bitmap huge = Bitmap.createBitmap(4000, 2000, Bitmap.Config.ARGB_8888);
         int max = (int) (108 * app.getResources().getDisplayMetrics().density);
 
-        Bitmap icon = Global.drawableToBitmap(new BitmapDrawable(app.getResources(), huge));
+        Bitmap icon = iconOf(new BitmapDrawable(app.getResources(), huge));
 
         assertEquals(max, icon.getWidth());
         assertEquals(max / 2, icon.getHeight());
-        assertEquals(1, Global.drawableToBitmap(new ColorDrawable(0)).getWidth());
+        assertEquals(1, iconOf(new ColorDrawable(0)).getWidth());
+    }
+
+    // It says that it is small, but there is a huge image in it
+    @Test
+    public void appIconIsNeverShownAsItIs() {
+        installAllowed("some.app", 10300);
+        BitmapDrawable huge = new BitmapDrawable(app.getResources(), Bitmap.createBitmap(4000, 4000, Bitmap.Config.ARGB_8888)) {
+            @Override
+            public int getIntrinsicWidth() {
+                return 48;
+            }
+
+            @Override
+            public int getIntrinsicHeight() {
+                return 48;
+            }
+        };
+        packages().setApplicationIcon("some.app", huge);
+
+        ListView list = screen(ActivityMain.class).findViewById(R.id.listViewApps);
+        ImageView icon = list.getAdapter().getView(0, null, list).findViewById(R.id.activity_main_row_app_icon);
+
+        assertEquals(48, ((BitmapDrawable) icon.getDrawable()).getBitmap().getWidth());
+        assertEquals(48, Global.getIcon("some.app").getWidth());
+    }
+
+    @Test
+    public void appIconThatNeedsTooMuchMemoryIsReplaced() {
+        installAllowed("some.app", 10300);
+
+        Bitmap icon = iconOf(new ColorDrawable(0) {
+            @Override
+            public void draw(Canvas canvas) {
+                throw new OutOfMemoryError("Failed to allocate");
+            }
+        });
+
+        assertEquals(Global.getIcon("not.installed").getWidth(), icon.getWidth());
+        assertTrue(icon.getWidth() > 1);
     }
 
     // Another build of this app has another ID, and Android does not install two with one authority

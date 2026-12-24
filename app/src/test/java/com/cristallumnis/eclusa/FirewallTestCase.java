@@ -2,10 +2,13 @@ package com.cristallumnis.eclusa;
 
 import android.app.Activity;
 import android.app.Application;
+import android.app.Notification;
+import android.app.NotificationManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
+import android.net.Uri;
 
 import androidx.core.content.FileProvider;
 
@@ -19,6 +22,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowNotificationManager;
 import org.robolectric.shadows.ShadowPackageManager;
 import org.robolectric.shadows.ShadowVpnService;
 import org.robolectric.util.ReflectionHelpers;
@@ -71,6 +75,24 @@ public abstract class FirewallTestCase {
         waitForAppList();
     }
 
+    /** The user taps "Force stop", and opens the app later. Android does not tell us that, but marks our app. */
+    void openAfterForceStop() {
+        app.getApplicationInfo().flags |= ApplicationInfo.FLAG_STOPPED;
+        try {
+            startApp();
+        } finally {
+            app.getApplicationInfo().flags &= ~ApplicationInfo.FLAG_STOPPED;
+        }
+    }
+
+    Notification notification(int id) {
+        return ((ShadowNotificationManager) Shadow.extract(app.getSystemService(NotificationManager.class))).getNotification(id);
+    }
+
+    String notificationText(int id) {
+        return notification(id).extras.getString(Notification.EXTRA_TEXT);
+    }
+
     /** Waits for every scan in the background, also if it has yet to begin. */
     void waitForAppList() {
         boolean found;
@@ -105,8 +127,26 @@ public abstract class FirewallTestCase {
         return Shadow.extract(app.getPackageManager());
     }
 
+    /** What Android tells every running app when an app is installed or upgraded. */
+    void packageAdded(String packageName, boolean upgraded) {
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_ADDED, Uri.parse("package:" + packageName))
+                .putExtra(Intent.EXTRA_REPLACING, upgraded));
+        ShadowLooper.idleMainLooper();
+    }
+
+    void packageAdded(String packageName) {
+        packageAdded(packageName, false);
+    }
+
     void uninstall(String packageName) {
         packages().removePackage(packageName);
+    }
+
+    /** And Android tells every running app. */
+    void packageRemoved(String packageName, boolean upgraded) {
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REMOVED, Uri.parse("package:" + packageName))
+                .putExtra(Intent.EXTRA_REPLACING, upgraded));
+        ShadowLooper.idleMainLooper();
     }
 
     /** Tap an app in the GUI to block it, or to allow it if it was blocked. */

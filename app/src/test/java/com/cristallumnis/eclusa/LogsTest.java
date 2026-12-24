@@ -19,8 +19,10 @@ import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowPopupMenu;
 
 import java.io.File;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 /** The user decides if there is a log. And app names end up in it, although any app can pick its own name. */
 public class LogsTest extends FirewallTestCase {
@@ -49,8 +51,8 @@ public class LogsTest extends FirewallTestCase {
 
     @Test
     public void nothingIsLoggedUntilTheUserWantsIt() {
+        noLogs();
         prefs.edit().remove("settingsLogLevel").commit();
-        Global.getSettings();
         startApp();
 
         installBlocked("evil.app", 10123);
@@ -101,16 +103,34 @@ public class LogsTest extends FirewallTestCase {
     // The firewall can run for months without anybody opening the app
     @Test
     public void logDoesNotGrowForeverInTheBackground() {
-        char[] line = new char[1_000_000];
+        char[] line = new char[1000];
         Arrays.fill(line, 'x');
-        for (int i = 0; i < 6; i++) {
-            Logs.myLog(new String(line), 1);
+        for (int i = 0; i < 6000; i++) {
+            Logs.myLog("Line " + i + ": " + new String(line), 1);
         }
         assertTrue(log.length() > 6_000_000);
 
         Global.getAppList();
 
-        assertTrue(log.length() < 1_000_000);
+        // The user may have turned it on to see what happened just now
+        List<String> left = Logs.read();
+        assertTrue(log.length() < 2_600_000);
+        assertTrue("" + left.size(), left.size() > 2000);
+        int first = 6000 - left.size();
+        assertTrue(left.get(0).contains(Logs.SEPARATOR + "Line " + first + ": x"));
+        assertTrue(left.get(left.size() - 1).contains(Logs.SEPARATOR + "Line 5999: x"));
+
+        Logs.myLog("Still works", 1);
+        assertEquals(left.size() + 1, Logs.read().size());
+    }
+
+    @Test
+    public void logWithOneHugeLineIsCleared() throws Exception {
+        Files.write(log.toPath(), new byte[5_000_001]);
+
+        Logs.checkLogSize();
+
+        assertEquals(0, log.length());
     }
 
     @Test
