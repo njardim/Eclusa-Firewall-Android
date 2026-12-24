@@ -18,7 +18,6 @@ import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.net.VpnService;
-import android.os.Build;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -38,7 +37,6 @@ import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -120,8 +118,8 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
     private CharSequence getFirewallOffMessage()
     {
         int size = Math.round(24 * getResources().getDisplayMetrics().density);
-        Drawable shield = ContextCompat.getDrawable(this, R.drawable.ic_shield).mutate();
-        shield.setTint(ContextCompat.getColor(this, R.color.firewall_off));
+        Drawable shield = getDrawable(R.drawable.ic_shield).mutate();
+        shield.setTint(getColor(R.color.firewall_off));
         shield.setBounds(0, 0, size, size);
 
         SpannableStringBuilder message = new SpannableStringBuilder(getString(R.string.firewall_start_part1));
@@ -135,7 +133,7 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
     private void setFirewallColor(int color)
     {
         ImageView icon = (ImageView) findViewById(R.id.activity_main_firewall_icon);
-        icon.setColorFilter(ContextCompat.getColor(this, color));
+        icon.setColorFilter(getColor(color));
     }
 
     @Override
@@ -160,9 +158,12 @@ public class ActivityMain extends BaseActivity implements ActivityMainListener{
 
         createGUI();
 
+        // Only if Android has not told us that the phone has started, which it does not after a "Force stop"
+        ServiceFW.attend(this);
+
         // Without it nobody hears about new apps, or that the firewall is off. Android shows this
         // until the user has decided, and at most twice.
-        if ( (Build.VERSION.SDK_INT >= 33) && (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) ) {
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
     }

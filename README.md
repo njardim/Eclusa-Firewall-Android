@@ -4,7 +4,7 @@
 
 *Eclusa* is Portuguese for the lock on a canal: a gate that only opens when you say so.
 
-Blocks apps from the Internet, on any Android phone from Android 5 to 17. No root, no ads, no accounts.
+Blocks apps from the Internet, on any phone with Android 14 or newer. No root, no ads, no accounts.
 
 <img src="metadata/en-US/images/phoneScreenshots/1.png" alt="The list of apps, with the ones that are blocked in red" height="320">
 
@@ -26,7 +26,7 @@ Tap the circle next to an app: a green check is allowed, a red bar is blocked. T
 | Allow/Block All | Allows or blocks every app in the list. Blocking leaves out Google Play services, see *Notifications* |
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
 | Sort View | By name, or with the allowed or the blocked apps first |
-| Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on. Since Android 7 that is before you unlock the phone. On unless you turn it off |
+| Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on: before you unlock the phone, and before the apps that start with it. On unless you turn it off |
 | Firewall New Apps | Blocks new apps until you allow them. On unless you turn it off |
 | Always on... | Opens the VPN settings of Android. Turn on *Always-on VPN* there, and Android starts the firewall too, as soon as you unlock the phone |
 | Refresh Apps | Reads the list of installed apps again |
@@ -51,7 +51,7 @@ No firewall without root can do everything. This one:
 - blocks apps that share an Android user ID together;
 - only covers the profile where you install it, not a work profile;
 - lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
-- cannot block anything before Android starts it. When the phone starts, an app that Android starts before you unlock the phone, such as a messenger or an alarm clock, can be faster. Other apps have to wait until you unlock it. Without a PIN, a password or a pattern the phone unlocks itself, and any app can be faster;
+- cannot block anything before Android starts it. It is up before the apps that ask to start with the phone. But Android starts a few things even earlier, such as the keyboard, accessibility services and parts of itself;
 - cannot stop what others fetch for a blocked app. Google Play services, for instance, gets notifications and ads for many apps;
 - cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
 

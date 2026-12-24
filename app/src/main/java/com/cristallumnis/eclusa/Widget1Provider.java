@@ -1,7 +1,6 @@
 // Changed from the original version: see README.md
 package com.cristallumnis.eclusa;
 
-import androidx.core.app.PendingIntentCompat;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
@@ -68,7 +67,7 @@ public class Widget1Provider extends AppWidgetProvider {
         Intent intent = new Intent(context, Widget1Provider.class);
         intent.setAction(Global.TOGGLE);
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
-        PendingIntent pendingIntent = PendingIntentCompat.getBroadcast(context, appWidgetId, intent, 0, false);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, appWidgetId, intent, PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widgit1_switch, pendingIntent);
 
         // Tell the AppWidgetManager to perform an update on the current app widget

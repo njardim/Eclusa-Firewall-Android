@@ -1,5 +1,6 @@
 package com.cristallumnis.eclusa;
 
+import android.app.Activity;
 import android.app.Application;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -27,7 +28,7 @@ import java.util.Collections;
 import java.util.Map;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = {24, 31, 34, 37}, shadows = {ShadowVpnBuilder.class})
+@Config(sdk = {34, 35, 36, 37}, shadows = {ShadowVpnBuilder.class})
 public abstract class FirewallTestCase {
 
     Application app;
@@ -58,6 +59,7 @@ public abstract class FirewallTestCase {
         Global.appListFW.clear();
         Global.setFirewallState(false);
         ServiceFW.vpnInterface = null;
+        ReflectionHelpers.setStaticField(ServiceFW.class, "unattended", false);
         ShadowVpnBuilder.reset();
         ShadowLooper.idleMainLooper();
     }
@@ -128,6 +130,10 @@ public abstract class FirewallTestCase {
         if ((Rules.get(uid) >= Rules.BLOCKED) != block) {
             toggle(uid);
         }
+    }
+
+    Activity screen(Class<? extends Activity> screen) {
+        return Robolectric.buildActivity(screen).setup().get();
     }
 
     ServiceFW service() {

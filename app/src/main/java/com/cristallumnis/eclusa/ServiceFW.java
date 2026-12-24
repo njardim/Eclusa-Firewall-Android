@@ -10,11 +10,9 @@ import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.VpnService;
-import android.os.Build;
 import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
-
-import androidx.core.content.ContextCompat;
+import android.os.SystemClock;
 
 import java.io.IOException;
 import java.net.InetAddress;
@@ -34,6 +32,8 @@ public class ServiceFW extends VpnService implements Runnable {
 
     private static final String VPN_ADDRESS = "10.6.6.6";
 
+    private static final int PHONE_START_WAIT = 1000; // milliseconds, once each time the phone starts
+
     // What the running VPN was created with
     private static Set<Integer> blockedUids = Collections.emptySet();
     private static String excludedSubnet = "";
@@ -42,6 +42,9 @@ public class ServiceFW extends VpnService implements Runnable {
     // But an app that is installed again has another UID, and would not be blocked. So the list
     // has to differ when the UIDs do: naming ourselves twice does that, and blocks nothing more.
     private static boolean namedTwice = false;
+
+    // The tunnel is up, but no service was started that looks after it: see phoneStarted()
+    private static boolean unattended = false;
 
     // ArrayList<AppInfo> appInfo;
 
@@ -80,15 +83,13 @@ public class ServiceFW extends VpnService implements Runnable {
 
 
     //
-    // Notification required to start a foreground service in Oreo+
+    // Notification required to start a foreground service
     //
     private void sendNotificationServiceStart() {
 
         Logs.myLog("ServiceFW - sendNotificationServiceStart()", 2);
 
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForeground(100, Global.notification(Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_on)).build());
-        }
+        startForeground(100, Global.notification(Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_on)).build());
     }
 
     //
@@ -98,9 +99,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
         Logs.myLog("ServiceFW - sendNotificationServiceStop()", 2);
 
-        if (Build.VERSION.SDK_INT >= 26) {
-            notificationManager.notify(100, Global.notification(Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_off)).build());
-        }
+        notificationManager.notify(100, Global.notification(Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_off)).build());
     }
 
 
@@ -120,13 +119,16 @@ public class ServiceFW extends VpnService implements Runnable {
     }
 
     // Also puts the UIDs that this VPN will block in uids
-    private Builder buildVPN(Set<Integer> uids)
+    private static Builder buildVPN(Set<Integer> uids)
     {
         Logs.myLog("ServiceFW - buildVPN()", 2);
 
-        Builder builder = new Builder();
+        Context context = Global.getContext();
 
-        builder.setSession(getString(R.string.app_name));
+        // It only wants to know the class of the service, so there does not have to be one yet
+        Builder builder = new ServiceFW().new Builder();
+
+        builder.setSession(context.getString(R.string.app_name));
 
         // VPN address
         builder.addAddress(VPN_ADDRESS, 32); // could be a prob??
@@ -152,7 +154,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
         // Add our app to make sure at least one app is blocked. With none, Android blocks them all
         addOurselves(builder);
-        uids.add(getApplicationInfo().uid);
+        uids.add(context.getApplicationInfo().uid);
 
         // Straight from the stored rules: the app list may not be ready yet, and building it
         // takes too long to wait for here.
@@ -163,7 +165,7 @@ public class ServiceFW extends VpnService implements Runnable {
         for (String packageName : blocked) {
             // App is firewalled by package name, but in reality it is by UID
             try {
-                int uid = getPackageManager().getApplicationInfo(packageName, 0).uid;
+                int uid = context.getPackageManager().getApplicationInfo(packageName, 0).uid;
                 builder.addAllowedApplication(packageName);
                 uids.add(uid);
                 Logs.myLog("Block App: " + getAppName(packageName, uid) + " [" + packageName + "] u" + uid, 1);
@@ -174,17 +176,17 @@ public class ServiceFW extends VpnService implements Runnable {
         return builder;
     }
 
-    private void addOurselves(Builder builder)
+    private static void addOurselves(Builder builder)
     {
         try {
-            builder.addAllowedApplication(getPackageName());
+            builder.addAllowedApplication(Global.getContext().getPackageName());
         } catch (PackageManager.NameNotFoundException e) {
             throw new IllegalStateException(e); // we are installed
         }
     }
 
     // The name from the app list, if we have it already
-    private String getAppName(String packageName, int uid)
+    private static String getAppName(String packageName, int uid)
     {
         AppInfo app = Global.appListFW.get(uid);
         AppInfoExtra extra = (app == null) ? null : app.appInfoExtra.get(packageName);
@@ -256,13 +258,47 @@ public class ServiceFW extends VpnService implements Runnable {
 
 
     //
+    // The first thing that we do after the phone starts, and before Global.onCreate() returns.
+    //
+    // Android tells the apps that asked for it that the phone has started, and we are first in line:
+    // see the manifest. It starts one app after another. Before the next one, Android 14 waits until
+    // our receiver returns, and newer versions wait until Global.onCreate() does. So with the tunnel up
+    // by then, those apps have no time without the firewall. A service would start too late for that.
+    //
+    static void phoneStarted() {
+        if (!Global.isFirewallWanted() || !Global.settingsEnableBoot || (VpnService.prepare(Global.getContext()) != null)) {
+            return; // boot() does the rest
+        }
+        try {
+            Set<Integer> uids = new HashSet<>();
+            if (openTunnel(buildVPN(uids), uids)) {
+                unattended = true;
+                Global.setFirewallState(true);
+                // Android applies the rules of the tunnel a moment after it gives it to us, and does
+                // not say when. The next app needs longer than that to start, but do not count on it.
+                SystemClock.sleep(PHONE_START_WAIT);
+            }
+        } catch (RuntimeException e) {
+            Logs.myLog("ServiceFW - no early start: " + e, 1); // boot() tries again, and tells the user
+        }
+    }
+
+    // Start the service that looks after the tunnel, if we do not have one yet
+    static boolean attend(Context context) {
+        return unattended && start(context, Global.FIREWALL_BOOT);
+    }
+
+    //
     // Hook to start FW from BOOT: only if it was on. If the user chose another VPN since, Android
     // would let us take it back without asking.
     //
     public static void boot(Context context) {
         Logs.myLog("ServiceFW - boot() called", 2);
 
-        // It is on already if we started before the user unlocked the phone, or as the Always-on VPN
+        if (attend(context)) {
+            return;
+        }
+        // It is on already if we heard this before the user unlocked the phone, or as the Always-on VPN
         if (!Global.isFirewallWanted() || Global.getFirewallState()) {
             return;
         }
@@ -295,8 +331,7 @@ public class ServiceFW extends VpnService implements Runnable {
             Global.updateMyWidgets();
             return false;
         }
-        ContextCompat.startForegroundService(context,
-                new Intent(context, ServiceFW.class).putExtra("command", command));
+        context.startForegroundService(new Intent(context, ServiceFW.class).putExtra("command", command));
         return true;
     }
 
@@ -311,25 +346,15 @@ public class ServiceFW extends VpnService implements Runnable {
         return Global.getContext().getString(message);
     }
 
-    private void startVPN(String firewallCommand) {
-
-        Logs.myLog("ServiceFW - startVPN()", 2);
-
-        Set<Integer> uids = new HashSet<>();
-        Builder builder = buildVPN(uids);
-
-        // Replacing the VPN lets blocked apps out for a moment: see below
-        if (Global.getFirewallState() && uids.equals(blockedUids) && Global.settingsSubnet.equals(excludedSubnet)) {
-            Logs.myLog("ServiceFW - VPN already up to date", 2);
-            return;
-        }
+    // Returns false if Android does not let us be the VPN. It can also throw an exception
+    private static boolean openTunnel(Builder builder, Set<Integer> uids) {
 
         boolean nameTwice = uids.equals(blockedUids) ? namedTwice : !namedTwice;
         if (nameTwice) {
             addOurselves(builder);
         }
 
-        if (VpnService.prepare(this) == null)
+        if (VpnService.prepare(Global.getContext()) == null)
         {
             Logs.myLog("ServiceFW - VPNService prepared.",2);
         } else {
@@ -340,11 +365,35 @@ public class ServiceFW extends VpnService implements Runnable {
         // every blocked app out in between. If the new one fails we still have the old one.
         // There is still a short gap: Android 17 removes the rules of the old VPN just before it
         // adds those of the new one. Nothing we can do about that, except not replacing it.
-        ParcelFileDescriptor newInterface = null;
+        ParcelFileDescriptor newInterface = builder.establish();
+        if (newInterface == null) {
+            return false;
+        }
+        closeTunnel(); // the old one
+        vpnInterface = newInterface;
+        blockedUids = uids;
+        namedTwice = nameTwice;
+        excludedSubnet = Global.settingsSubnet;
+        return true;
+    }
+
+    private void startVPN(String firewallCommand) {
+
+        Logs.myLog("ServiceFW - startVPN()", 2);
+
+        Set<Integer> uids = new HashSet<>();
+        Builder builder = buildVPN(uids);
+
+        // Replacing the VPN lets blocked apps out for a moment: see openTunnel()
+        boolean up = Global.getFirewallState() && uids.equals(blockedUids) && Global.settingsSubnet.equals(excludedSubnet);
+        if (up && !unattended) {
+            Logs.myLog("ServiceFW - VPN already up to date", 2);
+            return;
+        }
 
         String errorText = "";
         try {
-            newInterface = builder.establish();
+            up = up || openTunnel(builder, uids);
         } catch (SecurityException ex) {
             errorText = "ServiceFW - Firewall Security Exception:" + ex;
             Logs.myLog(errorText + ": " + ex, 1);
@@ -364,7 +413,7 @@ public class ServiceFW extends VpnService implements Runnable {
         // this is usually when trying to claim the VPN back from another service
         // only option is to start the activity again!
 
-        if (newInterface == null) {
+        if (!up) {
             Logs.myLog("ServiceFW - VPN interface null.",2);
             // Logs.myLog("Cannot Start Firewall!" , 0);
             if (errorText.equals("")) { // if boot...
@@ -380,11 +429,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
             Logs.myLog("ServiceFW - Created VPN interface", 3);
 
-            closeVPN(); // the old one
-            vpnInterface = newInterface;
-            blockedUids = uids;
-            namedTwice = nameTwice;
-            excludedSubnet = Global.settingsSubnet;
+            unattended = false;
 
             if (firewallCommand.equals(Global.FIREWALL_START)) {
                 Logs.myLog("Firewall Enabled!", 1);
@@ -420,6 +465,7 @@ public class ServiceFW extends VpnService implements Runnable {
 
 
             // Start a new session by creating a new thread.
+            stopThread(); // the old one
             mThread = new Thread(this, getString(R.string.app_name));
             mThread.start();
             if (notificationManager != null) {
@@ -433,9 +479,9 @@ public class ServiceFW extends VpnService implements Runnable {
 
     }
 
-    // The tunnel, and the thread that looks for new apps while it is up
-    private void closeVPN()
+    private static void closeTunnel()
     {
+        unattended = false;
         if (vpnInterface != null)
         {
             try {
@@ -445,10 +491,21 @@ public class ServiceFW extends VpnService implements Runnable {
             }
             vpnInterface = null;
         }
+    }
+
+    // It looks for new apps while the tunnel is up
+    private void stopThread()
+    {
         if (mThread != null) {
             mThread.interrupt();
             mThread = null;
         }
+    }
+
+    private void closeVPN()
+    {
+        closeTunnel();
+        stopThread();
     }
 
     private void stopVPN()

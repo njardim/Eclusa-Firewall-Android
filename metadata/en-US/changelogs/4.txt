@@ -1,0 +1,2 @@
+• When the phone starts, the firewall is up before the apps that start with it
+• Needs Android 14 or newer: Google does not fix older versions any more

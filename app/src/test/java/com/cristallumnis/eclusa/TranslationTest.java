@@ -19,7 +19,7 @@ import java.lang.reflect.Field;
 import java.util.Locale;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = {24, 37})
+@Config(sdk = {34, 37})
 public class TranslationTest {
 
     private static final String[] LANGUAGES = {

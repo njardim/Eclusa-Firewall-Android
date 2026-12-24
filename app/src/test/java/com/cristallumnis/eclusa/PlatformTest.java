@@ -44,10 +44,6 @@ import java.util.TreeSet;
 /** What Android demands from an app that targets a newer version. */
 public class PlatformTest extends FirewallTestCase {
 
-    private Activity screen(Class<? extends Activity> screen) {
-        return Robolectric.buildActivity(screen).setup().get();
-    }
-
     private Notification notification(int id) {
         ShadowNotificationManager notifications = Shadow.extract(app.getSystemService(NotificationManager.class));
         return notifications.getNotification(id);
@@ -73,7 +69,6 @@ public class PlatformTest extends FirewallTestCase {
 
     // Android 14 throws an exception in startForeground() without this
     @Test
-    @Config(sdk = 37)
     public void foregroundServiceHasTheTypeOfAVpn() throws Exception {
         ServiceInfo service = app.getPackageManager().getServiceInfo(new ComponentName(app, ServiceFW.class), 0);
 
@@ -161,18 +156,11 @@ public class PlatformTest extends FirewallTestCase {
     }
 
     @Test
-    @Config(sdk = {33, 37})
     public void asksToShowNotifications() {
         ShadowActivity.PermissionsRequest request =
                 ((ShadowActivity) Shadow.extract(screen(ActivityMain.class))).getLastRequestedPermission();
 
         assertEquals(Manifest.permission.POST_NOTIFICATIONS, request.requestedPermissions[0]);
-    }
-
-    @Test
-    @Config(sdk = 32)
-    public void doesNotAskForPermissionsThatDoNotExist() {
-        assertNull(((ShadowActivity) Shadow.extract(screen(ActivityMain.class))).getLastRequestedPermission());
     }
 
     @Test

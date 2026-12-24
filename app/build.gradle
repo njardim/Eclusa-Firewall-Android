@@ -11,10 +11,10 @@ android {
 
     defaultConfig {
         applicationId = 'com.cristallumnis.eclusa'
-        minSdk = 21
+        minSdk = 34
         targetSdk = 37
-        versionCode = 3
-        versionName = '1.2'
+        versionCode = 4
+        versionName = '1.3'
     }
     // One version of each language, a new translation has to be here too. The libraries bring others, such as pt-BR
     androidResources {

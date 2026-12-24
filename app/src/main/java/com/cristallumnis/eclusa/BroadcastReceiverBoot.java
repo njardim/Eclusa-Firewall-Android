@@ -20,7 +20,7 @@ public class BroadcastReceiverBoot extends BroadcastReceiver {
         if ( (intent.getAction() != null))
         {
             Logs.myLog("BroadcastReceiver - Action = " + intent.getAction(),2);
-            // The first one comes before the user unlocks the phone, but only since Android 7
+            // The first one comes before the user unlocks the phone
             if (intent.getAction().equals("android.intent.action.LOCKED_BOOT_COMPLETED")
                     || intent.getAction().equals("android.intent.action.BOOT_COMPLETED"))
             {

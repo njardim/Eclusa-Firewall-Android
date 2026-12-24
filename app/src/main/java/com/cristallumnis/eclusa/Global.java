@@ -1,9 +1,6 @@
 // Changed from the original version: see README.md
 package com.cristallumnis.eclusa;
 
-import androidx.core.content.ContextCompat;
-import androidx.core.os.UserManagerCompat;
-import androidx.core.app.PendingIntentCompat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -37,7 +34,8 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
+import android.os.UserManager;
+import android.provider.Settings;
 import android.os.Handler;
 import android.os.Looper;
 import android.preference.PreferenceManager;
@@ -50,7 +48,6 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.core.app.NotificationCompat;
 
 public class Global extends Application {
 
@@ -117,7 +114,16 @@ public class Global extends Application {
 	public void onCreate() {
 		super.onCreate();
 		mContext = this;
-		storage = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) ? createDeviceProtectedStorageContext() : this;
+		storage = createDeviceProtectedStorageContext();
+
+		moveStorage();
+		Global.getSettings();
+		Logs.getLoggingLevel(); // gets level + housekeeping
+
+		// Before anything else: other apps may be waiting to start
+		if (isFirstStartSinceBoot()) {
+			ServiceFW.phoneStarted();
+		}
 
 		notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
 
@@ -126,7 +132,7 @@ public class Global extends Application {
 		createNotificationChannel(CHANNEL_ABORT, R.string.channel_problems);
 
 		// The firewall starts before the user unlocks the phone, and the rest has to wait for that
-		if (!UserManagerCompat.isUserUnlocked(this)) {
+		if (!isUserUnlocked()) {
 			registerReceiver(new BroadcastReceiver() {
 				@Override
 				public void onReceive(Context context, Intent intent) {
@@ -134,11 +140,6 @@ public class Global extends Application {
 				}
 			}, new IntentFilter(Intent.ACTION_USER_UNLOCKED));
 		}
-		moveStorage();
-
-		Global.getSettings();
-
-		Logs.getLoggingLevel(); // gets level + housekeeping
 
 		Logs.myLog("Global - onCreate()", 2);
 
@@ -157,10 +158,26 @@ public class Global extends Application {
 		unlocked();
 	}
 
+	private static boolean isUserUnlocked()
+	{
+		return mContext.getSystemService(UserManager.class).isUserUnlocked();
+	}
+
+	// Android counts how often the phone has started
+	private static boolean isFirstStartSinceBoot()
+	{
+		int boot = Settings.Global.getInt(mContext.getContentResolver(), Settings.Global.BOOT_COUNT, 0);
+		if (prefs().getInt("lastBoot", -1) == boot) {
+			return false;
+		}
+		prefs().edit().putInt("lastBoot", boot).apply();
+		return true;
+	}
+
 	// Also called if the user has yet to unlock the phone
 	private static void unlocked()
 	{
-		if (UserManagerCompat.isUserUnlocked(mContext)) {
+		if (isUserUnlocked()) {
 			moveStorage();
 			getSettings();
 			Rules.checkInstallation();
@@ -188,7 +205,7 @@ public class Global extends Application {
 	// Earlier versions used the normal storage, and a backup of one can still bring that back
 	static void moveStorage()
 	{
-		if ( (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) || !UserManagerCompat.isUserUnlocked(mContext) ) {
+		if (!isUserUnlocked()) {
 			return;
 		}
 		storage.moveSharedPreferencesFrom(mContext, PreferenceManager.getDefaultSharedPreferencesName(mContext));
@@ -229,7 +246,7 @@ public class Global extends Application {
 
 	static void registerInternal(Context context, BroadcastReceiver receiver, IntentFilter filter)
 	{
-		ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
+		context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
 	}
 
 	public static void setFirewallState(Boolean state)
@@ -485,7 +502,7 @@ public class Global extends Application {
 		Logs.myLog("getAppList()...START", 2);
 
 		// Android hides a lot of the apps until then, and nobody can install one
-		if (!UserManagerCompat.isUserUnlocked(mContext)) {
+		if (!isUserUnlocked()) {
 			Logs.myLog("The phone is locked since it started...skipping", 2);
 			return;
 		}
@@ -777,7 +794,7 @@ public class Global extends Application {
 	private static Drawable getIcon(PackageManager pManager, AppInfo app, String packageName)
 	{
 		if (app.appInfoExtra.size() > 1) {
-			return ContextCompat.getDrawable(mContext, R.drawable.ic_apps);
+			return mContext.getDrawable(R.drawable.ic_apps);
 		}
 		AppInfo old = appListFW.get(app.UID2);
 		if ( (old != null) && (old.icon != null) && old.appInfoExtra.keySet().equals(app.appInfoExtra.keySet()) ) {
@@ -787,31 +804,29 @@ public class Global extends Application {
 			return pManager.getApplicationIcon(packageName);
 		} catch (Exception e) {
 			Logs.myLog("Cannot get icon: " + packageName, 3);
-			return ContextCompat.getDrawable(mContext, R.drawable.ic_alert);
+			return mContext.getDrawable(R.drawable.ic_alert);
 		}
 	}
 
-	// Android 8 and up need one, and with it the user can choose what to see
+	// Android needs one, and with it the user can choose what to see
 	private static void createNotificationChannel(String channelId, int channelName) {
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-			NotificationChannel notificationChannel = new NotificationChannel(channelId, mContext.getString(channelName), NotificationManager.IMPORTANCE_DEFAULT);
-			notificationChannel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
-			notificationManager.createNotificationChannel(notificationChannel);
-		}
+		NotificationChannel notificationChannel = new NotificationChannel(channelId, mContext.getString(channelName), NotificationManager.IMPORTANCE_DEFAULT);
+		notificationChannel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
+		notificationManager.createNotificationChannel(notificationChannel);
 	}
 
 	// What our notifications do when the user taps on them
 	static PendingIntent openGUI() {
-		return PendingIntentCompat.getActivity(mContext, 0,
-				new Intent(mContext, ActivityMain.class), PendingIntent.FLAG_UPDATE_CURRENT, false);
+		return PendingIntent.getActivity(mContext, 0, new Intent(mContext, ActivityMain.class),
+				PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 	}
 
-	static NotificationCompat.Builder notification(String channelId, String text) {
-		return new NotificationCompat.Builder(mContext, channelId)
+	static Notification.Builder notification(String channelId, String text) {
+		return new Notification.Builder(mContext, channelId)
 				.setContentTitle(mContext.getString(R.string.app_name))
 				.setContentText(text)
 				.setSmallIcon(R.drawable.ic_shield)
-				.setColor(ContextCompat.getColor(mContext, R.color.brand))
+				.setColor(mContext.getColor(R.color.brand))
 				.setAutoCancel(true)
 				.setContentIntent(openGUI());
 	}
@@ -823,7 +838,7 @@ public class Global extends Application {
 		notificationManager.notify(200, // we overwrite the current notification
 				notification(CHANNEL_NEW_APPS, TextUtils.join(", ", names))
 						.setContentTitle(mContext.getString(blocksNewApps() ? R.string.new_apps_blocked : R.string.new_apps_found))
-						.setStyle(new NotificationCompat.BigTextStyle().bigText(TextUtils.join("\n", names))).build());
+						.setStyle(new Notification.BigTextStyle().bigText(TextUtils.join("\n", names))).build());
 	}
 
 	// Not every phone has a screen or an app for everything. Say so: a crash would let the blocked apps out
