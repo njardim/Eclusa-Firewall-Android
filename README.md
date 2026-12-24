@@ -1,40 +1,42 @@
-<img src="metadata/en-US/images/icon.png" alt="" height="96">
+<p align="center"><img src="docs/hero.jpg" alt="Eclusa Firewall: the list of apps, and its widgets on the home screen" width="100%"></p>
 
 # Eclusa Firewall
 
+**Blocks apps from the Internet, on any phone with Android 14 or newer.** No root, no ads, no accounts.
+
 *Eclusa* is Portuguese for the lock on a canal: a gate that only opens when you say so.
-
-Blocks apps from the Internet, on any phone with Android 14 or newer. No root, no ads, no accounts.
-
-<img src="metadata/en-US/images/phoneScreenshots/1.png" alt="The list of apps, with the ones that are blocked in red" height="320">
 
 - **It cannot send anything anywhere.** The app has no Internet permission.
 - **New apps are blocked** when you install them, until you allow them.
+- **It comes back by itself** after a restart: before you unlock the phone, and before the apps that start with it.
 - **It does not look at your traffic.** Apps that you allow use the network as if the firewall was not there.
+- **It keeps no logs** unless you turn them on.
 
-## How it works
-
-Android lets one app act as a VPN. This one puts the apps that you block in a tunnel that leads nowhere, and leaves the others alone. That is why Android shows a VPN icon while the firewall is on, although there is no VPN server.
+<p align="center"><img src="docs/screens.jpg" alt="Tap an app to block it. New apps start blocked. Widgets for the firewall and for single apps" width="100%"></p>
 
 ## How to use it
 
-Tap the circle next to an app: a green check is allowed, a red bar is blocked. Tap the shield at the top to turn the firewall on or off. The apps you already had are allowed until you block them.
+1. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them.
+2. Tap the shield at the top to turn the firewall on. Android asks once if it may act as a VPN.
+3. Turn on *Always-on VPN* when the app suggests it. Only you can do that, in the settings of Android, and then no other VPN app can replace the firewall. **Leave *Block connections without VPN* off**, or the apps that you allow lose the Internet too.
+
+There are two widgets, one for the firewall and one for a single app, and a tile for the quick settings. A shield in color means that the firewall is on, or that the app is blocked. In gray, it is not.
 
 | Menu | What it does |
 |---|---|
 | View System Apps | Shows the apps that came with the phone. Some of them need the network for the phone to work |
-| Allow/Block All | Allows or blocks every app in the list. Blocking leaves out Google Play services, see *Notifications* |
+| Allow/Block All | Allows or blocks every app in the list. Blocking leaves out Google Play services, see [Notifications](#notifications) |
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
 | Sort View | By name, or with the allowed or the blocked apps first |
-| Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on: before you unlock the phone, and before the apps that start with it. On unless you turn it off |
+| Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on. On unless you turn it off |
 | Firewall New Apps | Blocks new apps until you allow them. On unless you turn it off |
-| Always on... | Opens the VPN settings of Android. Turn on *Always-on VPN* there, and Android starts the firewall too, as soon as you unlock the phone |
+| Always-on VPN | Shows if it is on, and how to turn it on |
 | Refresh Apps | Reads the list of installed apps again |
-| View Logs | What the firewall did. You can share it if you report a problem |
+| View Logs | What the firewall did. Off until you choose a level in the menu of that screen |
 
-There are two widgets, one for the firewall and one for a single app, and a tile for the quick settings.
+## How it works
 
-**Leave *Block connections without VPN* off** in the settings of Android. The apps that you allow do not use the VPN, so Android would block them too.
+Android lets one app act as a VPN. This one puts the apps that you block in a tunnel that leads nowhere, and leaves the others alone. That is why Android shows a VPN icon while the firewall is on, although there is no VPN server.
 
 ## Notifications
 
@@ -61,12 +63,16 @@ It keeps ordinary apps off the network. Do not count on it against an app that w
 
 | Permission | Why |
 |---|---|
-| See all apps (`QUERY_ALL_PACKAGES`) | It can only block the apps that it can see. Since Android 11 some are hidden without this permission: they would not be in the list, would not be blocked, and you would not know |
+| See all apps (`QUERY_ALL_PACKAGES`) | It can only block the apps that it can see. Android hides some without this permission: they would not be in the list, would not be blocked, and you would not know |
 | Show notifications | To tell you about new apps, and if the firewall stops |
 | Start with the phone | For *Firewall on Boot* |
 | Foreground service | So that Android keeps the firewall running |
 
-The list of your apps stays on your phone. It can only leave if you share the logs yourself. A test checks the permissions on every change, and fails if anything adds Internet access.
+The list of your apps stays on your phone. It can only leave if you share the logs yourself, or in the backup that Android makes of your settings, if you use that. A test checks the permissions on every change, and fails if anything adds Internet access.
+
+## Languages
+
+The app speaks 49 languages, one version of each: the 16 most spoken languages of the world, and the main official languages of the countries of Europe. Most translations were made with AI, and no native speaker has checked those yet: corrections are welcome.
 
 ## Build it
 
@@ -78,8 +84,6 @@ You need Java 21 and the Android SDK.
 
 The APK ends up in `app/apks`.
 
-## Licence and origin
+## License
 
-[Apache License 2.0](LICENSE). Based on version 66 of Karma Firewall by StarGW, from August 2024. Files that have changed since then say so at the top.
-
-The app speaks 49 languages, one version of each: the 16 most spoken languages of the world, and the main official languages of the countries of Europe. The translations into German (khwolf), French (Calvineries), Hungarian (hevesij), Russian and Ukrainian are from people. The others were made with AI, and no native speaker has checked them yet: corrections are welcome.
+[Apache License 2.0](LICENSE). Files that were modified for Eclusa Firewall say so at the top.
