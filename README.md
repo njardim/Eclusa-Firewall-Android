@@ -14,6 +14,10 @@
 
 <p align="center"><img src="docs/screens.jpg" alt="Tap an app to block it. New apps start blocked. Widgets for the firewall and for single apps" width="100%"></p>
 
+## Download
+
+Get the APK from the [latest release](../../releases/latest), open it on the phone, and let Android install it. It asks once if your browser may install apps. A newer version installs over it and keeps your choices.
+
 ## How to use it
 
 1. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them.
@@ -82,7 +86,7 @@ You need Java 21 and the Android SDK.
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-The APK ends up in `app/apks`.
+The APK ends up in `app/apks`. GitHub also builds one after every merge, and adds a signed one to every release: see [build.yml](.github/workflows/build.yml).
 
 ## License
 

@@ -72,7 +72,7 @@ public class Global extends Application {
     static int settingsLogLevel = 0;
     static boolean settingsEnableLogcat = false;
 
-    static final String HELP_URL = "https://github.com/njardim/karma-firewall#readme";
+    static final String HELP_URL = "https://github.com/njardim/Eclusa-Firewall-Android#readme";
 
     static final String REBUILD_APPS_DONE = "com.cristallumnis.eclusa.REBUILD_GUI_APP_LIST";
     static final String FIREWALL_STATE_CHANGE = "com.cristallumnis.eclusa.FIREWALL_STATE_CHANGE";

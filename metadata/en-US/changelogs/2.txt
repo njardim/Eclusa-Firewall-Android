@@ -1,4 +1,0 @@
-• The firewall comes back when the phone starts, if you had it on. You can turn this off in the menu
-• The list is complete, even if you sort it while the app looks for new apps
-• No longer closes on a phone without VPN settings, or without an app to share the log with
-• Notifications in your language

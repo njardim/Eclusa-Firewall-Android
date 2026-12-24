@@ -5,6 +5,9 @@ plugins {
     id 'com.android.application'
 }
 
+// The one place to change it. Android compares the version code: 1.0 is 100, 1.1 is 101
+def appVersion = '1.0'
+
 android {
     namespace = 'com.cristallumnis.eclusa'
     compileSdk = 37
@@ -13,8 +16,8 @@ android {
         applicationId = 'com.cristallumnis.eclusa'
         minSdk = 34
         targetSdk = 37
-        versionCode = 5
-        versionName = '1.4'
+        versionCode = appVersion.tokenize('.').with { it[0].toInteger() * 100 + it[1].toInteger() }
+        versionName = appVersion
     }
     // Leaves out what we do not use of the libraries, which is nearly all of them
     buildTypes {
