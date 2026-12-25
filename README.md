@@ -59,7 +59,7 @@ A blocked app cannot connect to any server. It cannot look up server names eithe
 
 The names show your DNS provider which servers a blocked app wants. And an app that was made for it can hide data in those names, and get it out that way. If you want to rule that out, turn on *Block DNS* in the menu. You can then safely ignore the warning: the apps that you allow are not affected.
 
-Android can also show that warning if the phone has no network when it runs the test, for instance in airplane mode. It takes it away by itself, at most ten minutes after the network is back.
+Android can also show that warning if the phone has no network when it runs the test, for instance in airplane mode or while it starts. It takes it away by itself, at most ten minutes after the network is back.
 
 ## What it cannot do
 
