@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Trykk på riktig knapp for å blokkere eller tillate alle systemapper.</string>
     <string name="dialog_subnet">Tillat et lokalt subnett</string>
     <string name="dialog_subnet_message">Skriv inn et subnett nedenfor for å tillate trafikk til det, også fra blokkerte apper:</string>
-    <string name="dialog_subnet_message2">(Dette er ment for et lokalt subnett du stoler på. Hvis du ikke vet hva du gjør, må du ikke slå på dette, men trykke på Tøm for å avslutte!)</string>
+    <string name="dialog_subnet_message2">(Dette er ment for et lokalt subnett du stoler på. Hvis du er usikker, trykker du på Tøm.)</string>
     <string name="dialog_allow">Tillat</string>
     <string name="dialog_block">Blokker</string>
     <string name="dialog_clear">Tøm</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Bare apper med internettilgang vises</string>
     <string name="always_on_info">Slå på dette, slik at ingen VPN-app erstatter Eclusa Firewall.\n\n1. Trykk på OK og deretter på tannhjulet ved siden av Eclusa Firewall.\n2. Slå på «Alltid-på-VPN».\n3. La «Blokker tilkoblinger uten VPN» være av, ellers mister appene du tillater, internettilgangen.</string>
-    <string name="dns_info">Blokker: Hvis du har angitt en privat DNS-leverandør, f.eks. Cloudflare, tester Android den tjeneren hver gang du endrer tillatelsene til en app i Eclusa Firewall, og ADVARER: «Den private DNS-tjeneren kan ikke nås», fordi den er blokkert. Du kan trygt se bort fra denne advarselen: De tillatte appene fungerer fortsatt som de skal.\n\nTillat: Meldingen «Den private DNS-tjeneren kan ikke nås» vises ikke lenger når du endrer tillatelsene til en app i Eclusa Firewall, men du tar en sikkerhetsrisiko, fordi selv blokkerte apper kan sende data ut via DNS-oppslag.</string>
+    <string name="dns_info">Blokker: Hvis du har angitt en privat DNS-leverandør, f.eks. Cloudflare, tester Android den tjeneren hver gang du endrer tillatelsene til en app i Eclusa Firewall, og ADVARER: «Den private DNS-tjeneren kan ikke nås», fordi den er blokkert. Du kan trygt se bort fra denne advarselen: De tillatte appene fungerer fortsatt som de skal.\n\nTillat: Meldingen «Den private DNS-tjeneren kan ikke nås» vises ikke når du endrer tillatelsene til en app i Eclusa Firewall, men du tar en sikkerhetsrisiko, fordi selv blokkerte apper kan sende data ut via DNS-oppslag.</string>
     <string name="language_system">Systemspråk</string>
 
     <string name="cannot_open">Denne telefonen har ingen app eller skjerm for det</string>

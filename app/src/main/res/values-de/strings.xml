@@ -28,7 +28,7 @@
     <string name="dialog_toggleAll_message_system">Um alle System-Apps zu blockieren oder zu erlauben drücke den entsprechenden Knopf unten.</string>
     <string name="dialog_subnet">Erlaube ein lokales Netzwerk</string>
     <string name="dialog_subnet_message">Um auch geblockten Apps Verbindungen in ein lokales Subnetz zu erlauben, unten das Subnetz eingeben:</string>
-    <string name="dialog_subnet_message2">(Dies ist für ein vertrauenswürdiges lokals Subnetz gedacht. Aktivieren Sie es nur, wenn Sie wissen, was Sie tun. Ansonsten drücken Sie  \"Löschen\")</string>
+    <string name="dialog_subnet_message2">(Dies ist für ein vertrauenswürdiges lokales Subnetz gedacht. Wenn Sie nicht sicher sind, tippen Sie auf „Löschen“.)</string>
     <string name="dialog_allow">Erlauben</string>
     <string name="dialog_block">Blockieren</string>
     <string name="dialog_clear">Löschen</string>
@@ -55,7 +55,7 @@
 
     <string name="dialog_toggleAll_message">Um alle Benutzer-Apps zu sperren oder zu erlauben, wählen Sie unten die entsprechende Schaltfläche.</string>
     <string name="always_on_info">Schalten Sie dies ein, damit keine VPN-App Eclusa Firewall ersetzt.\n\n1. Tippen Sie auf OK und dann auf das Zahnrad neben Eclusa Firewall.\n2. Schalten Sie „Durchgehend aktives VPN“ ein.\n3. Lassen Sie „Verbindungen ohne VPN blockieren“ ausgeschaltet, sonst verlieren die erlaubten Apps den Internetzugriff.</string>
-    <string name="dns_info">Blockieren: Wenn Sie einen Anbieter für privates DNS festgelegt haben, z. B. Cloudflare, testet Android diesen Server jedes Mal, wenn Sie in Eclusa Firewall die Berechtigungen einer App ändern, und WARNT: „Auf den Server des privaten DNS kann nicht zugegriffen werden“, denn er ist blockiert. Sie können diese Warnung unbesorgt ignorieren: Die erlaubten Apps funktionieren weiterhin einwandfrei.\n\nErlauben: Die Meldung „Auf den Server des privaten DNS kann nicht zugegriffen werden“ erscheint nicht mehr, wenn Sie in Eclusa Firewall die Berechtigungen einer App ändern. Sie gehen aber ein Sicherheitsrisiko ein, denn selbst blockierte Apps können über DNS-Abfragen Daten nach außen senden.</string>
+    <string name="dns_info">Blockieren: Wenn Sie einen Anbieter für privates DNS festgelegt haben, z. B. Cloudflare, testet Android diesen Server jedes Mal, wenn Sie in Eclusa Firewall die Berechtigungen einer App ändern, und WARNT: „Auf den Server des privaten DNS kann nicht zugegriffen werden“, denn er ist blockiert. Sie können diese Warnung unbesorgt ignorieren: Die erlaubten Apps funktionieren weiterhin einwandfrei.\n\nErlauben: Die Meldung „Auf den Server des privaten DNS kann nicht zugegriffen werden“ erscheint nicht, wenn Sie in Eclusa Firewall die Berechtigungen einer App ändern. Sie gehen aber ein Sicherheitsrisiko ein, denn selbst blockierte Apps können über DNS-Abfragen Daten nach außen senden.</string>
     <string name="language_system">Systemsprache</string>
 
     <string name="cannot_open">Dafür gibt es auf diesem Gerät keine App oder Einstellung</string>

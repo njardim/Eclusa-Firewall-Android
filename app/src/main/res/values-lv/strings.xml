@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Lai bloķētu vai atļautu visas sistēmas lietotnes, pieskarieties atbilstošajai pogai.</string>
     <string name="dialog_subnet">Atļaut lokālo apakštīklu</string>
     <string name="dialog_subnet_message">Lai atļautu datplūsmu uz apakštīklu pat no bloķētām lietotnēm, ievadiet to tālāk:</string>
-    <string name="dialog_subnet_message2">(Tas ir paredzēts uzticamam lokālajam apakštīklam. Ja nezināt, ko darāt, neieslēdziet šo opciju un pieskarieties “Notīrīt”, lai izietu!)</string>
+    <string name="dialog_subnet_message2">(Tas ir paredzēts uzticamam lokālajam apakštīklam. Ja neesat pārliecināts, pieskarieties “Notīrīt”.)</string>
     <string name="dialog_allow">Atļaut</string>
     <string name="dialog_block">Bloķēt</string>
     <string name="dialog_clear">Notīrīt</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Tiek rādītas tikai lietotnes ar piekļuvi internetam</string>
     <string name="always_on_info">Ieslēdziet to, lai neviena VPN lietotne neaizstātu Eclusa Firewall.\n\n1. Pieskarieties Labi un pēc tam zobratam blakus Eclusa Firewall.\n2. Ieslēdziet “Vienmēr ieslēgts VPN”.\n3. Atstājiet “Bloķēt savienojumus bez VPN” izslēgtu, citādi atļautās lietotnes zaudēs piekļuvi internetam.</string>
-    <string name="dns_info">Bloķēt: Ja esat iestatījis privātu DNS nodrošinātāju, piem., Cloudflare, Android pārbauda šo serveri ikreiz, kad lietotnē Eclusa Firewall maināt kādas lietotnes atļaujas, un BRĪDINA: “Nevar piekļūt privātam DNS serverim”, jo tas ir bloķēts. Šo brīdinājumu var droši ignorēt: atļautās lietotnes turpina pareizi darboties.\n\nAtļaut: Ziņojums “Nevar piekļūt privātam DNS serverim” vairs netiek rādīts, kad lietotnē Eclusa Firewall maināt kādas lietotnes atļaujas, taču jūs uzņematies drošības risku, jo pat bloķētas lietotnes var nosūtīt datus uz ārpusi, izmantojot DNS vaicājumus.</string>
+    <string name="dns_info">Bloķēt: Ja esat iestatījis privātu DNS nodrošinātāju, piem., Cloudflare, Android pārbauda šo serveri ikreiz, kad lietotnē Eclusa Firewall maināt kādas lietotnes atļaujas, un BRĪDINA: “Nevar piekļūt privātam DNS serverim”, jo tas ir bloķēts. Šo brīdinājumu var droši ignorēt: atļautās lietotnes turpina pareizi darboties.\n\nAtļaut: Ziņojums “Nevar piekļūt privātam DNS serverim” netiek rādīts, kad lietotnē Eclusa Firewall maināt kādas lietotnes atļaujas, taču jūs uzņematies drošības risku, jo pat bloķētas lietotnes var nosūtīt datus uz ārpusi, izmantojot DNS vaicājumus.</string>
     <string name="language_system">Sistēmas valoda</string>
 
     <string name="cannot_open">Šajā tālrunī nav tam paredzētas lietotnes vai ekrāna</string>

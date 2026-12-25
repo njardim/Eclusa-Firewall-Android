@@ -4,7 +4,7 @@
 
     <string-array name="sortOptionsNew">
         <item>Apps A-Z</item>
-        <item>Allow Apps A-Z</item>
-        <item>Deny Apps A-Z</item>
+        <item>Allowed apps A-Z</item>
+        <item>Blocked apps A-Z</item>
     </string-array>
 </resources>

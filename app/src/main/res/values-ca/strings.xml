@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Per bloquejar o permetre totes les aplicacions del sistema, toqueu el botó corresponent.</string>
     <string name="dialog_subnet">Permet una subxarxa local</string>
     <string name="dialog_subnet_message">Per permetre el trànsit cap a una subxarxa, fins i tot de les aplicacions bloquejades, escriviu-la a sota:</string>
-    <string name="dialog_subnet_message2">(És per a una subxarxa local de confiança. Si no sabeu què feu, no activeu aquesta opció i toqueu Esborra per sortir!)</string>
+    <string name="dialog_subnet_message2">(És per a una subxarxa local de confiança. Si no n\'esteu segurs, toqueu Esborra.)</string>
     <string name="dialog_allow">Permet</string>
     <string name="dialog_block">Bloqueja</string>
     <string name="dialog_clear">Esborra</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Només es mostren les aplicacions amb accés a Internet</string>
     <string name="always_on_info">Activeu aquesta opció perquè cap aplicació de VPN no substitueixi Eclusa Firewall.\n\n1. Toqueu D\'acord i després l\'engranatge que hi ha al costat d\'Eclusa Firewall.\n2. Activeu «VPN sempre activada».\n3. Deixeu «Bloqueja les connexions sense VPN» desactivat; si no, les aplicacions que permeteu perdran l\'accés a Internet.</string>
-    <string name="dns_info">Bloqueja: Si heu definit un proveïdor de DNS privat, com ara Cloudflare, Android prova aquest servidor cada vegada que canvieu els permisos d\'una aplicació a Eclusa Firewall i AVISA: «No es pot accedir al servidor DNS privat», perquè està bloquejat. Podeu ignorar aquest avís sense perill: les aplicacions permeses continuen funcionant correctament.\n\nPermet: El missatge «No es pot accedir al servidor DNS privat» deixa d\'aparèixer quan canvieu els permisos d\'una aplicació a Eclusa Firewall, però correu un risc de seguretat, perquè fins i tot les aplicacions bloquejades poden enviar dades a l\'exterior mitjançant cerques de DNS.</string>
+    <string name="dns_info">Bloqueja: Si heu definit un proveïdor de DNS privat, com ara Cloudflare, Android prova aquest servidor cada vegada que canvieu els permisos d\'una aplicació a Eclusa Firewall i AVISA: «No es pot accedir al servidor DNS privat», perquè està bloquejat. Podeu ignorar aquest avís sense perill: les aplicacions permeses continuen funcionant correctament.\n\nPermet: El missatge «No es pot accedir al servidor DNS privat» no apareix quan canvieu els permisos d\'una aplicació a Eclusa Firewall, però correu un risc de seguretat, perquè fins i tot les aplicacions bloquejades poden enviar dades a l\'exterior mitjançant cerques de DNS.</string>
     <string name="language_system">Idioma del sistema</string>
 
     <string name="cannot_open">Aquest telèfon no té cap aplicació ni pantalla per a això</string>

@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Per bloccare o consentire tutte le app di sistema, tocca il pulsante corrispondente.</string>
     <string name="dialog_subnet">Consenti una sottorete locale</string>
     <string name="dialog_subnet_message">Per consentire il traffico verso una sottorete, anche dalle app bloccate, inseriscila qui sotto:</string>
-    <string name="dialog_subnet_message2">(È pensato per una sottorete locale attendibile. Se non sai cosa stai facendo, non attivare questa opzione e tocca Cancella per uscire!)</string>
+    <string name="dialog_subnet_message2">(È pensato per una sottorete locale attendibile. Se hai dubbi, tocca Cancella.)</string>
     <string name="dialog_allow">Consenti</string>
     <string name="dialog_block">Blocca</string>
     <string name="dialog_clear">Cancella</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Vengono mostrate solo le app con accesso a Internet</string>
     <string name="always_on_info">Attiva questa opzione affinché nessuna app VPN sostituisca Eclusa Firewall.\n\n1. Tocca OK e poi l\'ingranaggio accanto a Eclusa Firewall.\n2. Attiva “VPN sempre attiva”.\n3. Lascia “Blocca connessioni senza VPN” disattivato, altrimenti le app che consenti perdono l\'accesso a Internet.</string>
-    <string name="dns_info">Blocca: Se hai impostato un provider DNS privato, ad es. Cloudflare, Android verifica quel server ogni volta che modifichi i permessi di un\'app in Eclusa Firewall e AVVISA: “Non è possibile accedere al server DNS privato”, perché è bloccato. Puoi ignorare questo avviso in tutta sicurezza: le app consentite continuano a funzionare correttamente.\n\nConsenti: Il messaggio “Non è possibile accedere al server DNS privato” non compare più quando modifichi i permessi di un\'app in Eclusa Firewall, ma corri un rischio per la sicurezza, perché anche le app bloccate possono inviare dati all\'esterno tramite ricerche DNS.</string>
+    <string name="dns_info">Blocca: Se hai impostato un provider DNS privato, ad es. Cloudflare, Android verifica quel server ogni volta che modifichi i permessi di un\'app in Eclusa Firewall e AVVISA: “Non è possibile accedere al server DNS privato”, perché è bloccato. Puoi ignorare questo avviso in tutta sicurezza: le app consentite continuano a funzionare correttamente.\n\nConsenti: Il messaggio “Non è possibile accedere al server DNS privato” non compare quando modifichi i permessi di un\'app in Eclusa Firewall, ma corri un rischio per la sicurezza, perché anche le app bloccate possono inviare dati all\'esterno tramite ricerche DNS.</string>
     <string name="language_system">Lingua di sistema</string>
 
     <string name="cannot_open">Questo telefono non ha un\'app o una schermata per farlo</string>

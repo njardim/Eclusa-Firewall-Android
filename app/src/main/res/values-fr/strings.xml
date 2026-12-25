@@ -35,7 +35,7 @@
     <string name="dialog_toggleAll_message_system">Pour bloquer ou autoriser toutes les applications système, sélectionnez le bouton approprié ci-dessous.</string>
     <string name="dialog_subnet">Autoriser un sous-réseau local</string>
     <string name="dialog_subnet_message">Pour autoriser le trafic vers un sous-réseau, même à partir d\'applications bloquées, entrez le sous-réseau ci-dessous :</string>
-    <string name="dialog_subnet_message2">(Ceci est conçu pour un sous-réseau local de confiance. Si vous ne savez pas ce que vous faites, n\'activez pas cette option et appuyez sur Effacer pour quitter !)</string>
+    <string name="dialog_subnet_message2">(Ceci est conçu pour un sous-réseau local de confiance. En cas de doute, appuyez sur Effacer.)</string>
     <string name="dialog_allow">Autoriser</string>
     <string name="dialog_block">Bloquer</string>
     <string name="dialog_clear">Effacer</string>
@@ -67,7 +67,7 @@
 
     <string name="InfoLoadingApps">Seules les applications ayant accès à Internet seront affichées</string>
     <string name="always_on_info">Activez cette option pour qu\'aucune application VPN ne remplace Eclusa Firewall.\n\n1. Appuyez sur OK, puis sur la roue dentée à côté d\'Eclusa Firewall.\n2. Activez « VPN permanent ».\n3. Laissez « Bloquer les connexions sans VPN » désactivé, sinon les applications que vous autorisez perdent l\'accès à Internet.</string>
-    <string name="dns_info">Bloquer : Si vous avez défini un fournisseur de DNS privé, p. ex. Cloudflare, Android teste ce serveur chaque fois que vous modifiez les autorisations d\'une application dans Eclusa Firewall et AVERTIT : « Impossible d\'accéder au serveur DNS privé », car il est bloqué. Vous pouvez ignorer cet avertissement sans risque : les applications autorisées continuent de fonctionner correctement.\n\nAutoriser : Le message « Impossible d\'accéder au serveur DNS privé » n\'apparaît plus quand vous modifiez les autorisations d\'une application dans Eclusa Firewall, mais vous prenez un risque de sécurité, car même les applications bloquées peuvent envoyer des données vers l\'extérieur par des recherches DNS.</string>
+    <string name="dns_info">Bloquer : Si vous avez défini un fournisseur de DNS privé, p. ex. Cloudflare, Android teste ce serveur chaque fois que vous modifiez les autorisations d\'une application dans Eclusa Firewall et AVERTIT : « Impossible d\'accéder au serveur DNS privé », car il est bloqué. Vous pouvez ignorer cet avertissement sans risque : les applications autorisées continuent de fonctionner correctement.\n\nAutoriser : Le message « Impossible d\'accéder au serveur DNS privé » n\'apparaît pas quand vous modifiez les autorisations d\'une application dans Eclusa Firewall, mais vous prenez un risque de sécurité, car même les applications bloquées peuvent envoyer des données vers l\'extérieur par des recherches DNS.</string>
     <string name="language_system">Langue du système</string>
 
     <string name="cannot_open">Ce téléphone n\'a ni application ni écran pour cela</string>

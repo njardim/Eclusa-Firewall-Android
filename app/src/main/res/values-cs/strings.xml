@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Chcete-li blokovat nebo povolit všechny systémové aplikace, klepněte na příslušné tlačítko.</string>
     <string name="dialog_subnet">Povolit místní podsíť</string>
     <string name="dialog_subnet_message">Chcete-li povolit provoz do podsítě i blokovaným aplikacím, zadejte ji níže:</string>
-    <string name="dialog_subnet_message2">(Určeno pro důvěryhodnou místní podsíť. Pokud nevíte, co děláte, tuto možnost nezapínejte a klepnutím na Vymazat odejděte!)</string>
+    <string name="dialog_subnet_message2">(Určeno pro důvěryhodnou místní podsíť. Pokud si nejste jistí, klepněte na Vymazat.)</string>
     <string name="dialog_allow">Povolit</string>
     <string name="dialog_block">Blokovat</string>
     <string name="dialog_clear">Vymazat</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Zobrazují se jen aplikace s přístupem k internetu</string>
     <string name="always_on_info">Zapněte tuto možnost, aby Eclusa Firewall nemohla nahradit žádná aplikace VPN.\n\n1. Klepněte na OK a potom na ozubené kolo vedle Eclusa Firewall.\n2. Zapněte „Trvalá síť VPN“.\n3. „Blokovat připojení bez VPN“ nechte vypnuté, jinak povolené aplikace ztratí přístup k internetu.</string>
-    <string name="dns_info">Blokovat: Pokud jste nastavili soukromého poskytovatele DNS, např. Cloudflare, Android tento server otestuje pokaždé, když v Eclusa Firewall změníte oprávnění aplikace, a UPOZORNÍ vás: „Nelze získat přístup k soukromému serveru DNS“, protože je blokovaný. Toto upozornění můžete bez obav ignorovat: povolené aplikace fungují správně dál.\n\nPovolit: Zpráva „Nelze získat přístup k soukromému serveru DNS“ se při změně oprávnění aplikace v Eclusa Firewall už nezobrazí, ale podstupujete bezpečnostní riziko, protože i blokované aplikace mohou odesílat data ven prostřednictvím dotazů DNS.</string>
+    <string name="dns_info">Blokovat: Pokud jste nastavili soukromého poskytovatele DNS, např. Cloudflare, Android tento server otestuje pokaždé, když v Eclusa Firewall změníte oprávnění aplikace, a UPOZORNÍ vás: „Nelze získat přístup k soukromému serveru DNS“, protože je blokovaný. Toto upozornění můžete bez obav ignorovat: povolené aplikace fungují správně dál.\n\nPovolit: Zpráva „Nelze získat přístup k soukromému serveru DNS“ se při změně oprávnění aplikace v Eclusa Firewall nezobrazí, ale podstupujete bezpečnostní riziko, protože i blokované aplikace mohou odesílat data ven prostřednictvím dotazů DNS.</string>
     <string name="language_system">Jazyk systému</string>
 
     <string name="cannot_open">Tento telefon na to nemá aplikaci ani obrazovku</string>

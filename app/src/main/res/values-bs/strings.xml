@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Da blokirate ili dozvolite sve sistemske aplikacije, dodirnite odgovarajuće dugme.</string>
     <string name="dialog_subnet">Dozvoli lokalnu podmrežu</string>
     <string name="dialog_subnet_message">Da dozvolite promet prema podmreži čak i blokiranim aplikacijama, unesite je ispod:</string>
-    <string name="dialog_subnet_message2">(Namijenjeno pouzdanoj lokalnoj podmreži. Ako ne znate šta radite, nemojte uključivati ovu opciju i dodirnite Obriši za izlaz!)</string>
+    <string name="dialog_subnet_message2">(Namijenjeno pouzdanoj lokalnoj podmreži. Ako niste sigurni, dodirnite Obriši.)</string>
     <string name="dialog_allow">Dozvoli</string>
     <string name="dialog_block">Blokiraj</string>
     <string name="dialog_clear">Obriši</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Prikazuju se samo aplikacije s pristupom internetu</string>
     <string name="always_on_info">Uključite ovo da nijedna VPN aplikacija ne može zamijeniti Eclusa Firewall.\n\n1. Dodirnite UREDU, a zatim zupčanik pored Eclusa Firewall.\n2. Uključite „Uvijek aktivni VPN“.\n3. Ostavite „Blokiraj veze bez VPN-a“ isključeno, inače će dozvoljene aplikacije izgubiti pristup internetu.</string>
-    <string name="dns_info">Blokiraj: Ako ste postavili privatnog DNS pružaoca, npr. Cloudflare, Android provjerava taj server svaki put kada promijenite dozvole aplikacije u Eclusa Firewall i UPOZORAVA: „Nije moguće pristupiti privatnom DNS serveru“, jer je blokiran. Ovo upozorenje možete bez brige zanemariti: dozvoljene aplikacije i dalje ispravno rade.\n\nDozvoli: Poruka „Nije moguće pristupiti privatnom DNS serveru“ više se ne pojavljuje kada promijenite dozvole aplikacije u Eclusa Firewall, ali preuzimate sigurnosni rizik, jer čak i blokirane aplikacije mogu slati podatke van putem DNS upita.</string>
+    <string name="dns_info">Blokiraj: Ako ste postavili privatnog DNS pružaoca, npr. Cloudflare, Android provjerava taj server svaki put kada promijenite dozvole aplikacije u Eclusa Firewall i UPOZORAVA: „Nije moguće pristupiti privatnom DNS serveru“, jer je blokiran. Ovo upozorenje možete bez brige zanemariti: dozvoljene aplikacije i dalje ispravno rade.\n\nDozvoli: Poruka „Nije moguće pristupiti privatnom DNS serveru“ se ne pojavljuje kada promijenite dozvole aplikacije u Eclusa Firewall, ali preuzimate sigurnosni rizik, jer čak i blokirane aplikacije mogu slati podatke van putem DNS upita.</string>
     <string name="language_system">Jezik sistema</string>
 
     <string name="cannot_open">Ovaj telefon nema aplikaciju ni ekran za to</string>

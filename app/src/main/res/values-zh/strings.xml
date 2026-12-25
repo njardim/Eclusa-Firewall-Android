@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">要阻止或允许所有系统应用，请点按相应的按钮。</string>
     <string name="dialog_subnet">允许本地子网</string>
     <string name="dialog_subnet_message">如需允许访问某个子网（包括已阻止的应用），请在下方输入该子网：</string>
-    <string name="dialog_subnet_message2">（此选项适用于可信的本地子网。如果您不清楚其作用，请不要启用，点按“清除”即可退出！）</string>
+    <string name="dialog_subnet_message2">（此选项适用于可信的本地子网。如果不确定，请点按“清除”。）</string>
     <string name="dialog_allow">允许</string>
     <string name="dialog_block">阻止</string>
     <string name="dialog_clear">清除</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">仅显示可以访问互联网的应用</string>
     <string name="always_on_info">开启此功能，以免其他 VPN 应用取代 Eclusa Firewall。\n\n1. 点按“确定”，然后点按 Eclusa Firewall 旁边的齿轮图标。\n2. 开启“始终开启的 VPN”。\n3. 让“屏蔽未使用 VPN 的所有连接”保持关闭，否则您允许的应用将无法访问互联网。</string>
-    <string name="dns_info">阻止：如果您设置了私人 DNS 提供商（例如 Cloudflare），每当您在 Eclusa Firewall 中更改应用的权限时，Android 都会测试该服务器，并发出警告：“无法访问私人 DNS 服务器”，因为它已被阻止。您可以放心忽略此警告：允许的应用仍可正常使用。\n\n允许：在 Eclusa Firewall 中更改应用的权限时，不再显示“无法访问私人 DNS 服务器”这一消息，但存在安全风险，因为即使是被阻止的应用，也可以通过 DNS 查询向外发送数据。</string>
+    <string name="dns_info">阻止：如果您设置了私人 DNS 提供商（例如 Cloudflare），每当您在 Eclusa Firewall 中更改应用的权限时，Android 都会测试该服务器，并发出警告：“无法访问私人 DNS 服务器”，因为它已被阻止。您可以放心忽略此警告：允许的应用仍可正常使用。\n\n允许：在 Eclusa Firewall 中更改应用的权限时，不会显示“无法访问私人 DNS 服务器”这一消息，但存在安全风险，因为即使是被阻止的应用，也可以通过 DNS 查询向外发送数据。</string>
     <string name="language_system">系统语言</string>
 
     <string name="cannot_open">此手机没有可执行该操作的应用或界面</string>

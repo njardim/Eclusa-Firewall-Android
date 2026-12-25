@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Estä tai salli kaikki järjestelmäsovellukset napauttamalla sopivaa painiketta.</string>
     <string name="dialog_subnet">Salli paikallinen aliverkko</string>
     <string name="dialog_subnet_message">Jos haluat sallia liikenteen aliverkkoon myös estetyistä sovelluksista, anna se alla:</string>
-    <string name="dialog_subnet_message2">(Tämä on tarkoitettu luotetulle paikalliselle aliverkolle. Jos et tiedä, mitä teet, älä ota tätä käyttöön vaan poistu napauttamalla Tyhjennä!)</string>
+    <string name="dialog_subnet_message2">(Tämä on tarkoitettu luotetulle paikalliselle aliverkolle. Jos et ole varma, napauta Tyhjennä.)</string>
     <string name="dialog_allow">Salli</string>
     <string name="dialog_block">Estä</string>
     <string name="dialog_clear">Tyhjennä</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Vain sovellukset, joilla on internetyhteys, näytetään</string>
     <string name="always_on_info">Ota tämä käyttöön, jotta mikään VPN-sovellus ei korvaa Eclusa Firewallia.\n\n1. Napauta OK ja sitten ratasta kohdan Eclusa Firewall vieressä.\n2. Ota käyttöön ”Aina käytössä oleva VPN”.\n3. Jätä ”Estä yhteydet, jotka eivät käytä VPN:ää” pois käytöstä, muuten sallimasi sovellukset menettävät pääsyn internetiin.</string>
-    <string name="dns_info">Estä: Jos olet määrittänyt yksityisen DNS-palveluntarjoajan, esim. Cloudflaren, Android testaa palvelimen aina, kun muutat sovelluksen lupia Eclusa Firewallissa, ja VAROITTAA: ”Ei pääsyä yksityiselle DNS-palvelimelle”, koska palvelin on estetty. Voit huoletta ohittaa varoituksen: sallitut sovellukset toimivat edelleen oikein.\n\nSalli: Viestiä ”Ei pääsyä yksityiselle DNS-palvelimelle” ei enää näytetä, kun muutat sovelluksen lupia Eclusa Firewallissa, mutta otat tietoturvariskin, koska jopa estetyt sovellukset voivat lähettää tietoja ulos DNS-hakujen kautta.</string>
+    <string name="dns_info">Estä: Jos olet määrittänyt yksityisen DNS-palveluntarjoajan, esim. Cloudflaren, Android testaa palvelimen aina, kun muutat sovelluksen lupia Eclusa Firewallissa, ja VAROITTAA: ”Ei pääsyä yksityiselle DNS-palvelimelle”, koska palvelin on estetty. Voit huoletta ohittaa varoituksen: sallitut sovellukset toimivat edelleen oikein.\n\nSalli: Viestiä ”Ei pääsyä yksityiselle DNS-palvelimelle” ei näytetä, kun muutat sovelluksen lupia Eclusa Firewallissa, mutta otat tietoturvariskin, koska jopa estetyt sovellukset voivat lähettää tietoja ulos DNS-hakujen kautta.</string>
     <string name="language_system">Järjestelmän kieli</string>
 
     <string name="cannot_open">Tässä puhelimessa ei ole sovellusta tai näyttöä sitä varten</string>

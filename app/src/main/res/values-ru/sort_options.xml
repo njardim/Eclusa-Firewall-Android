@@ -4,7 +4,7 @@
 
     <string-array name="sortOptionsNew">
         <item>Приложения A-Z</item>
-        <item>Разрешить приложениям A-Z</item>
-        <item>Запретить приложениям A-Z</item>
+        <item>Разрешённые приложения A-Z</item>
+        <item>Заблокированные приложения A-Z</item>
     </string-array>
 </resources>

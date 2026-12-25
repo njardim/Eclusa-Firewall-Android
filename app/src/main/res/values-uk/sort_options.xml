@@ -4,7 +4,7 @@
 
     <string-array name="sortOptionsNew">
         <item>Додатки A-Z</item>
-        <item>Дозволити додаткам A-Z</item>
-        <item>Заборонити додаткам A-Z</item>
+        <item>Дозволені додатки A-Z</item>
+        <item>Заблоковані додатки A-Z</item>
     </string-array>
 </resources>

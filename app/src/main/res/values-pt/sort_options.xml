@@ -2,8 +2,8 @@
 <resources>
 
     <string-array name="sortOptionsNew">
-        <item>Aplicações A-Z</item>
-        <item>Aplicações permitidas A-Z</item>
-        <item>Aplicações bloqueadas A-Z</item>
+        <item>Apps A-Z</item>
+        <item>Apps permitidas A-Z</item>
+        <item>Apps bloqueadas A-Z</item>
     </string-array>
 </resources>

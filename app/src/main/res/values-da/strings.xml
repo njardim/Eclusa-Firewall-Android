@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Tryk på den rigtige knap for at blokere eller tillade alle systemapps.</string>
     <string name="dialog_subnet">Tillad et lokalt undernet</string>
     <string name="dialog_subnet_message">Indtast et undernet herunder for at tillade trafik til det, også fra blokerede apps:</string>
-    <string name="dialog_subnet_message2">(Dette er beregnet til et lokalt undernet, som du har tillid til. Hvis du ikke ved, hvad du gør, skal du ikke slå dette til, men trykke på Ryd for at afslutte!)</string>
+    <string name="dialog_subnet_message2">(Dette er beregnet til et lokalt undernet, som du har tillid til. Hvis du er i tvivl, skal du trykke på Ryd.)</string>
     <string name="dialog_allow">Tillad</string>
     <string name="dialog_block">Bloker</string>
     <string name="dialog_clear">Ryd</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Kun apps med internetadgang vises</string>
     <string name="always_on_info">Slå dette til, så ingen VPN-app kan erstatte Eclusa Firewall.\n\n1. Tryk på OK og derefter på tandhjulet ved siden af Eclusa Firewall.\n2. Slå “Konstant VPN” til.\n3. Lad “Bloker forbindelser uden VPN” være slået fra, ellers mister de apps, du tillader, internetadgangen.</string>
-    <string name="dns_info">Bloker: Hvis du har angivet en privat DNS-udbyder, f.eks. Cloudflare, tester Android den server, hver gang du ændrer en apps tilladelser i Eclusa Firewall, og ADVARER: “Der er ikke adgang til den private DNS-server”, fordi den er blokeret. Du kan trygt ignorere advarslen: De tilladte apps virker stadig, som de skal.\n\nTillad: Meddelelsen “Der er ikke adgang til den private DNS-server” vises ikke længere, når du ændrer en apps tilladelser i Eclusa Firewall, men du løber en sikkerhedsrisiko, fordi selv blokerede apps kan sende data ud via DNS-opslag.</string>
+    <string name="dns_info">Bloker: Hvis du har angivet en privat DNS-udbyder, f.eks. Cloudflare, tester Android den server, hver gang du ændrer en apps tilladelser i Eclusa Firewall, og ADVARER: “Der er ikke adgang til den private DNS-server”, fordi den er blokeret. Du kan trygt ignorere advarslen: De tilladte apps virker stadig, som de skal.\n\nTillad: Meddelelsen “Der er ikke adgang til den private DNS-server” vises ikke, når du ændrer en apps tilladelser i Eclusa Firewall, men du løber en sikkerhedsrisiko, fordi selv blokerede apps kan sende data ud via DNS-opslag.</string>
     <string name="language_system">Systemets sprog</string>
 
     <string name="cannot_open">Denne telefon har ingen app eller skærm til det</string>

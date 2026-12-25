@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">सिस्टम के सभी ऐप्लिकेशन को ब्लॉक करने या अनुमति देने के लिए सही बटन पर टैप करें।</string>
     <string name="dialog_subnet">लोकल सबनेट को अनुमति दें</string>
     <string name="dialog_subnet_message">ब्लॉक किए गए ऐप्लिकेशन से भी किसी सबनेट तक ट्रैफ़िक की अनुमति देने के लिए, नीचे सबनेट डालें:</string>
-    <string name="dialog_subnet_message2">(यह भरोसेमंद लोकल सबनेट के लिए है। अगर आपको इसकी जानकारी नहीं है, तो इसे चालू न करें और बाहर निकलने के लिए \"मिटाएँ\" पर टैप करें!)</string>
+    <string name="dialog_subnet_message2">(यह भरोसेमंद लोकल सबनेट के लिए है। अगर आपको पक्का पता नहीं है, तो \"मिटाएँ\" पर टैप करें।)</string>
     <string name="dialog_allow">अनुमति दें</string>
     <string name="dialog_block">ब्लॉक करें</string>
     <string name="dialog_clear">मिटाएँ</string>

@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Fir all System-Appen ze spären oder z\'erlaben, tippt op de passende Knäppchen.</string>
     <string name="dialog_subnet">E lokaalt Subnetz erlaben</string>
     <string name="dialog_subnet_message">Fir de Verkéier an e Subnetz och vu gespaarten Appen aus z\'erlaben, gitt et hei drënner an:</string>
-    <string name="dialog_subnet_message2">(Dëst ass fir e vertrauenswierdegt lokaalt Subnetz geduecht. Wann Dir net wësst, wat Dir maacht, schalt dës Optioun net an an tippt op Läschen, fir erauszegoen!)</string>
+    <string name="dialog_subnet_message2">(Dëst ass fir e vertrauenswierdegt lokaalt Subnetz geduecht. Wann Dir Iech net sécher sidd, tippt op Läschen.)</string>
     <string name="dialog_allow">Erlaben</string>
     <string name="dialog_block">Spären</string>
     <string name="dialog_clear">Läschen</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Nëmmen Appe mat Internetzougang ginn ugewisen</string>
     <string name="always_on_info">Schalt dëst an, fir datt keng VPN-App Eclusa Firewall ersetzt.\n\n1. Tippt op OK an dann op d\'Zännrad nieft Eclusa Firewall.\n2. Schalt „Always-on VPN“ an.\n3. Loosst „Block connections without VPN“ ausgeschalt, soss verléieren déi erlaabten Appen den Internetzougang.</string>
-    <string name="dns_info">Spären: Wann Dir e private DNS-Provider agestallt hutt, z. B. Cloudflare, test Android dee Server all Kéier, wann Dir an Eclusa Firewall d\'Rechter vun enger App ännert, a WARNT: „Private DNS server cannot be accessed“, well e gespaart ass. Dir kënnt dës Warnung ouni Suergen ignoréieren: Déi erlaabten Appe funktionéieren weider wéi et soll.\n\nErlaben: D\'Meldung „Private DNS server cannot be accessed“ erschéngt net méi, wann Dir an Eclusa Firewall d\'Rechter vun enger App ännert, mee Dir gitt e Sécherheetsrisiko an, well souguer gespaarten Appen Donnéeën iwwer DNS-Ufroen no bausse schécke kënnen.</string>
+    <string name="dns_info">Spären: Wann Dir e private DNS-Provider agestallt hutt, z. B. Cloudflare, test Android dee Server all Kéier, wann Dir an Eclusa Firewall d\'Rechter vun enger App ännert, a WARNT: „Private DNS server cannot be accessed“, well e gespaart ass. Dir kënnt dës Warnung ouni Suergen ignoréieren: Déi erlaabten Appe funktionéieren weider wéi et soll.\n\nErlaben: D\'Meldung „Private DNS server cannot be accessed“ erschéngt net, wann Dir an Eclusa Firewall d\'Rechter vun enger App ännert, mee Dir gitt e Sécherheetsrisiko an, well souguer gespaarten Appen Donnéeën iwwer DNS-Ufroen no bausse schécke kënnen.</string>
     <string name="language_system">Systemsprooch</string>
 
     <string name="cannot_open">Dësen Telefon huet dofir keng App a keen Ecran</string>

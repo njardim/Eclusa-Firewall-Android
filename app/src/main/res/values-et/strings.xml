@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Kõigi süsteemirakenduste blokeerimiseks või lubamiseks puudutage vastavat nuppu.</string>
     <string name="dialog_subnet">Luba kohalik alamvõrk</string>
     <string name="dialog_subnet_message">Et lubada liiklus alamvõrku ka blokeeritud rakendustest, sisestage see alla:</string>
-    <string name="dialog_subnet_message2">(See on mõeldud usaldusväärse kohaliku alamvõrgu jaoks. Kui te ei tea, mida teete, ärge lülitage seda sisse ja puudutage väljumiseks nuppu Tühjenda!)</string>
+    <string name="dialog_subnet_message2">(See on mõeldud usaldusväärse kohaliku alamvõrgu jaoks. Kui te pole kindel, puudutage nuppu Tühjenda.)</string>
     <string name="dialog_allow">Luba</string>
     <string name="dialog_block">Blokeeri</string>
     <string name="dialog_clear">Tühjenda</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Kuvatakse ainult internetile juurdepääsuga rakendused</string>
     <string name="always_on_info">Lülitage see sisse, et ükski VPN-i rakendus ei saaks Eclusa Firewalli asendada.\n\n1. Puudutage nuppu OK ja seejärel hammasratast Eclusa Firewalli kõrval.\n2. Lülitage sisse „Alati sees VPN“.\n3. Jätke „VPN-ita ühenduste blokeerimine“ välja, muidu kaotavad lubatud rakendused juurdepääsu internetile.</string>
-    <string name="dns_info">Blokeeri: Kui olete määranud privaatse DNS-i pakkuja, nt Cloudflare, testib Android seda serverit iga kord, kui muudate Eclusa Firewallis rakenduse lubasid, ja HOIATAB: „Privaatsele DNS-serverile ei pääse juurde“, sest see on blokeeritud. Seda hoiatust võib julgelt eirata: lubatud rakendused töötavad edasi korralikult.\n\nLuba: Teadet „Privaatsele DNS-serverile ei pääse juurde“ ei kuvata enam, kui muudate Eclusa Firewallis rakenduse lubasid, kuid võtate turvariski, sest ka blokeeritud rakendused saavad DNS-päringute kaudu andmeid välja saata.</string>
+    <string name="dns_info">Blokeeri: Kui olete määranud privaatse DNS-i pakkuja, nt Cloudflare, testib Android seda serverit iga kord, kui muudate Eclusa Firewallis rakenduse lubasid, ja HOIATAB: „Privaatsele DNS-serverile ei pääse juurde“, sest see on blokeeritud. Seda hoiatust võib julgelt eirata: lubatud rakendused töötavad edasi korralikult.\n\nLuba: Teadet „Privaatsele DNS-serverile ei pääse juurde“ ei kuvata, kui muudate Eclusa Firewallis rakenduse lubasid, kuid võtate turvariski, sest ka blokeeritud rakendused saavad DNS-päringute kaudu andmeid välja saata.</string>
     <string name="language_system">Süsteemi keel</string>
 
     <string name="cannot_open">Selles telefonis pole selle jaoks rakendust ega kuva</string>

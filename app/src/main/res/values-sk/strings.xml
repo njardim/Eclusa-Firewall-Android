@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Ak chcete blokovať alebo povoliť všetky systémové aplikácie, klepnite na príslušné tlačidlo.</string>
     <string name="dialog_subnet">Povoliť miestnu podsieť</string>
     <string name="dialog_subnet_message">Ak chcete povoliť prenos do podsiete aj blokovaným aplikáciám, zadajte ju nižšie:</string>
-    <string name="dialog_subnet_message2">(Určené pre dôveryhodnú miestnu podsieť. Ak neviete, čo robíte, túto možnosť nezapínajte a klepnutím na Vymazať odíďte!)</string>
+    <string name="dialog_subnet_message2">(Určené pre dôveryhodnú miestnu podsieť. Ak si nie ste istí, klepnite na Vymazať.)</string>
     <string name="dialog_allow">Povoliť</string>
     <string name="dialog_block">Blokovať</string>
     <string name="dialog_clear">Vymazať</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Zobrazujú sa len aplikácie s prístupom k internetu</string>
     <string name="always_on_info">Zapnite túto možnosť, aby Eclusa Firewall nemohla nahradiť žiadna aplikácia VPN.\n\n1. Klepnite na OK a potom na ozubené koliesko vedľa Eclusa Firewall.\n2. Zapnite „Vždy zapnutá VPN“.\n3. „Blokovať pripojenia bez siete VPN“ nechajte vypnuté, inak povolené aplikácie stratia prístup k internetu.</string>
-    <string name="dns_info">Blokovať: Ak ste nastavili poskytovateľa súkromného DNS, napr. Cloudflare, Android tento server otestuje zakaždým, keď v Eclusa Firewall zmeníte povolenia aplikácie, a UPOZORNÍ vás: „K súkromnému serveru DNS sa nepodarilo získať prístup“, pretože je blokovaný. Toto upozornenie môžete bez obáv ignorovať: povolené aplikácie fungujú správne ďalej.\n\nPovoliť: Správa „K súkromnému serveru DNS sa nepodarilo získať prístup“ sa pri zmene povolení aplikácie v Eclusa Firewall už nezobrazí, ale podstupujete bezpečnostné riziko, pretože aj blokované aplikácie môžu odosielať dáta von prostredníctvom dopytov DNS.</string>
+    <string name="dns_info">Blokovať: Ak ste nastavili poskytovateľa súkromného DNS, napr. Cloudflare, Android tento server otestuje zakaždým, keď v Eclusa Firewall zmeníte povolenia aplikácie, a UPOZORNÍ vás: „K súkromnému serveru DNS sa nepodarilo získať prístup“, pretože je blokovaný. Toto upozornenie môžete bez obáv ignorovať: povolené aplikácie fungujú správne ďalej.\n\nPovoliť: Správa „K súkromnému serveru DNS sa nepodarilo získať prístup“ sa pri zmene povolení aplikácie v Eclusa Firewall nezobrazí, ale podstupujete bezpečnostné riziko, pretože aj blokované aplikácie môžu odosielať dáta von prostredníctvom dopytov DNS.</string>
     <string name="language_system">Jazyk systému</string>
 
     <string name="cannot_open">Tento telefón na to nemá aplikáciu ani obrazovku</string>

@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Để chặn hoặc cho phép tất cả ứng dụng hệ thống, hãy nhấn vào nút tương ứng.</string>
     <string name="dialog_subnet">Cho phép mạng con cục bộ</string>
     <string name="dialog_subnet_message">Để cho phép lưu lượng đến một mạng con, kể cả từ ứng dụng bị chặn, hãy nhập mạng con bên dưới:</string>
-    <string name="dialog_subnet_message2">(Tùy chọn này dành cho mạng con cục bộ đáng tin cậy. Nếu bạn không biết mình đang làm gì, đừng bật tùy chọn này và nhấn Xóa để thoát!)</string>
+    <string name="dialog_subnet_message2">(Tùy chọn này dành cho mạng con cục bộ đáng tin cậy. Nếu bạn không chắc chắn, hãy nhấn Xóa.)</string>
     <string name="dialog_allow">Cho phép</string>
     <string name="dialog_block">Chặn</string>
     <string name="dialog_clear">Xóa</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Chỉ hiển thị các ứng dụng có quyền truy cập Internet</string>
     <string name="always_on_info">Bật tùy chọn này để không ứng dụng VPN nào thay thế Eclusa Firewall.\n\n1. Nhấn OK, sau đó nhấn vào bánh răng bên cạnh Eclusa Firewall.\n2. Bật “VPN luôn bật”.\n3. Để “Chặn các đường kết nối không qua VPN” ở trạng thái tắt, nếu không các ứng dụng bạn cho phép sẽ mất quyền truy cập Internet.</string>
-    <string name="dns_info">Chặn: Nếu bạn đã đặt nhà cung cấp DNS riêng tư, ví dụ Cloudflare, Android sẽ kiểm tra máy chủ đó mỗi khi bạn thay đổi quyền của một ứng dụng trong Eclusa Firewall và CẢNH BÁO: “Không thể truy cập máy chủ DNS riêng tư”, vì máy chủ này bị chặn. Bạn có thể yên tâm bỏ qua cảnh báo này: các ứng dụng được phép vẫn hoạt động bình thường.\n\nCho phép: Thông báo “Không thể truy cập máy chủ DNS riêng tư” sẽ không còn xuất hiện khi bạn thay đổi quyền của một ứng dụng trong Eclusa Firewall, nhưng có rủi ro bảo mật, vì ngay cả ứng dụng bị chặn cũng có thể gửi dữ liệu ra ngoài qua các truy vấn DNS.</string>
+    <string name="dns_info">Chặn: Nếu bạn đã đặt nhà cung cấp DNS riêng tư, ví dụ Cloudflare, Android sẽ kiểm tra máy chủ đó mỗi khi bạn thay đổi quyền của một ứng dụng trong Eclusa Firewall và CẢNH BÁO: “Không thể truy cập máy chủ DNS riêng tư”, vì máy chủ này bị chặn. Bạn có thể yên tâm bỏ qua cảnh báo này: các ứng dụng được phép vẫn hoạt động bình thường.\n\nCho phép: Thông báo “Không thể truy cập máy chủ DNS riêng tư” sẽ không xuất hiện khi bạn thay đổi quyền của một ứng dụng trong Eclusa Firewall, nhưng có rủi ro bảo mật, vì ngay cả ứng dụng bị chặn cũng có thể gửi dữ liệu ra ngoài qua các truy vấn DNS.</string>
     <string name="language_system">Ngôn ngữ hệ thống</string>
 
     <string name="cannot_open">Điện thoại này không có ứng dụng hoặc màn hình cho việc đó</string>

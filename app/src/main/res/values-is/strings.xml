@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Ýttu á viðeigandi hnapp til að loka á eða leyfa öll kerfisforrit.</string>
     <string name="dialog_subnet">Leyfa staðbundið undirnet</string>
     <string name="dialog_subnet_message">Sláðu inn undirnet hér að neðan til að leyfa umferð til þess, einnig frá forritum sem lokað er á:</string>
-    <string name="dialog_subnet_message2">(Þetta er ætlað fyrir staðbundið undirnet sem þú treystir. Ef þú veist ekki hvað þú ert að gera skaltu ekki kveikja á þessu heldur ýta á Hreinsa til að hætta!)</string>
+    <string name="dialog_subnet_message2">(Þetta er ætlað fyrir staðbundið undirnet sem þú treystir. Ef þú ert ekki viss skaltu ýta á Hreinsa.)</string>
     <string name="dialog_allow">Leyfa</string>
     <string name="dialog_block">Loka á</string>
     <string name="dialog_clear">Hreinsa</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Aðeins forrit með aðgang að internetinu eru sýnd</string>
     <string name="always_on_info">Kveiktu á þessu svo að ekkert VPN-forrit komi í stað Eclusa Firewall.\n\n1. Ýttu á Í lagi og síðan á tannhjólið við hliðina á Eclusa Firewall.\n2. Kveiktu á „VPN alltaf virkt“.\n3. Hafðu slökkt á „Loka á tengingar sem eru ekki með VPN“, annars missa forritin sem þú leyfir aðgang að internetinu.</string>
-    <string name="dns_info">Loka á: Ef þú hefur valið DNS-einkaþjónustu, t.d. Cloudflare, prófar Android þann þjón í hvert sinn sem þú breytir heimildum forrits í Eclusa Firewall og VARAR VIÐ: „Ekki næst í DNS-einkaþjón“, því lokað er á hann. Þér er óhætt að hunsa þessa viðvörun: leyfð forrit virka áfram eins og þau eiga að gera.\n\nLeyfa: Skilaboðin „Ekki næst í DNS-einkaþjón“ birtast ekki lengur þegar þú breytir heimildum forrits í Eclusa Firewall, en þú tekur öryggisáhættu, því jafnvel forrit sem lokað er á geta sent gögn út með DNS-uppflettingum.</string>
+    <string name="dns_info">Loka á: Ef þú hefur valið DNS-einkaþjónustu, t.d. Cloudflare, prófar Android þann þjón í hvert sinn sem þú breytir heimildum forrits í Eclusa Firewall og VARAR VIÐ: „Ekki næst í DNS-einkaþjón“, því lokað er á hann. Þér er óhætt að hunsa þessa viðvörun: leyfð forrit virka áfram eins og þau eiga að gera.\n\nLeyfa: Skilaboðin „Ekki næst í DNS-einkaþjón“ birtast ekki þegar þú breytir heimildum forrits í Eclusa Firewall, en þú tekur öryggisáhættu, því jafnvel forrit sem lokað er á geta sent gögn út með DNS-uppflettingum.</string>
     <string name="language_system">Tungumál kerfisins</string>
 
     <string name="cannot_open">Þessi sími er ekki með forrit eða skjá fyrir það</string>

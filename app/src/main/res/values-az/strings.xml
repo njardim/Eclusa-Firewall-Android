@@ -34,7 +34,7 @@
     <string name="dialog_toggleAll_message_system">Bütün sistem tətbiqlərini bloklamaq və ya onlara icazə vermək üçün müvafiq düyməyə toxunun.</string>
     <string name="dialog_subnet">Lokal alt şəbəkəyə icazə ver</string>
     <string name="dialog_subnet_message">Hətta bloklanmış tətbiqlərdən alt şəbəkəyə trafikə icazə vermək üçün onu aşağıda daxil edin:</string>
-    <string name="dialog_subnet_message2">(Bu, etibarlı lokal alt şəbəkə üçün nəzərdə tutulub. Nə etdiyinizi bilmirsinizsə, bu seçimi aktiv etməyin və çıxmaq üçün Təmizlə düyməsinə toxunun!)</string>
+    <string name="dialog_subnet_message2">(Bu, etibarlı lokal alt şəbəkə üçün nəzərdə tutulub. Əmin deyilsinizsə, Təmizlə düyməsinə toxunun.)</string>
     <string name="dialog_allow">İcazə ver</string>
     <string name="dialog_block">Blokla</string>
     <string name="dialog_clear">Təmizlə</string>
@@ -66,7 +66,7 @@
 
     <string name="InfoLoadingApps">Yalnız internetə çıxışı olan tətbiqlər göstərilir</string>
     <string name="always_on_info">Heç bir VPN tətbiqi Eclusa Firewall-u əvəz etməsin deyə bunu işə salın.\n\n1. OK düyməsinə, sonra Eclusa Firewall yanındakı dişli çarxa toxunun.\n2. “VPN həmişə aktiv” seçimini işə salın.\n3. “VPN\'siz bağlantıları blok edin” seçimini söndürülmüş saxlayın, əks halda icazə verdiyiniz tətbiqlər internetə çıxışı itirər.</string>
-    <string name="dns_info">Blokla: Özəl DNS provayderi, məsələn, Cloudflare təyin etmisinizsə, Eclusa Firewall-da hər hansı tətbiqin icazəsini dəyişəndə Android həmin serveri yoxlayır və XƏBƏRDARLIQ EDİR: “Özəl DNS serverinə giriş mümkün deyil”, çünki o bloklanıb. Bu xəbərdarlığı təhlükəsiz şəkildə nəzərə almaya bilərsiniz: icazə verilən tətbiqlər düzgün işləməyə davam edir.\n\nİcazə ver: Eclusa Firewall-da tətbiqin icazəsini dəyişəndə “Özəl DNS serverinə giriş mümkün deyil” mesajı artıq görünmür, lakin təhlükəsizlik riski yaranır, çünki hətta bloklanmış tətbiqlər DNS sorğuları vasitəsilə kənara məlumat göndərə bilər.</string>
+    <string name="dns_info">Blokla: Özəl DNS provayderi, məsələn, Cloudflare təyin etmisinizsə, Eclusa Firewall-da hər hansı tətbiqin icazəsini dəyişəndə Android həmin serveri yoxlayır və XƏBƏRDARLIQ EDİR: “Özəl DNS serverinə giriş mümkün deyil”, çünki o bloklanıb. Bu xəbərdarlığı təhlükəsiz şəkildə nəzərə almaya bilərsiniz: icazə verilən tətbiqlər düzgün işləməyə davam edir.\n\nİcazə ver: Eclusa Firewall-da tətbiqin icazəsini dəyişəndə “Özəl DNS serverinə giriş mümkün deyil” mesajı görünmür, lakin təhlükəsizlik riski yaranır, çünki hətta bloklanmış tətbiqlər DNS sorğuları vasitəsilə kənara məlumat göndərə bilər.</string>
     <string name="language_system">Sistem dili</string>
 
     <string name="cannot_open">Bu telefonda bunun üçün tətbiq və ya ekran yoxdur</string>
