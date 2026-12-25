@@ -1,12 +1,12 @@
 <!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="apps_header">Доступ до інтернету</string>
+    <string name="apps_header">Дозволити доступ до інтернету</string>
 
     <string name="activity_main_menu_apps_system">Показати системні додатки</string>
     <string name="activity_main_menu_apps_toggle">Дозволити/Блокувати всі</string>
     <string name="activity_main_menu_apps_user">Показати користувацькі додатки</string>
-    <string name="activity_main_menu_apps_sort">Сортувати</string>
+    <string name="activity_main_menu_apps_sort">Сортувати список</string>
 
     <string name="activity_main_menu_boot">Запуск при увімкненні</string>
     <string name="activity_main_menu_subnet">Дозволити локально:&#160;</string>
@@ -18,9 +18,10 @@
     <string name="activity_logs_menu_share_logs">Share Logs</string>
     <string name="activity_logs_menu_refresh">Оновити</string>
 
-    <string name="log_level_set">Выберіть рівень журналювання</string>
+    <string name="log_level_set">Виберіть рівень журналювання</string>
+    <string name="log_level_off">0 (ВИМКНЕНО)</string>
 
-    <string name="sort_option_set">Оберіть спосіб сортування</string>
+    <string name="sort_option_set">Виберіть порядок</string>
 
     <string name="dialog_warning">Увага!</string>
     <string name="dialog_blockAll">Блокувати всі</string>
@@ -64,9 +65,9 @@
     <string name="notify_autofw">Нові додатки блокуються під час встановлення, доки ви їх не дозволите.\n\nЦе відбувається не миттєво, тому новий додаток може ненадовго отримати доступ до Інтернету.</string>
     <string name="push_service">Доставляє сповіщення більшості додатків</string>
     <string name="push_service_blocked"><annotation state="blocked">Заблоковано:</annotation> сповіщення можуть не надходити</string>
-    <string name="push_service_block">%s доставляє сповіщення більшості додатків. Якщо заблокувати, їх можуть не отримувати й дозволені додатки.\n\nЗаблокувати?</string>
-    <string name="always_on_info">Android дозволяє ввімкнути це лише вам. Після цього жоден інший додаток VPN не зможе замінити брандмауер.\n\n1. Натисніть OK, а потім на шестірню поруч із Eclusa Firewall.\n2. Увімкніть «Постійна мережа VPN».\n3. Не вмикайте «Блокувати підключення не через VPN», інакше дозволені додатки також залишаться без інтернету.</string>
-    <string name="dns_info">Заблоковані додатки також не можуть запитувати імена серверів. Додаток міг би сховати в них дані, тому так безпечніше.\n\nЯкщо ви вказали постачальника приватного DNS, Android перевіряє його, коли змінюються правила, і повідомляє: «Немає доступу до приватного DNS-сервера». На це можна не зважати: дозволені додатки працюють далі.\n\nЯкщо дозволити DNS, попередження зникне, але ви ризикуєте: заблокований додаток і далі не зможе під\'єднатися, але зможе надіслати дані в іменах, які запитує.</string>
+    <string name="push_service_block">%s доставляє більшість сповіщень ваших додатків. Якщо заблокувати, додатки з доступом до інтернету можуть перестати отримувати сповіщення.</string>
+    <string name="always_on_info">Увімкніть це, щоб жоден додаток VPN не замінив Eclusa Firewall.\n\n1. Натисніть OK, а потім на шестірню поруч із Eclusa Firewall.\n2. Увімкніть «Постійна мережа VPN».\n3. Не вмикайте «Блокувати підключення не через VPN», інакше дозволені додатки втратять доступ до інтернету.</string>
+    <string name="dns_info">Заблокувати: Якщо ви вказали постачальника приватного DNS, наприклад Cloudflare, Android перевіряє цей сервер щоразу, коли ви змінюєте дозволи додатка в Eclusa Firewall, і ПОПЕРЕДЖАЄ: «Немає доступу до приватного DNS-сервера», бо його заблоковано. Це попередження можна спокійно ігнорувати: дозволені додатки й далі працюють належним чином.\n\nДозволити: Повідомлення «Немає доступу до приватного DNS-сервера» більше не з’являється, коли ви змінюєте дозволи додатка в Eclusa Firewall, але це ризик для безпеки, бо навіть заблоковані додатки можуть надсилати дані назовні через запити DNS.\n\nРекомендуємо: Заблокувати.</string>
     <string name="language_system">Мова системи</string>
 
     <string name="cannot_open">На цьому телефоні немає відповідного додатка або екрана</string>

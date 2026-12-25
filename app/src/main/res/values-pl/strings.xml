@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Dostęp do internetu</string>
+    <string name="apps_header">Zezwól na dostęp do internetu</string>
 
     <string name="activity_main_menu_apps_system">Pokaż aplikacje systemowe</string>
     <string name="activity_main_menu_apps_toggle">Zezwól/zablokuj wszystko</string>
     <string name="activity_main_menu_apps_user">Pokaż aplikacje użytkownika</string>
-    <string name="activity_main_menu_apps_sort">Sortuj</string>
+    <string name="activity_main_menu_apps_sort">Sortuj listę</string>
 
     <string name="activity_main_menu_boot">Włącz przy uruchomieniu</string>
     <string name="activity_main_menu_subnet">Sieć lokalna:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Odśwież</string>
 
     <string name="log_level_set">Wybierz poziom dziennika</string>
+    <string name="log_level_off">0 (WYŁĄCZONE)</string>
 
-    <string name="sort_option_set">Wybierz sortowanie</string>
+    <string name="sort_option_set">Wybierz kolejność</string>
 
     <string name="dialog_warning">Uwaga!</string>
     <string name="dialog_blockAll">Zablokuj wszystko</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Nowe aplikacje są blokowane po zainstalowaniu, dopóki na nie nie zezwolisz.\n\nTo chwilę trwa, więc nowa aplikacja może przez krótki czas mieć dostęp do internetu.</string>
     <string name="push_service">Dostarcza powiadomienia większości aplikacji</string>
     <string name="push_service_blocked"><annotation state="blocked">Zablokowane:</annotation> inne aplikacje mogą nie otrzymać powiadomień</string>
-    <string name="push_service_block">%s dostarcza powiadomienia większości aplikacji. Po zablokowaniu mogą ich nie otrzymywać także aplikacje, na które zezwalasz.\n\nZablokować?</string>
+    <string name="push_service_block">%s dostarcza większość powiadomień Twoich aplikacji. Po zablokowaniu aplikacje z dostępem do internetu mogą przestać otrzymywać powiadomienia.</string>
 
     <string name="LoadingApps">Wczytywanie listy aplikacji</string>
     <string name="cleared">Dziennik wyczyszczony</string>
 
     <string name="InfoLoadingApps">Pokazywane są tylko aplikacje z dostępem do internetu</string>
-    <string name="always_on_info">Android pozwala włączyć to tylko Tobie. Potem żadna inna aplikacja VPN nie może zastąpić zapory.\n\n1. Kliknij OK, a potem koło zębate obok Eclusa Firewall.\n2. Włącz „Stały VPN”.\n3. Pozostaw opcję „Blokuj połączenia bez VPN” wyłączoną, bo inaczej dozwolone aplikacje też stracą dostęp do internetu.</string>
-    <string name="dns_info">Zablokowane aplikacje nie mogą też wyszukiwać nazw serwerów. Aplikacja mogłaby ukryć w nich dane, więc tak jest bezpieczniej.\n\nJeśli masz ustawionego dostawcę prywatnego DNS, Android sprawdza go po zmianie reguł i zgłasza: „Brak dostępu do prywatnego serwera DNS”. Możesz to zignorować: aplikacje, na które zezwalasz, nadal działają.\n\nJeśli zezwolisz na DNS, ostrzeżenie przestanie się pojawiać, ale podejmujesz ryzyko: zablokowana aplikacja nadal nie może się połączyć, ale może wysłać dane w nazwach, które wyszukuje.</string>
+    <string name="always_on_info">Włącz tę opcję, aby żadna aplikacja VPN nie zastąpiła Eclusa Firewall.\n\n1. Kliknij OK, a potem koło zębate obok Eclusa Firewall.\n2. Włącz „Stały VPN”.\n3. Pozostaw opcję „Blokuj połączenia bez VPN” wyłączoną, bo inaczej dozwolone aplikacje stracą dostęp do internetu.</string>
+    <string name="dns_info">Zablokuj: Jeśli masz ustawionego dostawcę prywatnego DNS, np. Cloudflare, Android sprawdza ten serwer za każdym razem, gdy zmieniasz uprawnienia aplikacji w Eclusa Firewall, i OSTRZEGA: „Brak dostępu do prywatnego serwera DNS”, ponieważ jest zablokowany. To ostrzeżenie można bezpiecznie zignorować: dozwolone aplikacje nadal działają prawidłowo.\n\nZezwól: Komunikat „Brak dostępu do prywatnego serwera DNS” przestaje się pojawiać, gdy zmieniasz uprawnienia aplikacji w Eclusa Firewall, ale podejmujesz ryzyko związane z bezpieczeństwem, ponieważ nawet zablokowane aplikacje mogą wysyłać dane na zewnątrz przez zapytania DNS.\n\nZalecamy: Zablokuj.</string>
     <string name="language_system">Język systemu</string>
 
     <string name="cannot_open">Ten telefon nie ma do tego aplikacji ani ekranu</string>

@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Juurdepääs internetile</string>
+    <string name="apps_header">Luba juurdepääs internetile</string>
 
     <string name="activity_main_menu_apps_system">Kuva süsteemirakendused</string>
     <string name="activity_main_menu_apps_toggle">Luba/blokeeri kõik</string>
     <string name="activity_main_menu_apps_user">Kuva kasutaja rakendused</string>
-    <string name="activity_main_menu_apps_sort">Sordi</string>
+    <string name="activity_main_menu_apps_sort">Sordi loend</string>
 
     <string name="activity_main_menu_boot">Lülita käivitamisel sisse</string>
     <string name="activity_main_menu_subnet">Kohalik võrk:&#160;</string>
@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">Värskenda</string>
 
     <string name="log_level_set">Valige logitase</string>
+    <string name="log_level_off">0 (VÄLJAS)</string>
 
     <string name="sort_option_set">Valige järjestus</string>
 
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Uued rakendused blokeeritakse installimisel, kuni te need lubate.\n\nSee võtab hetke, seega võib uus rakendus lühikest aega internetti pääseda.</string>
     <string name="push_service">Edastab enamiku rakenduste märguanded</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokeeritud:</annotation> teistel rakendustel võib märguandeid saamata jääda</string>
-    <string name="push_service_block">%s edastab enamiku rakenduste märguanded. Kui selle blokeerite, võivad need saamata jääda ka teie lubatud rakendustel.\n\nKas blokeerida?</string>
+    <string name="push_service_block">%s edastab enamiku teie rakenduste märguannetest. Kui selle blokeerite, ei pruugi internetile juurdepääsuga rakendused enam märguandeid saada.</string>
 
     <string name="LoadingApps">Rakenduste loendi laadimine</string>
     <string name="cleared">Logi on tühjendatud</string>
 
     <string name="InfoLoadingApps">Kuvatakse ainult internetile juurdepääsuga rakendused</string>
-    <string name="always_on_info">Android lubab selle sisse lülitada ainult teil endal. Pärast seda ei saa ükski teine VPN-i rakendus tulemüüri asendada.\n\n1. Puudutage nuppu OK ja seejärel hammasratast Eclusa Firewalli kõrval.\n2. Lülitage sisse „Alati sees VPN“.\n3. Jätke „VPN-ita ühenduste blokeerimine“ välja, muidu kaotavad interneti ka lubatud rakendused.</string>
-    <string name="dns_info">Blokeeritud rakendused ei saa pärida ka serverite nimesid. Rakendus võiks neisse andmeid peita, seega on nii turvalisem.\n\nKui olete määranud privaatse DNS-i pakkuja, testib Android seda reeglite muutumisel ja teatab: „Privaatsele DNS-serverile ei pääse juurde“. Seda võite eirata: teie lubatud rakendused töötavad edasi.\n\nKui lubate DNS-i, siis hoiatust enam ei kuvata, kuid võtate riski: blokeeritud rakendus ei saa endiselt ühendust, aga võib saata andmeid nimedes, mida ta pärib.</string>
+    <string name="always_on_info">Lülitage see sisse, et ükski VPN-i rakendus ei saaks Eclusa Firewalli asendada.\n\n1. Puudutage nuppu OK ja seejärel hammasratast Eclusa Firewalli kõrval.\n2. Lülitage sisse „Alati sees VPN“.\n3. Jätke „VPN-ita ühenduste blokeerimine“ välja, muidu kaotavad lubatud rakendused juurdepääsu internetile.</string>
+    <string name="dns_info">Blokeeri: Kui olete määranud privaatse DNS-i pakkuja, nt Cloudflare, testib Android seda serverit iga kord, kui muudate Eclusa Firewallis rakenduse lubasid, ja HOIATAB: „Privaatsele DNS-serverile ei pääse juurde“, sest see on blokeeritud. Seda hoiatust võib julgelt eirata: lubatud rakendused töötavad edasi korralikult.\n\nLuba: Teadet „Privaatsele DNS-serverile ei pääse juurde“ ei kuvata enam, kui muudate Eclusa Firewallis rakenduse lubasid, kuid võtate turvariski, sest ka blokeeritud rakendused saavad DNS-päringute kaudu andmeid välja saata.\n\nSoovitame valida: Blokeeri.</string>
     <string name="language_system">Süsteemi keel</string>
 
     <string name="cannot_open">Selles telefonis pole selle jaoks rakendust ega kuva</string>

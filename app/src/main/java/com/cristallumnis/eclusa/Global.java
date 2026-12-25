@@ -10,6 +10,7 @@ import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -18,10 +19,13 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.database.ContentObserver;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import android.os.Handler;
 import android.os.LocaleList;
+import android.os.Looper;
 import android.os.UserManager;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
@@ -75,6 +79,10 @@ public class Global extends Application {
     static int settingsLogLevel = 0;
     static boolean settingsEnableLogcat = false;
 
+    // Settings of Android that the SDK does not name
+    private static final String PRIVATE_DNS_MODE = "private_dns_mode";
+    private static final String PRIVATE_DNS_PROVIDER = "private_dns_specifier";
+
     static final String HELP_URL = "https://github.com/njardim/Eclusa-Firewall-Android#readme";
 
     static final String REBUILD_APPS_DONE = "com.cristallumnis.eclusa.REBUILD_GUI_APP_LIST";
@@ -85,7 +93,6 @@ public class Global extends Application {
     // What the service has to do, and why
     static final String FIREWALL_START = "fw_start";
     static final String FIREWALL_RESTART = "fw_restart";
-    static final String FIREWALL_RULES = "fw_rules";
     static final String FIREWALL_BOOT = "fw_boot";
     static final String FIREWALL_REPLACE = "fw_replace";
     static final String FIREWALL_QS = "fw_start_qs";
@@ -139,6 +146,17 @@ public class Global extends Application {
                 }
             }
         }, packages);
+
+        // The user set, changed or removed their private DNS provider: see blocksDns()
+        ContentObserver dns = new ContentObserver(new Handler(Looper.getMainLooper())) {
+            @Override
+            public void onChange(boolean selfChange) {
+                restartFirewall();
+            }
+        };
+        for (String setting : new String[]{PRIVATE_DNS_MODE, PRIVATE_DNS_PROVIDER}) {
+            getContentResolver().registerContentObserver(Settings.Global.getUriFor(setting), false, dns);
+        }
 
         Logs.myLog("Global - onCreate()", 2);
 
@@ -223,36 +241,49 @@ public class Global extends Application {
         restartFirewall();
     }
 
-    // Can blocked apps look up the address of a server? They cannot connect to it in any case
+    //
+    // Can blocked apps look up the address of a server? They cannot connect to it in any case.
+    //
+    // Only the warnings of Android are a reason to allow it, and it only warns if the user has set a
+    // private DNS provider: see ServiceFW.openTunnel(). So the user allows it for the provider that
+    // they have now. Without one, or with another one, it is blocked.
+    //
     static boolean blocksDns() {
-        return prefs().getBoolean("settingsBlockDns", true);
+        String provider = getPrivateDns();
+        return provider.isEmpty() || !provider.equals(prefs().getString("settingsDnsAllowedFor", ""));
     }
 
     static void setBlocksDns(boolean blocks) {
-        prefs().edit().putBoolean("settingsBlockDns", blocks).apply();
+        prefs().edit().putString("settingsDnsAllowedFor", blocks ? "" : getPrivateDns()).apply();
         restartFirewall();
     }
 
-    //
-    // Android warns about this each time that a rule changes, but only if the user has set a private
-    // DNS provider: see ServiceFW.openTunnel(). Explain it once, before the first time.
-    //
+    // Explain the warning of Android once, before the first time
     static boolean isDnsWarningNew() {
-        return blocksDns() && hasPrivateDns() && !prefs().getBoolean("settingsDnsAsked", false);
+        return hasPrivateDns() && blocksDns() && !prefs().getBoolean("settingsDnsAsked", false);
     }
 
     static void setDnsAsked() {
         prefs().edit().putBoolean("settingsDnsAsked", true).apply();
     }
 
-    // Not with the ConnectivityManager: that needs a permission, and any app can read this
-    private static boolean hasPrivateDns() {
+    static boolean hasPrivateDns() {
+        return !getPrivateDns().isEmpty();
+    }
+
+    // The name of the provider, or "" if the user has not set one. Not with the ConnectivityManager:
+    // that needs a permission, and any app can read this
+    private static String getPrivateDns() {
+        ContentResolver android = mContext.getContentResolver();
         try {
-            return "hostname".equals(Settings.Global.getString(mContext.getContentResolver(), "private_dns_mode"));
+            if ("hostname".equals(Settings.Global.getString(android, PRIVATE_DNS_MODE))) {
+                String provider = Settings.Global.getString(android, PRIVATE_DNS_PROVIDER);
+                return (provider == null) ? "" : provider;
+            }
         } catch (SecurityException e) {
             Logs.myLog("Cannot read the DNS settings: " + e, 1); // not on every phone, it seems
-            return false;
         }
+        return "";
     }
 
     // Unless the user turned it off, only the user can let a new app out
@@ -362,9 +393,7 @@ public class Global extends Application {
             Logs.myLog("User sets u" + uid + " = " + fw, 2);
         }
         updateMyWidgets();
-        if (getFirewallState()) {
-            sendCommand(FIREWALL_RULES);
-        }
+        restartFirewall();
     }
 
     // Not while a scan reads the same rule: see updateRule()

@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Acces la internet</string>
+    <string name="apps_header">Permite accesul la internet</string>
 
     <string name="activity_main_menu_apps_system">Afișează aplicațiile de sistem</string>
     <string name="activity_main_menu_apps_toggle">Permite/blochează tot</string>
     <string name="activity_main_menu_apps_user">Afișează aplicațiile utilizatorului</string>
-    <string name="activity_main_menu_apps_sort">Sortează</string>
+    <string name="activity_main_menu_apps_sort">Sortează lista</string>
 
     <string name="activity_main_menu_boot">Pornire odată cu telefonul</string>
     <string name="activity_main_menu_subnet">Permite rețeaua locală:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Actualizează</string>
 
     <string name="log_level_set">Alegeți nivelul jurnalului</string>
+    <string name="log_level_off">0 (DEZACTIVAT)</string>
 
-    <string name="sort_option_set">Alegeți sortarea</string>
+    <string name="sort_option_set">Alegeți ordinea</string>
 
     <string name="dialog_warning">Atenție!</string>
     <string name="dialog_blockAll">Blochează tot</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Aplicațiile noi sunt blocate la instalare, până când le permiteți.\n\nDurează un moment, așa că o aplicație nouă poate avea acces la internet pentru scurt timp.</string>
     <string name="push_service">Livrează notificările majorității aplicațiilor</string>
     <string name="push_service_blocked"><annotation state="blocked">Blocat:</annotation> alte aplicații pot pierde notificări</string>
-    <string name="push_service_block">%s livrează notificările majorității aplicațiilor. Dacă îl blocați, le pot pierde și aplicațiile pe care le permiteți.\n\nBlocați?</string>
+    <string name="push_service_block">%s livrează majoritatea notificărilor aplicațiilor dvs. Dacă îl blocați, este posibil ca aplicațiile cu acces la internet să nu mai primească notificări.</string>
 
     <string name="LoadingApps">Se încarcă lista de aplicații</string>
     <string name="cleared">Jurnal șters</string>
 
     <string name="InfoLoadingApps">Sunt afișate doar aplicațiile cu acces la internet</string>
-    <string name="always_on_info">Android vă lasă doar pe dvs. să activați această opțiune. După aceea, nicio altă aplicație VPN nu poate înlocui firewallul.\n\n1. Atingeți OK, apoi rotița de lângă Eclusa Firewall.\n2. Activați „VPN activat permanent”.\n3. Lăsați „Blochează conexiunile fără VPN” dezactivat, altfel și aplicațiile permise rămân fără internet.</string>
-    <string name="dns_info">Aplicațiile blocate nu pot căuta nici nume de servere. O aplicație ar putea ascunde date în ele, deci așa este mai sigur.\n\nDacă ați setat un furnizor de DNS privat, Android îl testează când se schimbă regulile și anunță: „Serverul DNS privat nu poate fi accesat”. Puteți ignora mesajul: aplicațiile pe care le permiteți funcționează în continuare.\n\nDacă permiteți DNS, avertismentul nu mai apare, dar vă asumați un risc: o aplicație blocată tot nu se poate conecta, dar ar putea trimite date în numele pe care le caută.</string>
+    <string name="always_on_info">Activați această opțiune pentru ca nicio aplicație VPN să nu înlocuiască Eclusa Firewall.\n\n1. Atingeți OK, apoi rotița de lângă Eclusa Firewall.\n2. Activați „VPN activat permanent”.\n3. Lăsați „Blochează conexiunile fără VPN” dezactivat, altfel aplicațiile permise pierd accesul la internet.</string>
+    <string name="dns_info">Blochează: Dacă ați setat un furnizor de DNS privat, de ex. Cloudflare, Android testează acel server de fiecare dată când modificați permisiunile unei aplicații în Eclusa Firewall și AVERTIZEAZĂ: „Serverul DNS privat nu poate fi accesat”, deoarece este blocat. Puteți ignora în siguranță acest avertisment: aplicațiile permise funcționează corect în continuare.\n\nPermite: Mesajul „Serverul DNS privat nu poate fi accesat” nu mai apare când modificați permisiunile unei aplicații în Eclusa Firewall, dar vă asumați un risc de securitate, deoarece chiar și aplicațiile blocate pot trimite date în exterior prin căutări DNS.\n\nRecomandăm: Blochează.</string>
     <string name="language_system">Limba sistemului</string>
 
     <string name="cannot_open">Acest telefon nu are o aplicație sau un ecran pentru asta</string>

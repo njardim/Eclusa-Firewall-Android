@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Qasja në internet</string>
+    <string name="apps_header">Lejo qasjen në internet</string>
 
     <string name="activity_main_menu_apps_system">Shfaq aplikacionet e sistemit</string>
     <string name="activity_main_menu_apps_toggle">Lejo/blloko të gjitha</string>
     <string name="activity_main_menu_apps_user">Shfaq aplikacionet e përdoruesit</string>
-    <string name="activity_main_menu_apps_sort">Rendit</string>
+    <string name="activity_main_menu_apps_sort">Rendit listën</string>
 
     <string name="activity_main_menu_boot">Aktivizo në nisje</string>
     <string name="activity_main_menu_subnet">Lejo rrjetin lokal:&#160;</string>
@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">Rifresko</string>
 
     <string name="log_level_set">Zgjidhni nivelin e regjistrit</string>
+    <string name="log_level_off">0 (ÇAKTIVIZUAR)</string>
 
     <string name="sort_option_set">Zgjidhni renditjen</string>
 
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Aplikacionet e reja bllokohen kur instalohen, derisa t\'i lejoni.\n\nKjo kërkon një çast, prandaj një aplikacion i ri mund të ketë qasje në internet për pak kohë.</string>
     <string name="push_service">Dërgon njoftimet e shumicës së aplikacioneve</string>
     <string name="push_service_blocked"><annotation state="blocked">Bllokuar:</annotation> aplikacione të tjera mund të humbin njoftime</string>
-    <string name="push_service_block">%s dërgon njoftimet e shumicës së aplikacioneve. Nëse e bllokoni, mund t\'i humbin edhe aplikacionet që lejoni.\n\nTë bllokohet?</string>
+    <string name="push_service_block">%s dërgon shumicën e njoftimeve të aplikacioneve tuaja. Nëse e bllokoni, aplikacionet me qasje në internet mund të mos marrin më njoftime.</string>
 
     <string name="LoadingApps">Po ngarkohet lista e aplikacioneve</string>
     <string name="cleared">Regjistri u pastrua</string>
 
     <string name="InfoLoadingApps">Shfaqen vetëm aplikacionet me qasje në internet</string>
-    <string name="always_on_info">Android ju lejon vetëm ju ta aktivizoni këtë. Pas kësaj asnjë aplikacion tjetër VPN nuk mund ta zëvendësojë murin mbrojtës.\n\n1. Trokitni te OK dhe pastaj te ingranazhi pranë Eclusa Firewall.\n2. Aktivizoni “Rrjeti VPN gjithmonë aktiv”.\n3. Lëreni “Blloko lidhjet pa rrjetin VPN” të çaktivizuar, përndryshe edhe aplikacionet që lejoni mbeten pa internet.</string>
-    <string name="dns_info">Aplikacionet e bllokuara nuk mund të kërkojnë as emra serverësh. Një aplikacion mund të fshehë të dhëna në to, prandaj kështu është më e sigurt.\n\nNëse keni caktuar një ofrues privat të DNS, Android e teston kur ndryshojnë rregullat dhe njofton: “Serveri privat DNS nuk mund të qaset”. Mund ta shpërfillni: aplikacionet që lejoni vazhdojnë të punojnë.\n\nNëse e lejoni DNS, paralajmërimi nuk shfaqet më, por rrezikoni: një aplikacion i bllokuar ende nuk mund të lidhet, por mund të dërgojë të dhëna në emrat që kërkon.</string>
+    <string name="always_on_info">Aktivizojeni këtë që asnjë aplikacion VPN të mos zëvendësojë Eclusa Firewall.\n\n1. Trokitni te OK dhe pastaj te ingranazhi pranë Eclusa Firewall.\n2. Aktivizoni “Rrjeti VPN gjithmonë aktiv”.\n3. Lëreni “Blloko lidhjet pa rrjetin VPN” të çaktivizuar, përndryshe aplikacionet që lejoni humbin qasjen në internet.</string>
+    <string name="dns_info">Blloko: Nëse keni caktuar një ofrues privat të DNS, p.sh. Cloudflare, Android e teston atë server sa herë që ndryshoni lejet e një aplikacioni në Eclusa Firewall dhe PARALAJMËRON: “Serveri privat DNS nuk mund të qaset”, sepse është i bllokuar. Mund ta shpërfillni pa rrezik këtë paralajmërim: aplikacionet e lejuara vazhdojnë të punojnë siç duhet.\n\nLejo: Mesazhi “Serveri privat DNS nuk mund të qaset” nuk shfaqet më kur ndryshoni lejet e një aplikacioni në Eclusa Firewall, por merrni një rrezik sigurie, sepse edhe aplikacionet e bllokuara mund të dërgojnë të dhëna jashtë përmes kërkimeve DNS.\n\nRekomandojmë: Blloko.</string>
     <string name="language_system">Gjuha e sistemit</string>
 
     <string name="cannot_open">Ky telefon nuk ka aplikacion ose ekran për këtë</string>

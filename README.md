@@ -22,7 +22,7 @@ Get the APK from the [latest release](../../releases/latest), open it on the pho
 
 ## How to use it
 
-1. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them. While the firewall is on, a tap takes effect about two seconds after the last one, so that several count as one change.
+1. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them.
 2. Tap the shield at the top to turn the firewall on. Android asks once if it may act as a VPN.
 3. Turn on *Always-on VPN* when the app suggests it. Only you can do that, in the settings of Android, and then no other VPN app can replace the firewall. **Leave *Block connections without VPN* off**, or the apps that you allow lose the Internet too.
 
@@ -35,8 +35,8 @@ There are two widgets, one for the firewall and one for a single app, and a tile
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
 | Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on. On unless you turn it off |
 | Firewall New Apps | Blocks new apps until you allow them. On unless you turn it off |
-| Block DNS | Blocked apps cannot look up server names either. On unless you turn it off, see [Private DNS](#private-dns) |
 | Always-on VPN | Shows if it is on, and how to turn it on |
+| Block DNS | Only there if you have set a private DNS provider in Android. Blocked apps cannot look up server names either. On unless you turn it off, see [Private DNS](#private-dns) |
 | Sort View | By name, or with the allowed or the blocked apps first |
 | Refresh Apps | Reads the installed apps again, and puts the list in order |
 | View Logs | What the firewall did. Off until you choose a level in the menu of that screen |
@@ -55,14 +55,14 @@ It gives blocked apps no Internet access. They may still show a notification tha
 
 ## Private DNS
 
-If you have set a private DNS provider in Android, it may say "Private DNS server cannot be accessed" when the rules change. Android tests the provider through the firewall's tunnel, and nothing gets out of there: blocked apps cannot even look up a name. The apps that you allow are not affected, so you can ignore the message.
+Blocked apps cannot look up server names either. If you have set a private DNS provider in Android, such as Cloudflare, Android tests it through the firewall's tunnel each time you allow or block an app. Nothing gets out of there, so Android warns you: "Private DNS server cannot be accessed". You can safely ignore that: the apps that you allow are not affected.
 
-The firewall explains this before you turn it on, and lets you choose:
+The firewall explains this once, and lets you choose:
 
-- **Block** (recommended): nothing of a blocked app gets out, and Android may show its message.
-- **Allow**: no message, but a risk. A blocked app still cannot connect to any server. But it can look up names, and that shows your DNS provider which servers it wants. An app that was made for it can hide data in those names, and get it out that way.
+- **Block** (recommended): nothing of a blocked app gets out, and Android may show its warning.
+- **Allow**: no warning, but a security risk. A blocked app still cannot connect to any server. But it can look up names, and that shows your DNS provider which servers it wants. An app that was made for it can hide data in those names, and get it out that way.
 
-You can change it later with *Block DNS* in the menu. Without a provider of your own, Android does not run that test, and the firewall does not ask.
+You can change it later with *Block DNS* in the menu. *Allow* only counts for the provider that you have at that moment: with another one, or without one, DNS is blocked again. Without a provider of your own Android does not run that test, so there is nothing to choose.
 
 ## What it cannot do
 

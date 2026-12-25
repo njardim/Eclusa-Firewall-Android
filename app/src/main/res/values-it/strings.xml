@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Accesso a Internet</string>
+    <string name="apps_header">Consenti l\'accesso a Internet</string>
 
     <string name="activity_main_menu_apps_system">Mostra app di sistema</string>
     <string name="activity_main_menu_apps_toggle">Consenti/blocca tutto</string>
     <string name="activity_main_menu_apps_user">Mostra app utente</string>
-    <string name="activity_main_menu_apps_sort">Ordina</string>
+    <string name="activity_main_menu_apps_sort">Ordina l\'elenco</string>
 
     <string name="activity_main_menu_boot">Attiva all\'avvio</string>
     <string name="activity_main_menu_subnet">Consenti rete locale:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Aggiorna</string>
 
     <string name="log_level_set">Scegli il livello di registro</string>
+    <string name="log_level_off">0 (DISATTIVATO)</string>
 
-    <string name="sort_option_set">Scegli l\'ordinamento</string>
+    <string name="sort_option_set">Scegli l\'ordine</string>
 
     <string name="dialog_warning">Attenzione!</string>
     <string name="dialog_blockAll">Blocca tutto</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Le app nuove vengono bloccate quando sono installate, finché non le consenti.\n\nCi vuole un momento, quindi un\'app nuova può accedere a Internet per un breve periodo.</string>
     <string name="push_service">Consegna le notifiche della maggior parte delle app</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloccato:</annotation> altre app potrebbero perdere notifiche</string>
-    <string name="push_service_block">%s consegna le notifiche della maggior parte delle app. Se lo blocchi, anche le app che consenti potrebbero perderle.\n\nBloccare?</string>
+    <string name="push_service_block">%s consegna la maggior parte delle notifiche delle tue app. Se lo blocchi, le app con accesso a Internet potrebbero non ricevere più notifiche.</string>
 
     <string name="LoadingApps">Caricamento dell\'elenco delle app</string>
     <string name="cleared">Registro cancellato</string>
 
     <string name="InfoLoadingApps">Vengono mostrate solo le app con accesso a Internet</string>
-    <string name="always_on_info">Android permette solo a te di attivare questa opzione. Dopo, nessun\'altra app VPN può sostituire il firewall.\n\n1. Tocca OK e poi l\'ingranaggio accanto a Eclusa Firewall.\n2. Attiva “VPN sempre attiva”.\n3. Lascia “Blocca connessioni senza VPN” disattivato, altrimenti anche le app che consenti restano senza Internet.</string>
-    <string name="dns_info">Le app bloccate non possono nemmeno cercare i nomi dei server. Un\'app potrebbe nascondervi dei dati, quindi così è più sicuro.\n\nSe hai impostato un provider DNS privato, Android lo verifica quando le regole cambiano e segnala: “Non è possibile accedere al server DNS privato”. Puoi ignorarlo: le app che consenti continuano a funzionare.\n\nSe consenti il DNS, l\'avviso non compare più, ma corri un rischio: un\'app bloccata continua a non potersi connettere, ma potrebbe inviare dati nei nomi che cerca.</string>
+    <string name="always_on_info">Attiva questa opzione affinché nessuna app VPN sostituisca Eclusa Firewall.\n\n1. Tocca OK e poi l\'ingranaggio accanto a Eclusa Firewall.\n2. Attiva “VPN sempre attiva”.\n3. Lascia “Blocca connessioni senza VPN” disattivato, altrimenti le app che consenti perdono l\'accesso a Internet.</string>
+    <string name="dns_info">Blocca: Se hai impostato un provider DNS privato, ad es. Cloudflare, Android verifica quel server ogni volta che modifichi i permessi di un\'app in Eclusa Firewall e AVVISA: “Non è possibile accedere al server DNS privato”, perché è bloccato. Puoi ignorare questo avviso in tutta sicurezza: le app consentite continuano a funzionare correttamente.\n\nConsenti: Il messaggio “Non è possibile accedere al server DNS privato” non compare più quando modifichi i permessi di un\'app in Eclusa Firewall, ma corri un rischio per la sicurezza, perché anche le app bloccate possono inviare dati all\'esterno tramite ricerche DNS.\n\nConsigliamo Blocca.</string>
     <string name="language_system">Lingua di sistema</string>
 
     <string name="cannot_open">Questo telefono non ha un\'app o una schermata per farlo</string>

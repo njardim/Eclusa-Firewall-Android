@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Internetadgang</string>
+    <string name="apps_header">Tillad internetadgang</string>
 
     <string name="activity_main_menu_apps_system">Vis systemapps</string>
     <string name="activity_main_menu_apps_toggle">Tillad/bloker alle</string>
     <string name="activity_main_menu_apps_user">Vis brugerapps</string>
-    <string name="activity_main_menu_apps_sort">Sortér</string>
+    <string name="activity_main_menu_apps_sort">Sortér listen</string>
 
     <string name="activity_main_menu_boot">Firewall ved opstart</string>
     <string name="activity_main_menu_subnet">Tillad lokalt:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Opdater</string>
 
     <string name="log_level_set">Vælg logniveau</string>
+    <string name="log_level_off">0 (FRA)</string>
 
-    <string name="sort_option_set">Vælg sortering</string>
+    <string name="sort_option_set">Vælg rækkefølge</string>
 
     <string name="dialog_warning">Advarsel!</string>
     <string name="dialog_blockAll">Bloker alle</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Nye apps blokeres, når de installeres, indtil du tillader dem.\n\nDet tager et øjeblik, så en ny app kan nå internettet i kort tid.</string>
     <string name="push_service">Leverer notifikationer til de fleste apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokeret:</annotation> andre apps kan gå glip af notifikationer</string>
-    <string name="push_service_block">%s leverer notifikationer til de fleste apps. Hvis du blokerer den, kan de apps, du tillader, også gå glip af dem.\n\nVil du blokere den?</string>
+    <string name="push_service_block">%s leverer de fleste af dine apps\' notifikationer. Hvis du blokerer den, kan apps med internetadgang holde op med at få notifikationer.</string>
 
     <string name="LoadingApps">Indlæser listen over apps</string>
     <string name="cleared">Loggen er ryddet</string>
 
     <string name="InfoLoadingApps">Kun apps med internetadgang vises</string>
-    <string name="always_on_info">Android lader kun dig selv slå dette til. Derefter kan ingen anden VPN-app erstatte firewallen.\n\n1. Tryk på OK og derefter på tandhjulet ved siden af Eclusa Firewall.\n2. Slå “Konstant VPN” til.\n3. Lad “Bloker forbindelser uden VPN” være slået fra, ellers mister de apps, du tillader, også internettet.</string>
-    <string name="dns_info">Blokerede apps kan heller ikke slå servernavne op. En app kunne skjule data i dem, så det er sikrere sådan.\n\nHvis du har angivet en privat DNS-udbyder, tester Android den, når reglerne ændres, og melder: “Der er ikke adgang til den private DNS-server”. Det kan du ignorere: De apps, du tillader, virker stadig.\n\nHvis du tillader DNS, forsvinder advarslen, men du løber en risiko: En blokeret app kan stadig ikke oprette forbindelse, men den kan sende data i de navne, den slår op.</string>
+    <string name="always_on_info">Slå dette til, så ingen VPN-app kan erstatte Eclusa Firewall.\n\n1. Tryk på OK og derefter på tandhjulet ved siden af Eclusa Firewall.\n2. Slå “Konstant VPN” til.\n3. Lad “Bloker forbindelser uden VPN” være slået fra, ellers mister de apps, du tillader, internetadgangen.</string>
+    <string name="dns_info">Bloker: Hvis du har angivet en privat DNS-udbyder, f.eks. Cloudflare, tester Android den server, hver gang du ændrer en apps tilladelser i Eclusa Firewall, og ADVARER: “Der er ikke adgang til den private DNS-server”, fordi den er blokeret. Du kan trygt ignorere advarslen: De tilladte apps virker stadig, som de skal.\n\nTillad: Meddelelsen “Der er ikke adgang til den private DNS-server” vises ikke længere, når du ændrer en apps tilladelser i Eclusa Firewall, men du løber en sikkerhedsrisiko, fordi selv blokerede apps kan sende data ud via DNS-opslag.\n\nVi anbefaler Bloker.</string>
     <string name="language_system">Systemets sprog</string>
 
     <string name="cannot_open">Denne telefon har ingen app eller skærm til det</string>

@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">ინტერნეტზე წვდომა</string>
+    <string name="apps_header">ინტერნეტზე წვდომის დაშვება</string>
 
     <string name="activity_main_menu_apps_system">სისტემური აპების ჩვენება</string>
     <string name="activity_main_menu_apps_toggle">ყველას დაშვება/დაბლოკვა</string>
     <string name="activity_main_menu_apps_user">მომხმარებლის აპების ჩვენება</string>
-    <string name="activity_main_menu_apps_sort">დალაგება</string>
+    <string name="activity_main_menu_apps_sort">სიის დალაგება</string>
 
     <string name="activity_main_menu_boot">ჩართვა ტელეფონის გაშვებისას</string>
     <string name="activity_main_menu_subnet">ლოკალური ქსელი:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">განახლება</string>
 
     <string name="log_level_set">აირჩიეთ ჟურნალის დონე</string>
+    <string name="log_level_off">0 (გამორთული)</string>
 
-    <string name="sort_option_set">აირჩიეთ დალაგება</string>
+    <string name="sort_option_set">აირჩიეთ თანმიმდევრობა</string>
 
     <string name="dialog_warning">ყურადღება!</string>
     <string name="dialog_blockAll">ყველას დაბლოკვა</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">ახალი აპები ინსტალაციისას იბლოკება, სანამ მათ არ დაუშვებთ.\n\nამას ცოტა დრო სჭირდება, ამიტომ ახალ აპს შეიძლება მცირე ხნით ჰქონდეს ინტერნეტზე წვდომა.</string>
     <string name="push_service">აწვდის აპების უმეტესობის შეტყობინებებს</string>
     <string name="push_service_blocked"><annotation state="blocked">დაბლოკილია:</annotation> სხვა აპებმა შეიძლება შეტყობინებები გამოტოვოს</string>
-    <string name="push_service_block">%s აწვდის აპების უმეტესობის შეტყობინებებს. თუ მას დაბლოკავთ, თქვენ მიერ დაშვებულმა აპებმაც შეიძლება გამოტოვოს ისინი.\n\nდაიბლოკოს?</string>
+    <string name="push_service_block">%s აწვდის თქვენი აპების შეტყობინებების უმეტესობას. თუ მას დაბლოკავთ, ინტერნეტზე წვდომის მქონე აპებმა შეიძლება შეტყობინებები აღარ მიიღოს.</string>
 
     <string name="LoadingApps">აპების სია იტვირთება</string>
     <string name="cleared">ჟურნალი გასუფთავდა</string>
 
     <string name="InfoLoadingApps">ნაჩვენებია მხოლოდ აპები, რომლებსაც ინტერნეტზე წვდომა აქვს</string>
-    <string name="always_on_info">Android ამის ჩართვის უფლებას მხოლოდ თქვენ გაძლევთ. ამის შემდეგ ვერცერთი სხვა VPN აპი ვერ ჩაანაცვლებს ბრანდმაუერს.\n\n1. შეეხეთ „კარგი“-ს, შემდეგ კი კბილანას Eclusa Firewall-ის გვერდით.\n2. ჩართეთ „მუდამ VPN-ზე“.\n3. დატოვეთ „VPN-ის გარეშე კავშირების დაბლოკვა“ გამორთული, თორემ ნებადართული აპებიც ინტერნეტის გარეშე დარჩება.</string>
-    <string name="dns_info">დაბლოკილი აპები სერვერების სახელებსაც ვერ ეძებს. აპმა შეიძლება მათში მონაცემები დამალოს, ამიტომ ასე უფრო უსაფრთხოა.\n\nთუ პირადი DNS პროვაიდერი გაქვთ მითითებული, Android მას წესების შეცვლისას ამოწმებს და გატყობინებთ: „პირად DNS სერვერზე წვდომა შეუძლებელია“. შეგიძლიათ ყურადღება არ მიაქციოთ: თქვენ მიერ დაშვებული აპები კვლავ მუშაობს.\n\nთუ DNS-ს დაუშვებთ, გაფრთხილება აღარ გამოჩნდება, მაგრამ რისკავთ: დაბლოკილი აპი კვლავ ვერ დაუკავშირდება, მაგრამ შეიძლება მონაცემები გაგზავნოს იმ სახელებში, რომლებსაც ეძებს.</string>
+    <string name="always_on_info">ჩართეთ ეს, რომ ვერცერთმა VPN აპმა ვერ ჩაანაცვლოს Eclusa Firewall.\n\n1. შეეხეთ „კარგი“-ს, შემდეგ კი კბილანას Eclusa Firewall-ის გვერდით.\n2. ჩართეთ „მუდამ VPN-ზე“.\n3. დატოვეთ „VPN-ის გარეშე კავშირების დაბლოკვა“ გამორთული, თორემ ნებადართული აპები დაკარგავს ინტერნეტზე წვდომას.</string>
+    <string name="dns_info">დაბლოკვა: თუ პირადი DNS პროვაიდერი გაქვთ მითითებული, მაგ., Cloudflare, Android ამ სერვერს ამოწმებს ყოველთვის, როცა Eclusa Firewall-ში აპის ნებართვებს ცვლით, და გაფრთხილებთ: „პირად DNS სერვერზე წვდომა შეუძლებელია“, რადგან ის დაბლოკილია. ამ გაფრთხილების უგულებელყოფა უსაფრთხოა: დაშვებული აპები გამართულად აგრძელებს მუშაობას.\n\nდაშვება: შეტყობინება „პირად DNS სერვერზე წვდომა შეუძლებელია“ აღარ გამოჩნდება, როცა Eclusa Firewall-ში აპის ნებართვებს შეცვლით, მაგრამ უსაფრთხოების რისკზე მიდიხართ, რადგან დაბლოკილ აპებსაც კი შეუძლია მონაცემების გარეთ გაგზავნა DNS ძიებების მეშვეობით.\n\nგირჩევთ: დაბლოკვა.</string>
     <string name="language_system">სისტემის ენა</string>
 
     <string name="cannot_open">ამ ტელეფონს ამისთვის აპი ან ეკრანი არ აქვს</string>

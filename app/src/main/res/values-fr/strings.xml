@@ -1,12 +1,12 @@
 <!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="apps_header">Accès à Internet</string>
+    <string name="apps_header">Autoriser l\'accès à Internet</string>
 
     <string name="activity_main_menu_apps_system">Afficher les applications système</string>
     <string name="activity_main_menu_apps_toggle">Autoriser/Bloquer tout</string>
     <string name="activity_main_menu_apps_user">Afficher les applications utilisateur</string>
-    <string name="activity_main_menu_apps_sort">Trier</string>
+    <string name="activity_main_menu_apps_sort">Trier la liste</string>
 
     <string name="activity_main_menu_boot">Pare-feu au démarrage</string>
     <string name="activity_main_menu_subnet">Réseau local :&#160;</string>
@@ -23,8 +23,9 @@
     <string name="activity_logs_menu_refresh">Rafraîchir</string>
 
     <string name="log_level_set">Sélectionnez le niveau de logs</string>
+    <string name="log_level_off">0 (DÉSACTIVÉ)</string>
   
-    <string name="sort_option_set">Sélectionnez l\'option de tri</string>
+    <string name="sort_option_set">Choisissez l\'ordre</string>
 
     <string name="dialog_warning">Attention !</string>
     <string name="dialog_blockAll">Tout bloquer</string>
@@ -57,14 +58,14 @@
     <string name="notify_autofw">Les nouvelles applications sont bloquées dès leur installation, jusqu\'à ce que vous les autorisiez.\n\nCela prend un instant : une nouvelle application peut donc accéder brièvement à Internet.</string>
     <string name="push_service">Transmet les notifications de la plupart des applications</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloqué :</annotation> des notifications peuvent manquer</string>
-    <string name="push_service_block">%s transmet les notifications de la plupart des applications. Si vous le bloquez, même les applications autorisées peuvent ne plus en recevoir.\n\nBloquer ?</string>
+    <string name="push_service_block">%s transmet la plupart des notifications de vos applications. Si vous le bloquez, les applications ayant accès à Internet peuvent ne plus recevoir de notifications.</string>
 
     <string name="LoadingApps">Chargement de la liste des applications</string>
     <string name="cleared">Log effacé</string>
 
     <string name="InfoLoadingApps">Seules les applications ayant accès à Internet seront affichées</string>
-    <string name="always_on_info">Android ne laisse que vous activer cette option. Ensuite, aucune autre application VPN ne peut remplacer le pare-feu.\n\n1. Appuyez sur OK, puis sur la roue dentée à côté d\'Eclusa Firewall.\n2. Activez « VPN permanent ».\n3. Laissez « Bloquer les connexions sans VPN » désactivé, sinon les applications que vous autorisez perdent aussi Internet.</string>
-    <string name="dns_info">Les applications bloquées ne peuvent pas non plus rechercher des noms de serveurs. Une application pourrait y cacher des données : c\'est donc plus sûr ainsi.\n\nSi vous avez défini un fournisseur de DNS privé, Android le teste quand les règles changent et affiche : « Impossible d\'accéder au serveur DNS privé ». Vous pouvez l\'ignorer : les applications autorisées continuent de fonctionner.\n\nSi vous autorisez le DNS, l\'avertissement disparaît, mais vous prenez un risque : une application bloquée ne peut toujours pas se connecter, mais elle pourrait envoyer des données dans les noms qu\'elle recherche.</string>
+    <string name="always_on_info">Activez cette option pour qu\'aucune application VPN ne remplace Eclusa Firewall.\n\n1. Appuyez sur OK, puis sur la roue dentée à côté d\'Eclusa Firewall.\n2. Activez « VPN permanent ».\n3. Laissez « Bloquer les connexions sans VPN » désactivé, sinon les applications que vous autorisez perdent l\'accès à Internet.</string>
+    <string name="dns_info">Bloquer : Si vous avez défini un fournisseur de DNS privé, p. ex. Cloudflare, Android teste ce serveur chaque fois que vous modifiez les autorisations d\'une application dans Eclusa Firewall et AVERTIT : « Impossible d\'accéder au serveur DNS privé », car il est bloqué. Vous pouvez ignorer cet avertissement sans risque : les applications autorisées continuent de fonctionner correctement.\n\nAutoriser : Le message « Impossible d\'accéder au serveur DNS privé » n\'apparaît plus quand vous modifiez les autorisations d\'une application dans Eclusa Firewall, mais vous prenez un risque de sécurité, car même les applications bloquées peuvent envoyer des données vers l\'extérieur par des recherches DNS.\n\nNous recommandons Bloquer.</string>
     <string name="language_system">Langue du système</string>
 
     <string name="cannot_open">Ce téléphone n\'a ni application ni écran pour cela</string>

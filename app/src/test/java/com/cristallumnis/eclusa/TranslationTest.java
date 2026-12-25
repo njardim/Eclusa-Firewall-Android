@@ -74,6 +74,34 @@ public class TranslationTest {
         }
     }
 
+    @Test
+    public void everyLanguageSaysThatTheLogsAreOff() {
+        for (String language : LANGUAGES) {
+            String level = phoneIn(language).getString(R.string.log_level_off);
+            assertTrue(level, level.matches("0 \\(.+\\)"));
+            assertFalse(level, level.contains("OFF"));
+            if (!language.equals("ka")) { // Georgian has capitals, but hardly uses them
+                assertEquals(level.toUpperCase(Locale.forLanguageTag(language)), level);
+            }
+        }
+        assertEquals("0 (OFF)", phoneIn("en").getString(R.string.log_level_off));
+    }
+
+    /** It explains the two buttons, so it has to call them by their names. */
+    @Test
+    public void explanationOfDnsNamesTheButtons() {
+        List<String> languages = new ArrayList<>(Arrays.asList(LANGUAGES));
+        languages.add("en");
+        for (String language : languages) {
+            Context context = phoneIn(language);
+            String[] parts = context.getString(R.string.dns_info).split("\n\n");
+            assertEquals(language, 3, parts.length);
+            assertTrue(language, parts[0].startsWith(context.getString(R.string.dialog_block)));
+            assertTrue(language, parts[1].startsWith(context.getString(R.string.dialog_allow)));
+            assertTrue(language, parts[2].contains(context.getString(R.string.dialog_block)));
+        }
+    }
+
     /** The list shows that part in the color of a blocked app. */
     @Test
     public void everyLanguageMarksTheWordBlocked() {

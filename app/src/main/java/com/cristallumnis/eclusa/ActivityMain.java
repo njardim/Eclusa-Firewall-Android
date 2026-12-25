@@ -258,7 +258,7 @@ public class ActivityMain extends AppListActivity {
         Menu menu = popup.getMenu();
         menu.findItem(R.id.action_boot).setChecked(Global.settingsEnableBoot);
         menu.findItem(R.id.action_autofw).setChecked(Global.blocksNewApps());
-        menu.findItem(R.id.action_dns).setChecked(Global.blocksDns());
+        menu.findItem(R.id.action_dns).setVisible(Global.hasPrivateDns()).setChecked(Global.blocksDns());
         menu.findItem(R.id.action_always).setChecked(ServiceFW.isAlwaysOnVpn());
         String subnet = Global.getSubnet();
         menu.findItem(R.id.action_subnet).setTitle(getString(R.string.activity_main_menu_subnet)

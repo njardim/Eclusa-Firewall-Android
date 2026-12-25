@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Internetzougang</string>
+    <string name="apps_header">Internetzougang erlaben</string>
 
     <string name="activity_main_menu_apps_system">System-Appen uweisen</string>
     <string name="activity_main_menu_apps_toggle">Alles erlaben/spären</string>
     <string name="activity_main_menu_apps_user">Benotzer-Appen uweisen</string>
-    <string name="activity_main_menu_apps_sort">Zortéieren</string>
+    <string name="activity_main_menu_apps_sort">Lëscht zortéieren</string>
 
     <string name="activity_main_menu_boot">Beim Start aschalten</string>
     <string name="activity_main_menu_subnet">Lokaalt Netz:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Aktualiséieren</string>
 
     <string name="log_level_set">Protokollstuf auswielen</string>
+    <string name="log_level_off">0 (AUS)</string>
 
-    <string name="sort_option_set">Zortéierung auswielen</string>
+    <string name="sort_option_set">Reiefolleg auswielen</string>
 
     <string name="dialog_warning">Opgepasst!</string>
     <string name="dialog_blockAll">Alles spären</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Nei Appen gi bei der Installatioun gespaart, bis Dir se erlaabt.\n\nDat dauert e Moment, dofir kann eng nei App kuerz op den Internet zougräifen.</string>
     <string name="push_service">Liwwert d\'Notifikatioune vun de meeschten Appen</string>
     <string name="push_service_blocked"><annotation state="blocked">Gespaart:</annotation> aner Appe kënnen Notifikatioune verpassen</string>
-    <string name="push_service_block">%s liwwert d\'Notifikatioune vun de meeschten Appen. Wann Dir et spaart, kënnen och déi Appen, déi Dir erlaabt, se verpassen.\n\nSpären?</string>
+    <string name="push_service_block">%s liwwert déi meescht Notifikatioune vun Ären Appen. Wann Dir et spaart, kréien Appe mat Internetzougang eventuell keng Notifikatioune méi.</string>
 
     <string name="LoadingApps">D\'Lëscht vun den Appe gëtt gelueden</string>
     <string name="cleared">Protokoll geläscht</string>
 
     <string name="InfoLoadingApps">Nëmmen Appe mat Internetzougang ginn ugewisen</string>
-    <string name="always_on_info">Android léisst nëmmen Iech selwer dëst aschalten. Duerno kann keng aner VPN-App d\'Firewall ersetzen.\n\n1. Tippt op OK an dann op d\'Zännrad nieft Eclusa Firewall.\n2. Schalt „Always-on VPN“ an.\n3. Loosst „Block connections without VPN“ ausgeschalt, soss verléieren och déi erlaabten Appen den Internet.</string>
-    <string name="dns_info">Gespaarten Appe kënnen och keng Servernimm nosichen. Eng App kéint Donnéeën dra verstoppen, dofir ass et esou méi sécher.\n\nWann Dir e private DNS-Provider agestallt hutt, test Android en, wann d\'Regele changéieren, a mellt: „Private DNS server cannot be accessed“. Dat kënnt Dir ignoréieren: Déi Appen, déi Dir erlaabt, funktionéieren weider.\n\nWann Dir DNS erlaabt, kënnt d\'Warnung net méi, mee Dir gitt e Risiko an: Eng gespaarten App ka sech weiderhin net verbannen, mee si kéint Donnéeën an den Nimm schécken, déi si nosicht.</string>
+    <string name="always_on_info">Schalt dëst an, fir datt keng VPN-App Eclusa Firewall ersetzt.\n\n1. Tippt op OK an dann op d\'Zännrad nieft Eclusa Firewall.\n2. Schalt „Always-on VPN“ an.\n3. Loosst „Block connections without VPN“ ausgeschalt, soss verléieren déi erlaabten Appen den Internetzougang.</string>
+    <string name="dns_info">Spären: Wann Dir e private DNS-Provider agestallt hutt, z. B. Cloudflare, test Android dee Server all Kéier, wann Dir an Eclusa Firewall d\'Rechter vun enger App ännert, a WARNT: „Private DNS server cannot be accessed“, well e gespaart ass. Dir kënnt dës Warnung ouni Suergen ignoréieren: Déi erlaabten Appe funktionéieren weider wéi et soll.\n\nErlaben: D\'Meldung „Private DNS server cannot be accessed“ erschéngt net méi, wann Dir an Eclusa Firewall d\'Rechter vun enger App ännert, mee Dir gitt e Sécherheetsrisiko an, well souguer gespaarten Appen Donnéeën iwwer DNS-Ufroen no bausse schécke kënnen.\n\nMir recommandéieren: Spären.</string>
     <string name="language_system">Systemsprooch</string>
 
     <string name="cannot_open">Dësen Telefon huet dofir keng App a keen Ecran</string>

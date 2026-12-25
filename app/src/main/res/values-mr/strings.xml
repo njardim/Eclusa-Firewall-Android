@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">इंटरनेट अ‍ॅक्सेस</string>
+    <string name="apps_header">इंटरनेट अ‍ॅक्सेसला अनुमती द्या</string>
 
     <string name="activity_main_menu_apps_system">सिस्टम अ‍ॅप्स पहा</string>
     <string name="activity_main_menu_apps_toggle">सर्वांना अनुमती द्या/ब्लॉक करा</string>
     <string name="activity_main_menu_apps_user">वापरकर्त्याची अ‍ॅप्स पहा</string>
-    <string name="activity_main_menu_apps_sort">क्रम लावा</string>
+    <string name="activity_main_menu_apps_sort">सूची क्रमाने लावा</string>
 
     <string name="activity_main_menu_boot">फोन सुरू होताना सुरू करा</string>
     <string name="activity_main_menu_subnet">स्थानिक नेटवर्क:&#160;</string>
@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">रिफ्रेश करा</string>
 
     <string name="log_level_set">लॉगची पातळी निवडा</string>
+    <string name="log_level_off">0 (बंद)</string>
 
     <string name="sort_option_set">क्रम निवडा</string>
 
@@ -56,14 +57,14 @@
     <string name="notify_autofw">नवीन अ‍ॅप्स इंस्टॉल होताच ब्लॉक केली जातात, तुम्ही अनुमती देईपर्यंत.\n\nयाला थोडा वेळ लागतो, त्यामुळे नवीन अ‍ॅप थोड्या वेळासाठी इंटरनेट वापरू शकते.</string>
     <string name="push_service">बहुतेक अ‍ॅप्सच्या सूचना पोहोचवते</string>
     <string name="push_service_blocked"><annotation state="blocked">ब्लॉक केले:</annotation> इतर अ‍ॅप्सच्या सूचना चुकू शकतात</string>
-    <string name="push_service_block">%s बहुतेक अ‍ॅप्सच्या सूचना पोहोचवते. ते ब्लॉक केल्यास, तुम्ही अनुमती दिलेल्या अ‍ॅप्सच्या सूचनाही चुकू शकतात.\n\nते ब्लॉक करायचे?</string>
+    <string name="push_service_block">%s तुमच्या अ‍ॅप्सच्या बहुतेक सूचना पोहोचवते. ते ब्लॉक केल्यास, इंटरनेट अ‍ॅक्सेस असलेल्या अ‍ॅप्सना सूचना मिळणे थांबू शकते.</string>
 
     <string name="LoadingApps">अ‍ॅप्सची सूची लोड होत आहे</string>
     <string name="cleared">लॉग साफ केला</string>
 
     <string name="InfoLoadingApps">फक्त इंटरनेट वापरणारी अ‍ॅप्स दाखवली जातात</string>
-    <string name="always_on_info">Android हे फक्त तुम्हालाच सुरू करू देते. त्यानंतर दुसरे कोणतेही VPN अ‍ॅप फायरवॉलची जागा घेऊ शकत नाही.\n\n1. ओके वर टॅप करा, नंतर Eclusa Firewall च्या शेजारील गिअरवर टॅप करा.\n2. “नेहमी सुरू असलेले VPN” सुरू करा.\n3. “VPN शिवायची कनेक्शन ब्लॉक करा” बंद ठेवा, नाहीतर तुम्ही परवानगी दिलेली अ‍ॅप्सदेखील इंटरनेट गमावतील.</string>
-    <string name="dns_info">ब्लॉक केलेली अ‍ॅप्स सर्व्हरची नावेही शोधू शकत नाहीत. एखादे अ‍ॅप त्यांमध्ये डेटा लपवू शकते, म्हणून हे अधिक सुरक्षित आहे.\n\nतुम्ही खाजगी DNS पुरवठादार सेट केला असल्यास, नियम बदलल्यावर Android त्याची चाचणी करते आणि सांगते: “खाजगी DNS सर्व्हर ॲक्सेस करू शकत नाही”. तुम्ही याकडे दुर्लक्ष करू शकता: तुम्ही अनुमती दिलेली अ‍ॅप्स सुरू राहतात.\n\nDNS ला अनुमती दिल्यास ही चेतावणी दिसणार नाही, पण धोका आहे: ब्लॉक केलेले अ‍ॅप तरीही कनेक्ट होऊ शकत नाही, पण ते शोधत असलेल्या नावांमधून डेटा पाठवू शकते.</string>
+    <string name="always_on_info">कोणतेही VPN अ‍ॅप Eclusa Firewall ची जागा घेऊ नये यासाठी हे सुरू करा.\n\n1. ओके वर टॅप करा, नंतर Eclusa Firewall च्या शेजारील गिअरवर टॅप करा.\n2. “नेहमी सुरू असलेले VPN” सुरू करा.\n3. “VPN शिवायची कनेक्शन ब्लॉक करा” बंद ठेवा, नाहीतर तुम्ही परवानगी दिलेली अ‍ॅप्स इंटरनेट अ‍ॅक्सेस गमावतील.</string>
+    <string name="dns_info">ब्लॉक करा: तुम्ही खाजगी DNS पुरवठादार, उदा. Cloudflare, सेट केला असल्यास, Eclusa Firewall मध्ये अ‍ॅपची परवानगी बदलल्यावर प्रत्येक वेळी Android त्या सर्व्हरची चाचणी करते आणि चेतावणी देते: “खाजगी DNS सर्व्हर ॲक्सेस करू शकत नाही”, कारण तो ब्लॉक केलेला आहे. या चेतावणीकडे दुर्लक्ष करणे सुरक्षित आहे: अनुमती असलेली अ‍ॅप्स योग्यरीत्या काम करत राहतात.\n\nअनुमती द्या: Eclusa Firewall मध्ये अ‍ॅपची परवानगी बदलल्यावर “खाजगी DNS सर्व्हर ॲक्सेस करू शकत नाही” हा मेसेज यापुढे दिसत नाही, पण सुरक्षेचा धोका असतो, कारण ब्लॉक केलेली अ‍ॅप्सदेखील DNS शोधांद्वारे बाहेर डेटा पाठवू शकतात.\n\nआमची शिफारस: ब्लॉक करा.</string>
     <string name="language_system">सिस्टमची भाषा</string>
 
     <string name="cannot_open">या फोनमध्ये त्यासाठी अ‍ॅप किंवा स्क्रीन नाही</string>

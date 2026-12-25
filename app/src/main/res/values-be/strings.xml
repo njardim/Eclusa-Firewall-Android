@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Доступ да інтэрнэту</string>
+    <string name="apps_header">Дазволіць доступ да інтэрнэту</string>
 
     <string name="activity_main_menu_apps_system">Паказаць сістэмныя праграмы</string>
     <string name="activity_main_menu_apps_toggle">Дазволіць/заблакіраваць усе</string>
     <string name="activity_main_menu_apps_user">Паказаць праграмы карыстальніка</string>
-    <string name="activity_main_menu_apps_sort">Сартаваць</string>
+    <string name="activity_main_menu_apps_sort">Сартаваць спіс</string>
 
     <string name="activity_main_menu_boot">Уключаць пры запуску</string>
     <string name="activity_main_menu_subnet">Лакальная сетка:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Абнавіць</string>
 
     <string name="log_level_set">Выберыце ўзровень журнала</string>
+    <string name="log_level_off">0 (ВЫКЛЮЧАНА)</string>
 
-    <string name="sort_option_set">Выберыце сартаванне</string>
+    <string name="sort_option_set">Выберыце парадак</string>
 
     <string name="dialog_warning">Увага!</string>
     <string name="dialog_blockAll">Заблакіраваць усе</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Новыя праграмы блакіруюцца пры ўсталяванні, пакуль вы іх не дазволіце.\n\nГэта займае імгненне, таму новая праграма можа ненадоўга атрымаць доступ да інтэрнэту.</string>
     <string name="push_service">Дастаўляе апавяшчэнні большасці праграм</string>
     <string name="push_service_blocked"><annotation state="blocked">Заблакіравана:</annotation> іншыя праграмы могуць прапусціць апавяшчэнні</string>
-    <string name="push_service_block">%s дастаўляе апавяшчэнні большасці праграм. Калі заблакіраваць гэта, іх могуць прапусціць і праграмы, якія вы дазваляеце.\n\nЗаблакіраваць?</string>
+    <string name="push_service_block">%s дастаўляе большасць апавяшчэнняў вашых праграм. Калі заблакіраваць гэта, праграмы з доступам да інтэрнэту могуць перастаць атрымліваць апавяшчэнні.</string>
 
     <string name="LoadingApps">Загрузка спіса праграм</string>
     <string name="cleared">Журнал ачышчаны</string>
 
     <string name="InfoLoadingApps">Паказваюцца толькі праграмы з доступам да інтэрнэту</string>
-    <string name="always_on_info">Android дазваляе ўключыць гэта толькі вам. Пасля гэтага ніякая іншая праграма VPN не зможа замяніць брандмаўар.\n\n1. Націсніце OK, а потым шасцярэньку побач з Eclusa Firewall.\n2. Уключыце «Заўсёды ўключаная VPN».\n3. Не ўключайце «Блакіраваць злучэнні без VPN», інакш дазволеныя праграмы таксама страцяць доступ да інтэрнэту.</string>
-    <string name="dns_info">Заблакіраваныя праграмы таксама не могуць шукаць імёны сервераў. Праграма магла б схаваць у іх даныя, таму так бяспечней.\n\nКалі вы наладзілі прыватны DNS-сервер, Android правярае яго пры змене правіл і паведамляе: «Не ўдалося атрымаць доступ да прыватнага DNS-сервера». На гэта можна не зважаць: дазволеныя праграмы працуюць далей.\n\nКалі дазволіць DNS, папярэджанне знікне, але вы рызыкуеце: заблакіраваная праграма ўсё роўна не зможа падключыцца, але зможа адправіць даныя ў імёнах, якія шукае.</string>
+    <string name="always_on_info">Уключыце гэта, каб ніякая праграма VPN не змагла замяніць Eclusa Firewall.\n\n1. Націсніце OK, а потым шасцярэньку побач з Eclusa Firewall.\n2. Уключыце «Заўсёды ўключаная VPN».\n3. Не ўключайце «Блакіраваць злучэнні без VPN», інакш дазволеныя праграмы страцяць доступ да інтэрнэту.</string>
+    <string name="dns_info">Заблакіраваць: Калі вы наладзілі прыватны DNS-сервер, напрыклад Cloudflare, Android правярае яго кожны раз, калі вы змяняеце дазволы праграмы ў Eclusa Firewall, і ПАПЯРЭДЖВАЕ: «Не ўдалося атрымаць доступ да прыватнага DNS-сервера», бо ён заблакіраваны. Гэта папярэджанне можна спакойна ігнараваць: дазволеныя праграмы працуюць як трэба.\n\nДазволіць: Паведамленне «Не ўдалося атрымаць доступ да прыватнага DNS-сервера» больш не з’яўляецца, калі вы змяняеце дазволы праграмы ў Eclusa Firewall, але гэта рызыка для бяспекі, бо нават заблакіраваныя праграмы могуць адпраўляць даныя вонкі праз запыты DNS.\n\nРэкамендуем: Заблакіраваць.</string>
     <string name="language_system">Мова сістэмы</string>
 
     <string name="cannot_open">На гэтым тэлефоне няма праграмы або экрана для гэтага</string>

@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Truy cập Internet</string>
+    <string name="apps_header">Cho phép truy cập Internet</string>
 
     <string name="activity_main_menu_apps_system">Xem ứng dụng hệ thống</string>
     <string name="activity_main_menu_apps_toggle">Cho phép/chặn tất cả</string>
     <string name="activity_main_menu_apps_user">Xem ứng dụng người dùng</string>
-    <string name="activity_main_menu_apps_sort">Sắp xếp</string>
+    <string name="activity_main_menu_apps_sort">Sắp xếp danh sách</string>
 
     <string name="activity_main_menu_boot">Bật khi khởi động</string>
     <string name="activity_main_menu_subnet">Mạng cục bộ:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Làm mới</string>
 
     <string name="log_level_set">Chọn mức nhật ký</string>
+    <string name="log_level_off">0 (TẮT)</string>
 
-    <string name="sort_option_set">Chọn cách sắp xếp</string>
+    <string name="sort_option_set">Chọn thứ tự</string>
 
     <string name="dialog_warning">Cảnh báo!</string>
     <string name="dialog_blockAll">Chặn tất cả</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Ứng dụng mới bị chặn khi được cài đặt, cho đến khi bạn cho phép.\n\nViệc này mất một chút thời gian nên ứng dụng mới có thể truy cập Internet trong thời gian ngắn.</string>
     <string name="push_service">Gửi thông báo của hầu hết ứng dụng</string>
     <string name="push_service_blocked"><annotation state="blocked">Đã chặn:</annotation> các ứng dụng khác có thể bỏ lỡ thông báo</string>
-    <string name="push_service_block">%s gửi thông báo của hầu hết ứng dụng. Nếu bạn chặn, các ứng dụng bạn cho phép cũng có thể bỏ lỡ thông báo.\n\nChặn?</string>
+    <string name="push_service_block">%s gửi phần lớn thông báo của các ứng dụng của bạn. Nếu bạn chặn, các ứng dụng có quyền truy cập Internet có thể không còn nhận được thông báo.</string>
 
     <string name="LoadingApps">Đang tải danh sách ứng dụng</string>
     <string name="cleared">Đã xóa nhật ký</string>
 
     <string name="InfoLoadingApps">Chỉ hiển thị các ứng dụng có quyền truy cập Internet</string>
-    <string name="always_on_info">Android chỉ cho phép chính bạn bật tùy chọn này. Sau đó, không ứng dụng VPN nào khác có thể thay thế tường lửa.\n\n1. Nhấn OK, sau đó nhấn vào bánh răng bên cạnh Eclusa Firewall.\n2. Bật “VPN luôn bật”.\n3. Để “Chặn các đường kết nối không qua VPN” ở trạng thái tắt, nếu không các ứng dụng bạn cho phép cũng sẽ mất Internet.</string>
-    <string name="dns_info">Ứng dụng bị chặn cũng không thể tra cứu tên máy chủ. Một ứng dụng có thể giấu dữ liệu trong đó, nên cách này an toàn hơn.\n\nNếu bạn đã đặt nhà cung cấp DNS riêng tư, Android sẽ kiểm tra khi quy tắc thay đổi và báo: “Không thể truy cập máy chủ DNS riêng tư”. Bạn có thể bỏ qua: các ứng dụng bạn cho phép vẫn hoạt động.\n\nNếu bạn cho phép DNS, cảnh báo sẽ không còn xuất hiện, nhưng có rủi ro: ứng dụng bị chặn vẫn không thể kết nối, nhưng có thể gửi dữ liệu trong những tên mà nó tra cứu.</string>
+    <string name="always_on_info">Bật tùy chọn này để không ứng dụng VPN nào thay thế Eclusa Firewall.\n\n1. Nhấn OK, sau đó nhấn vào bánh răng bên cạnh Eclusa Firewall.\n2. Bật “VPN luôn bật”.\n3. Để “Chặn các đường kết nối không qua VPN” ở trạng thái tắt, nếu không các ứng dụng bạn cho phép sẽ mất quyền truy cập Internet.</string>
+    <string name="dns_info">Chặn: Nếu bạn đã đặt nhà cung cấp DNS riêng tư, ví dụ Cloudflare, Android sẽ kiểm tra máy chủ đó mỗi khi bạn thay đổi quyền của một ứng dụng trong Eclusa Firewall và CẢNH BÁO: “Không thể truy cập máy chủ DNS riêng tư”, vì máy chủ này bị chặn. Bạn có thể yên tâm bỏ qua cảnh báo này: các ứng dụng được phép vẫn hoạt động bình thường.\n\nCho phép: Thông báo “Không thể truy cập máy chủ DNS riêng tư” sẽ không còn xuất hiện khi bạn thay đổi quyền của một ứng dụng trong Eclusa Firewall, nhưng có rủi ro bảo mật, vì ngay cả ứng dụng bị chặn cũng có thể gửi dữ liệu ra ngoài qua các truy vấn DNS.\n\nChúng tôi khuyên chọn: Chặn.</string>
     <string name="language_system">Ngôn ngữ hệ thống</string>
 
     <string name="cannot_open">Điện thoại này không có ứng dụng hoặc màn hình cho việc đó</string>

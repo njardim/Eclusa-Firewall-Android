@@ -1,10 +1,10 @@
 <!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
-	<string name="apps_header">Internet-hozzáférés</string>
+	<string name="apps_header">Internet-hozzáférés engedélyezése</string>
 	<string name="activity_main_menu_apps_system">Rendszer alkalmazások</string>
 	<string name="activity_main_menu_apps_toggle">Összes Engedélyezése/Letiltása</string>
 	<string name="activity_main_menu_apps_user">Felhasználói alkalmazások</string>
-	<string name="activity_main_menu_apps_sort">Rendezés</string>
+	<string name="activity_main_menu_apps_sort">Lista rendezése</string>
 	<string name="activity_main_menu_boot">Tűzfal indulás bootoláskor</string>
 	<string name="activity_main_menu_subnet">Alhálózat engedély: </string>
 	<string name="activity_main_menu_logs">Napló megnézése</string>
@@ -18,7 +18,8 @@
 	<string name="activity_logs_menu_share_logs">Share Logs</string>
 	<string name="activity_logs_menu_refresh">Frissítés</string>
 	<string name="log_level_set">Naplózás szint kiválasztása</string>
-	<string name="sort_option_set">Rendezés kiválasztása</string>
+	<string name="log_level_off">0 (KI)</string>
+	<string name="sort_option_set">Sorrend kiválasztása</string>
 	<string name="dialog_warning">Figyelem!</string>
 	<string name="dialog_blockAll">Összes letiltása</string>
 	<string name="dialog_allowAll">Összes engedélyezése</string>
@@ -52,9 +53,9 @@
 	<string name="notify_autofw">Az új alkalmazásokat a tűzfal telepítéskor letiltja, amíg Ön nem engedélyezi őket.\n\nEz eltart egy pillanatig, ezért egy új alkalmazás rövid ideig elérheti az internetet.</string>
 	<string name="push_service">A legtöbb alkalmazás értesítéseit kézbesíti</string>
 	<string name="push_service_blocked"><annotation state="blocked">Letiltva:</annotation> más alkalmazások értesítései elmaradhatnak</string>
-	<string name="push_service_block">A legtöbb alkalmazás értesítéseit ez kézbesíti: %s. Ha letiltja, az engedélyezett alkalmazások értesítései is elmaradhatnak.\n\nLetiltja?</string>
-	<string name="always_on_info">Ezt az Android csak Önnek engedi bekapcsolni. Ezután más VPN-alkalmazás nem veheti át a tűzfal helyét.\n\n1. Koppintson az OK gombra, majd az Eclusa Firewall melletti fogaskerékre.\n2. Kapcsolja be: „Mindig bekapcsolt VPN”.\n3. Hagyja kikapcsolva: „VPN nélküli csatlakozások letiltása”, különben az engedélyezett alkalmazások is internet nélkül maradnak.</string>
-	<string name="dns_info">A letiltott alkalmazások kiszolgálóneveket sem kérdezhetnek le. Egy alkalmazás adatokat rejthetne el bennük, ezért így biztonságosabb.\n\nHa privát DNS-szolgáltatót állított be, az Android a szabályok változásakor ellenőrzi, és ezt jelzi: „A privát DNS-kiszolgálóhoz nem lehet hozzáférni”. Ezt figyelmen kívül hagyhatja: az engedélyezett alkalmazások továbbra is működnek.\n\nHa engedélyezi a DNS-t, a figyelmeztetés nem jelenik meg többé, de kockázatot vállal: a letiltott alkalmazás továbbra sem tud csatlakozni, de adatokat küldhet a lekérdezett nevekben.</string>
+	<string name="push_service_block">Az Ön alkalmazásainak legtöbb értesítését ez kézbesíti: %s. Ha letiltja, előfordulhat, hogy az internet-hozzáféréssel rendelkező alkalmazások nem kapnak több értesítést.</string>
+	<string name="always_on_info">Kapcsolja be, hogy egyetlen VPN-alkalmazás se vehesse át az Eclusa Firewall helyét.\n\n1. Koppintson az OK gombra, majd az Eclusa Firewall melletti fogaskerékre.\n2. Kapcsolja be: „Mindig bekapcsolt VPN”.\n3. Hagyja kikapcsolva: „VPN nélküli csatlakozások letiltása”, különben az engedélyezett alkalmazások elveszítik az internet-hozzáférést.</string>
+	<string name="dns_info">Letiltás: Ha privát DNS-szolgáltatót állított be, például a Cloudflare-t, az Android minden alkalommal ellenőrzi ezt a kiszolgálót, amikor az Eclusa Firewallban módosítja egy alkalmazás engedélyeit, és FIGYELMEZTET: „A privát DNS-kiszolgálóhoz nem lehet hozzáférni”, mert le van tiltva. Ezt a figyelmeztetést nyugodtan figyelmen kívül hagyhatja: az engedélyezett alkalmazások továbbra is megfelelően működnek.\n\nEngedélyezés: Az üzenet („A privát DNS-kiszolgálóhoz nem lehet hozzáférni”) többé nem jelenik meg, amikor az Eclusa Firewallban módosítja egy alkalmazás engedélyeit, de biztonsági kockázatot vállal, mert még a letiltott alkalmazások is küldhetnek ki adatokat DNS-lekérdezésekkel.\n\nAjánlott: Letiltás.</string>
 	<string name="language_system">Rendszer nyelve</string>
 
 	<string name="cannot_open">Ezen a telefonon nincs ehhez alkalmazás vagy képernyő</string>

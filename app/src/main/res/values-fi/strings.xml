@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Pääsy internetiin</string>
+    <string name="apps_header">Salli pääsy internetiin</string>
 
     <string name="activity_main_menu_apps_system">Näytä järjestelmäsovellukset</string>
     <string name="activity_main_menu_apps_toggle">Salli/estä kaikki</string>
     <string name="activity_main_menu_apps_user">Näytä käyttäjän sovellukset</string>
-    <string name="activity_main_menu_apps_sort">Järjestä</string>
+    <string name="activity_main_menu_apps_sort">Järjestä luettelo</string>
 
     <string name="activity_main_menu_boot">Päälle käynnistyksessä</string>
     <string name="activity_main_menu_subnet">Salli lähiverkko:&#160;</string>
@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">Päivitä</string>
 
     <string name="log_level_set">Valitse lokitaso</string>
+    <string name="log_level_off">0 (POIS)</string>
 
     <string name="sort_option_set">Valitse järjestys</string>
 
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Uudet sovellukset estetään, kun ne asennetaan, kunnes sallit ne.\n\nTämä kestää hetken, joten uusi sovellus voi päästä internetiin lyhyen aikaa.</string>
     <string name="push_service">Toimittaa useimpien sovellusten ilmoitukset</string>
     <string name="push_service_blocked"><annotation state="blocked">Estetty:</annotation> muilta sovelluksilta voi jäädä ilmoituksia saamatta</string>
-    <string name="push_service_block">%s toimittaa useimpien sovellusten ilmoitukset. Jos estät sen, myös sallimasi sovellukset voivat jäädä ilman niitä.\n\nEstetäänkö?</string>
+    <string name="push_service_block">%s toimittaa suurimman osan sovellustesi ilmoituksista. Jos estät sen, sovellukset, joilla on pääsy internetiin, voivat lakata saamasta ilmoituksia.</string>
 
     <string name="LoadingApps">Ladataan sovellusluetteloa</string>
     <string name="cleared">Loki tyhjennetty</string>
 
     <string name="InfoLoadingApps">Vain sovellukset, joilla on internetyhteys, näytetään</string>
-    <string name="always_on_info">Android antaa vain sinun itse ottaa tämän käyttöön. Sen jälkeen mikään muu VPN-sovellus ei voi korvata palomuuria.\n\n1. Napauta OK ja sitten ratasta kohdan Eclusa Firewall vieressä.\n2. Ota käyttöön ”Aina käytössä oleva VPN”.\n3. Jätä ”Estä yhteydet, jotka eivät käytä VPN:ää” pois käytöstä, muuten sallimasi sovelluksetkin menettävät internetin.</string>
-    <string name="dns_info">Estetyt sovellukset eivät voi myöskään hakea palvelinten nimiä. Sovellus voisi piilottaa niihin tietoja, joten näin on turvallisempaa.\n\nJos olet määrittänyt yksityisen DNS-palveluntarjoajan, Android testaa sen sääntöjen muuttuessa ja ilmoittaa: ”Ei pääsyä yksityiselle DNS-palvelimelle”. Voit jättää tämän huomiotta: sallimasi sovellukset toimivat edelleen.\n\nJos sallit DNS:n, varoitusta ei enää näytetä, mutta otat riskin: estetty sovellus ei edelleenkään saa yhteyttä, mutta se voi lähettää tietoja hakemissaan nimissä.</string>
+    <string name="always_on_info">Ota tämä käyttöön, jotta mikään VPN-sovellus ei korvaa Eclusa Firewallia.\n\n1. Napauta OK ja sitten ratasta kohdan Eclusa Firewall vieressä.\n2. Ota käyttöön ”Aina käytössä oleva VPN”.\n3. Jätä ”Estä yhteydet, jotka eivät käytä VPN:ää” pois käytöstä, muuten sallimasi sovellukset menettävät pääsyn internetiin.</string>
+    <string name="dns_info">Estä: Jos olet määrittänyt yksityisen DNS-palveluntarjoajan, esim. Cloudflaren, Android testaa palvelimen aina, kun muutat sovelluksen lupia Eclusa Firewallissa, ja VAROITTAA: ”Ei pääsyä yksityiselle DNS-palvelimelle”, koska palvelin on estetty. Voit huoletta ohittaa varoituksen: sallitut sovellukset toimivat edelleen oikein.\n\nSalli: Viestiä ”Ei pääsyä yksityiselle DNS-palvelimelle” ei enää näytetä, kun muutat sovelluksen lupia Eclusa Firewallissa, mutta otat tietoturvariskin, koska jopa estetyt sovellukset voivat lähettää tietoja ulos DNS-hakujen kautta.\n\nSuositus: Estä.</string>
     <string name="language_system">Järjestelmän kieli</string>
 
     <string name="cannot_open">Tässä puhelimessa ei ole sovellusta tai näyttöä sitä varten</string>

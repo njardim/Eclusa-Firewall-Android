@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">İnternetə çıxış</string>
+    <string name="apps_header">İnternetə çıxışa icazə ver</string>
 
     <string name="activity_main_menu_apps_system">Sistem tətbiqlərini göstər</string>
     <string name="activity_main_menu_apps_toggle">Hamısına icazə ver/blokla</string>
     <string name="activity_main_menu_apps_user">İstifadəçi tətbiqlərini göstər</string>
-    <string name="activity_main_menu_apps_sort">Sırala</string>
+    <string name="activity_main_menu_apps_sort">Siyahını sırala</string>
 
     <string name="activity_main_menu_boot">Açılışda aktiv et</string>
     <string name="activity_main_menu_subnet">Lokal şəbəkə:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Yenilə</string>
 
     <string name="log_level_set">Jurnal səviyyəsini seçin</string>
+    <string name="log_level_off">0 (SÖNDÜRÜLÜB)</string>
 
-    <string name="sort_option_set">Sıralamanı seçin</string>
+    <string name="sort_option_set">Sıranı seçin</string>
 
     <string name="dialog_warning">Xəbərdarlıq!</string>
     <string name="dialog_blockAll">Hamısını blokla</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Yeni tətbiqlər quraşdırılarkən siz icazə verənə qədər bloklanır.\n\nBu, bir az vaxt aparır, ona görə də yeni tətbiq qısa müddət internetə daxil ola bilər.</string>
     <string name="push_service">Əksər tətbiqlərin bildirişlərini çatdırır</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloklanıb:</annotation> digər tətbiqlər bildirişləri qaçıra bilər</string>
-    <string name="push_service_block">%s əksər tətbiqlərin bildirişlərini çatdırır. Onu bloklasanız, icazə verdiyiniz tətbiqlər də bildirişləri qaçıra bilər.\n\nBloklansın?</string>
+    <string name="push_service_block">%s tətbiqlərinizin bildirişlərinin əksəriyyətini çatdırır. Onu bloklasanız, internetə çıxışı olan tətbiqlər bildiriş almaya bilər.</string>
 
     <string name="LoadingApps">Tətbiq siyahısı yüklənir</string>
     <string name="cleared">Jurnal təmizləndi</string>
 
     <string name="InfoLoadingApps">Yalnız internetə çıxışı olan tətbiqlər göstərilir</string>
-    <string name="always_on_info">Android bunu yalnız sizin işə salmağınıza icazə verir. Bundan sonra heç bir başqa VPN tətbiqi təhlükəsizlik divarını əvəz edə bilməz.\n\n1. OK düyməsinə, sonra Eclusa Firewall yanındakı dişli çarxa toxunun.\n2. “VPN həmişə aktiv” seçimini işə salın.\n3. “VPN\'siz bağlantıları blok edin” seçimini söndürülmüş saxlayın, əks halda icazə verdiyiniz tətbiqlər də internetsiz qalar.</string>
-    <string name="dns_info">Bloklanmış tətbiqlər server adlarını da axtara bilmir. Tətbiq bu adlarda məlumat gizlədə bilər, ona görə belə daha təhlükəsizdir.\n\nÖzəl DNS provayderi təyin etmisinizsə, qaydalar dəyişəndə Android onu yoxlayır və bildirir: “Özəl DNS serverinə giriş mümkün deyil”. Bunu nəzərə almaya bilərsiniz: icazə verdiyiniz tətbiqlər işləməyə davam edir.\n\nDNS-ə icazə versəniz, bu xəbərdarlıq görünməyəcək, amma risk edirsiniz: bloklanmış tətbiq yenə də qoşula bilmir, lakin axtardığı adlarda məlumat göndərə bilər.</string>
+    <string name="always_on_info">Heç bir VPN tətbiqi Eclusa Firewall-u əvəz etməsin deyə bunu işə salın.\n\n1. OK düyməsinə, sonra Eclusa Firewall yanındakı dişli çarxa toxunun.\n2. “VPN həmişə aktiv” seçimini işə salın.\n3. “VPN\'siz bağlantıları blok edin” seçimini söndürülmüş saxlayın, əks halda icazə verdiyiniz tətbiqlər internetə çıxışı itirər.</string>
+    <string name="dns_info">Blokla: Özəl DNS provayderi, məsələn, Cloudflare təyin etmisinizsə, Eclusa Firewall-da hər hansı tətbiqin icazəsini dəyişəndə Android həmin serveri yoxlayır və XƏBƏRDARLIQ EDİR: “Özəl DNS serverinə giriş mümkün deyil”, çünki o bloklanıb. Bu xəbərdarlığı təhlükəsiz şəkildə nəzərə almaya bilərsiniz: icazə verilən tətbiqlər düzgün işləməyə davam edir.\n\nİcazə ver: Eclusa Firewall-da tətbiqin icazəsini dəyişəndə “Özəl DNS serverinə giriş mümkün deyil” mesajı artıq görünmür, lakin təhlükəsizlik riski yaranır, çünki hətta bloklanmış tətbiqlər DNS sorğuları vasitəsilə kənara məlumat göndərə bilər.\n\nTövsiyə olunan seçim: Blokla.</string>
     <string name="language_system">Sistem dili</string>
 
     <string name="cannot_open">Bu telefonda bunun üçün tətbiq və ya ekran yoxdur</string>

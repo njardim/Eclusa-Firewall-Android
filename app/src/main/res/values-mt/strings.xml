@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Aċċess għall-internet</string>
+    <string name="apps_header">Ħalli l-aċċess għall-internet</string>
 
     <string name="activity_main_menu_apps_system">Uri l-apps tas-sistema</string>
     <string name="activity_main_menu_apps_toggle">Ħalli/imblokka kollox</string>
     <string name="activity_main_menu_apps_user">Uri l-apps tal-utent</string>
-    <string name="activity_main_menu_apps_sort">Issortja</string>
+    <string name="activity_main_menu_apps_sort">Issortja l-lista</string>
 
     <string name="activity_main_menu_boot">Ixgħel mal-bidu tat-telefown</string>
     <string name="activity_main_menu_subnet">Netwerk lokali:&#160;</string>
@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">Aġġorna</string>
 
     <string name="log_level_set">Agħżel il-livell tal-log</string>
+    <string name="log_level_off">0 (MITFI)</string>
 
     <string name="sort_option_set">Agħżel l-ordni</string>
 
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Apps ġodda jiġu mblukkati meta jiġu installati, sakemm tħallihom int.\n\nDan jieħu ftit ħin, għalhekk app ġdida tista\' taċċessa l-internet għal żmien qasir.</string>
     <string name="push_service">Iwassal in-notifiki ta\' ħafna mill-apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Imblukkat:</annotation> apps oħra jistgħu jitilfu notifiki</string>
-    <string name="push_service_block">%s iwassal in-notifiki ta\' ħafna mill-apps. Jekk timblukkah, jistgħu jitilfuhom ukoll l-apps li tħalli.\n\nTimblukkah?</string>
+    <string name="push_service_block">%s iwassal il-biċċa l-kbira tan-notifiki tal-apps tiegħek. Jekk timblukkah, l-apps b\'aċċess għall-internet jistgħu ma jibqgħux jirċievu notifiki.</string>
 
     <string name="LoadingApps">Il-lista tal-apps qed titgħabba</string>
     <string name="cleared">Il-log tħassar</string>
 
     <string name="InfoLoadingApps">Jintwerew biss l-apps b\'aċċess għall-internet</string>
-    <string name="always_on_info">Android iħalli biss lilek tixgħel dan. Wara, l-ebda app oħra tal-VPN ma tista\' tieħu post il-firewall.\n\n1. Agħfas OK, u mbagħad ir-rota tas-snien ħdejn Eclusa Firewall.\n2. Ixgħel “Always-on VPN”.\n3. Ħalli “Block connections without VPN” mitfi, inkella l-apps li tippermetti jitilfu l-Internet ukoll.</string>
-    <string name="dns_info">L-apps imblukkati lanqas ma jistgħu jfittxu ismijiet ta\' servers. App tista\' taħbi data fihom, għalhekk hekk huwa aktar sigur.\n\nJekk issettjajt fornitur ta\' DNS privat, Android jittestjah meta jinbidlu r-regoli u jgħid: “Private DNS server cannot be accessed”. Tista\' tinjorah: l-apps li tħalli jibqgħu jaħdmu.\n\nJekk tħalli d-DNS, it-twissija ma tidhirx aktar, imma tieħu riskju: app imblukkata xorta ma tistax tikkonnettja, imma tista\' tibgħat data fl-ismijiet li tfittex.</string>
+    <string name="always_on_info">Ixgħel dan biex l-ebda app tal-VPN ma tieħu post Eclusa Firewall.\n\n1. Agħfas OK, u mbagħad ir-rota tas-snien ħdejn Eclusa Firewall.\n2. Ixgħel “Always-on VPN”.\n3. Ħalli “Block connections without VPN” mitfi, inkella l-apps li tippermetti jitilfu l-aċċess għall-internet.</string>
+    <string name="dns_info">Imblokka: Jekk issettjajt fornitur ta\' DNS privat, eż. Cloudflare, Android jittestja dak is-server kull darba li tibdel il-permessi ta\' app f\'Eclusa Firewall u JWISSIK: “Private DNS server cannot be accessed”, għax huwa mblukkat. Tista\' tinjora din it-twissija bla periklu: l-apps permessi jibqgħu jaħdmu sew.\n\nĦalli: Il-messaġġ “Private DNS server cannot be accessed” ma jidhirx aktar meta tibdel il-permessi ta\' app f\'Eclusa Firewall, imma tieħu riskju ta\' sigurtà, għax anke l-apps imblukkati jistgħu jibagħtu data \'l barra permezz ta\' tfittxijiet DNS.\n\nNirrakkomandaw: Imblokka.</string>
     <string name="language_system">Lingwa tas-sistema</string>
 
     <string name="cannot_open">Dan it-telefown m\'għandux app jew skrin għal dan</string>

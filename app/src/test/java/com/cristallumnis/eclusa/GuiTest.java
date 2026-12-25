@@ -23,6 +23,8 @@ import android.graphics.RectF;
 import android.provider.Settings;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -646,14 +648,10 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(Arrays.asList("Agenda", "Navegador"), listed(screen));
     }
 
-    private void privateDns(String mode) {
-        Settings.Global.putString(app.getContentResolver(), "private_dns_mode", mode);
-    }
-
     /** Android would warn about it, and the user would not know why. */
     @Test
     public void explainsPrivateDnsBeforeTheFirewallStarts() {
-        privateDns("hostname");
+        privateDns("one.one.one.one");
         ActivityMain screen = mainScreen();
 
         screen.findViewById(R.id.activity_main_firewall_icon).performClick();
@@ -670,7 +668,7 @@ public class GuiTest extends FirewallTestCase {
 
     @Test
     public void userCanAllowDnsBeforeTheFirewallStarts() {
-        privateDns("hostname");
+        privateDns("one.one.one.one");
         ActivityMain screen = mainScreen();
         screen.findViewById(R.id.activity_main_firewall_icon).performClick();
         press(AlertDialog.BUTTON_POSITIVE);
@@ -684,7 +682,7 @@ public class GuiTest extends FirewallTestCase {
     /** If the user closes it in another way they have not taken the risk. */
     @Test
     public void dnsStaysBlockedWithoutAnAnswer() {
-        privateDns("hostname");
+        privateDns("one.one.one.one");
         ActivityMain screen = mainScreen();
         screen.findViewById(R.id.activity_main_firewall_icon).performClick();
         press(AlertDialog.BUTTON_POSITIVE);
@@ -699,7 +697,7 @@ public class GuiTest extends FirewallTestCase {
     /** Android starts the screen again, and closes the question. */
     @Test
     public void firewallStartsAlthoughTheUserTurnsThePhone() {
-        privateDns("hostname");
+        privateDns("one.one.one.one");
         ActivityController<ActivityMain> screen = Robolectric.buildActivity(ActivityMain.class).setup();
         screen.get().findViewById(R.id.activity_main_firewall_icon).performClick();
         press(AlertDialog.BUTTON_POSITIVE);
@@ -719,15 +717,17 @@ public class GuiTest extends FirewallTestCase {
     @Test
     public void saysNothingAboutDnsWithoutAProvider() {
         for (String mode : new String[]{null, "opportunistic", "off"}) {
-            privateDns(mode);
+            privateDns("one.one.one.one");
+            Settings.Global.putString(app.getContentResolver(), "private_dns_mode", mode);
             assertFalse(Global.isDnsWarningNew());
+            assertFalse(menuItem(mainScreen(), R.id.action_dns).isVisible());
         }
     }
 
     /** The user can turn the firewall on without us, and choose a provider later. */
     @Test
     public void asksOneThingAtATime() {
-        privateDns("hostname");
+        privateDns("one.one.one.one");
         ActivityMain screen = startedFirewall();
 
         assertEquals(app.getString(R.string.dns_info), message(latestDialog()));
@@ -755,8 +755,46 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(1, ShadowDialog.getShownDialogs().size());
     }
 
+    private Menu openMenu(ActivityMain screen) {
+        screen.findViewById(R.id.activity_main_menu_icon).performClick();
+        return ShadowPopupMenu.getLatestPopupMenu().getMenu();
+    }
+
+    private MenuItem menuItem(ActivityMain screen, int item) {
+        return openMenu(screen).findItem(item);
+    }
+
+    /** The user finds it blocked, right after "Always-on VPN". */
+    @Test
+    public void menuShowsDnsOnceThereIsAProvider() {
+        ActivityMain screen = mainScreen();
+        assertFalse(menuItem(screen, R.id.action_dns).isVisible());
+
+        privateDns("one.one.one.one");
+        assertTrue(menuItem(screen, R.id.action_dns).isVisible());
+        assertTrue(menuItem(screen, R.id.action_dns).isChecked());
+
+        Global.setBlocksDns(false);
+        assertFalse(menuItem(screen, R.id.action_dns).isChecked());
+
+        privateDns("dns.google");
+        assertTrue(menuItem(screen, R.id.action_dns).isChecked());
+
+        privateDns(null);
+        assertFalse(menuItem(screen, R.id.action_dns).isVisible());
+
+        Menu menu = openMenu(screen);
+        int dns = 0;
+        while (menu.getItem(dns).getItemId() != R.id.action_dns) {
+            dns++;
+        }
+        assertEquals(R.id.action_always, menu.getItem(dns - 1).getItemId());
+        assertEquals(R.id.action_apps_sort, menu.getItem(dns + 1).getItemId());
+    }
+
     @Test
     public void menuExplainsTheRiskOfAllowingDns() {
+        privateDns("one.one.one.one");
         ActivityMain screen = mainScreen();
 
         assertEquals(app.getString(R.string.dns_info), message(choose(screen, R.id.action_dns)));
@@ -924,7 +962,7 @@ public class GuiTest extends FirewallTestCase {
     @Test
     @Config(qualifiers = "uk-rUA")
     public void speaksUkrainian() {
-        assertEquals("Доступ до інтернету", app.getString(R.string.apps_header));
+        assertEquals("Дозволити доступ до інтернету", app.getString(R.string.apps_header));
     }
 
     // Other apps can read what we send to the browser, and so can the site

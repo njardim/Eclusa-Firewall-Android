@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Internettilgang</string>
+    <string name="apps_header">Tillat internettilgang</string>
 
     <string name="activity_main_menu_apps_system">Vis systemapper</string>
     <string name="activity_main_menu_apps_toggle">Tillat/blokker alle</string>
     <string name="activity_main_menu_apps_user">Vis brukerapper</string>
-    <string name="activity_main_menu_apps_sort">Sorter</string>
+    <string name="activity_main_menu_apps_sort">Sorter listen</string>
 
     <string name="activity_main_menu_boot">Brannmur ved oppstart</string>
     <string name="activity_main_menu_subnet">Tillat lokalt:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Oppdater</string>
 
     <string name="log_level_set">Velg loggnivå</string>
+    <string name="log_level_off">0 (AV)</string>
 
-    <string name="sort_option_set">Velg sortering</string>
+    <string name="sort_option_set">Velg rekkefølge</string>
 
     <string name="dialog_warning">Advarsel!</string>
     <string name="dialog_blockAll">Blokker alle</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Nye apper blokkeres når de installeres, til du tillater dem.\n\nDette tar et øyeblikk, så en ny app kan nå internett en kort stund.</string>
     <string name="push_service">Leverer varslene til de fleste apper</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokkert:</annotation> andre apper kan gå glipp av varsler</string>
-    <string name="push_service_block">%s leverer varslene til de fleste apper. Hvis du blokkerer den, kan appene du tillater, også gå glipp av dem.\n\nVil du blokkere den?</string>
+    <string name="push_service_block">%s leverer de fleste varslene til appene dine. Hvis du blokkerer den, kan apper med internettilgang slutte å få varsler.</string>
 
     <string name="LoadingApps">Laster inn applisten</string>
     <string name="cleared">Loggen er tømt</string>
 
     <string name="InfoLoadingApps">Bare apper med internettilgang vises</string>
-    <string name="always_on_info">Android lar bare deg selv slå på dette. Etterpå kan ingen annen VPN-app erstatte brannmuren.\n\n1. Trykk på OK og deretter på tannhjulet ved siden av Eclusa Firewall.\n2. Slå på «Alltid-på-VPN».\n3. La «Blokker tilkoblinger uten VPN» være av, ellers mister også appene du tillater, internett.</string>
-    <string name="dns_info">Blokkerte apper kan heller ikke slå opp tjenernavn. En app kunne skjult data i dem, så det er tryggere slik.\n\nHvis du har angitt en privat DNS-leverandør, tester Android den når reglene endres, og sier: «Den private DNS-tjeneren kan ikke nås». Det kan du se bort fra: Appene du tillater, virker fortsatt.\n\nHvis du tillater DNS, forsvinner advarselen, men du tar en risiko: En blokkert app kan fortsatt ikke koble til, men den kan sende data i navnene den slår opp.</string>
+    <string name="always_on_info">Slå på dette, slik at ingen VPN-app erstatter Eclusa Firewall.\n\n1. Trykk på OK og deretter på tannhjulet ved siden av Eclusa Firewall.\n2. Slå på «Alltid-på-VPN».\n3. La «Blokker tilkoblinger uten VPN» være av, ellers mister appene du tillater, internettilgangen.</string>
+    <string name="dns_info">Blokker: Hvis du har angitt en privat DNS-leverandør, f.eks. Cloudflare, tester Android den tjeneren hver gang du endrer tillatelsene til en app i Eclusa Firewall, og ADVARER: «Den private DNS-tjeneren kan ikke nås», fordi den er blokkert. Du kan trygt se bort fra denne advarselen: De tillatte appene fungerer fortsatt som de skal.\n\nTillat: Meldingen «Den private DNS-tjeneren kan ikke nås» vises ikke lenger når du endrer tillatelsene til en app i Eclusa Firewall, men du tar en sikkerhetsrisiko, fordi selv blokkerte apper kan sende data ut via DNS-oppslag.\n\nVi anbefaler Blokker.</string>
     <string name="language_system">Systemspråk</string>
 
     <string name="cannot_open">Denne telefonen har ingen app eller skjerm for det</string>

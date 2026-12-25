@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Internetåtkomst</string>
+    <string name="apps_header">Tillåt internetåtkomst</string>
 
     <string name="activity_main_menu_apps_system">Visa systemappar</string>
     <string name="activity_main_menu_apps_toggle">Tillåt/blockera alla</string>
     <string name="activity_main_menu_apps_user">Visa användarappar</string>
-    <string name="activity_main_menu_apps_sort">Sortera</string>
+    <string name="activity_main_menu_apps_sort">Sortera listan</string>
 
     <string name="activity_main_menu_boot">Brandvägg vid start</string>
     <string name="activity_main_menu_subnet">Tillåt lokalt:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Uppdatera</string>
 
     <string name="log_level_set">Välj loggnivå</string>
+    <string name="log_level_off">0 (AV)</string>
 
-    <string name="sort_option_set">Välj sortering</string>
+    <string name="sort_option_set">Välj ordning</string>
 
     <string name="dialog_warning">Varning!</string>
     <string name="dialog_blockAll">Blockera alla</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Nya appar blockeras när de installeras, tills du tillåter dem.\n\nDet tar en stund, så en ny app kan nå internet under en kort tid.</string>
     <string name="push_service">Levererar aviseringar för de flesta appar</string>
     <string name="push_service_blocked"><annotation state="blocked">Blockerad:</annotation> andra appar kan missa aviseringar</string>
-    <string name="push_service_block">%s levererar aviseringar för de flesta appar. Om du blockerar den kan apparna som du tillåter också missa dem.\n\nVill du blockera den?</string>
+    <string name="push_service_block">%s levererar de flesta av dina appars aviseringar. Om du blockerar den kan appar med internetåtkomst sluta få aviseringar.</string>
 
     <string name="LoadingApps">Läser in applistan</string>
     <string name="cleared">Loggen har rensats</string>
 
     <string name="InfoLoadingApps">Endast appar med internetåtkomst visas</string>
-    <string name="always_on_info">Android låter bara dig själv aktivera detta. Sedan kan ingen annan VPN-app ersätta brandväggen.\n\n1. Tryck på OK och sedan på kugghjulet bredvid Eclusa Firewall.\n2. Aktivera ”Alltid på-VPN”.\n3. Låt ”Blockera anslutningar utan VPN” vara avstängt, annars förlorar även apparna du tillåter internet.</string>
-    <string name="dns_info">Blockerade appar kan inte heller slå upp servernamn. En app skulle kunna gömma data i dem, så det är säkrare så här.\n\nOm du har angett en privat DNS-leverantör testar Android den när reglerna ändras och meddelar: ”Det går inte att komma åt den privata DNS-servern.” Det kan du ignorera: apparna som du tillåter fungerar fortfarande.\n\nOm du tillåter DNS visas varningen inte längre, men du tar en risk: en blockerad app kan fortfarande inte ansluta, men den kan skicka data i namnen som den slår upp.</string>
+    <string name="always_on_info">Aktivera detta så att ingen VPN-app ersätter Eclusa Firewall.\n\n1. Tryck på OK och sedan på kugghjulet bredvid Eclusa Firewall.\n2. Aktivera ”Alltid på-VPN”.\n3. Låt ”Blockera anslutningar utan VPN” vara avstängt, annars förlorar apparna du tillåter sin internetåtkomst.</string>
+    <string name="dns_info">Blockera: Om du har angett en privat DNS-leverantör, t.ex. Cloudflare, testar Android den servern varje gång du ändrar en apps behörigheter i Eclusa Firewall och VARNAR: ”Det går inte att komma åt den privata DNS-servern”, eftersom den är blockerad. Du kan tryggt ignorera varningen: de tillåtna apparna fungerar fortfarande som de ska.\n\nTillåt: Meddelandet ”Det går inte att komma åt den privata DNS-servern” visas inte längre när du ändrar en apps behörigheter i Eclusa Firewall, men du tar en säkerhetsrisk, eftersom även blockerade appar kan skicka ut data via DNS-sökningar.\n\nVi rekommenderar Blockera.</string>
     <string name="language_system">Systemspråk</string>
 
     <string name="cannot_open">Den här telefonen har ingen app eller skärm för det</string>

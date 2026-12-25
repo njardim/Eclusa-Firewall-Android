@@ -23,6 +23,7 @@
     <string name="activity_logs_menu_refresh">Refresh</string>
 
     <string name="log_level_set">Select Logging Level</string>
+    <string name="log_level_off">0 (OFF)</string>
 
     <string name="sort_option_set">Select sorting option</string>
 
@@ -57,14 +58,14 @@
     <string name="notify_autofw">New apps are blocked when they are installed, until you allow them.\n\nThis takes a moment, so a new app may reach the Internet for a short time.</string>
     <string name="push_service">Delivers the notifications of most apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Blocked:</annotation> other apps may miss notifications</string>
-    <string name="push_service_block">%s delivers the notifications of most apps. If you block it, the apps that you allow may miss them too.\n\nBlock it?</string>
+    <string name="push_service_block">%s delivers most of the notifications of your apps. If you block it, the apps with Internet access may stop getting notifications.</string>
 
     <string name="LoadingApps">Loading App List</string>
     <string name="cleared">Log Cleared</string>
 
     <string name="InfoLoadingApps">Only apps with Internet access will be displayed</string>
-    <string name="always_on_info">Android only lets you turn this ON yourself. Then no other VPN app can replace the firewall.\n\n1. Tap OK, and then the gear next to Eclusa Firewall.\n2. Turn ON “Always-on VPN”.\n3. Leave “Block connections without VPN” OFF, or the apps that you allow lose the Internet too.</string>
-    <string name="dns_info">Blocked apps cannot look up server names either. An app could hide data in them, so this is safer.\n\nIf you have set a private DNS provider, Android tests it when the rules change, and says “Private DNS server cannot be accessed”. You can ignore that: the apps that you allow still work.\n\nIf you allow DNS, Android stops saying so, but you take a risk: a blocked app still cannot connect, but could send data out in the names that it looks up.</string>
+    <string name="always_on_info">Turn this ON so that no VPN app can replace Eclusa Firewall.\n\n1. Tap OK, and then the gear next to Eclusa Firewall.\n2. Turn ON “Always-on VPN”.\n3. Leave “Block connections without VPN” OFF, or the apps that you allow lose Internet access.</string>
+    <string name="dns_info">Block: If you have set a private DNS provider, such as Cloudflare, Android tests that server each time you change the permissions of an app in Eclusa Firewall, and WARNS you: “Private DNS server cannot be accessed”, because it is blocked. It is safe to ignore this warning: the apps that you allow keep working properly.\n\nAllow: The message “Private DNS server cannot be accessed” no longer appears when you change the permissions of an app in Eclusa Firewall, but you take a security risk: even blocked apps can send data out through DNS lookups.\n\nWe recommend Block.</string>
     <string name="language_system">System language</string>
 
     <string name="cannot_open">This phone has no app or screen for that</string>

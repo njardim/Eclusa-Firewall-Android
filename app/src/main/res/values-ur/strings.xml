@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">انٹرنیٹ تک رسائی</string>
+    <string name="apps_header">انٹرنیٹ تک رسائی کی اجازت دیں</string>
 
     <string name="activity_main_menu_apps_system">سسٹم ایپس دیکھیں</string>
     <string name="activity_main_menu_apps_toggle">سب کو اجازت دیں/بلاک کریں</string>
     <string name="activity_main_menu_apps_user">صارف کی ایپس دیکھیں</string>
-    <string name="activity_main_menu_apps_sort">ترتیب دیں</string>
+    <string name="activity_main_menu_apps_sort">فہرست ترتیب دیں</string>
 
     <string name="activity_main_menu_boot">فون آن ہونے پر شروع کریں</string>
     <string name="activity_main_menu_subnet">مقامی نیٹ ورک:&#160;</string>
@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">تازہ کریں</string>
 
     <string name="log_level_set">لاگ کی سطح منتخب کریں</string>
+    <string name="log_level_off">0 (آف)</string>
 
     <string name="sort_option_set">ترتیب منتخب کریں</string>
 
@@ -56,14 +57,14 @@
     <string name="notify_autofw">نئی ایپس انسٹال ہوتے ہی بلاک ہو جاتی ہیں، جب تک آپ انہیں اجازت نہ دیں۔\n\nاس میں تھوڑا وقت لگتا ہے، اس لیے نئی ایپ مختصر وقت کے لیے انٹرنیٹ تک پہنچ سکتی ہے۔</string>
     <string name="push_service">زیادہ تر ایپس کی اطلاعات پہنچاتا ہے</string>
     <string name="push_service_blocked"><annotation state="blocked">بلاک شدہ:</annotation> دوسری ایپس کی اطلاعات رہ سکتی ہیں</string>
-    <string name="push_service_block">%s زیادہ تر ایپس کی اطلاعات پہنچاتا ہے۔ اگر آپ اسے بلاک کریں تو آپ کی اجازت یافتہ ایپس کی اطلاعات بھی رہ سکتی ہیں۔\n\nاسے بلاک کریں؟</string>
+    <string name="push_service_block">%s آپ کی ایپس کی زیادہ تر اطلاعات پہنچاتا ہے۔ اگر آپ اسے بلاک کریں تو انٹرنیٹ تک رسائی والی ایپس کو اطلاعات ملنا بند ہو سکتی ہیں۔</string>
 
     <string name="LoadingApps">ایپس کی فہرست لوڈ ہو رہی ہے</string>
     <string name="cleared">لاگ صاف ہو گیا</string>
 
     <string name="InfoLoadingApps">صرف انٹرنیٹ تک رسائی والی ایپس دکھائی جاتی ہیں</string>
-    <string name="always_on_info">Android اسے آن کرنے کی اجازت صرف آپ کو دیتا ہے۔ اس کے بعد کوئی دوسری VPN ایپ فائر وال کی جگہ نہیں لے سکتی۔\n\n1. ٹھیک ہے پر تھپتھپائیں، پھر Eclusa Firewall کے ساتھ والے گیئر پر تھپتھپائیں۔\n2. \"ہمیشہ آن VPN\" کو آن کریں۔\n3. \"بنا VPN والے کنکشنز کو مسدود کریں\" کو آف رہنے دیں، ورنہ جن ایپس کو آپ اجازت دیتے ہیں وہ بھی انٹرنیٹ سے محروم ہو جائیں گی۔</string>
-    <string name="dns_info">بلاک شدہ ایپس سرور کے نام بھی تلاش نہیں کر سکتیں۔ کوئی ایپ ان میں ڈیٹا چھپا سکتی ہے، اس لیے یہ زیادہ محفوظ ہے۔\n\nاگر آپ نے نجی DNS فراہم کنندہ سیٹ کیا ہے تو قواعد بدلنے پر Android اسے جانچتا ہے اور بتاتا ہے: \"‏نجی DNS سرور تک رسائی حاصل نہیں کی جا سکی\"۔ آپ اسے نظر انداز کر سکتے ہیں: آپ کی اجازت یافتہ ایپس کام کرتی رہتی ہیں۔\n\nDNS کی اجازت دینے پر یہ انتباہ نظر نہیں آئے گا، لیکن آپ خطرہ مول لیتے ہیں: بلاک شدہ ایپ پھر بھی منسلک نہیں ہو سکتی، لیکن جو نام وہ تلاش کرتی ہے ان میں ڈیٹا بھیج سکتی ہے۔</string>
+    <string name="always_on_info">اسے آن کریں تاکہ کوئی VPN ایپ Eclusa Firewall کی جگہ نہ لے سکے۔\n\n1. ٹھیک ہے پر تھپتھپائیں، پھر Eclusa Firewall کے ساتھ والے گیئر پر تھپتھپائیں۔\n2. \"ہمیشہ آن VPN\" کو آن کریں۔\n3. \"بنا VPN والے کنکشنز کو مسدود کریں\" کو آف رہنے دیں، ورنہ جن ایپس کو آپ اجازت دیتے ہیں وہ انٹرنیٹ تک رسائی کھو دیں گی۔</string>
+    <string name="dns_info">بلاک کریں: اگر آپ نے نجی DNS فراہم کنندہ سیٹ کیا ہے، مثلاً Cloudflare، تو Eclusa Firewall میں کسی ایپ کی اجازت بدلنے پر Android ہر بار اس سرور کو جانچتا ہے اور خبردار کرتا ہے: \"‏نجی DNS سرور تک رسائی حاصل نہیں کی جا سکی\"، کیونکہ وہ بلاک ہے۔ اس انتباہ کو نظر انداز کرنا محفوظ ہے: اجازت یافتہ ایپس ٹھیک سے کام کرتی رہتی ہیں۔\n\nاجازت دیں: Eclusa Firewall میں کسی ایپ کی اجازت بدلنے پر \"‏نجی DNS سرور تک رسائی حاصل نہیں کی جا سکی\" کا پیغام مزید نظر نہیں آتا، لیکن سیکیورٹی کا خطرہ ہے، کیونکہ بلاک شدہ ایپس بھی DNS تلاش کے ذریعے ڈیٹا باہر بھیج سکتی ہیں۔\n\nہماری تجویز: بلاک کریں۔</string>
     <string name="language_system">سسٹم کی زبان</string>
 
     <string name="cannot_open">اس فون میں اس کے لیے کوئی ایپ یا اسکرین نہیں ہے</string>

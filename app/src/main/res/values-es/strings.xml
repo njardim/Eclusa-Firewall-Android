@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Acceso a Internet</string>
+    <string name="apps_header">Permitir el acceso a Internet</string>
 
     <string name="activity_main_menu_apps_system">Ver aplicaciones del sistema</string>
     <string name="activity_main_menu_apps_toggle">Permitir/bloquear todo</string>
     <string name="activity_main_menu_apps_user">Ver aplicaciones del usuario</string>
-    <string name="activity_main_menu_apps_sort">Ordenar</string>
+    <string name="activity_main_menu_apps_sort">Ordenar la lista</string>
 
     <string name="activity_main_menu_boot">Activar al arrancar</string>
     <string name="activity_main_menu_subnet">Permitir red local:&#160;</string>
@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">Actualizar</string>
 
     <string name="log_level_set">Elige el nivel de registro</string>
+    <string name="log_level_off">0 (DESACTIVADO)</string>
 
     <string name="sort_option_set">Elige el orden</string>
 
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Las aplicaciones nuevas se bloquean al instalarse, hasta que las permitas.\n\nEsto tarda un momento, así que una aplicación nueva puede acceder a Internet durante un breve periodo.</string>
     <string name="push_service">Entrega las notificaciones de la mayoría de las aplicaciones</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloqueado:</annotation> otras aplicaciones pueden perder notificaciones</string>
-    <string name="push_service_block">%s entrega las notificaciones de la mayoría de las aplicaciones. Si lo bloqueas, las aplicaciones que permites también pueden perderlas.\n\n¿Bloquear?</string>
+    <string name="push_service_block">%s entrega la mayor parte de las notificaciones de tus aplicaciones. Si lo bloqueas, las aplicaciones con acceso a Internet pueden dejar de recibir notificaciones.</string>
 
     <string name="LoadingApps">Cargando la lista de aplicaciones</string>
     <string name="cleared">Registro borrado</string>
 
     <string name="InfoLoadingApps">Solo se muestran las aplicaciones con acceso a Internet</string>
-    <string name="always_on_info">Android solo te deja activar esto a ti. Después, ninguna otra aplicación de VPN puede sustituir al cortafuegos.\n\n1. Toca Aceptar y luego el engranaje junto a Eclusa Firewall.\n2. Activa «VPN siempre activada».\n3. Deja «Bloquear conexiones sin VPN» desactivado; si no, las aplicaciones que permites también se quedarán sin Internet.</string>
-    <string name="dns_info">Las aplicaciones bloqueadas tampoco pueden buscar nombres de servidores. Una aplicación podría esconder datos en ellos, por eso es más seguro así.\n\nSi has configurado un proveedor de DNS privado, Android lo prueba cuando cambian las reglas y avisa: «No se ha podido acceder al servidor DNS privado». Puedes ignorarlo: las aplicaciones que permites siguen funcionando.\n\nSi permites el DNS, el aviso deja de aparecer, pero corres un riesgo: una aplicación bloqueada sigue sin poder conectarse, pero podría enviar datos en los nombres que busca.</string>
+    <string name="always_on_info">Activa esta opción para que ninguna aplicación de VPN sustituya a Eclusa Firewall.\n\n1. Toca Aceptar y luego el engranaje junto a Eclusa Firewall.\n2. Activa «VPN siempre activada».\n3. Deja «Bloquear conexiones sin VPN» desactivado; si no, las aplicaciones que permites perderán el acceso a Internet.</string>
+    <string name="dns_info">Bloquear: Si has configurado un proveedor de DNS privado, p. ej., Cloudflare, Android prueba ese servidor cada vez que cambias los permisos de una aplicación en Eclusa Firewall y AVISA: «No se ha podido acceder al servidor DNS privado», porque está bloqueado. Puedes ignorar este aviso con seguridad: las aplicaciones permitidas siguen funcionando correctamente.\n\nPermitir: El mensaje «No se ha podido acceder al servidor DNS privado» deja de aparecer cuando cambias los permisos de una aplicación en Eclusa Firewall, pero corres un riesgo de seguridad, porque incluso las aplicaciones bloqueadas pueden enviar datos al exterior mediante búsquedas de DNS.\n\nLa recomendación es Bloquear.</string>
     <string name="language_system">Idioma del sistema</string>
 
     <string name="cannot_open">Este teléfono no tiene ninguna aplicación o pantalla para eso</string>

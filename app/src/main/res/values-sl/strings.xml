@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Dostop do interneta</string>
+    <string name="apps_header">Dovoli dostop do interneta</string>
 
     <string name="activity_main_menu_apps_system">Pokaži sistemske aplikacije</string>
     <string name="activity_main_menu_apps_toggle">Dovoli/blokiraj vse</string>
     <string name="activity_main_menu_apps_user">Pokaži uporabniške aplikacije</string>
-    <string name="activity_main_menu_apps_sort">Razvrsti</string>
+    <string name="activity_main_menu_apps_sort">Razvrsti seznam</string>
 
     <string name="activity_main_menu_boot">Vklopi ob zagonu</string>
     <string name="activity_main_menu_subnet">Lokalno omrežje:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">Osveži</string>
 
     <string name="log_level_set">Izberite raven dnevnika</string>
+    <string name="log_level_off">0 (IZKLOPLJENO)</string>
 
-    <string name="sort_option_set">Izberite razvrščanje</string>
+    <string name="sort_option_set">Izberite vrstni red</string>
 
     <string name="dialog_warning">Opozorilo!</string>
     <string name="dialog_blockAll">Blokiraj vse</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Nove aplikacije so po namestitvi blokirane, dokler jih ne dovolite.\n\nTo traja trenutek, zato lahko nova aplikacija za kratek čas dostopa do interneta.</string>
     <string name="push_service">Dostavlja obvestila večine aplikacij</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokirano:</annotation> druge aplikacije morda ne bodo prejele obvestil</string>
-    <string name="push_service_block">%s dostavlja obvestila večine aplikacij. Če to blokirate, jih morda ne bodo prejele niti aplikacije, ki jih dovolite.\n\nŽelite blokirati?</string>
+    <string name="push_service_block">%s dostavlja večino obvestil vaših aplikacij. Če to blokirate, aplikacije z dostopom do interneta morda ne bodo več prejemale obvestil.</string>
 
     <string name="LoadingApps">Nalaganje seznama aplikacij</string>
     <string name="cleared">Dnevnik je počiščen</string>
 
     <string name="InfoLoadingApps">Prikazane so samo aplikacije z dostopom do interneta</string>
-    <string name="always_on_info">Android to dovoli vklopiti samo vam. Potem nobena druga aplikacija VPN ne more nadomestiti požarnega zidu.\n\n1. Dotaknite se možnosti V redu in nato zobnika ob Eclusa Firewall.\n2. Vklopite »Stalno vklopljen VPN«.\n3. Možnost »Blokiraj povezave brez omrežja VPN« pustite izklopljeno, sicer tudi dovoljene aplikacije ostanejo brez interneta.</string>
-    <string name="dns_info">Blokirane aplikacije ne morejo iskati niti imen strežnikov. Aplikacija bi lahko vanje skrila podatke, zato je tako varneje.\n\nČe ste nastavili ponudnika zasebnega strežnika DNS, ga Android ob spremembi pravil preizkusi in sporoči: »Do zasebnega strežnika DNS ni mogoče dostopati«. To lahko prezrete: aplikacije, ki jih dovolite, delujejo naprej.\n\nČe dovolite DNS, se opozorilo ne prikaže več, vendar tvegate: blokirana aplikacija se še vedno ne more povezati, lahko pa pošlje podatke v imenih, ki jih išče.</string>
+    <string name="always_on_info">Vklopite to, da nobena aplikacija VPN ne nadomesti Eclusa Firewall.\n\n1. Dotaknite se možnosti V redu in nato zobnika ob Eclusa Firewall.\n2. Vklopite »Stalno vklopljen VPN«.\n3. Možnost »Blokiraj povezave brez omrežja VPN« pustite izklopljeno, sicer dovoljene aplikacije izgubijo dostop do interneta.</string>
+    <string name="dns_info">Blokiraj: Če ste nastavili ponudnika zasebnega strežnika DNS, npr. Cloudflare, Android ta strežnik preizkusi vsakič, ko v Eclusa Firewall spremenite dovoljenja aplikacije, in OPOZORI: »Do zasebnega strežnika DNS ni mogoče dostopati«, ker je blokiran. To opozorilo lahko brez skrbi prezrete: dovoljene aplikacije še naprej pravilno delujejo.\n\nDovoli: Sporočilo »Do zasebnega strežnika DNS ni mogoče dostopati« se ne prikaže več, ko v Eclusa Firewall spremenite dovoljenja aplikacije, vendar tvegate varnost, ker lahko tudi blokirane aplikacije pošiljajo podatke navzven s poizvedbami DNS.\n\nPriporočamo: Blokiraj.</string>
     <string name="language_system">Jezik sistema</string>
 
     <string name="cannot_open">Ta telefon nima aplikacije ali zaslona za to</string>

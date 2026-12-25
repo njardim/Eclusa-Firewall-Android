@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">Pristup internetu</string>
+    <string name="apps_header">Dopusti pristup internetu</string>
 
     <string name="activity_main_menu_apps_system">Prikaži aplikacije sustava</string>
     <string name="activity_main_menu_apps_toggle">Dopusti/blokiraj sve</string>
     <string name="activity_main_menu_apps_user">Prikaži korisničke aplikacije</string>
-    <string name="activity_main_menu_apps_sort">Poredaj</string>
+    <string name="activity_main_menu_apps_sort">Poredaj popis</string>
 
     <string name="activity_main_menu_boot">Uključi pri pokretanju</string>
     <string name="activity_main_menu_subnet">Lokalna mreža:&#160;</string>
@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">Osvježi</string>
 
     <string name="log_level_set">Odaberite razinu zapisnika</string>
+    <string name="log_level_off">0 (ISKLJUČENO)</string>
 
     <string name="sort_option_set">Odaberite redoslijed</string>
 
@@ -56,14 +57,14 @@
     <string name="notify_autofw">Nove aplikacije blokiraju se pri instalaciji dok ih ne dopustite.\n\nZa to treba trenutak pa nova aplikacija može nakratko pristupiti internetu.</string>
     <string name="push_service">Dostavlja obavijesti većine aplikacija</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokirano:</annotation> druge aplikacije mogu propustiti obavijesti</string>
-    <string name="push_service_block">%s dostavlja obavijesti većine aplikacija. Ako to blokirate, mogu ih propustiti i aplikacije koje dopuštate.\n\nBlokirati?</string>
+    <string name="push_service_block">%s dostavlja većinu obavijesti vaših aplikacija. Ako to blokirate, aplikacije s pristupom internetu mogu prestati primati obavijesti.</string>
 
     <string name="LoadingApps">Učitavanje popisa aplikacija</string>
     <string name="cleared">Zapisnik je očišćen</string>
 
     <string name="InfoLoadingApps">Prikazuju se samo aplikacije s pristupom internetu</string>
-    <string name="always_on_info">Android samo vama dopušta da ovo uključite. Nakon toga nijedna druga VPN aplikacija ne može zamijeniti vatrozid.\n\n1. Dodirnite U redu, a zatim zupčanik pokraj Eclusa Firewall.\n2. Uključite „Uvijek uključena VPN mreža”.\n3. Ostavite „Blokiraj veze bez VPN-a” isključeno, inače će i dopuštene aplikacije ostati bez interneta.</string>
-    <string name="dns_info">Blokirane aplikacije ne mogu tražiti ni nazive poslužitelja. Aplikacija bi u njima mogla sakriti podatke, pa je ovako sigurnije.\n\nAko ste postavili privatnog davatelja DNS-a, Android ga provjerava kad se pravila promijene i javlja: „Nije moguće pristupiti privatnom DNS poslužitelju”. To možete zanemariti: aplikacije koje dopuštate i dalje rade.\n\nAko dopustite DNS, upozorenje se više ne pojavljuje, ali preuzimate rizik: blokirana aplikacija i dalje se ne može povezati, ali može poslati podatke u nazivima koje traži.</string>
+    <string name="always_on_info">Uključite ovo da nijedna VPN aplikacija ne zamijeni Eclusa Firewall.\n\n1. Dodirnite U redu, a zatim zupčanik pokraj Eclusa Firewall.\n2. Uključite „Uvijek uključena VPN mreža”.\n3. Ostavite „Blokiraj veze bez VPN-a” isključeno, inače će dopuštene aplikacije izgubiti pristup internetu.</string>
+    <string name="dns_info">Blokiraj: Ako ste postavili privatnog davatelja DNS-a, npr. Cloudflare, Android provjerava taj poslužitelj svaki put kad promijenite dopuštenja aplikacije u Eclusa Firewall i UPOZORAVA: „Nije moguće pristupiti privatnom DNS poslužitelju”, jer je blokiran. Ovo upozorenje možete bez brige zanemariti: dopuštene aplikacije i dalje ispravno rade.\n\nDopusti: Poruka „Nije moguće pristupiti privatnom DNS poslužitelju” više se ne pojavljuje kad promijenite dopuštenja aplikacije u Eclusa Firewall, ali preuzimate sigurnosni rizik, jer čak i blokirane aplikacije mogu slati podatke van putem DNS upita.\n\nPreporučujemo: Blokiraj.</string>
     <string name="language_system">Jezik sustava</string>
 
     <string name="cannot_open">Ovaj telefon nema aplikaciju ni zaslon za to</string>

@@ -1,11 +1,11 @@
 <resources>
 
-    <string name="apps_header">الوصول إلى الإنترنت</string>
+    <string name="apps_header">السماح بالوصول إلى الإنترنت</string>
 
     <string name="activity_main_menu_apps_system">عرض تطبيقات النظام</string>
     <string name="activity_main_menu_apps_toggle">السماح للكل/حظر الكل</string>
     <string name="activity_main_menu_apps_user">عرض تطبيقات المستخدم</string>
-    <string name="activity_main_menu_apps_sort">الترتيب</string>
+    <string name="activity_main_menu_apps_sort">ترتيب القائمة</string>
 
     <string name="activity_main_menu_boot">التشغيل عند بدء الهاتف</string>
     <string name="activity_main_menu_subnet">الشبكة المحلية:&#160;</string>
@@ -22,8 +22,9 @@
     <string name="activity_logs_menu_refresh">تحديث</string>
 
     <string name="log_level_set">اختر مستوى السجل</string>
+    <string name="log_level_off">0 (متوقف)</string>
 
-    <string name="sort_option_set">اختر طريقة الترتيب</string>
+    <string name="sort_option_set">اختر الترتيب</string>
 
     <string name="dialog_warning">تحذير!</string>
     <string name="dialog_blockAll">حظر الكل</string>
@@ -56,14 +57,14 @@
     <string name="notify_autofw">يتم حظر التطبيقات الجديدة عند تثبيتها إلى أن تسمح لها.\n\nيستغرق ذلك لحظات، لذا قد يصل تطبيق جديد إلى الإنترنت لفترة قصيرة.</string>
     <string name="push_service">يسلّم إشعارات معظم التطبيقات</string>
     <string name="push_service_blocked"><annotation state="blocked">محظور:</annotation> قد تفوت الإشعارات تطبيقات أخرى</string>
-    <string name="push_service_block">%s يسلّم إشعارات معظم التطبيقات. إذا حظرته، فقد تفوت الإشعارات أيضًا التطبيقات التي تسمح لها.\n\nهل تريد حظره؟</string>
+    <string name="push_service_block">%s يسلّم معظم إشعارات تطبيقاتك. إذا حظرته، فقد تتوقف التطبيقات التي لها وصول إلى الإنترنت عن تلقي الإشعارات.</string>
 
     <string name="LoadingApps">جارٍ تحميل قائمة التطبيقات</string>
     <string name="cleared">تم مسح السجل</string>
 
     <string name="InfoLoadingApps">تظهر فقط التطبيقات التي لديها إذن الوصول إلى الإنترنت</string>
-    <string name="always_on_info">لا يسمح Android بتفعيل هذا الخيار إلا لك. بعد ذلك لن يتمكن أي تطبيق VPN آخر من الحلول محل جدار الحماية.\n\n1. انقر على \"حسنًا\"، ثم على رمز الترس بجانب Eclusa Firewall.\n2. فعّل \"شبكة VPN قيد التشغيل دائمًا\".\n3. اترك \"حظر أي اتصالات بدون شبكة VPN\" غير مفعّل، وإلا ستفقد التطبيقات التي تسمح بها الإنترنت أيضًا.</string>
-    <string name="dns_info">لا يمكن للتطبيقات المحظورة البحث عن أسماء الخوادم أيضًا. قد يخفي التطبيق بيانات فيها، لذا فهذا أكثر أمانًا.\n\nإذا أعددت موفّر DNS خاصًا، فسيختبره Android عند تغيير القواعد ويعرض: \"لا يمكن الوصول إلى خادم أسماء نظام نطاقات خاص\". يمكنك تجاهل ذلك: تستمر التطبيقات التي تسمح لها في العمل.\n\nإذا سمحت بـ DNS، فلن يظهر هذا التحذير، لكنك تتحمّل خطرًا: يظل التطبيق المحظور غير قادر على الاتصال، لكن يمكنه إرسال بيانات ضمن الأسماء التي يبحث عنها.</string>
+    <string name="always_on_info">فعّل هذا الخيار حتى لا يحل أي تطبيق VPN محل Eclusa Firewall.\n\n1. انقر على \"حسنًا\"، ثم على رمز الترس بجانب Eclusa Firewall.\n2. فعّل \"شبكة VPN قيد التشغيل دائمًا\".\n3. اترك \"حظر أي اتصالات بدون شبكة VPN\" غير مفعّل، وإلا ستفقد التطبيقات المسموح لها الوصول إلى الإنترنت.</string>
+    <string name="dns_info">حظر: إذا أعددت موفّر DNS خاصًا، مثل Cloudflare، فسيختبر Android هذا الخادم في كل مرة تغيّر فيها أذونات تطبيق في Eclusa Firewall ويحذّرك: \"لا يمكن الوصول إلى خادم أسماء نظام نطاقات خاص\"، لأنه محظور. يمكنك تجاهل هذا التحذير بأمان، فالتطبيقات المسموح لها تواصل العمل بشكل صحيح.\n\nسماح: لن تظهر الرسالة \"لا يمكن الوصول إلى خادم أسماء نظام نطاقات خاص\" بعد الآن عند تغيير أذونات تطبيق في Eclusa Firewall، لكنك تتحمّل خطرًا أمنيًا، لأن التطبيقات المحظورة نفسها يمكنها إرسال بيانات إلى الخارج عبر عمليات بحث DNS.\n\nالخيار الموصى به: حظر.</string>
     <string name="language_system">لغة النظام</string>
 
     <string name="cannot_open">لا يتوفر على هذا الهاتف تطبيق أو شاشة لذلك</string>
