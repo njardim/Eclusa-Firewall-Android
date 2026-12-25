@@ -40,13 +40,7 @@ public class ActivityMain extends AppListActivity {
 
     private static final int CONSENT = 1; // to be the VPN
 
-    // To block Google Play services, which needs a confirmation: see Widget2Provider
-    static final String EXTRA_BLOCK_PUSH_SERVICE = "blockPushService";
-
     private AlertDialog question = null; // that the user reads now, see askNext()
-    private boolean starting = false; // the user wants the firewall on, but there may be more to ask first
-
-    private static final String STARTING = "starting"; // when Android starts this screen again
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,22 +53,6 @@ public class ActivityMain extends AppListActivity {
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
-
-        if (savedInstanceState != null) {
-            starting = savedInstanceState.getBoolean(STARTING);
-        }
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle state) {
-        super.onSaveInstanceState(state);
-        state.putBoolean(STARTING, starting);
-    }
-
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
     }
 
     @Override
@@ -116,11 +94,6 @@ public class ActivityMain extends AppListActivity {
         List<AppInfo> newApps = newApps();
         if (!newApps.isEmpty()) {
             showNewApps(newApps);
-        } else if ((on || starting) && Global.isDnsWarningNew()) {
-            chooseDns();
-        } else if (starting) {
-            starting = false;
-            startFirewall();
         } else if (on && !Global.prefs().getBoolean("settingsAlwaysOnAsked", false) && !ServiceFW.isAlwaysOnVpn()) {
             suggestAlwaysOn(); // once: it is the choice of the user
         } else if (!on && Global.isAskFirst()) {
@@ -154,24 +127,12 @@ public class ActivityMain extends AppListActivity {
     }
 
     private void confirmFirewallStateChange() {
-        boolean on = Global.getFirewallState();
-        ask(new AlertDialog.Builder(this)
-                .setTitle(on ? R.string.disable_firewall : R.string.enable_firewall)
-                .setMessage(on ? R.string.disable_firewall_message : R.string.enable_firewall_message)
-                .setPositiveButton(android.R.string.ok, (dialog, button) -> {
-                    if (on) {
-                        Global.sendCommand(Global.FIREWALL_STOP);
-                    } else {
-                        starting = true;
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, null),
-                () -> {
-                    if (Global.isAskFirst()) {
-                        Global.setAskFirst(false);
-                        Global.setFirewallWanted(false); // until it is on
-                    }
-                });
+        ask(Global.askAboutFirewall(this, this::startFirewall), () -> {
+            if (Global.isAskFirst()) {
+                Global.setAskFirst(false);
+                Global.setFirewallWanted(false); // until it is on
+            }
+        });
     }
 
     // The first time, or after another VPN, Android asks the user first
@@ -207,14 +168,14 @@ public class ActivityMain extends AppListActivity {
                 () -> Global.prefs().edit().putBoolean("settingsAlwaysOnAsked", true).apply());
     }
 
-    // Safe, or without the warnings of Android about private DNS. It stays blocked unless the user allows it
-    private void chooseDns() {
-        ask(new AlertDialog.Builder(this)
+    // Android then warns the user each time a rule changes, so they have to know that before
+    private void blockDns() {
+        new AlertDialog.Builder(this)
                 .setTitle(R.string.activity_main_menu_dns)
                 .setMessage(R.string.dns_info)
-                .setPositiveButton(R.string.dialog_block, null)
-                .setNegativeButton(R.string.dialog_allow, (dialog, button) -> Global.setBlocksDns(false)),
-                Global::setDnsAsked);
+                .setPositiveButton(R.string.dialog_block, (dialog, button) -> Global.setBlocksPrivateDns(true))
+                .setNegativeButton(R.string.dialog_allow, null)
+                .show();
     }
 
     // Android keeps the choice, also has it in its own settings, and starts our screens again in that language
@@ -287,9 +248,9 @@ public class ActivityMain extends AppListActivity {
             }
         } else if (id == R.id.action_dns) {
             if (Global.blocksDns()) {
-                chooseDns();
+                Global.setBlocksPrivateDns(false);
             } else {
-                Global.setBlocksDns(true);
+                blockDns();
             }
         } else if (id == R.id.action_subnet) {
             enterSubnet();
@@ -412,19 +373,6 @@ public class ActivityMain extends AppListActivity {
     void appsChanged() {
         super.appsChanged();
         askNext();
-        blockPushService();
-    }
-
-    // The user tapped on its widget
-    private void blockPushService() {
-        for (AppInfo app : Global.appListFW.values()) {
-            if (app.push && getIntent().hasExtra(EXTRA_BLOCK_PUSH_SERVICE)) {
-                getIntent().removeExtra(EXTRA_BLOCK_PUSH_SERVICE); // ask once
-                if (!Rules.isBlocked(app.fw)) {
-                    tapped(app);
-                }
-            }
-        }
     }
 
     private static List<AppInfo> newApps() {

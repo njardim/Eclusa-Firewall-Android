@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Dovoli dostop do interneta</string>
+    <string name="apps_header">Dostop do interneta</string>
 
     <string name="activity_main_menu_apps_system">Pokaži sistemske aplikacije</string>
     <string name="activity_main_menu_apps_toggle">Dovoli/blokiraj vse</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Dostavlja obvestila večine aplikacij</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokirano:</annotation> druge aplikacije morda ne bodo prejele obvestil</string>
     <string name="push_service_block">%s dostavlja večino obvestil vaših aplikacij. Če to blokirate, aplikacije z dostopom do interneta morda ne bodo več prejemale obvestil.</string>
+    <string name="widget_allow">Želite vklopiti dostop do interneta za to aplikacijo?</string>
+    <string name="widget_block">Želite izklopiti dostop do interneta za to aplikacijo?</string>
 
     <string name="LoadingApps">Nalaganje seznama aplikacij</string>
     <string name="cleared">Dnevnik je počiščen</string>
 
     <string name="InfoLoadingApps">Prikazane so samo aplikacije z dostopom do interneta</string>
     <string name="always_on_info">Vklopite to, da nobena aplikacija VPN ne nadomesti Eclusa Firewall.\n\n1. Dotaknite se možnosti V redu in nato zobnika ob Eclusa Firewall.\n2. Vklopite »Stalno vklopljen VPN«.\n3. Možnost »Blokiraj povezave brez omrežja VPN« pustite izklopljeno, sicer dovoljene aplikacije izgubijo dostop do interneta.</string>
-    <string name="dns_info">Blokiraj: Če ste nastavili ponudnika zasebnega strežnika DNS, npr. Cloudflare, Android ta strežnik preizkusi vsakič, ko v Eclusa Firewall spremenite dovoljenja aplikacije, in OPOZORI: »Do zasebnega strežnika DNS ni mogoče dostopati«, ker je blokiran. To opozorilo lahko brez skrbi prezrete: dovoljene aplikacije še naprej pravilno delujejo.\n\nDovoli: Sporočilo »Do zasebnega strežnika DNS ni mogoče dostopati« se ne prikaže več, ko v Eclusa Firewall spremenite dovoljenja aplikacije, vendar tvegate varnost, ker lahko tudi blokirane aplikacije pošiljajo podatke navzven s poizvedbami DNS.\n\nPriporočamo: Blokiraj.</string>
+    <string name="dns_info">Blokiraj: Če ste nastavili ponudnika zasebnega strežnika DNS, npr. Cloudflare, Android ta strežnik preizkusi vsakič, ko v Eclusa Firewall spremenite dovoljenja aplikacije, in OPOZORI: »Do zasebnega strežnika DNS ni mogoče dostopati«, ker je blokiran. To opozorilo lahko brez skrbi prezrete: dovoljene aplikacije še naprej pravilno delujejo.\n\nDovoli: Sporočilo »Do zasebnega strežnika DNS ni mogoče dostopati« se ne prikaže več, ko v Eclusa Firewall spremenite dovoljenja aplikacije, vendar tvegate varnost, ker lahko tudi blokirane aplikacije pošiljajo podatke navzven s poizvedbami DNS.</string>
     <string name="language_system">Jezik sistema</string>
 
     <string name="cannot_open">Ta telefon nima aplikacije ali zaslona za to</string>

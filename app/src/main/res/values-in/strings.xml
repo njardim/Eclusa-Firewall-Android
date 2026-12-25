@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Izinkan akses internet</string>
+    <string name="apps_header">Akses internet</string>
 
     <string name="activity_main_menu_apps_system">Lihat aplikasi sistem</string>
     <string name="activity_main_menu_apps_toggle">Izinkan/blokir semua</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Mengirimkan notifikasi sebagian besar aplikasi</string>
     <string name="push_service_blocked"><annotation state="blocked">Diblokir:</annotation> aplikasi lain mungkin tidak menerima notifikasi</string>
     <string name="push_service_block">%s mengirimkan sebagian besar notifikasi aplikasi Anda. Jika Anda memblokirnya, aplikasi yang memiliki akses internet mungkin tidak lagi menerima notifikasi.</string>
+    <string name="widget_allow">Aktifkan akses internet untuk aplikasi ini?</string>
+    <string name="widget_block">Nonaktifkan akses internet untuk aplikasi ini?</string>
 
     <string name="LoadingApps">Memuat daftar aplikasi</string>
     <string name="cleared">Log dihapus</string>
 
     <string name="InfoLoadingApps">Hanya aplikasi dengan akses internet yang ditampilkan</string>
     <string name="always_on_info">Aktifkan ini agar tidak ada aplikasi VPN yang menggantikan Eclusa Firewall.\n\n1. Ketuk Oke, lalu ikon roda gigi di samping Eclusa Firewall.\n2. Aktifkan “VPN selalu aktif”.\n3. Biarkan “Memblokir koneksi tanpa VPN” nonaktif, atau aplikasi yang Anda izinkan kehilangan akses internet.</string>
-    <string name="dns_info">Blokir: Jika Anda menetapkan penyedia DNS pribadi, misalnya Cloudflare, Android menguji server itu setiap kali Anda mengubah izin aplikasi di Eclusa Firewall dan MEMPERINGATKAN: “Server DNS pribadi tidak dapat diakses”, karena server itu diblokir. Peringatan ini aman untuk diabaikan: aplikasi yang diizinkan tetap berfungsi dengan baik.\n\nIzinkan: Pesan “Server DNS pribadi tidak dapat diakses” tidak muncul lagi saat Anda mengubah izin aplikasi di Eclusa Firewall, tetapi ada risiko keamanan, karena aplikasi yang diblokir pun dapat mengirim data ke luar melalui pencarian DNS.\n\nKami menyarankan: Blokir.</string>
+    <string name="dns_info">Blokir: Jika Anda menetapkan penyedia DNS pribadi, misalnya Cloudflare, Android menguji server itu setiap kali Anda mengubah izin aplikasi di Eclusa Firewall dan MEMPERINGATKAN: “Server DNS pribadi tidak dapat diakses”, karena server itu diblokir. Peringatan ini aman untuk diabaikan: aplikasi yang diizinkan tetap berfungsi dengan baik.\n\nIzinkan: Pesan “Server DNS pribadi tidak dapat diakses” tidak muncul lagi saat Anda mengubah izin aplikasi di Eclusa Firewall, tetapi ada risiko keamanan, karena aplikasi yang diblokir pun dapat mengirim data ke luar melalui pencarian DNS.</string>
     <string name="language_system">Bahasa sistem</string>
 
     <string name="cannot_open">Ponsel ini tidak memiliki aplikasi atau layar untuk itu</string>

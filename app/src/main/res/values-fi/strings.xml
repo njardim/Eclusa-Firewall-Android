@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Salli pääsy internetiin</string>
+    <string name="apps_header">Pääsy internetiin</string>
 
     <string name="activity_main_menu_apps_system">Näytä järjestelmäsovellukset</string>
     <string name="activity_main_menu_apps_toggle">Salli/estä kaikki</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Toimittaa useimpien sovellusten ilmoitukset</string>
     <string name="push_service_blocked"><annotation state="blocked">Estetty:</annotation> muilta sovelluksilta voi jäädä ilmoituksia saamatta</string>
     <string name="push_service_block">%s toimittaa suurimman osan sovellustesi ilmoituksista. Jos estät sen, sovellukset, joilla on pääsy internetiin, voivat lakata saamasta ilmoituksia.</string>
+    <string name="widget_allow">Otetaanko tämän sovelluksen pääsy internetiin käyttöön?</string>
+    <string name="widget_block">Poistetaanko tämän sovelluksen pääsy internetiin käytöstä?</string>
 
     <string name="LoadingApps">Ladataan sovellusluetteloa</string>
     <string name="cleared">Loki tyhjennetty</string>
 
     <string name="InfoLoadingApps">Vain sovellukset, joilla on internetyhteys, näytetään</string>
     <string name="always_on_info">Ota tämä käyttöön, jotta mikään VPN-sovellus ei korvaa Eclusa Firewallia.\n\n1. Napauta OK ja sitten ratasta kohdan Eclusa Firewall vieressä.\n2. Ota käyttöön ”Aina käytössä oleva VPN”.\n3. Jätä ”Estä yhteydet, jotka eivät käytä VPN:ää” pois käytöstä, muuten sallimasi sovellukset menettävät pääsyn internetiin.</string>
-    <string name="dns_info">Estä: Jos olet määrittänyt yksityisen DNS-palveluntarjoajan, esim. Cloudflaren, Android testaa palvelimen aina, kun muutat sovelluksen lupia Eclusa Firewallissa, ja VAROITTAA: ”Ei pääsyä yksityiselle DNS-palvelimelle”, koska palvelin on estetty. Voit huoletta ohittaa varoituksen: sallitut sovellukset toimivat edelleen oikein.\n\nSalli: Viestiä ”Ei pääsyä yksityiselle DNS-palvelimelle” ei enää näytetä, kun muutat sovelluksen lupia Eclusa Firewallissa, mutta otat tietoturvariskin, koska jopa estetyt sovellukset voivat lähettää tietoja ulos DNS-hakujen kautta.\n\nSuositus: Estä.</string>
+    <string name="dns_info">Estä: Jos olet määrittänyt yksityisen DNS-palveluntarjoajan, esim. Cloudflaren, Android testaa palvelimen aina, kun muutat sovelluksen lupia Eclusa Firewallissa, ja VAROITTAA: ”Ei pääsyä yksityiselle DNS-palvelimelle”, koska palvelin on estetty. Voit huoletta ohittaa varoituksen: sallitut sovellukset toimivat edelleen oikein.\n\nSalli: Viestiä ”Ei pääsyä yksityiselle DNS-palvelimelle” ei enää näytetä, kun muutat sovelluksen lupia Eclusa Firewallissa, mutta otat tietoturvariskin, koska jopa estetyt sovellukset voivat lähettää tietoja ulos DNS-hakujen kautta.</string>
     <string name="language_system">Järjestelmän kieli</string>
 
     <string name="cannot_open">Tässä puhelimessa ei ole sovellusta tai näyttöä sitä varten</string>

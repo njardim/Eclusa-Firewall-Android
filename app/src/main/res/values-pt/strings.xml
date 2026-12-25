@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Permitir o acesso à Internet</string>
+    <string name="apps_header">Acesso à Internet</string>
 
     <string name="activity_main_menu_apps_system">Ver aplicações do sistema</string>
     <string name="activity_main_menu_apps_toggle">Permitir/bloquear tudo</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Entrega as notificações da maioria das aplicações</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloqueado:</annotation> outras aplicações podem perder notificações</string>
     <string name="push_service_block">O %s entrega a maior parte das notificações das suas aplicações. Se o bloquear, as aplicações com acesso à Internet podem deixar de receber notificações.</string>
+    <string name="widget_allow">Pretende ativar o acesso à Internet desta aplicação?</string>
+    <string name="widget_block">Pretende desativar o acesso à Internet desta aplicação?</string>
 
     <string name="LoadingApps">A carregar a lista de aplicações</string>
     <string name="cleared">Registo limpo</string>
 
     <string name="InfoLoadingApps">Só são mostradas as aplicações com acesso à Internet</string>
     <string name="always_on_info">Ative esta opção para que nenhuma app de VPN substitua a Eclusa Firewall.\n\n1. Toque em OK e depois na roda dentada ao lado de Eclusa Firewall.\n2. Ative “VPN sempre ativa”.\n3. Deixe “Bloquear ligações sem VPN” DESATIVADA, senão as aplicações que permite perdem o acesso à Internet.</string>
-    <string name="dns_info">Bloquear: Se definiu um fornecedor de DNS privado, ex.: Cloudflare, sempre que alterar as permissões de uma app na Eclusa Firewall o Android testa esse servidor de DNS privado e AVISA: “Não é possível aceder ao servidor de DNS.”, pois está bloqueado. É seguro ignorar este aviso, pois as apps permitidas continuam a funcionar corretamente.\n\nPermitir: Sempre que alterar as permissões de uma app na Eclusa Firewall, a mensagem “Não é possível aceder ao servidor de DNS.” deixa de aparecer, mas corre riscos de segurança, porque mesmo as apps bloqueadas podem enviar dados para o exterior via pesquisas de DNS.\n\nA recomendação é Bloquear.</string>
+    <string name="dns_info">Bloquear: Se definiu um fornecedor de DNS privado, ex.: Cloudflare, sempre que alterar as permissões de uma app na Eclusa Firewall o Android testa esse servidor de DNS privado e AVISA: “Não é possível aceder ao servidor DNS.”, pois está bloqueado. É seguro ignorar este aviso, pois as apps permitidas continuam a funcionar corretamente.\n\nPermitir: Sempre que alterar as permissões de uma app na Eclusa Firewall, a mensagem “Não é possível aceder ao servidor DNS.” deixa de aparecer, mas corre riscos de segurança, porque mesmo as apps bloqueadas podem enviar dados para o exterior via pesquisas de DNS.</string>
     <string name="language_system">Idioma do sistema</string>
 
     <string name="cannot_open">Este telemóvel não tem uma aplicação ou um ecrã para isso</string>

@@ -118,15 +118,17 @@ public class PhoneStartTest extends FirewallTestCase {
         }
     }
 
-    /** The widget was still gray, so the user meant to turn it on. */
+    /** The widget still said OFF, so the user meant to turn it on. Do not ask if they want to turn it off. */
     @Test
     public void tapOnTheWidgetThatStartsUsDoesNotTurnItOff() {
         useFirewall();
         restartPhone();
         drainStartedServices();
+        ShadowDialog.reset();
 
-        new Widget1Provider().onReceive(app, new Intent(Global.TOGGLE));
+        assertTrue(screen(ActivityConfirm.class).isFinishing());
 
+        assertNull(ShadowDialog.getLatestDialog());
         assertEquals(Global.FIREWALL_BOOT, nextCommand());
     }
 

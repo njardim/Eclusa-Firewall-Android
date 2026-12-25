@@ -2,6 +2,7 @@ package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -24,6 +25,7 @@ import org.robolectric.shadows.ShadowVpnService;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /** The firewall must stay on, and must not leak, whatever Android or other apps do to it. */
@@ -60,6 +62,7 @@ public class FirewallTest extends FirewallTestCase {
             assertFalse(widget.getSimpleName(),
                     app.getPackageManager().getReceiverInfo(new ComponentName(app, widget), 0).exported);
         }
+        assertFalse(app.getPackageManager().getActivityInfo(new ComponentName(app, ActivityConfirm.class), 0).exported);
     }
 
     @Test
@@ -324,124 +327,106 @@ public class FirewallTest extends FirewallTestCase {
 
         int tunnels = 1;
         for (int uid : new int[]{10123, 10124}) {
-            Global.toggleApp(uid);
+            choose(uid);
             send(service, nextCommand());
             assertEquals(++tunnels, tunnels());
             assertTrue(ServiceFW.isBlocking(uid));
         }
-        Global.toggleApp(10123);
+        choose(10123);
         send(service, nextCommand());
         assertEquals(++tunnels, tunnels());
         assertFalse(ServiceFW.isBlocking(10123));
         assertTrue(ServiceFW.isBlocking(10124));
     }
 
-    /** Only if the user takes the risk. The rest stays blocked. */
+    private void assertBlocksDns(boolean blocks) {
+        assertEquals(blocks, Global.blocksDns());
+        assertEquals(blocks ? Collections.singletonList("10.6.6.6") : Collections.emptyList(),
+                ShadowVpnBuilder.last().dns);
+        assertEquals(Arrays.asList("0.0.0.0/0", "::/0"), ShadowVpnBuilder.last().routes); // the rest is, always
+        assertTrue(ShadowVpnBuilder.last().allowed.contains("alpha.app"));
+    }
+
+    /** Android would test it in the tunnel, and warn the user each time a rule changes. */
     @Test
-    public void userCanLetBlockedAppsUseDns() {
+    public void privateDnsIsNotBlocked() {
+        privateDns("one.one.one.one");
+        installBlocked("alpha.app", 10123);
+
+        send(service(), Global.FIREWALL_START);
+
+        assertBlocksDns(false);
+    }
+
+    /** Android tells us at once that there is a provider, also while no screen is open. */
+    @Test
+    public void dnsFollowsTheProviderWhileTheFirewallIsOn() {
+        installBlocked("alpha.app", 10123);
+        ServiceFW service = service();
+        send(service, Global.FIREWALL_START);
+        drainStartedServices();
+        assertBlocksDns(true);
+
+        privateDns("one.one.one.one");
+        send(service, nextCommand());
+        assertEquals(2, tunnels());
+        assertBlocksDns(false);
+        drainStartedServices();
+
+        privateDns(null);
+        send(service, nextCommand());
+        assertEquals(3, tunnels());
+        assertBlocksDns(true);
+    }
+
+    /** And that counts for any provider. */
+    @Test
+    public void userCanBlockPrivateDns() {
         privateDns("one.one.one.one");
         installBlocked("alpha.app", 10123);
         ServiceFW service = service();
         send(service, Global.FIREWALL_START);
-        assertEquals(Collections.singletonList("10.6.6.6"), ShadowVpnBuilder.last().dns);
         drainStartedServices();
 
-        Global.setBlocksDns(false);
-        assertEquals(Global.FIREWALL_RESTART, nextCommand());
-        send(service, Global.FIREWALL_RESTART);
-
-        assertEquals(2, tunnels());
-        assertTrue(ShadowVpnBuilder.last().dns.isEmpty());
-        assertEquals(Arrays.asList("0.0.0.0/0", "::/0"), ShadowVpnBuilder.last().routes);
-        assertTrue(ShadowVpnBuilder.last().allowed.contains("alpha.app"));
-
-        Global.setBlocksDns(true);
-        send(service, Global.FIREWALL_RESTART);
-        assertEquals(3, tunnels());
-        assertEquals(Collections.singletonList("10.6.6.6"), ShadowVpnBuilder.last().dns);
-    }
-
-    /** Allows DNS for one provider. Returns with the firewall on. */
-    private ServiceFW firewallThatAllowsDns() {
-        privateDns("one.one.one.one");
-        Global.setBlocksDns(false);
-        ServiceFW service = service();
-        send(service, Global.FIREWALL_START);
-        assertTrue(ShadowVpnBuilder.last().dns.isEmpty());
+        Global.setBlocksPrivateDns(true);
+        send(service, nextCommand());
+        assertBlocksDns(true);
         drainStartedServices();
-        return service;
-    }
-
-    /** The user allowed it for another one. Android tells us at once, also while no screen is open. */
-    @Test
-    public void newProviderStartsBlocked() {
-        ServiceFW service = firewallThatAllowsDns();
 
         privateDns("dns.google");
-        assertTrue(Global.blocksDns());
-        send(service, nextCommand());
-
-        assertEquals(2, tunnels());
-        assertEquals(Collections.singletonList("10.6.6.6"), ShadowVpnBuilder.last().dns);
-    }
-
-    /** Android has no reason to warn then, so there is none to allow DNS. */
-    @Test
-    public void dnsIsBlockedWithoutAProvider() {
-        ServiceFW service = firewallThatAllowsDns();
-
-        privateDns(null);
-        assertTrue(Global.blocksDns());
-        send(service, nextCommand());
-
-        assertEquals(2, tunnels());
-        assertEquals(Collections.singletonList("10.6.6.6"), ShadowVpnBuilder.last().dns);
-    }
-
-    /** Whoever sets one finds it blocked, also if it is one that they had before. */
-    @Test
-    public void providerThatComesBackStartsBlocked() {
-        for (String other : new String[]{null, "dns.google"}) {
-            privateDns("one.one.one.one");
-            Global.setBlocksDns(false);
-            ShadowLooper.idleMainLooper();
-            assertFalse(Global.blocksDns());
-
-            privateDns(other);
-            ShadowLooper.idleMainLooper(); // Android tells us
-            privateDns("one.one.one.one");
-
-            assertTrue(Global.blocksDns());
-        }
-    }
-
-    /** Nobody told us, as we were not running. */
-    @Test
-    public void providerThatIsGoneWhenWeStartIsForgotten() {
-        privateDns("one.one.one.one");
-        prefs.edit().putString("settingsDnsAllowedFor", "dns.google").commit();
-
-        startApp();
-        privateDns("dns.google");
-
-        assertTrue(Global.blocksDns());
-    }
-
-    /** It was blocked before, so nothing gets out in between. */
-    @Test
-    public void firstProviderDoesNotReplaceTheTunnel() {
-        ServiceFW service = service();
-        send(service, Global.FIREWALL_START);
-        drainStartedServices();
-        assertEquals(Collections.singletonList("10.6.6.6"), ShadowVpnBuilder.last().dns);
-
-        privateDns("one.one.one.one");
-        assertTrue(Global.blocksDns());
         for (String command = nextCommand(); command != null; command = nextCommand()) {
             send(service, command);
         }
+        assertEquals(2, tunnels());
+        assertBlocksDns(true);
 
-        assertEquals(1, tunnels());
+        Global.setBlocksPrivateDns(false);
+        send(service, Global.FIREWALL_RESTART);
+        assertBlocksDns(false);
+    }
+
+    /**
+     * With the same list of apps Android changes the network that is there, and does not test DNS again
+     * for up to ten minutes. So its warning would stay, although nothing is blocked any more.
+     */
+    @Test
+    public void androidGetsANewNetworkIfDnsChanges() {
+        privateDns("one.one.one.one");
+        installBlocked("alpha.app", 10123);
+        ServiceFW service = service();
+        send(service, Global.FIREWALL_START);
+        List<String> before = ShadowVpnBuilder.last().allowed;
+
+        for (boolean blocks : new boolean[]{true, false}) {
+            Global.setBlocksPrivateDns(blocks);
+            send(service, Global.FIREWALL_RESTART);
+            assertNotEquals(before, ShadowVpnBuilder.last().allowed);
+            before = ShadowVpnBuilder.last().allowed;
+        }
+
+        Global.setSubnet("192.168.1.0/24"); // this can change in the same network, without a gap
+        send(service, Global.FIREWALL_RESTART);
+        assertEquals(before, ShadowVpnBuilder.last().allowed);
     }
 
     @Test

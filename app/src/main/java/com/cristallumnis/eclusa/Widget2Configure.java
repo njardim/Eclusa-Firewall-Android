@@ -42,7 +42,7 @@ public class Widget2Configure extends AppListActivity {
     @Override
     void tapped(AppInfo app) {
         Rules.setWidget(widgetId, app.UID2);
-        Widget2Provider.update(this, widgetId);
+        new Widget2Provider().update(this, widgetId);
         setResult(RESULT_OK, result());
         finish();
     }

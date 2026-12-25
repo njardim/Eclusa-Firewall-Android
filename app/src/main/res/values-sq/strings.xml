@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Lejo qasjen në internet</string>
+    <string name="apps_header">Qasja në internet</string>
 
     <string name="activity_main_menu_apps_system">Shfaq aplikacionet e sistemit</string>
     <string name="activity_main_menu_apps_toggle">Lejo/blloko të gjitha</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Dërgon njoftimet e shumicës së aplikacioneve</string>
     <string name="push_service_blocked"><annotation state="blocked">Bllokuar:</annotation> aplikacione të tjera mund të humbin njoftime</string>
     <string name="push_service_block">%s dërgon shumicën e njoftimeve të aplikacioneve tuaja. Nëse e bllokoni, aplikacionet me qasje në internet mund të mos marrin më njoftime.</string>
+    <string name="widget_allow">Të aktivizohet qasja në internet për këtë aplikacion?</string>
+    <string name="widget_block">Të çaktivizohet qasja në internet për këtë aplikacion?</string>
 
     <string name="LoadingApps">Po ngarkohet lista e aplikacioneve</string>
     <string name="cleared">Regjistri u pastrua</string>
 
     <string name="InfoLoadingApps">Shfaqen vetëm aplikacionet me qasje në internet</string>
     <string name="always_on_info">Aktivizojeni këtë që asnjë aplikacion VPN të mos zëvendësojë Eclusa Firewall.\n\n1. Trokitni te OK dhe pastaj te ingranazhi pranë Eclusa Firewall.\n2. Aktivizoni “Rrjeti VPN gjithmonë aktiv”.\n3. Lëreni “Blloko lidhjet pa rrjetin VPN” të çaktivizuar, përndryshe aplikacionet që lejoni humbin qasjen në internet.</string>
-    <string name="dns_info">Blloko: Nëse keni caktuar një ofrues privat të DNS, p.sh. Cloudflare, Android e teston atë server sa herë që ndryshoni lejet e një aplikacioni në Eclusa Firewall dhe PARALAJMËRON: “Serveri privat DNS nuk mund të qaset”, sepse është i bllokuar. Mund ta shpërfillni pa rrezik këtë paralajmërim: aplikacionet e lejuara vazhdojnë të punojnë siç duhet.\n\nLejo: Mesazhi “Serveri privat DNS nuk mund të qaset” nuk shfaqet më kur ndryshoni lejet e një aplikacioni në Eclusa Firewall, por merrni një rrezik sigurie, sepse edhe aplikacionet e bllokuara mund të dërgojnë të dhëna jashtë përmes kërkimeve DNS.\n\nRekomandojmë: Blloko.</string>
+    <string name="dns_info">Blloko: Nëse keni caktuar një ofrues privat të DNS, p.sh. Cloudflare, Android e teston atë server sa herë që ndryshoni lejet e një aplikacioni në Eclusa Firewall dhe PARALAJMËRON: “Serveri privat DNS nuk mund të qaset”, sepse është i bllokuar. Mund ta shpërfillni pa rrezik këtë paralajmërim: aplikacionet e lejuara vazhdojnë të punojnë siç duhet.\n\nLejo: Mesazhi “Serveri privat DNS nuk mund të qaset” nuk shfaqet më kur ndryshoni lejet e një aplikacioni në Eclusa Firewall, por merrni një rrezik sigurie, sepse edhe aplikacionet e bllokuara mund të dërgojnë të dhëna jashtë përmes kërkimeve DNS.</string>
     <string name="language_system">Gjuha e sistemit</string>
 
     <string name="cannot_open">Ky telefon nuk ka aplikacion ose ekran për këtë</string>

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">İnternet erişimine izin ver</string>
+    <string name="apps_header">İnternet erişimi</string>
 
     <string name="activity_main_menu_apps_system">Sistem uygulamalarını göster</string>
     <string name="activity_main_menu_apps_toggle">Tümüne izin ver/engelle</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Çoğu uygulamanın bildirimlerini iletir</string>
     <string name="push_service_blocked"><annotation state="blocked">Engellendi:</annotation> diğer uygulamalar bildirimleri kaçırabilir</string>
     <string name="push_service_block">%s, uygulamalarınızın bildirimlerinin çoğunu iletir. Engellerseniz internet erişimi olan uygulamalar artık bildirim almayabilir.</string>
+    <string name="widget_allow">Bu uygulamanın internet erişimi açılsın mı?</string>
+    <string name="widget_block">Bu uygulamanın internet erişimi kapatılsın mı?</string>
 
     <string name="LoadingApps">Uygulama listesi yükleniyor</string>
     <string name="cleared">Günlük temizlendi</string>
 
     <string name="InfoLoadingApps">Yalnızca internet erişimi olan uygulamalar gösterilir</string>
     <string name="always_on_info">Hiçbir VPN uygulaması Eclusa Firewall\'un yerini almasın diye bunu açın.\n\n1. Tamam\'a, ardından Eclusa Firewall\'un yanındaki dişliye dokunun.\n2. “Her zaman açık VPN” seçeneğini açın.\n3. “VPN\'si olmayan bağlantıları engelle” seçeneğini kapalı bırakın, yoksa izin verdiğiniz uygulamalar internet erişimini kaybeder.</string>
-    <string name="dns_info">Engelle: Cloudflare gibi bir gizli DNS sağlayıcısı ayarladıysanız Android, Eclusa Firewall\'da bir uygulamanın izinlerini her değiştirdiğinizde bu sunucuyu test eder ve UYARIR: “Gizli DNS sunucusuna erişilemiyor”, çünkü sunucu engellenmiştir. Bu uyarıyı güvenle yok sayabilirsiniz: izin verilen uygulamalar düzgün çalışmaya devam eder.\n\nİzin ver: Eclusa Firewall\'da bir uygulamanın izinlerini değiştirdiğinizde “Gizli DNS sunucusuna erişilemiyor” mesajı artık görünmez, ancak güvenlik riski alırsınız, çünkü engellenen uygulamalar bile DNS sorguları yoluyla dışarıya veri gönderebilir.\n\nÖnerimiz: Engelle.</string>
+    <string name="dns_info">Engelle: Cloudflare gibi bir gizli DNS sağlayıcısı ayarladıysanız Android, Eclusa Firewall\'da bir uygulamanın izinlerini her değiştirdiğinizde bu sunucuyu test eder ve UYARIR: “Gizli DNS sunucusuna erişilemiyor”, çünkü sunucu engellenmiştir. Bu uyarıyı güvenle yok sayabilirsiniz: izin verilen uygulamalar düzgün çalışmaya devam eder.\n\nİzin ver: Eclusa Firewall\'da bir uygulamanın izinlerini değiştirdiğinizde “Gizli DNS sunucusuna erişilemiyor” mesajı artık görünmez, ancak güvenlik riski alırsınız, çünkü engellenen uygulamalar bile DNS sorguları yoluyla dışarıya veri gönderebilir.</string>
     <string name="language_system">Sistem dili</string>
 
     <string name="cannot_open">Bu telefonda bunun için bir uygulama veya ekran yok</string>

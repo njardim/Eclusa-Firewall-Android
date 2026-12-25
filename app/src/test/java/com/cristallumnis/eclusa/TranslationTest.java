@@ -95,10 +95,9 @@ public class TranslationTest {
         for (String language : languages) {
             Context context = phoneIn(language);
             String[] parts = context.getString(R.string.dns_info).split("\n\n");
-            assertEquals(language, 3, parts.length);
+            assertEquals(language, 2, parts.length);
             assertTrue(language, parts[0].startsWith(context.getString(R.string.dialog_block)));
             assertTrue(language, parts[1].startsWith(context.getString(R.string.dialog_allow)));
-            assertTrue(language, parts[2].contains(context.getString(R.string.dialog_block)));
         }
     }
 

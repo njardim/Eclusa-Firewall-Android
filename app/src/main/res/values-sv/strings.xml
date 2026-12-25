@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Tillåt internetåtkomst</string>
+    <string name="apps_header">Internetåtkomst</string>
 
     <string name="activity_main_menu_apps_system">Visa systemappar</string>
     <string name="activity_main_menu_apps_toggle">Tillåt/blockera alla</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Levererar aviseringar för de flesta appar</string>
     <string name="push_service_blocked"><annotation state="blocked">Blockerad:</annotation> andra appar kan missa aviseringar</string>
     <string name="push_service_block">%s levererar de flesta av dina appars aviseringar. Om du blockerar den kan appar med internetåtkomst sluta få aviseringar.</string>
+    <string name="widget_allow">Vill du slå på internetåtkomst för den här appen?</string>
+    <string name="widget_block">Vill du stänga av internetåtkomst för den här appen?</string>
 
     <string name="LoadingApps">Läser in applistan</string>
     <string name="cleared">Loggen har rensats</string>
 
     <string name="InfoLoadingApps">Endast appar med internetåtkomst visas</string>
     <string name="always_on_info">Aktivera detta så att ingen VPN-app ersätter Eclusa Firewall.\n\n1. Tryck på OK och sedan på kugghjulet bredvid Eclusa Firewall.\n2. Aktivera ”Alltid på-VPN”.\n3. Låt ”Blockera anslutningar utan VPN” vara avstängt, annars förlorar apparna du tillåter sin internetåtkomst.</string>
-    <string name="dns_info">Blockera: Om du har angett en privat DNS-leverantör, t.ex. Cloudflare, testar Android den servern varje gång du ändrar en apps behörigheter i Eclusa Firewall och VARNAR: ”Det går inte att komma åt den privata DNS-servern”, eftersom den är blockerad. Du kan tryggt ignorera varningen: de tillåtna apparna fungerar fortfarande som de ska.\n\nTillåt: Meddelandet ”Det går inte att komma åt den privata DNS-servern” visas inte längre när du ändrar en apps behörigheter i Eclusa Firewall, men du tar en säkerhetsrisk, eftersom även blockerade appar kan skicka ut data via DNS-sökningar.\n\nVi rekommenderar Blockera.</string>
+    <string name="dns_info">Blockera: Om du har angett en privat DNS-leverantör, t.ex. Cloudflare, testar Android den servern varje gång du ändrar en apps behörigheter i Eclusa Firewall och VARNAR: ”Det går inte att komma åt den privata DNS-servern”, eftersom den är blockerad. Du kan tryggt ignorera varningen: de tillåtna apparna fungerar fortfarande som de ska.\n\nTillåt: Meddelandet ”Det går inte att komma åt den privata DNS-servern” visas inte längre när du ändrar en apps behörigheter i Eclusa Firewall, men du tar en säkerhetsrisk, eftersom även blockerade appar kan skicka ut data via DNS-sökningar.</string>
     <string name="language_system">Systemspråk</string>
 
     <string name="cannot_open">Den här telefonen har ingen app eller skärm för det</string>

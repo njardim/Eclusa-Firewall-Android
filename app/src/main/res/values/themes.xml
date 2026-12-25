@@ -16,6 +16,14 @@
         <item name="android:dialogCornerRadius">16dp</item>
     </style>
 
+    <!-- See ActivityConfirm -->
+    <style name="OnlyDialog" parent="AppTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
     <!-- See dialog_subnet -->
     <style name="SubnetNumber">
         <item name="android:layout_width">wrap_content</item>

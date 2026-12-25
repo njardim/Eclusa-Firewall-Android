@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Zezwól na dostęp do internetu</string>
+    <string name="apps_header">Dostęp do internetu</string>
 
     <string name="activity_main_menu_apps_system">Pokaż aplikacje systemowe</string>
     <string name="activity_main_menu_apps_toggle">Zezwól/zablokuj wszystko</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Dostarcza powiadomienia większości aplikacji</string>
     <string name="push_service_blocked"><annotation state="blocked">Zablokowane:</annotation> inne aplikacje mogą nie otrzymać powiadomień</string>
     <string name="push_service_block">%s dostarcza większość powiadomień Twoich aplikacji. Po zablokowaniu aplikacje z dostępem do internetu mogą przestać otrzymywać powiadomienia.</string>
+    <string name="widget_allow">Włączyć tej aplikacji dostęp do internetu?</string>
+    <string name="widget_block">Wyłączyć tej aplikacji dostęp do internetu?</string>
 
     <string name="LoadingApps">Wczytywanie listy aplikacji</string>
     <string name="cleared">Dziennik wyczyszczony</string>
 
     <string name="InfoLoadingApps">Pokazywane są tylko aplikacje z dostępem do internetu</string>
     <string name="always_on_info">Włącz tę opcję, aby żadna aplikacja VPN nie zastąpiła Eclusa Firewall.\n\n1. Kliknij OK, a potem koło zębate obok Eclusa Firewall.\n2. Włącz „Stały VPN”.\n3. Pozostaw opcję „Blokuj połączenia bez VPN” wyłączoną, bo inaczej dozwolone aplikacje stracą dostęp do internetu.</string>
-    <string name="dns_info">Zablokuj: Jeśli masz ustawionego dostawcę prywatnego DNS, np. Cloudflare, Android sprawdza ten serwer za każdym razem, gdy zmieniasz uprawnienia aplikacji w Eclusa Firewall, i OSTRZEGA: „Brak dostępu do prywatnego serwera DNS”, ponieważ jest zablokowany. To ostrzeżenie można bezpiecznie zignorować: dozwolone aplikacje nadal działają prawidłowo.\n\nZezwól: Komunikat „Brak dostępu do prywatnego serwera DNS” przestaje się pojawiać, gdy zmieniasz uprawnienia aplikacji w Eclusa Firewall, ale podejmujesz ryzyko związane z bezpieczeństwem, ponieważ nawet zablokowane aplikacje mogą wysyłać dane na zewnątrz przez zapytania DNS.\n\nZalecamy: Zablokuj.</string>
+    <string name="dns_info">Zablokuj: Jeśli masz ustawionego dostawcę prywatnego DNS, np. Cloudflare, Android sprawdza ten serwer za każdym razem, gdy zmieniasz uprawnienia aplikacji w Eclusa Firewall, i OSTRZEGA: „Brak dostępu do prywatnego serwera DNS”, ponieważ jest zablokowany. To ostrzeżenie można bezpiecznie zignorować: dozwolone aplikacje nadal działają prawidłowo.\n\nZezwól: Komunikat „Brak dostępu do prywatnego serwera DNS” przestaje się pojawiać, gdy zmieniasz uprawnienia aplikacji w Eclusa Firewall, ale podejmujesz ryzyko związane z bezpieczeństwem, ponieważ nawet zablokowane aplikacje mogą wysyłać dane na zewnątrz przez zapytania DNS.</string>
     <string name="language_system">Język systemu</string>
 
     <string name="cannot_open">Ten telefon nie ma do tego aplikacji ani ekranu</string>

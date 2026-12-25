@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Ħalli l-aċċess għall-internet</string>
+    <string name="apps_header">Aċċess għall-internet</string>
 
     <string name="activity_main_menu_apps_system">Uri l-apps tas-sistema</string>
     <string name="activity_main_menu_apps_toggle">Ħalli/imblokka kollox</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Iwassal in-notifiki ta\' ħafna mill-apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Imblukkat:</annotation> apps oħra jistgħu jitilfu notifiki</string>
     <string name="push_service_block">%s iwassal il-biċċa l-kbira tan-notifiki tal-apps tiegħek. Jekk timblukkah, l-apps b\'aċċess għall-internet jistgħu ma jibqgħux jirċievu notifiki.</string>
+    <string name="widget_allow">Trid tixgħel l-aċċess għall-internet ta\' din l-app?</string>
+    <string name="widget_block">Trid titfi l-aċċess għall-internet ta\' din l-app?</string>
 
     <string name="LoadingApps">Il-lista tal-apps qed titgħabba</string>
     <string name="cleared">Il-log tħassar</string>
 
     <string name="InfoLoadingApps">Jintwerew biss l-apps b\'aċċess għall-internet</string>
     <string name="always_on_info">Ixgħel dan biex l-ebda app tal-VPN ma tieħu post Eclusa Firewall.\n\n1. Agħfas OK, u mbagħad ir-rota tas-snien ħdejn Eclusa Firewall.\n2. Ixgħel “Always-on VPN”.\n3. Ħalli “Block connections without VPN” mitfi, inkella l-apps li tippermetti jitilfu l-aċċess għall-internet.</string>
-    <string name="dns_info">Imblokka: Jekk issettjajt fornitur ta\' DNS privat, eż. Cloudflare, Android jittestja dak is-server kull darba li tibdel il-permessi ta\' app f\'Eclusa Firewall u JWISSIK: “Private DNS server cannot be accessed”, għax huwa mblukkat. Tista\' tinjora din it-twissija bla periklu: l-apps permessi jibqgħu jaħdmu sew.\n\nĦalli: Il-messaġġ “Private DNS server cannot be accessed” ma jidhirx aktar meta tibdel il-permessi ta\' app f\'Eclusa Firewall, imma tieħu riskju ta\' sigurtà, għax anke l-apps imblukkati jistgħu jibagħtu data \'l barra permezz ta\' tfittxijiet DNS.\n\nNirrakkomandaw: Imblokka.</string>
+    <string name="dns_info">Imblokka: Jekk issettjajt fornitur ta\' DNS privat, eż. Cloudflare, Android jittestja dak is-server kull darba li tibdel il-permessi ta\' app f\'Eclusa Firewall u JWISSIK: “Private DNS server cannot be accessed”, għax huwa mblukkat. Tista\' tinjora din it-twissija bla periklu: l-apps permessi jibqgħu jaħdmu sew.\n\nĦalli: Il-messaġġ “Private DNS server cannot be accessed” ma jidhirx aktar meta tibdel il-permessi ta\' app f\'Eclusa Firewall, imma tieħu riskju ta\' sigurtà, għax anke l-apps imblukkati jistgħu jibagħtu data \'l barra permezz ta\' tfittxijiet DNS.</string>
     <string name="language_system">Lingwa tas-sistema</string>
 
     <string name="cannot_open">Dan it-telefown m\'għandux app jew skrin għal dan</string>

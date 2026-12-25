@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">Ceadaigh rochtain idirlín</string>
+    <string name="apps_header">Rochtain idirlín</string>
 
     <string name="activity_main_menu_apps_system">Taispeáin aipeanna an chórais</string>
     <string name="activity_main_menu_apps_toggle">Ceadaigh/coisc gach ceann</string>
@@ -58,13 +58,15 @@
     <string name="push_service">Seachadann sé fógraí fhormhór na n-aipeanna</string>
     <string name="push_service_blocked"><annotation state="blocked">Coiscthe:</annotation> d\'fhéadfadh aipeanna eile fógraí a chailleadh</string>
     <string name="push_service_block">Seachadann %s formhór fhógraí na n-aipeanna atá agat. Má choisceann tú é, d\'fhéadfadh aipeanna a bhfuil rochtain idirlín acu stopadh d\'fhógraí a fháil.</string>
+    <string name="widget_allow">Ar mhaith leat rochtain idirlín na haipe seo a chur ar siúl?</string>
+    <string name="widget_block">Ar mhaith leat rochtain idirlín na haipe seo a mhúchadh?</string>
 
     <string name="LoadingApps">Liosta na n-aipeanna á lódáil</string>
     <string name="cleared">Glanadh an loga</string>
 
     <string name="InfoLoadingApps">Ní thaispeántar ach aipeanna a bhfuil rochtain idirlín acu</string>
     <string name="always_on_info">Cuir é seo ar siúl ionas nach nglacfaidh aon aip VPN áit Eclusa Firewall.\n\n1. Tapáil OK, agus ansin an giar in aice le Eclusa Firewall.\n2. Cuir “Always-on VPN” ar siúl.\n3. Fág “Block connections without VPN” múchta, nó caillfidh na haipeanna a cheadaíonn tú rochtain idirlín.</string>
-    <string name="dns_info">Coisc: Má shocraigh tú soláthraí DNS príobháideach, m.sh. Cloudflare, tástálann Android an freastalaí sin gach uair a athraíonn tú ceadanna aipe in Eclusa Firewall agus tugann sé RABHADH: “Private DNS server cannot be accessed”, mar go bhfuil sé coiscthe. Is féidir neamhaird a dhéanamh den rabhadh seo go sábháilte: leanann na haipeanna ceadaithe ag obair i gceart.\n\nCeadaigh: Ní thaispeántar an teachtaireacht “Private DNS server cannot be accessed” a thuilleadh nuair a athraíonn tú ceadanna aipe in Eclusa Firewall, ach tá riosca slándála ann, mar is féidir fiú le haipeanna coiscthe sonraí a sheoladh amach trí chuardaigh DNS.\n\nMolaimid: Coisc.</string>
+    <string name="dns_info">Coisc: Má shocraigh tú soláthraí DNS príobháideach, m.sh. Cloudflare, tástálann Android an freastalaí sin gach uair a athraíonn tú ceadanna aipe in Eclusa Firewall agus tugann sé RABHADH: “Private DNS server cannot be accessed”, mar go bhfuil sé coiscthe. Is féidir neamhaird a dhéanamh den rabhadh seo go sábháilte: leanann na haipeanna ceadaithe ag obair i gceart.\n\nCeadaigh: Ní thaispeántar an teachtaireacht “Private DNS server cannot be accessed” a thuilleadh nuair a athraíonn tú ceadanna aipe in Eclusa Firewall, ach tá riosca slándála ann, mar is féidir fiú le haipeanna coiscthe sonraí a sheoladh amach trí chuardaigh DNS.</string>
     <string name="language_system">Teanga an chórais</string>
 
     <string name="cannot_open">Níl aip ná scáileán ag an bhfón seo chuige sin</string>

@@ -35,9 +35,10 @@ public class ServiceFW extends VpnService {
     private static String excludedSubnet = "";
     private static boolean dnsBlocked = true;
 
-    // If the new VPN names the same apps as the old one, Android keeps the UIDs of the old one.
-    // But an app that is installed again has another UID, and would not be blocked. So the list
-    // has to differ when the UIDs do: naming ourselves twice does that, and blocks nothing more.
+    // If the new VPN names the same apps as the old one, Android does not replace the old one, but
+    // changes it. Then it keeps the old UIDs, and an app that is installed again would not be blocked.
+    // It also keeps what it found out about private DNS, and warns for minutes about what no longer is.
+    // So the list has to differ if either changes: naming ourselves twice does that, and blocks nothing more.
     private static boolean namedTwice = false;
 
     // The tunnel is up, but no service was started that looks after it: see phoneStarted()
@@ -249,7 +250,8 @@ public class ServiceFW extends VpnService {
 
     // Returns false if Android does not let us be the VPN. It can also throw an exception
     private static boolean openTunnel(Builder builder, Set<Integer> uids, boolean blocksDns) {
-        boolean nameTwice = uids.equals(blockedUids) ? namedTwice : !namedTwice;
+        boolean sameNetwork = uids.equals(blockedUids) && (blocksDns == dnsBlocked);
+        boolean nameTwice = sameNetwork ? namedTwice : !namedTwice;
         if (nameTwice) {
             addOurselves(builder);
         }
@@ -257,9 +259,7 @@ public class ServiceFW extends VpnService {
         // An old VPN stays up until the new one has replaced it. Closing it first would let
         // every blocked app out in between. If the new one fails we still have the old one.
         // There is still a short gap: Android 17 removes the rules of the old VPN just before it
-        // adds those of the new one. And if we block DNS, Android tests a private DNS provider in
-        // each new VPN, and warns the user that it failed. Nothing we can do about either, except
-        // not replacing it.
+        // adds those of the new one. Nothing we can do about that, except not replacing it.
         ParcelFileDescriptor newInterface = builder.establish();
         if (newInterface == null) {
             return false;

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_header">允许访问互联网</string>
+    <string name="apps_header">互联网访问权限</string>
 
     <string name="activity_main_menu_apps_system">显示系统应用</string>
     <string name="activity_main_menu_apps_toggle">全部允许/阻止</string>
@@ -58,13 +58,15 @@
     <string name="push_service">负责传送大多数应用的通知</string>
     <string name="push_service_blocked"><annotation state="blocked">已阻止：</annotation>其他应用可能会错过通知</string>
     <string name="push_service_block">%s 负责传送您的应用的大部分通知。如果阻止它，可以访问互联网的应用可能会收不到通知。</string>
+    <string name="widget_allow">要开启此应用的互联网访问权限吗？</string>
+    <string name="widget_block">要关闭此应用的互联网访问权限吗？</string>
 
     <string name="LoadingApps">正在加载应用列表</string>
     <string name="cleared">日志已清除</string>
 
     <string name="InfoLoadingApps">仅显示可以访问互联网的应用</string>
     <string name="always_on_info">开启此功能，以免其他 VPN 应用取代 Eclusa Firewall。\n\n1. 点按“确定”，然后点按 Eclusa Firewall 旁边的齿轮图标。\n2. 开启“始终开启的 VPN”。\n3. 让“屏蔽未使用 VPN 的所有连接”保持关闭，否则您允许的应用将无法访问互联网。</string>
-    <string name="dns_info">阻止：如果您设置了私人 DNS 提供商（例如 Cloudflare），每当您在 Eclusa Firewall 中更改应用的权限时，Android 都会测试该服务器，并发出警告：“无法访问私人 DNS 服务器”，因为它已被阻止。您可以放心忽略此警告：允许的应用仍可正常使用。\n\n允许：在 Eclusa Firewall 中更改应用的权限时，不再显示“无法访问私人 DNS 服务器”这一消息，但存在安全风险，因为即使是被阻止的应用，也可以通过 DNS 查询向外发送数据。\n\n我们建议选择：阻止。</string>
+    <string name="dns_info">阻止：如果您设置了私人 DNS 提供商（例如 Cloudflare），每当您在 Eclusa Firewall 中更改应用的权限时，Android 都会测试该服务器，并发出警告：“无法访问私人 DNS 服务器”，因为它已被阻止。您可以放心忽略此警告：允许的应用仍可正常使用。\n\n允许：在 Eclusa Firewall 中更改应用的权限时，不再显示“无法访问私人 DNS 服务器”这一消息，但存在安全风险，因为即使是被阻止的应用，也可以通过 DNS 查询向外发送数据。</string>
     <string name="language_system">系统语言</string>
 
     <string name="cannot_open">此手机没有可执行该操作的应用或界面</string>

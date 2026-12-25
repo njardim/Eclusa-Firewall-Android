@@ -1,6 +1,6 @@
-<!-- ic_shield in color: the firewall is on -->
+<!-- ic_shield in color: the firewall is on. As large as in the icon of the app, or that is blurred in a widget -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp"
+    android:width="76dp" android:height="76dp"
     android:viewportWidth="24" android:viewportHeight="24">
     <path android:fillColor="#FFFFFF"
         android:pathData="M11.1,2.31L3.75,4.86V11.84C3.75,16.7 6.9,19.9 11.1,21.62Z" />

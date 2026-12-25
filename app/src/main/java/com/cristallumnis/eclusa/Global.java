@@ -87,8 +87,6 @@ public class Global extends Application {
 
     static final String REBUILD_APPS_DONE = "com.cristallumnis.eclusa.REBUILD_GUI_APP_LIST";
     static final String FIREWALL_STATE_CHANGE = "com.cristallumnis.eclusa.FIREWALL_STATE_CHANGE";
-    static final String TOGGLE = "com.cristallumnis.eclusa.TOGGLE";
-    static final String TOGGLEAPP = "com.cristallumnis.eclusa.TOGGLEAPP";
 
     // What the service has to do, and why
     static final String FIREWALL_START = "fw_start";
@@ -147,18 +145,16 @@ public class Global extends Application {
             }
         }, packages);
 
-        // The user set, changed or removed their private DNS provider: see blocksDns()
+        // The user set or removed their private DNS provider: see blocksDns()
         ContentObserver dns = new ContentObserver(new Handler(Looper.getMainLooper())) {
             @Override
             public void onChange(boolean selfChange) {
-                checkDnsChoice();
                 restartFirewall();
             }
         };
         for (String setting : new String[]{PRIVATE_DNS_MODE, PRIVATE_DNS_PROVIDER}) {
             getContentResolver().registerContentObserver(Settings.Global.getUriFor(setting), false, dns);
         }
-        checkDnsChoice();
 
         Logs.myLog("Global - onCreate()", 2);
 
@@ -246,54 +242,28 @@ public class Global extends Application {
     //
     // Can blocked apps look up the address of a server? They cannot connect to it in any case.
     //
-    // Only the warnings of Android are a reason to allow it, and it only warns if the user has set a
-    // private DNS provider: see ServiceFW.openTunnel(). So the user allows it for the provider that
-    // they have now. Without one, or with another one, it is blocked. If they come back to this one,
-    // it is a new one to us: see checkDnsChoice().
+    // If the user has set a private DNS provider, Android tests it in every VPN, and warns the user if
+    // that fails. So then we only block it if the user wants that. Otherwise nothing speaks against it.
     //
     static boolean blocksDns() {
-        String provider = getPrivateDns();
-        return provider.isEmpty() || !provider.equals(prefs().getString("settingsDnsAllowedFor", ""));
+        return !hasPrivateDns() || prefs().getBoolean("settingsBlockPrivateDns", false);
     }
 
-    static void setBlocksDns(boolean blocks) {
-        prefs().edit().putString("settingsDnsAllowedFor", blocks ? "" : getPrivateDns()).apply();
+    static void setBlocksPrivateDns(boolean blocks) {
+        prefs().edit().putBoolean("settingsBlockPrivateDns", blocks).apply();
         restartFirewall();
     }
 
-    // Forget that the user allowed it, if that was for a provider that they no longer have
-    private static void checkDnsChoice() {
-        if (blocksDns()) {
-            prefs().edit().remove("settingsDnsAllowedFor").apply();
-        }
-    }
-
-    // Explain the warning of Android once, before the first time
-    static boolean isDnsWarningNew() {
-        return hasPrivateDns() && blocksDns() && !prefs().getBoolean("settingsDnsAsked", false);
-    }
-
-    static void setDnsAsked() {
-        prefs().edit().putBoolean("settingsDnsAsked", true).apply();
-    }
-
+    // Not with the ConnectivityManager: that needs a permission, and any app can read this
     static boolean hasPrivateDns() {
-        return !getPrivateDns().isEmpty();
-    }
-
-    // The name of the provider, or "" if the user has not set one. Not with the ConnectivityManager:
-    // that needs a permission, and any app can read this
-    private static String getPrivateDns() {
         ContentResolver android = mContext.getContentResolver();
         try {
-            if ("hostname".equals(Settings.Global.getString(android, PRIVATE_DNS_MODE))) {
-                String provider = Settings.Global.getString(android, PRIVATE_DNS_PROVIDER);
-                return (provider == null) ? "" : provider;
-            }
+            return "hostname".equals(Settings.Global.getString(android, PRIVATE_DNS_MODE))
+                    && !TextUtils.isEmpty(Settings.Global.getString(android, PRIVATE_DNS_PROVIDER));
         } catch (SecurityException e) {
             Logs.myLog("Cannot read the DNS settings: " + e, 1); // not on every phone, it seems
+            return false;
         }
-        return "";
     }
 
     // Unless the user turned it off, only the user can let a new app out
@@ -374,27 +344,57 @@ public class Global extends Application {
         }
     }
 
-    // The user wants to block an app, or to allow it if it was blocked: from any screen or widget
-    static void toggleApp(int uid) {
-        setApps(Collections.singletonList(uid), Rules.isBlocked(Rules.get(uid)) ? Rules.ALLOWED : Rules.BLOCKED);
+    // On or off? In both cases the user has to confirm it
+    static AlertDialog.Builder askAboutFirewall(Context context, Runnable start) {
+        boolean on = getFirewallState();
+        return new AlertDialog.Builder(context)
+                .setTitle(on ? R.string.disable_firewall : R.string.enable_firewall)
+                .setMessage(on ? R.string.disable_firewall_message : R.string.enable_firewall_message)
+                .setPositiveButton(android.R.string.ok, (dialog, button) -> {
+                    if (on) {
+                        sendCommand(FIREWALL_STOP);
+                    } else {
+                        start.run();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null);
     }
 
-    // The same from a screen, where we can ask first if it affects other apps
+    // The user wants to block an app in a list, or to allow it if it was blocked
     static void toggleApp(Context context, AppInfo app, Runnable done) {
-        if (!app.push || Rules.isBlocked(Rules.get(app.UID2))) {
-            toggleApp(app.UID2);
+        boolean blocked = Rules.isBlocked(Rules.get(app.UID2));
+        if (app.push && !blocked) {
+            askToBlockPushService(context, app.UID2, app.name, done).show();
+        } else {
+            setApp(app.UID2, !blocked);
             done.run();
-            return;
         }
-        new AlertDialog.Builder(context)
+    }
+
+    // This affects other apps too, so ask first
+    static AlertDialog.Builder askToBlockPushService(Context context, int uid, CharSequence name, Runnable done) {
+        return askAboutApp(context, uid, done)
                 .setTitle(R.string.dialog_warning)
-                .setMessage(context.getString(R.string.push_service_block, app.name))
+                .setMessage(context.getString(R.string.push_service_block, name));
+    }
+
+    // Allow or block? Nothing changes if the user closes it, or chooses what it is already
+    static AlertDialog.Builder askAboutApp(Context context, int uid, Runnable done) {
+        return new AlertDialog.Builder(context)
                 .setPositiveButton(R.string.dialog_block, (dialog, button) -> {
-                    setApps(Collections.singletonList(app.UID2), Rules.BLOCKED);
+                    setApp(uid, true);
                     done.run();
                 })
-                .setNegativeButton(R.string.dialog_allow, null)
-                .show();
+                .setNegativeButton(R.string.dialog_allow, (dialog, button) -> {
+                    setApp(uid, false);
+                    done.run();
+                });
+    }
+
+    private static void setApp(int uid, boolean block) {
+        if (Rules.isBlocked(Rules.get(uid)) != block) {
+            setApps(Collections.singletonList(uid), block ? Rules.BLOCKED : Rules.ALLOWED);
+        }
     }
 
     static void setApps(Collection<Integer> uids, int fw) {
@@ -679,7 +679,7 @@ public class Global extends Application {
         notificationManager.createNotificationChannel(channel);
     }
 
-    // What our notifications do when the user taps on them, and a widget while the firewall is off
+    // What our notifications do when the user taps on them
     static PendingIntent openGUI() {
         return PendingIntent.getActivity(mContext, 0, new Intent(mContext, ActivityMain.class),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

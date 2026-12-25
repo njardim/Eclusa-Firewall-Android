@@ -102,6 +102,15 @@
                 android:resource="@xml/widget_2" />
         </receiver>
 
+        <!-- What a tap on a widget opens. Gone once the user leaves it, or they would find an old question later -->
+        <activity android:name=".ActivityConfirm"
+            android:exported="false"
+            android:theme="@style/OnlyDialog"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:excludeFromRecents="true" />
+
         <!-- Exported for launchers that start it themselves -->
         <activity android:name=".Widget2Configure"
             android:exported="true"

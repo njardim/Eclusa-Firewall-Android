@@ -2,7 +2,6 @@ package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
@@ -20,6 +19,7 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.provider.Settings;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
@@ -99,11 +99,15 @@ public class GuiTest extends FirewallTestCase {
         return Shadow.extract(AppWidgetManager.getInstance(app));
     }
 
-    private void addWidget(int id) {
+    private void addWidget(int id, Class<?> widget) {
         AppWidgetProviderInfo info = new AppWidgetProviderInfo();
-        info.provider = new ComponentName(app, Widget2Provider.class);
-        info.initialLayout = R.layout.widget2_layout;
+        info.provider = new ComponentName(app, widget);
+        info.initialLayout = R.layout.widget;
         widgets().addBoundWidget(id, info);
+    }
+
+    private void addWidget(int id) {
+        addWidget(id, Widget2Provider.class);
     }
 
     private void configureWidget(int id, int uid) {
@@ -114,33 +118,122 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(Activity.RESULT_OK, shadowOf(screen).getResultCode());
     }
 
-    private void tapWidget(int id) {
-        widgets().getViewFor(id).findViewById(R.id.widget2_badge).performClick();
+    /** Android opens the screen that the widget asks for. */
+    private Activity tapWidget(int id) {
+        startedActivities().clearNextStartedActivities();
+        widgets().getViewFor(id).findViewById(R.id.widget_icon).performClick();
         ShadowLooper.idleMainLooper();
+        Intent question = startedActivities().getNextStartedActivity();
+        assertEquals(ActivityConfirm.class.getName(), question.getComponent().getClassName());
+
+        ShadowDialog.reset();
+        Activity screen = Robolectric.buildActivity(ActivityConfirm.class, question).setup().get();
+        ShadowLooper.idleMainLooper();
+        assertEquals(latestDialog() == null, screen.isFinishing());
+        return screen;
     }
 
-    private void assertBadge(int drawable, int id) {
-        ImageView badge = widgets().getViewFor(id).findViewById(R.id.widget2_badge);
-        assertEquals(drawable, shadowOf(badge.getDrawable()).getCreatedFromResId());
+    private ShadowApplication startedActivities() {
+        return Shadow.extract(app);
     }
 
+    /** The widget asked nothing, but opened this screen. */
+    private Intent assertOpened(Class<? extends Activity> screen) {
+        assertNull(latestDialog());
+        Intent opened = startedActivities().getNextStartedActivity();
+        assertEquals(screen.getName(), opened.getComponent().getClassName());
+        return opened;
+    }
+
+    private void assertState(int drawable, int id) {
+        Drawable state = ((ImageView) widgets().getViewFor(id).findViewById(R.id.widget_state)).getDrawable();
+        assertEquals(drawable, (state == null) ? 0 : shadowOf(state).getCreatedFromResId());
+    }
+
+    private void startFirewall() {
+        send(service(), Global.FIREWALL_START);
+        ShadowLooper.idleMainLooper();
+        drainStartedServices();
+    }
+
+    /** As in the list: ON and green is allowed, OFF and red is blocked. */
     @Test
-    public void eachWidgetBlocksItsOwnApp() {
+    public void eachWidgetChangesItsOwnApp() {
         installAllowed("alpha.app", ALPHA);
         installAllowed("beta.app", BETA);
         addWidget(11);
         addWidget(22);
         configureWidget(11, ALPHA);
         configureWidget(22, BETA);
-        send(service(), Global.FIREWALL_START);
-        ShadowLooper.idleMainLooper();
+        startFirewall();
+        assertState(R.drawable.widget_state_on, 11);
+        assertState(R.drawable.widget_state_on, 22);
 
-        tapWidget(22);
+        Activity screen = tapWidget(22);
+        assertEquals("beta.app", shadowOf(latestDialog()).getTitle());
+        assertEquals(app.getString(R.string.widget_block), message(latestDialog()));
+        assertEquals("Beta", Rules.ALLOWED, Rules.get(BETA));
+        press(AlertDialog.BUTTON_POSITIVE);
 
+        assertTrue(screen.isFinishing());
         assertEquals("Alpha", Rules.ALLOWED, Rules.get(ALPHA));
         assertEquals("Beta", Rules.BLOCKED, Rules.get(BETA));
-        assertBadge(R.drawable.badge_off, 11);
-        assertBadge(R.drawable.badge_on, 22);
+        assertEquals(Global.FIREWALL_RESTART, nextCommand());
+        assertState(R.drawable.widget_state_on, 11);
+        assertState(R.drawable.widget_state_off, 22);
+
+        tapWidget(22);
+        assertEquals(app.getString(R.string.widget_allow), message(latestDialog()));
+        press(AlertDialog.BUTTON_NEGATIVE);
+        assertEquals("Beta", Rules.ALLOWED, Rules.get(BETA));
+        assertState(R.drawable.widget_state_on, 22);
+    }
+
+    /** A tap by accident. */
+    @Test
+    public void widgetChangesNothingUnlessTheUserConfirmsIt() {
+        installAllowed("alpha.app", ALPHA);
+        addWidget(11);
+        configureWidget(11, ALPHA);
+        addWidget(33, Widget1Provider.class);
+        startFirewall();
+
+        Activity screen = tapWidget(11);
+        latestDialog().cancel();
+        ShadowLooper.idleMainLooper();
+        assertTrue(screen.isFinishing());
+
+        tapWidget(11);
+        press(AlertDialog.BUTTON_NEGATIVE); // it is allowed already
+
+        tapWidget(33);
+        press(AlertDialog.BUTTON_NEGATIVE);
+
+        assertEquals(Rules.ALLOWED, Rules.get(ALPHA));
+        assertTrue(Global.getFirewallState());
+        assertNull(nextCommand());
+    }
+
+    @Test
+    public void widgetTurnsTheFirewallOnAndOff() {
+        addWidget(33, Widget1Provider.class);
+        Global.updateMyWidgets();
+        ShadowLooper.idleMainLooper();
+        assertState(R.drawable.widget_state_off, 33);
+
+        tapWidget(33);
+        assertEquals(app.getString(R.string.enable_firewall_message), message(latestDialog()));
+        assertNull(nextCommand());
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(Global.FIREWALL_WIDGET, nextCommand());
+
+        startFirewall();
+        assertState(R.drawable.widget_state_on, 33);
+        tapWidget(33);
+        assertEquals(app.getString(R.string.disable_firewall_message), message(latestDialog()));
+        assertNull(nextCommand());
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(Global.FIREWALL_STOP, nextCommand());
     }
 
     /** Then no app is blocked, whatever its rule says. */
@@ -149,14 +242,25 @@ public class GuiTest extends FirewallTestCase {
         installBlocked("alpha.app", ALPHA);
         addWidget(11);
         configureWidget(11, ALPHA);
-        assertBadge(R.drawable.badge_off, 11);
-        ShadowApplication shadow = Shadow.extract(app);
-        shadow.clearNextStartedActivities();
+        assertState(R.drawable.widget_state_on, 11);
 
         tapWidget(11);
 
-        assertEquals(ActivityMain.class.getName(), shadow.getNextStartedActivity().getComponent().getClassName());
+        assertOpened(ActivityMain.class);
         assertTrue(Rules.isBlocked(Rules.get(ALPHA)));
+    }
+
+    /** Android restored it from another phone. It must not ask about the firewall. */
+    @Test
+    public void widgetWithoutAnAppAsksForOne() {
+        addWidget(11);
+        Global.updateMyWidgets();
+        startFirewall();
+        assertState(0, 11);
+
+        tapWidget(11);
+
+        assertEquals(11, assertOpened(Widget2Configure.class).getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0));
     }
 
     @Test
@@ -167,14 +271,11 @@ public class GuiTest extends FirewallTestCase {
         uninstall("alpha.app");
         Global.updateMyWidgets();
         ShadowLooper.idleMainLooper();
-        ShadowApplication shadow = Shadow.extract(app);
-        shadow.clearNextStartedActivities();
+        assertState(0, 11);
 
         tapWidget(11);
 
-        Intent configure = shadow.getNextStartedActivity();
-        assertEquals(Widget2Configure.class.getName(), configure.getComponent().getClassName());
-        assertEquals(11, configure.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0));
+        assertEquals(11, assertOpened(Widget2Configure.class).getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0));
     }
 
     @Test
@@ -297,31 +398,31 @@ public class GuiTest extends FirewallTestCase {
         installAllowed("alpha.app", ALPHA);
         addWidget(11);
         configureWidget(11, ALPHA);
-        send(service(), Global.FIREWALL_START);
-        ShadowLooper.idleMainLooper();
-        assertBadge(R.drawable.badge_off, 11);
+        startFirewall();
+        assertState(R.drawable.widget_state_on, 11);
 
         choose(mainScreen(), R.id.action_apps_toggle);
         press(AlertDialog.BUTTON_POSITIVE);
 
         assertEquals(Rules.BLOCKED, Rules.get(ALPHA));
-        assertBadge(R.drawable.badge_on, 11);
+        assertState(R.drawable.widget_state_off, 11);
     }
 
     @Test
-    public void theBadgeOfAWidgetIsOnItsTileInACellOfAnyShape() {
+    public void theStateOfAWidgetIsOnItsIconInACellOfAnyShape() {
         for (int[] cell : new int[][]{{200, 200}, {200, 300}, {300, 200}}) {
-            View widget = View.inflate(Global.getContext(), R.layout.widget2_layout, null);
+            View widget = View.inflate(Global.getContext(), R.layout.widget, null);
+            ((ImageView) widget.findViewById(R.id.widget_state)).setImageResource(R.drawable.widget_state_on);
             widget.measure(View.MeasureSpec.makeMeasureSpec(cell[0], View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(cell[1], View.MeasureSpec.EXACTLY));
             widget.layout(0, 0, cell[0], cell[1]);
 
-            // The badge has a border, and the icon a padding
-            RectF icon = drawnAt(widget, R.id.widget2_icon);
-            RectF badge = drawnAt(widget, R.id.widget2_badge);
-            assertEquals(icon.centerX(), badge.centerX(), 1);
-            assertEquals(icon.centerY(), badge.centerY(), 1);
-            assertTrue(badge.contains(icon));
+            // The state is as large as the widget, and the icon has a padding
+            RectF icon = drawnAt(widget, R.id.widget_icon);
+            RectF state = drawnAt(widget, R.id.widget_state);
+            assertEquals(icon.centerX(), state.centerX(), 1);
+            assertEquals(icon.centerY(), state.centerY(), 1);
+            assertTrue(state.contains(icon));
         }
     }
 
@@ -424,75 +525,43 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(allowed, !Rules.isBlocked(Rules.get(uid)));
     }
 
-    /** One tap on a widget must not silence every app. */
+    /** The question says that it silences every app, and it is the only one. */
     @Test
-    public void widgetOfThePushServiceAsksBeforeItBlocks() {
+    public void widgetOfThePushServiceSaysWhatBlockingItDoes() {
         installPushService(ApplicationInfo.FLAG_SYSTEM);
         addWidget(11);
         Global.getAppList();
         Rules.setWidget(11, PUSH);
-        send(service(), Global.FIREWALL_START);
-        ShadowLooper.idleMainLooper();
+        startFirewall();
         assertAllowed(PUSH, false); // it was new
-        ShadowApplication shadow = Shadow.extract(app);
-        shadow.clearNextStartedActivities();
 
         tapWidget(11);
-        assertAllowed(PUSH, true);
-        assertNull(shadow.getNextStartedActivity());
-
-        tapWidget(11);
-        assertAllowed(PUSH, true);
-        Intent ask = shadow.getNextStartedActivity();
-        assertEquals(ActivityMain.class.getName(), ask.getComponent().getClassName());
-
-        prefs.edit().putBoolean("settingsAlwaysOnAsked", true).commit();
-        ActivityController<ActivityMain> main = Robolectric.buildActivity(ActivityMain.class).setup();
-        ShadowLooper.idleMainLooper();
-        ShadowDialog.reset();
-        main.pause().newIntent(ask).resume();
-        ShadowLooper.idleMainLooper();
-        assertEquals(app.getString(R.string.push_service_block, "Google Play services"), message(latestDialog()));
+        assertEquals(app.getString(R.string.widget_allow), message(latestDialog()));
         press(AlertDialog.BUTTON_NEGATIVE);
         assertAllowed(PUSH, true);
 
-        main.pause().resume(); // it does not ask again
-        ShadowLooper.idleMainLooper();
-        assertEquals(1, ShadowDialog.getShownDialogs().size());
-
-        main.pause().newIntent(new Intent(ask).putExtras(ask)
-                .putExtra(ActivityMain.EXTRA_BLOCK_PUSH_SERVICE, true)).resume();
-        ShadowLooper.idleMainLooper();
-        press(AlertDialog.BUTTON_POSITIVE);
+        for (int button : new int[]{AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_POSITIVE}) {
+            tapWidget(11);
+            assertEquals(app.getString(R.string.push_service_block, "Google Play services"), message(latestDialog()));
+            assertAllowed(PUSH, true);
+            press(button);
+            assertEquals(1, ShadowDialog.getShownDialogs().size());
+        }
         assertAllowed(PUSH, false);
     }
 
-    /** Two quick taps: the second one comes before the widget shows what the first one did. */
-    @Test
-    public void quickSecondTapDoesNotBlockThePushService() {
-        installPushService(ApplicationInfo.FLAG_SYSTEM);
-        addWidget(11);
-        Global.getAppList();
-        Rules.setWidget(11, PUSH);
-        Intent tap = new Intent(Global.TOGGLEAPP).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 11);
-
-        new Widget2Provider().onReceive(app, tap);
-        new Widget2Provider().onReceive(app, tap);
-
-        assertAllowed(PUSH, true);
-    }
-
-    /** Or nothing would seem to happen if the user does not want notifications. */
+    /** Android has to ask too. One question of ours is enough. */
     @Test
     public void widgetOpensTheAppIfTheUserHasToAgreeFirst() {
         ShadowVpnService.setPrepareResult(new Intent("consent"));
-        ShadowApplication shadow = Shadow.extract(app);
-        shadow.clearNextStartedActivities();
+        addWidget(33, Widget1Provider.class);
+        Global.updateMyWidgets();
+        ShadowLooper.idleMainLooper();
 
-        new Widget1Provider().onReceive(app, new Intent(Global.TOGGLE));
+        tapWidget(33);
 
+        assertOpened(ActivityMain.class);
         assertNull(nextCommand());
-        assertEquals(ActivityMain.class.getName(), shadow.getNextStartedActivity().getComponent().getClassName());
         ActivityMain screen = mainScreen();
         ShadowLooper.idleMainLooper();
         assertEquals(app.getString(R.string.enable_firewall_message), message(latestDialog()));
@@ -648,99 +717,24 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(Arrays.asList("Agenda", "Navegador"), listed(screen));
     }
 
-    /** Android would warn about it, and the user would not know why. */
+    /** Android has nothing to warn about, so we have nothing to explain. */
     @Test
-    public void explainsPrivateDnsBeforeTheFirewallStarts() {
+    public void firewallStartsWithoutAWordAboutDns() {
         privateDns("one.one.one.one");
         ActivityMain screen = mainScreen();
-
-        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
-        press(AlertDialog.BUTTON_POSITIVE);
-        assertEquals(app.getString(R.string.dns_info), message(latestDialog()));
-        assertNull(nextCommand());
-
-        press(AlertDialog.BUTTON_POSITIVE);
-        assertEquals(Global.FIREWALL_START, nextCommand());
-        assertNull(nextCommand());
-        assertTrue(Global.blocksDns());
-        assertFalse(Global.isDnsWarningNew());
-    }
-
-    @Test
-    public void userCanAllowDnsBeforeTheFirewallStarts() {
-        privateDns("one.one.one.one");
-        ActivityMain screen = mainScreen();
-        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
-        press(AlertDialog.BUTTON_POSITIVE);
-
-        press(AlertDialog.BUTTON_NEGATIVE);
-
-        assertFalse(Global.blocksDns());
-        assertEquals(Global.FIREWALL_START, nextCommand());
-    }
-
-    /** If the user closes it in another way they have not taken the risk. */
-    @Test
-    public void dnsStaysBlockedWithoutAnAnswer() {
-        privateDns("one.one.one.one");
-        ActivityMain screen = mainScreen();
-        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
-        press(AlertDialog.BUTTON_POSITIVE);
-
-        latestDialog().cancel();
         ShadowLooper.idleMainLooper();
+        ShadowDialog.reset();
 
-        assertTrue(Global.blocksDns());
-        assertEquals(Global.FIREWALL_START, nextCommand());
-    }
-
-    /** Android starts the screen again, and closes the question. */
-    @Test
-    public void firewallStartsAlthoughTheUserTurnsThePhone() {
-        privateDns("one.one.one.one");
-        ActivityController<ActivityMain> screen = Robolectric.buildActivity(ActivityMain.class).setup();
-        screen.get().findViewById(R.id.activity_main_firewall_icon).performClick();
-        press(AlertDialog.BUTTON_POSITIVE);
-        AlertDialog closed = latestDialog();
-
-        screen.recreate();
-        ShadowLooper.idleMainLooper();
-        assertNotSame(closed, latestDialog());
-        assertEquals(app.getString(R.string.dns_info), message(latestDialog()));
-        assertNull(nextCommand());
+        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
+        assertEquals(app.getString(R.string.enable_firewall_message), message(latestDialog()));
         press(AlertDialog.BUTTON_POSITIVE);
 
         assertEquals(Global.FIREWALL_START, nextCommand());
-    }
-
-    /** Android does not test it then: nothing to explain. */
-    @Test
-    public void saysNothingAboutDnsWithoutAProvider() {
-        for (String mode : new String[]{null, "opportunistic", "off"}) {
-            privateDns("one.one.one.one");
-            Settings.Global.putString(app.getContentResolver(), "private_dns_mode", mode);
-            assertFalse(Global.isDnsWarningNew());
-            assertFalse(menuItem(mainScreen(), R.id.action_dns).isVisible());
-        }
-    }
-
-    /** The user can turn the firewall on without us, and choose a provider later. */
-    @Test
-    public void asksOneThingAtATime() {
-        privateDns("one.one.one.one");
-        ActivityMain screen = startedFirewall();
-
-        assertEquals(app.getString(R.string.dns_info), message(latestDialog()));
         assertEquals(1, ShadowDialog.getShownDialogs().size());
-        press(AlertDialog.BUTTON_POSITIVE);
-        assertEquals(app.getString(R.string.always_on_info), message(latestDialog()));
-        assertEquals(2, ShadowDialog.getShownDialogs().size());
-        press(AlertDialog.BUTTON_NEGATIVE);
-
         Global.setFirewallState(true);
         ShadowLooper.idleMainLooper();
+        assertEquals(app.getString(R.string.always_on_info), message(latestDialog()));
         assertEquals(2, ShadowDialog.getShownDialogs().size());
-        assertFalse(screen.isFinishing());
     }
 
     @Test
@@ -764,24 +758,22 @@ public class GuiTest extends FirewallTestCase {
         return openMenu(screen).findItem(item);
     }
 
-    /** The user finds it blocked, right after "Always-on VPN". */
+    /** Right after "Always-on VPN", and OFF. */
     @Test
     public void menuShowsDnsOnceThereIsAProvider() {
         ActivityMain screen = mainScreen();
-        assertFalse(menuItem(screen, R.id.action_dns).isVisible());
+        for (String mode : new String[]{null, "opportunistic", "off"}) {
+            privateDns("one.one.one.one");
+            Settings.Global.putString(app.getContentResolver(), "private_dns_mode", mode);
+            assertFalse(menuItem(screen, R.id.action_dns).isVisible());
+        }
 
         privateDns("one.one.one.one");
         assertTrue(menuItem(screen, R.id.action_dns).isVisible());
-        assertTrue(menuItem(screen, R.id.action_dns).isChecked());
-
-        Global.setBlocksDns(false);
         assertFalse(menuItem(screen, R.id.action_dns).isChecked());
 
-        privateDns("dns.google");
+        Global.setBlocksPrivateDns(true);
         assertTrue(menuItem(screen, R.id.action_dns).isChecked());
-
-        privateDns(null);
-        assertFalse(menuItem(screen, R.id.action_dns).isVisible());
 
         Menu menu = openMenu(screen);
         int dns = 0;
@@ -793,19 +785,23 @@ public class GuiTest extends FirewallTestCase {
     }
 
     @Test
-    public void menuExplainsTheRiskOfAllowingDns() {
+    public void menuExplainsWhatBlockingDnsDoes() {
         privateDns("one.one.one.one");
         ActivityMain screen = mainScreen();
 
         assertEquals(app.getString(R.string.dns_info), message(choose(screen, R.id.action_dns)));
-        assertTrue(Global.blocksDns());
+        assertFalse(Global.blocksDns());
         press(AlertDialog.BUTTON_NEGATIVE);
         assertFalse(Global.blocksDns());
 
-        ShadowDialog.reset();
-        tapMenu(screen, R.id.action_dns); // back to the safe one
-        assertNull(latestDialog());
+        tapMenu(screen, R.id.action_dns);
+        press(AlertDialog.BUTTON_POSITIVE);
         assertTrue(Global.blocksDns());
+
+        ShadowDialog.reset();
+        tapMenu(screen, R.id.action_dns); // the warnings stop
+        assertNull(latestDialog());
+        assertFalse(Global.blocksDns());
     }
 
     private List<String> languageMenu(AlertDialog dialog) {
@@ -962,7 +958,7 @@ public class GuiTest extends FirewallTestCase {
     @Test
     @Config(qualifiers = "uk-rUA")
     public void speaksUkrainian() {
-        assertEquals("Дозволити доступ до інтернету", app.getString(R.string.apps_header));
+        assertEquals("Доступ до інтернету", app.getString(R.string.apps_header));
     }
 
     // Other apps can read what we send to the browser, and so can the site

@@ -82,19 +82,11 @@ public class PlatformTest extends FirewallTestCase {
     public void noForegroundServiceWithoutConsent() {
         ShadowVpnService.setPrepareResult(new Intent());
 
-        new Widget1Provider().onReceive(app, new Intent(app, Widget1Provider.class).setAction(Global.TOGGLE));
+        ServiceFW.start(app, Global.FIREWALL_WIDGET);
         ServiceFW.boot(app);
 
         assertNull(nextCommand());
         assertNotNull(notification(555));
-    }
-
-    @Test
-    public void widgetStartsTheFirewallWithConsent() {
-        new Widget1Provider().onReceive(app, new Intent(app, Widget1Provider.class).setAction(Global.TOGGLE));
-
-        assertEquals(Global.FIREWALL_WIDGET, nextCommand());
-        assertNull(notification(555));
     }
 
     // Android 12 throws an exception if we do not say so
@@ -104,24 +96,23 @@ public class PlatformTest extends FirewallTestCase {
         for (Class<?> widget : Arrays.asList(Widget1Provider.class, Widget2Provider.class)) {
             AppWidgetProviderInfo info = new AppWidgetProviderInfo();
             info.provider = new ComponentName(app, widget);
-            info.initialLayout = R.layout.widget1_layout;
+            info.initialLayout = R.layout.widget;
             ((ShadowAppWidgetManager) Shadow.extract(AppWidgetManager.getInstance(app))).addBoundWidget(id++, info);
         }
         installAllowed("alpha.app", 10300);
         Rules.setWidget(12, 10300);
 
-        Widget1Provider.update(app, 11);
-        Global.setFirewallState(true); // or it opens the app instead
-        Widget2Provider.update(app, 12);
+        new Widget1Provider().update(app, 11);
+        new Widget2Provider().update(app, 12);
         Global.notifyNewApps(Arrays.asList("New"));
 
-        assertImmutable(tap(Widget1Provider.class, Global.TOGGLE, 11));
-        assertImmutable(tap(Widget2Provider.class, Global.TOGGLEAPP, 12));
+        assertImmutable(tap(11));
+        assertImmutable(tap(12));
         assertImmutable(notification(200).contentIntent);
     }
 
-    private PendingIntent tap(Class<?> widget, String action, int id) {
-        return PendingIntent.getBroadcast(app, id, new Intent(app, widget).setAction(action),
+    private PendingIntent tap(int widget) {
+        return PendingIntent.getActivity(app, widget, new Intent(app, ActivityConfirm.class),
                 PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
     }
 
@@ -248,6 +239,17 @@ public class PlatformTest extends FirewallTestCase {
         Intent share = ((ShadowApplication) Shadow.extract(app)).getNextStartedActivity();
         Uri log = share.getParcelableExtra(Intent.EXTRA_STREAM);
         assertEquals(app.getPackageName() + ".fileprovider", log.getAuthority());
+    }
+
+    // Android draws it in its own size, and enlarges that image
+    @Test
+    public void iconsOfTheFirewallWidgetAreSharp() {
+        View widget = View.inflate(Global.getContext(), R.layout.widget, null);
+        View image = widget.findViewById(R.id.widget_icon);
+        int shown = image.getLayoutParams().width - image.getPaddingLeft() - image.getPaddingRight();
+        for (int icon : new int[]{R.mipmap.ic_launcher, R.drawable.widget_off}) {
+            assertTrue(app.getDrawable(icon).getIntrinsicWidth() >= shown);
+        }
     }
 
     // Android 16 can show widgets there, and a tap on one does not ask for the PIN

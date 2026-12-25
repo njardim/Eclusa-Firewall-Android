@@ -29,6 +29,7 @@ import org.robolectric.shadows.ShadowPackageManager;
 import org.robolectric.shadows.ShadowVpnService;
 import org.robolectric.util.ReflectionHelpers;
 
+import java.util.Collections;
 import java.util.Map;
 
 @RunWith(RobolectricTestRunner.class)
@@ -163,9 +164,13 @@ public abstract class FirewallTestCase {
         }
     }
 
-    /** Tap an app in the GUI to block it, or to allow it if it was blocked. */
+    /** The user blocks an app, or allows it if it was blocked. */
+    void choose(int uid) {
+        Global.setApps(Collections.singletonList(uid), Rules.isBlocked(Rules.get(uid)) ? Rules.ALLOWED : Rules.BLOCKED);
+    }
+
     void toggle(int uid) {
-        Global.toggleApp(uid);
+        choose(uid);
         drainStartedServices();
     }
 

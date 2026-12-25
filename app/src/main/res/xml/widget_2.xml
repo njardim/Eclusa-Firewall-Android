@@ -2,7 +2,7 @@
 <!-- Modified for Eclusa Firewall: see LICENSE -->
 <!-- Not on the lock screen: like the tile, it must not let the blocked apps out for anybody who holds the phone -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:initialLayout="@layout/widget2_layout"
+    android:initialLayout="@layout/widget"
     android:minWidth="40dp"
     android:minHeight="40dp"
     android:targetCellWidth="1"
