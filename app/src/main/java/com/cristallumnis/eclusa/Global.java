@@ -151,12 +151,14 @@ public class Global extends Application {
         ContentObserver dns = new ContentObserver(new Handler(Looper.getMainLooper())) {
             @Override
             public void onChange(boolean selfChange) {
+                checkDnsChoice();
                 restartFirewall();
             }
         };
         for (String setting : new String[]{PRIVATE_DNS_MODE, PRIVATE_DNS_PROVIDER}) {
             getContentResolver().registerContentObserver(Settings.Global.getUriFor(setting), false, dns);
         }
+        checkDnsChoice();
 
         Logs.myLog("Global - onCreate()", 2);
 
@@ -246,7 +248,8 @@ public class Global extends Application {
     //
     // Only the warnings of Android are a reason to allow it, and it only warns if the user has set a
     // private DNS provider: see ServiceFW.openTunnel(). So the user allows it for the provider that
-    // they have now. Without one, or with another one, it is blocked.
+    // they have now. Without one, or with another one, it is blocked. If they come back to this one,
+    // it is a new one to us: see checkDnsChoice().
     //
     static boolean blocksDns() {
         String provider = getPrivateDns();
@@ -256,6 +259,13 @@ public class Global extends Application {
     static void setBlocksDns(boolean blocks) {
         prefs().edit().putString("settingsDnsAllowedFor", blocks ? "" : getPrivateDns()).apply();
         restartFirewall();
+    }
+
+    // Forget that the user allowed it, if that was for a provider that they no longer have
+    private static void checkDnsChoice() {
+        if (blocksDns()) {
+            prefs().edit().remove("settingsDnsAllowedFor").apply();
+        }
     }
 
     // Explain the warning of Android once, before the first time

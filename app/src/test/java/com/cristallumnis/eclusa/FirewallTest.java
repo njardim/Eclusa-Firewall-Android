@@ -398,6 +398,35 @@ public class FirewallTest extends FirewallTestCase {
         assertEquals(Collections.singletonList("10.6.6.6"), ShadowVpnBuilder.last().dns);
     }
 
+    /** Whoever sets one finds it blocked, also if it is one that they had before. */
+    @Test
+    public void providerThatComesBackStartsBlocked() {
+        for (String other : new String[]{null, "dns.google"}) {
+            privateDns("one.one.one.one");
+            Global.setBlocksDns(false);
+            ShadowLooper.idleMainLooper();
+            assertFalse(Global.blocksDns());
+
+            privateDns(other);
+            ShadowLooper.idleMainLooper(); // Android tells us
+            privateDns("one.one.one.one");
+
+            assertTrue(Global.blocksDns());
+        }
+    }
+
+    /** Nobody told us, as we were not running. */
+    @Test
+    public void providerThatIsGoneWhenWeStartIsForgotten() {
+        privateDns("one.one.one.one");
+        prefs.edit().putString("settingsDnsAllowedFor", "dns.google").commit();
+
+        startApp();
+        privateDns("dns.google");
+
+        assertTrue(Global.blocksDns());
+    }
+
     /** It was blocked before, so nothing gets out in between. */
     @Test
     public void firstProviderDoesNotReplaceTheTunnel() {

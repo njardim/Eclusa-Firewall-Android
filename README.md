@@ -62,7 +62,7 @@ The firewall explains this once, and lets you choose:
 - **Block** (recommended): nothing of a blocked app gets out, and Android may show its warning.
 - **Allow**: no warning, but a security risk. A blocked app still cannot connect to any server. But it can look up names, and that shows your DNS provider which servers it wants. An app that was made for it can hide data in those names, and get it out that way.
 
-You can change it later with *Block DNS* in the menu. *Allow* only counts for the provider that you have at that moment: with another one, or without one, DNS is blocked again. Without a provider of your own Android does not run that test, so there is nothing to choose.
+You can change it later with *Block DNS* in the menu. *Allow* only counts for the provider that you have at that moment. If you change it, remove it or set it again, DNS is blocked again. Without a provider of your own Android does not run that test, so there is nothing to choose.
 
 ## What it cannot do
 
