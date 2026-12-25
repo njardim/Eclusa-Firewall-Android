@@ -58,6 +58,7 @@ No firewall without root can do everything. This one:
 - only covers the profile where you install it, not a work profile;
 - lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
 - cannot block anything before Android starts it. It is up before the apps that ask to start with the phone. But Android starts a few things even earlier, such as the keyboard, accessibility services and parts of itself;
+- cannot pass Android's test of a private DNS provider. If you have set one, Android may say "Private DNS server cannot be accessed" each time the rules change. It tests the provider through the firewall's tunnel, and nothing gets out of there: blocked apps cannot even look up a name. The apps that you allow are not affected, so you can ignore the message;
 - cannot stop what others fetch for a blocked app. Google Play services, for instance, gets notifications and ads for many apps;
 - cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
 
