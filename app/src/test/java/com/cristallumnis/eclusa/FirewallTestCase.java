@@ -93,11 +93,14 @@ public abstract class FirewallTestCase {
         return notification(id).extras.getString(Notification.EXTRA_TEXT);
     }
 
-    /** Waits for every scan in the background, also if it has yet to begin. */
+    /**
+     * Waits for every scan in the background, also if it has yet to begin.
+     *
+     * A scan can start the next one and end while we look, and then we see neither. The next one
+     * does not start another while we wait here, so look until there was none twice in a row.
+     */
     void waitForAppList() {
-        boolean found;
-        do {
-            found = false;
+        for (int none = 0; none < 2; none++) {
             for (Thread thread : Thread.getAllStackTraces().keySet()) {
                 if (thread.getName().equals("AppList")) {
                     try {
@@ -105,10 +108,10 @@ public abstract class FirewallTestCase {
                     } catch (InterruptedException e) {
                         throw new AssertionError(e);
                     }
-                    found = true;
+                    none = -1;
                 }
             }
-        } while (found);
+        }
     }
 
     void install(String packageName, int uid, String label) {
