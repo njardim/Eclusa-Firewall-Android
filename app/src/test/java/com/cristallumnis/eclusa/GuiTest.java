@@ -627,6 +627,25 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(Arrays.asList("alpha.app", "beta.app", "gamma.app"), listed(screen));
     }
 
+    /** The apps have other names then, so the old order looks random. */
+    @Test
+    public void languageSortsTheList() {
+        install("browser.app", ALPHA, "Browser");
+        install("calendar.app", BETA, "Calendar");
+        ActivityMain screen = mainScreen();
+        waitForAppList();
+        ShadowLooper.idleMainLooper();
+        assertEquals(Arrays.asList("Browser", "Calendar"), listed(screen));
+
+        RuntimeEnvironment.setQualifiers("pt");
+        install("browser.app", ALPHA, "Navegador");
+        install("calendar.app", BETA, "Agenda");
+        app.onConfigurationChanged(app.getResources().getConfiguration()); // as Android does
+        waitForAppList();
+        ShadowLooper.idleMainLooper();
+        assertEquals(Arrays.asList("Agenda", "Navegador"), listed(screen));
+    }
+
     private void privateDns(String mode) {
         Settings.Global.putString(app.getContentResolver(), "private_dns_mode", mode);
     }

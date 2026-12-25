@@ -35,6 +35,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
 
     private final Consumer<AppInfo> tapped;
     private List<AppInfo> all = new ArrayList<>(); // also the ones that do not match the search
+    private Map<AppInfo, String> names = new HashMap<>(); // the ones that all was sorted by
     private String search = "";
     private final Set<AppInfo> expanded = new HashSet<>(); // shows its packages
     private final Map<AppInfo, Bitmap> icons = new HashMap<>(); // loading them is slow
@@ -46,13 +47,22 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
 
     void setApps(List<AppInfo> apps) {
         all = apps;
+        names = namesOf(apps);
         show();
     }
 
-    // Keeps the order if they are the same apps
+    private static Map<AppInfo, String> namesOf(List<AppInfo> apps) {
+        Map<AppInfo, String> names = new HashMap<>();
+        for (AppInfo app : apps) {
+            names.put(app, app.name);
+        }
+        return names;
+    }
+
+    // Keeps the order if they are the same apps, with the same names: those depend on the language
     void update(List<AppInfo> apps) {
         icons.clear(); // an app can have a new one
-        if (new HashSet<>(apps).equals(new HashSet<>(all))) {
+        if (namesOf(apps).equals(names)) {
             notifyDataSetChanged();
         } else {
             setApps(apps);

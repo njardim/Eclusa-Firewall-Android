@@ -153,7 +153,7 @@ public class Global extends Application {
             return;
         }
         createNotificationChannels();
-        updateMyWidgets();
+        appListChanged(); // the apps have other names now. It updates the widgets too
         for (StatusBarNotification shown : notificationManager.getActiveNotifications()) {
             if (shown.getId() == NOTIFICATION_ON) { // the only one that stays
                 notificationManager.notify(NOTIFICATION_ON, notificationOn());
@@ -428,11 +428,16 @@ public class Global extends Application {
         // than this, it can have found the app with the rule of before it was removed
         AppInfo app = appListFW.get(uid);
         if (!upgraded || (app == null) || !app.packages.containsKey(packageName)) {
-            synchronized (appListLock) {
-                appListOutdated = true;
-            }
-            getAppListBackground();
+            appListChanged();
         }
+    }
+
+    // A scan that is on its way already can have missed it, and then we need another one
+    private static void appListChanged() {
+        synchronized (appListLock) {
+            appListOutdated = true;
+        }
+        getAppListBackground();
     }
 
     // The rule of an app. If it is new it gets one
