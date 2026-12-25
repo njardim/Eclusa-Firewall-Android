@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aplicações a bloquear</string>
+    <string name="apps_header">Acesso à Internet</string>
 
     <string name="activity_main_menu_apps_system">Ver aplicações do sistema</string>
     <string name="activity_main_menu_apps_toggle">Permitir/bloquear tudo</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Ajuda</string>
     <string name="activity_main_menu_refresh">Atualizar aplicações</string>
     <string name="activity_main_menu_always">VPN sempre ativa</string>
+    <string name="activity_main_menu_dns">Bloquear DNS</string>
+    <string name="activity_main_menu_language">Idioma</string>
 
     <string name="activity_logs_menu_clear_logs">Limpar registos</string>
     <string name="activity_logs_menu_share_logs">Partilhar registos</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Para permitir o tráfego para uma sub-rede, mesmo das aplicações bloqueadas, introduza-a abaixo:</string>
     <string name="dialog_subnet_message2">(Destina-se a uma sub-rede local de confiança. Se não sabe o que está a fazer, não ative esta opção e toque em Limpar para sair!)</string>
     <string name="dialog_allow">Permitir</string>
+    <string name="dialog_block">Bloquear</string>
     <string name="dialog_clear">Limpar</string>
 
     <string name="filter_text">Introduza o texto a procurar</string>
@@ -52,30 +55,31 @@
     <string name="notify_firewall_fail4">Não foi possível ligar a firewall depois de ter sido terminada! Ligue-a manualmente...</string>
     <string name="notify_autofw">As aplicações novas são bloqueadas quando são instaladas, até as permitir.\n\nIsto demora um momento, por isso uma aplicação nova pode aceder à Internet durante um curto período.</string>
     <string name="push_service">Entrega as notificações da maioria das aplicações</string>
-    <string name="push_service_blocked">Bloqueado: outras aplicações podem perder notificações</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bloqueado:</annotation> outras aplicações podem perder notificações</string>
     <string name="push_service_block">%s entrega as notificações da maioria das aplicações. Se o bloquear, as aplicações que permite também podem perdê-las.\n\nBloquear?</string>
-    <string name="dialog_toggleAll_push">%s não é bloqueado com os outros, porque entrega as notificações da maioria das aplicações. Para o bloquear, toque nele na lista.</string>
 
     <string name="LoadingApps">A carregar a lista de aplicações</string>
     <string name="cleared">Registo limpo</string>
 
     <string name="InfoLoadingApps">Só são mostradas as aplicações com acesso à Internet</string>
-    <string name="always_on_info">O Android só deixa que seja o utilizador a ativar esta opção. Depois, nenhuma outra aplicação de VPN pode substituir a firewall.\n\n1. Toque em OK e depois na roda dentada ao lado de Eclusa Firewall.\n2. Ative “VPN sempre ativa”.\n3. Deixe “Bloquear ligações sem VPN” desativada, senão as aplicações que permite também ficam sem Internet.</string>
+    <string name="always_on_info">O Android só deixa que seja o utilizador a ativar esta opção. Depois, nenhuma outra aplicação de VPN pode substituir a firewall.\n\n1. Toque em OK e depois na roda dentada ao lado de Eclusa Firewall.\n2. Ative “VPN sempre ativa”.\n3. Deixe “Bloquear ligações sem VPN” DESATIVADA, senão as aplicações que permite também ficam sem Internet.</string>
+    <string name="dns_info">As aplicações bloqueadas também não podem procurar nomes de servidores. Uma aplicação podia esconder dados neles, por isso é mais seguro assim.\n\nSe definiu um fornecedor de DNS privado, o Android testa-o quando as regras mudam e avisa: “Não é possível aceder ao servidor DNS.” Pode ignorar o aviso: as aplicações que permite continuam a funcionar.\n\nSe permitir o DNS, o aviso deixa de aparecer, mas corre um risco: uma aplicação bloqueada continua sem conseguir ligar-se, mas pode enviar dados nos nomes que procura.</string>
+    <string name="language_system">Idioma do sistema</string>
 
     <string name="cannot_open">Este telemóvel não tem uma aplicação ou um ecrã para isso</string>
     <string name="new_apps">Aplicações novas</string>
     <string name="new_apps_blocked">Aplicações novas bloqueadas</string>
     <string name="new_apps_found">Aplicações novas encontradas</string>
-    <string name="notify_firewall_on">A firewall está ligada</string>
-    <string name="notify_firewall_off">A firewall está desligada</string>
-    <string name="notify_firewall_lost">A firewall está desligada! Outra VPN substituiu-a ou o Android parou-a.</string>
-    <string name="channel_state">Firewall ligada ou desligada</string>
+    <string name="notify_firewall_on">A firewall está LIGADA</string>
+    <string name="notify_firewall_off">A firewall está DESLIGADA</string>
+    <string name="notify_firewall_lost">A firewall está DESLIGADA! Outra VPN substituiu-a ou o Android parou-a.</string>
+    <string name="channel_state">Firewall LIGADA ou DESLIGADA</string>
     <string name="channel_problems">Problemas com a firewall</string>
     <string name="subnet_none">Nenhuma</string>
     <string name="dialog_subnet_invalid">Esta sub-rede não é válida</string>
     <string name="select_app">Escolha a aplicação</string>
     <string name="widget_app">Aplicação na firewall</string>
-    <string name="logs_off">Os registos estão desligados. Para os ligar, escolha um nível no menu: de 1, o que a firewall faz, a 4, todos os pormenores.</string>
+    <string name="logs_off">Os registos estão DESLIGADOS. Para os LIGAR, escolha um nível no menu: de 1, o que a firewall faz, a 4, todos os pormenores.</string>
     <string name="menu">Menu</string>
     <string name="show_details">Pormenores</string>
     <string name="state_allowed">Permitida</string>

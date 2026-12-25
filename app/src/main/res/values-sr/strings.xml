@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Апликације за блокирање</string>
+    <string name="apps_header">Приступ интернету</string>
 
     <string name="activity_main_menu_apps_system">Прикажи системске апликације</string>
     <string name="activity_main_menu_apps_toggle">Дозволи/блокирај све</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Помоћ</string>
     <string name="activity_main_menu_refresh">Освежи апликације</string>
     <string name="activity_main_menu_always">Стално укључен VPN</string>
+    <string name="activity_main_menu_dns">Блокирај DNS</string>
+    <string name="activity_main_menu_language">Језик</string>
 
     <string name="activity_logs_menu_clear_logs">Обриши евиденцију</string>
     <string name="activity_logs_menu_share_logs">Дели евиденцију</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Да бисте дозволили саобраћај ка подмрежи чак и блокираним апликацијама, унесите је испод:</string>
     <string name="dialog_subnet_message2">(Намењено поузданој локалној подмрежи. Ако не знате шта радите, немојте укључивати ову опцију и додирните Обриши да бисте изашли!)</string>
     <string name="dialog_allow">Дозволи</string>
+    <string name="dialog_block">Блокирај</string>
     <string name="dialog_clear">Обриши</string>
 
     <string name="filter_text">Унесите текст за претрагу</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Заштитни зид није могао да се покрене после прекида! Покрените га ручно...</string>
     <string name="notify_autofw">Нове апликације се блокирају при инсталацији док их не дозволите.\n\nЗа то треба тренутак, па нова апликација може накратко да приступи интернету.</string>
     <string name="push_service">Испоручује обавештења већине апликација</string>
-    <string name="push_service_blocked">Блокирано: друге апликације могу да пропусте обавештења</string>
+    <string name="push_service_blocked"><annotation state="blocked">Блокирано:</annotation> друге апликације могу да пропусте обавештења</string>
     <string name="push_service_block">%s испоручује обавештења већине апликација. Ако то блокирате, могу да их пропусте и апликације које дозволите.\n\nБлокирати?</string>
-    <string name="dialog_toggleAll_push">%s није блокирано са осталима јер испоручује обавештења већине апликација. Да бисте то блокирали, додирните ставку на листи.</string>
 
     <string name="LoadingApps">Учитавање листе апликација</string>
     <string name="cleared">Евиденција је обрисана</string>
 
     <string name="InfoLoadingApps">Приказују се само апликације са приступом интернету</string>
     <string name="always_on_info">Android само вама дозвољава да ово укључите. После тога ниједна друга VPN апликација не може да замени заштитни зид.\n\n1. Додирните Потврди, а затим зупчаник поред Eclusa Firewall.\n2. Укључите „Стално укључен VPN“.\n3. Оставите „Блокирај везе без VPN-а“ искључено, иначе ће и дозвољене апликације остати без интернета.</string>
+    <string name="dns_info">Блокиране апликације не могу да траже ни имена сервера. Апликација би у њима могла да сакрије податке, па је овако безбедније.\n\nАко сте подесили добављача приватног DNS-а, Android га проверава када се правила промене и јавља: „Приступ приватном DNS серверу није успео“. То можете да занемарите: апликације које дозволите и даље раде.\n\nАко дозволите DNS, упозорење се више не појављује, али преузимате ризик: блокирана апликација и даље не може да се повеже, али може да пошаље податке у именима која тражи.</string>
+    <string name="language_system">Језик система</string>
 
     <string name="cannot_open">Овај телефон нема апликацију ни екран за то</string>
     <string name="new_apps">Нове апликације</string>

@@ -85,7 +85,7 @@ public class LogsTest extends FirewallTestCase {
         ListView list = screen.findViewById(R.id.activity_logs_listview);
         assertTrue(list.getCount() >= 2);
 
-        ((EditText) screen.findViewById(R.id.activity_logs_filter_text)).setText("alpha");
+        ((EditText) screen.findViewById(R.id.search_text)).setText("alpha");
 
         assertEquals(1, list.getCount());
     }

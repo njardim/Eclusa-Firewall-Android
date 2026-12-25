@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">要阻止的应用</string>
+    <string name="apps_header">互联网访问权限</string>
 
     <string name="activity_main_menu_apps_system">显示系统应用</string>
     <string name="activity_main_menu_apps_toggle">全部允许/阻止</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">帮助</string>
     <string name="activity_main_menu_refresh">刷新应用</string>
     <string name="activity_main_menu_always">始终开启的 VPN</string>
+    <string name="activity_main_menu_dns">阻止 DNS</string>
+    <string name="activity_main_menu_language">语言</string>
 
     <string name="activity_logs_menu_clear_logs">清除日志</string>
     <string name="activity_logs_menu_share_logs">分享日志</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">如需允许访问某个子网（包括已阻止的应用），请在下方输入该子网：</string>
     <string name="dialog_subnet_message2">（此选项适用于可信的本地子网。如果您不清楚其作用，请不要启用，点按“清除”即可退出！）</string>
     <string name="dialog_allow">允许</string>
+    <string name="dialog_block">阻止</string>
     <string name="dialog_clear">清除</string>
 
     <string name="filter_text">输入要搜索的文字</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">防火墙被终止后无法重新启动！请手动启动...</string>
     <string name="notify_autofw">新应用在安装时会被阻止，直到您允许为止。\n\n这需要一点时间，因此新应用可能会在短时间内访问互联网。</string>
     <string name="push_service">负责传送大多数应用的通知</string>
-    <string name="push_service_blocked">已阻止：其他应用可能会错过通知</string>
+    <string name="push_service_blocked"><annotation state="blocked">已阻止：</annotation>其他应用可能会错过通知</string>
     <string name="push_service_block">%s 负责传送大多数应用的通知。如果阻止它，您允许的应用也可能会错过通知。\n\n要阻止吗？</string>
-    <string name="dialog_toggleAll_push">%s 不会与其他应用一起被阻止，因为它负责传送大多数应用的通知。如需阻止，请在列表中点按它。</string>
 
     <string name="LoadingApps">正在加载应用列表</string>
     <string name="cleared">日志已清除</string>
 
     <string name="InfoLoadingApps">仅显示可以访问互联网的应用</string>
     <string name="always_on_info">Android 只允许您自己开启此功能。开启后，其他 VPN 应用就无法取代防火墙。\n\n1. 点按“确定”，然后点按 Eclusa Firewall 旁边的齿轮图标。\n2. 开启“始终开启的 VPN”。\n3. 让“屏蔽未使用 VPN 的所有连接”保持关闭，否则您允许的应用也会无法上网。</string>
+    <string name="dns_info">被阻止的应用也无法查询服务器名称。应用可能会在其中隐藏数据，因此这样更安全。\n\n如果您设置了私人 DNS 提供商，规则更改时 Android 会对其进行测试，并提示“无法访问私人 DNS 服务器”。您可以忽略该提示：您允许的应用仍可正常使用。\n\n如果允许 DNS，该提示将不再出现，但存在风险：被阻止的应用仍然无法连接，但可能会通过其查询的名称发送数据。</string>
+    <string name="language_system">系统语言</string>
 
     <string name="cannot_open">此手机没有可执行该操作的应用或界面</string>
     <string name="new_apps">新应用</string>

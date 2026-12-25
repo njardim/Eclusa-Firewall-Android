@@ -2,6 +2,7 @@ package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
@@ -9,6 +10,8 @@ import static org.robolectric.Shadows.shadowOf;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.app.LocaleManager;
+import android.app.NotificationManager;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
@@ -18,6 +21,8 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.RectF;
 import android.provider.Settings;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -28,6 +33,7 @@ import android.widget.TextView;
 
 import org.junit.Test;
 import org.robolectric.Robolectric;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.fakes.RoboMenuItem;
@@ -42,6 +48,7 @@ import org.robolectric.shadows.ShadowVpnService;
 import org.robolectric.util.ReflectionHelpers;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -57,7 +64,7 @@ public class GuiTest extends FirewallTestCase {
     private static final String PUSH_SERVICE = "com.google.android.gms";
 
     private void type(Activity activity, String text) {
-        ((EditText) activity.findViewById(R.id.activity_main_filter_text)).setText(text);
+        ((EditText) activity.findViewById(R.id.search_text)).setText(text);
     }
 
     private void searchWithoutAppList(Class<? extends Activity> screen) {
@@ -364,12 +371,20 @@ public class GuiTest extends FirewallTestCase {
         tapYes(screen, PUSH, false); // it was new, so blocked
         assertEquals(Rules.ALLOWED, Rules.get(PUSH));
 
-        assertTrue(message(choose(screen, R.id.action_apps_toggle)).contains("Google Play services"));
+        choose(screen, R.id.action_apps_toggle);
         press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(app.getString(R.string.push_service_block, "Google Play services"), message(latestDialog()));
+        press(AlertDialog.BUTTON_NEGATIVE);
 
         assertEquals(Rules.BLOCKED, Rules.get(BETA));
         assertEquals(Rules.ALLOWED, Rules.get(PUSH));
         assertFalse(Rules.blocked().contains(PUSH_SERVICE));
+
+        choose(screen, R.id.action_apps_toggle); // and it asks every time
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(app.getString(R.string.push_service_block, "Google Play services"), message(latestDialog()));
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(Rules.BLOCKED, Rules.get(PUSH));
     }
 
     private void tapYes(ActivityMain screen, int uid, boolean asks) {
@@ -396,8 +411,10 @@ public class GuiTest extends FirewallTestCase {
         tapYes(screen, PUSH, true);
         assertEquals(Rules.BLOCKED, Rules.get(PUSH));
 
-        choose(screen, R.id.action_apps_toggle);
+        // Nothing to ask if it is blocked already
+        AlertDialog toggleAll = choose(screen, R.id.action_apps_toggle);
         press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(toggleAll, latestDialog());
         assertEquals(Rules.BLOCKED, Rules.get(PUSH));
     }
 
@@ -490,6 +507,10 @@ public class GuiTest extends FirewallTestCase {
 
         assertEquals("Google Play services", text(row, R.id.activity_main_row_app_name));
         assertEquals(app.getString(R.string.push_service_blocked), text(row, R.id.activity_main_row_app_note));
+        Spanned note = (Spanned) ((TextView) row.findViewById(R.id.activity_main_row_app_note)).getText();
+        ForegroundColorSpan color = note.getSpans(0, note.length(), ForegroundColorSpan.class)[0];
+        assertEquals(app.getColor(R.color.blocked), color.getForegroundColor());
+        assertEquals("Blocked:", note.subSequence(note.getSpanStart(color), note.getSpanEnd(color)).toString());
     }
 
     // Any app can call itself that on a phone without Google
@@ -506,15 +527,15 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(Rules.BLOCKED, Rules.get(PUSH));
     }
 
-    private void opensSearchWithoutLeaks(Class<? extends Activity> screen, int icon, int field) {
+    private void opensSearchWithoutLeaks(Class<? extends Activity> screen, int icon) {
         Activity activity = Robolectric.buildActivity(screen).setup().get();
-        EditText text = activity.findViewById(field);
+        EditText text = activity.findViewById(R.id.search_text);
         int before = listeners(text);
         for (int i = 0; i < 3; i++) {
             activity.findViewById(icon).performClick();
-            assertEquals(View.VISIBLE, text.getVisibility());
+            assertEquals(View.VISIBLE, activity.findViewById(R.id.search_bar).getVisibility());
             activity.findViewById(icon).performClick();
-            assertEquals(View.GONE, text.getVisibility());
+            assertEquals(View.GONE, activity.findViewById(R.id.search_bar).getVisibility());
         }
         assertEquals(before, listeners(text));
     }
@@ -526,9 +547,9 @@ public class GuiTest extends FirewallTestCase {
 
     @Test
     public void searchDoesNotAddAListenerEachTime() {
-        opensSearchWithoutLeaks(ActivityMain.class, R.id.activity_main_filter_icon, R.id.activity_main_filter_text);
-        opensSearchWithoutLeaks(Widget2Configure.class, R.id.activity_main_filter_icon, R.id.activity_main_filter_text);
-        opensSearchWithoutLeaks(ActivityLogs.class, R.id.activity_logs_search_icon, R.id.activity_logs_filter_text);
+        opensSearchWithoutLeaks(ActivityMain.class, R.id.activity_main_filter_icon);
+        opensSearchWithoutLeaks(Widget2Configure.class, R.id.activity_main_filter_icon);
+        opensSearchWithoutLeaks(ActivityLogs.class, R.id.activity_logs_search_icon);
     }
 
     @Test
@@ -550,6 +571,250 @@ public class GuiTest extends FirewallTestCase {
         assertFalse(screen.isFinishing());
         screen.onBackPressed();
         assertTrue(screen.isFinishing());
+    }
+
+    private void clearsSearch(Class<? extends Activity> screen, int icon) {
+        Activity activity = Robolectric.buildActivity(screen).setup().get();
+        activity.findViewById(icon).performClick();
+        View clear = activity.findViewById(R.id.search_clear);
+        assertEquals(View.GONE, clear.getVisibility());
+
+        type(activity, "a");
+        assertEquals(View.VISIBLE, clear.getVisibility());
+        clear.performClick();
+
+        assertEquals("", text(activity.getWindow().getDecorView(), R.id.search_text));
+        assertEquals(View.GONE, clear.getVisibility());
+        assertEquals(View.VISIBLE, activity.findViewById(R.id.search_bar).getVisibility()); // to type something else
+    }
+
+    @Test
+    public void searchCanBeCleared() {
+        clearsSearch(ActivityMain.class, R.id.activity_main_filter_icon);
+        clearsSearch(Widget2Configure.class, R.id.activity_main_filter_icon);
+        clearsSearch(ActivityLogs.class, R.id.activity_logs_search_icon);
+    }
+
+    private List<String> listed(ActivityMain screen) {
+        ListView list = screen.findViewById(R.id.listViewApps);
+        List<String> names = new ArrayList<>();
+        for (int i = 0; i < list.getCount(); i++) {
+            names.add(((AppInfo) list.getItemAtPosition(i)).name);
+        }
+        return names;
+    }
+
+    /** A tap must not move an app away from the finger, but the user can ask for the right order. */
+    @Test
+    public void refreshSortsTheList() {
+        installAllowed("alpha.app", ALPHA);
+        installBlocked("beta.app", BETA);
+        installAllowed("gamma.app", PUSH);
+        prefs.edit().putInt("settingsSortOption", 1).commit();
+        ActivityMain screen = mainScreen();
+        waitForAppList();
+        ShadowLooper.idleMainLooper();
+        assertEquals(Arrays.asList("alpha.app", "gamma.app", "beta.app"), listed(screen));
+
+        tap(screen, BETA);
+        Global.getAppList(); // as when the user comes back
+        ShadowLooper.idleMainLooper();
+        assertEquals(Arrays.asList("alpha.app", "gamma.app", "beta.app"), listed(screen));
+
+        tapMenu(screen, R.id.action_refresh);
+        waitForAppList();
+        ShadowLooper.idleMainLooper();
+        assertEquals(Arrays.asList("alpha.app", "beta.app", "gamma.app"), listed(screen));
+    }
+
+    private void privateDns(String mode) {
+        Settings.Global.putString(app.getContentResolver(), "private_dns_mode", mode);
+    }
+
+    /** Android would warn about it, and the user would not know why. */
+    @Test
+    public void explainsPrivateDnsBeforeTheFirewallStarts() {
+        privateDns("hostname");
+        ActivityMain screen = mainScreen();
+
+        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(app.getString(R.string.dns_info), message(latestDialog()));
+        assertNull(nextCommand());
+
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(Global.FIREWALL_START, nextCommand());
+        assertNull(nextCommand());
+        assertTrue(Global.blocksDns());
+        assertFalse(Global.isDnsWarningNew());
+    }
+
+    @Test
+    public void userCanAllowDnsBeforeTheFirewallStarts() {
+        privateDns("hostname");
+        ActivityMain screen = mainScreen();
+        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
+        press(AlertDialog.BUTTON_POSITIVE);
+
+        press(AlertDialog.BUTTON_NEGATIVE);
+
+        assertFalse(Global.blocksDns());
+        assertEquals(Global.FIREWALL_START, nextCommand());
+    }
+
+    /** If the user closes it in another way they have not taken the risk. */
+    @Test
+    public void dnsStaysBlockedWithoutAnAnswer() {
+        privateDns("hostname");
+        ActivityMain screen = mainScreen();
+        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
+        press(AlertDialog.BUTTON_POSITIVE);
+
+        latestDialog().cancel();
+        ShadowLooper.idleMainLooper();
+
+        assertTrue(Global.blocksDns());
+        assertEquals(Global.FIREWALL_START, nextCommand());
+    }
+
+    /** Android starts the screen again, and closes the question. */
+    @Test
+    public void firewallStartsAlthoughTheUserTurnsThePhone() {
+        privateDns("hostname");
+        ActivityController<ActivityMain> screen = Robolectric.buildActivity(ActivityMain.class).setup();
+        screen.get().findViewById(R.id.activity_main_firewall_icon).performClick();
+        press(AlertDialog.BUTTON_POSITIVE);
+        AlertDialog closed = latestDialog();
+
+        screen.recreate();
+        ShadowLooper.idleMainLooper();
+        assertNotSame(closed, latestDialog());
+        assertEquals(app.getString(R.string.dns_info), message(latestDialog()));
+        assertNull(nextCommand());
+        press(AlertDialog.BUTTON_POSITIVE);
+
+        assertEquals(Global.FIREWALL_START, nextCommand());
+    }
+
+    /** Android does not test it then: nothing to explain. */
+    @Test
+    public void saysNothingAboutDnsWithoutAProvider() {
+        for (String mode : new String[]{null, "opportunistic", "off"}) {
+            privateDns(mode);
+            assertFalse(Global.isDnsWarningNew());
+        }
+    }
+
+    /** The user can turn the firewall on without us, and choose a provider later. */
+    @Test
+    public void asksOneThingAtATime() {
+        privateDns("hostname");
+        ActivityMain screen = startedFirewall();
+
+        assertEquals(app.getString(R.string.dns_info), message(latestDialog()));
+        assertEquals(1, ShadowDialog.getShownDialogs().size());
+        press(AlertDialog.BUTTON_POSITIVE);
+        assertEquals(app.getString(R.string.always_on_info), message(latestDialog()));
+        assertEquals(2, ShadowDialog.getShownDialogs().size());
+        press(AlertDialog.BUTTON_NEGATIVE);
+
+        Global.setFirewallState(true);
+        ShadowLooper.idleMainLooper();
+        assertEquals(2, ShadowDialog.getShownDialogs().size());
+        assertFalse(screen.isFinishing());
+    }
+
+    @Test
+    public void quickTapsOnTheShieldAskOnce() {
+        ActivityMain screen = mainScreen();
+        ShadowLooper.idleMainLooper();
+        ShadowDialog.reset();
+
+        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
+        screen.findViewById(R.id.activity_main_firewall_icon).performClick();
+
+        assertEquals(1, ShadowDialog.getShownDialogs().size());
+    }
+
+    @Test
+    public void menuExplainsTheRiskOfAllowingDns() {
+        ActivityMain screen = mainScreen();
+
+        assertEquals(app.getString(R.string.dns_info), message(choose(screen, R.id.action_dns)));
+        assertTrue(Global.blocksDns());
+        press(AlertDialog.BUTTON_NEGATIVE);
+        assertFalse(Global.blocksDns());
+
+        ShadowDialog.reset();
+        tapMenu(screen, R.id.action_dns); // back to the safe one
+        assertNull(latestDialog());
+        assertTrue(Global.blocksDns());
+    }
+
+    private List<String> languageMenu(AlertDialog dialog) {
+        List<String> names = new ArrayList<>();
+        for (int i = 0; i < dialog.getListView().getCount(); i++) {
+            names.add(dialog.getListView().getItemAtPosition(i).toString());
+        }
+        return names;
+    }
+
+    @Test
+    public void userCanChooseTheLanguage() {
+        TranslationTest.listLanguages();
+        LocaleManager android = app.getSystemService(LocaleManager.class);
+        ActivityMain screen = mainScreen();
+        ListView list = choose(screen, R.id.action_language).getListView();
+        List<String> names = languageMenu(latestDialog());
+        assertEquals(50, names.size());
+        assertEquals("System language", names.get(0));
+        assertEquals(0, list.getCheckedItemPosition());
+
+        int portuguese = names.indexOf("Português");
+        shadowOf(list).performItemClick(portuguese);
+        ShadowLooper.idleMainLooper();
+        assertEquals("pt", android.getApplicationLocales().toLanguageTags());
+
+        list = choose(screen, R.id.action_language).getListView();
+        assertEquals(portuguese, list.getCheckedItemPosition());
+        shadowOf(list).performItemClick(0);
+        ShadowLooper.idleMainLooper();
+        assertTrue(android.getApplicationLocales().isEmpty());
+    }
+
+    /** Android has them, and does not ask us again. */
+    @Test
+    public void notificationsChangeTheirLanguageWithTheApp() {
+        ServiceFW service = service();
+        send(service, Global.FIREWALL_WIDGET);
+        NotificationManager manager = app.getSystemService(NotificationManager.class);
+        manager.notify(Global.NOTIFICATION_ON, Global.notificationOn());
+        assertEquals("The firewall is ON", notificationText(Global.NOTIFICATION_ON));
+
+        RuntimeEnvironment.setQualifiers("pt");
+        app.onConfigurationChanged(app.getResources().getConfiguration()); // as Android does
+
+        assertEquals("A firewall está LIGADA", notificationText(Global.NOTIFICATION_ON));
+        assertEquals("Firewall LIGADA ou DESLIGADA",
+                manager.getNotificationChannel(Global.CHANNEL_START_STOP).getName().toString());
+    }
+
+    /** Android starts the screen again when the language changes. */
+    @Test
+    public void newScreenShowsTheSameApps() {
+        installPushService(ApplicationInfo.FLAG_SYSTEM);
+        installAllowed("alpha.app", ALPHA);
+        Global.getAppList();
+        ActivityController<ActivityMain> screen = Robolectric.buildActivity(ActivityMain.class).setup();
+        screen.get().findViewById(R.id.activity_main_filter_icon).performClick();
+        type(screen.get(), "alpha");
+        tapMenu(screen.get(), R.id.action_apps_system);
+        type(screen.get(), "nothing"); // whatever is left there
+        ActivityMain again = screen.recreate().get();
+        ShadowLooper.idleMainLooper();
+
+        assertEquals("", text(again.getWindow().getDecorView(), R.id.search_text));
+        assertEquals(Collections.singletonList("Google Play services"), listed(again));
     }
 
     /** Many people do not type them, and Turkish has two kinds of i. */
@@ -640,7 +905,7 @@ public class GuiTest extends FirewallTestCase {
     @Test
     @Config(qualifiers = "uk-rUA")
     public void speaksUkrainian() {
-        assertEquals("Додатки для блокування", app.getString(R.string.apps_to_block));
+        assertEquals("Доступ до інтернету", app.getString(R.string.apps_header));
     }
 
     // Other apps can read what we send to the browser, and so can the site

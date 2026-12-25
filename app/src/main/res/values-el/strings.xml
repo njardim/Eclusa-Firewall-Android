@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Εφαρμογές προς αποκλεισμό</string>
+    <string name="apps_header">Πρόσβαση στο διαδίκτυο</string>
 
     <string name="activity_main_menu_apps_system">Εμφάνιση εφαρμογών συστήματος</string>
     <string name="activity_main_menu_apps_toggle">Αποδοχή/αποκλεισμός όλων</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Βοήθεια</string>
     <string name="activity_main_menu_refresh">Ανανέωση εφαρμογών</string>
     <string name="activity_main_menu_always">Πάντα ενεργοποιημένο VPN</string>
+    <string name="activity_main_menu_dns">Αποκλεισμός DNS</string>
+    <string name="activity_main_menu_language">Γλώσσα</string>
 
     <string name="activity_logs_menu_clear_logs">Εκκαθάριση αρχείου καταγραφής</string>
     <string name="activity_logs_menu_share_logs">Κοινοποίηση αρχείου καταγραφής</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Για να επιτρέψετε την κίνηση προς ένα υποδίκτυο ακόμη και από αποκλεισμένες εφαρμογές, εισαγάγετέ το παρακάτω:</string>
     <string name="dialog_subnet_message2">(Προορίζεται για ένα αξιόπιστο τοπικό υποδίκτυο. Αν δεν γνωρίζετε τι κάνετε, μην ενεργοποιήσετε αυτήν την επιλογή και πατήστε Εκκαθάριση για έξοδο!)</string>
     <string name="dialog_allow">Αποδοχή</string>
+    <string name="dialog_block">Αποκλεισμός</string>
     <string name="dialog_clear">Εκκαθάριση</string>
 
     <string name="filter_text">Εισαγάγετε κείμενο αναζήτησης</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Το τείχος προστασίας δεν ξεκίνησε μετά τον τερματισμό του! Ξεκινήστε το μη αυτόματα...</string>
     <string name="notify_autofw">Οι νέες εφαρμογές αποκλείονται κατά την εγκατάσταση, μέχρι να τις επιτρέψετε.\n\nΑυτό διαρκεί λίγο, επομένως μια νέα εφαρμογή μπορεί να έχει πρόσβαση στο διαδίκτυο για σύντομο χρονικό διάστημα.</string>
     <string name="push_service">Παραδίδει τις ειδοποιήσεις των περισσότερων εφαρμογών</string>
-    <string name="push_service_blocked">Αποκλεισμένο: άλλες εφαρμογές μπορεί να χάσουν ειδοποιήσεις</string>
+    <string name="push_service_blocked"><annotation state="blocked">Αποκλεισμένο:</annotation> άλλες εφαρμογές μπορεί να χάσουν ειδοποιήσεις</string>
     <string name="push_service_block">%s: παραδίδει τις ειδοποιήσεις των περισσότερων εφαρμογών. Αν το αποκλείσετε, μπορεί να τις χάσουν και οι εφαρμογές που επιτρέπετε.\n\nΝα αποκλειστεί;</string>
-    <string name="dialog_toggleAll_push">%s: δεν αποκλείεται μαζί με τα υπόλοιπα, επειδή παραδίδει τις ειδοποιήσεις των περισσότερων εφαρμογών. Για αποκλεισμό, πατήστε το στη λίστα.</string>
 
     <string name="LoadingApps">Φόρτωση λίστας εφαρμογών</string>
     <string name="cleared">Το αρχείο καταγραφής εκκαθαρίστηκε</string>
 
     <string name="InfoLoadingApps">Εμφανίζονται μόνο εφαρμογές με πρόσβαση στο διαδίκτυο</string>
     <string name="always_on_info">Το Android επιτρέπει μόνο σε εσάς να το ενεργοποιήσετε. Μετά καμία άλλη εφαρμογή VPN δεν μπορεί να αντικαταστήσει το τείχος προστασίας.\n\n1. Πατήστε ΟΚ και μετά το γρανάζι δίπλα στο Eclusa Firewall.\n2. Ενεργοποιήστε το «Πάντα ενεργοποιημένο VPN».\n3. Αφήστε το «Αποκλεισμός συνδέσεων χωρίς VPN» απενεργοποιημένο, αλλιώς θα μείνουν χωρίς Διαδίκτυο και οι εφαρμογές που επιτρέπετε.</string>
+    <string name="dns_info">Οι αποκλεισμένες εφαρμογές δεν μπορούν ούτε να αναζητήσουν ονόματα διακομιστών. Μια εφαρμογή θα μπορούσε να κρύψει δεδομένα σε αυτά, οπότε έτσι είναι ασφαλέστερο.\n\nΑν έχετε ορίσει πάροχο ιδιωτικού DNS, το Android τον ελέγχει όταν αλλάζουν οι κανόνες και εμφανίζει: «Δεν είναι δυνατή η πρόσβαση στον ιδιωτικό διακομιστή DNS.» Μπορείτε να το αγνοήσετε: οι εφαρμογές που επιτρέπετε συνεχίζουν να λειτουργούν.\n\nΑν επιτρέψετε το DNS, η προειδοποίηση δεν εμφανίζεται πια, αλλά παίρνετε ένα ρίσκο: μια αποκλεισμένη εφαρμογή και πάλι δεν μπορεί να συνδεθεί, αλλά θα μπορούσε να στείλει δεδομένα μέσα στα ονόματα που αναζητά.</string>
+    <string name="language_system">Γλώσσα συστήματος</string>
 
     <string name="cannot_open">Αυτό το τηλέφωνο δεν διαθέτει εφαρμογή ή οθόνη για αυτό</string>
     <string name="new_apps">Νέες εφαρμογές</string>

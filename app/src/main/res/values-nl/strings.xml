@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Te blokkeren apps</string>
+    <string name="apps_header">Internettoegang</string>
 
     <string name="activity_main_menu_apps_system">Systeemapps tonen</string>
     <string name="activity_main_menu_apps_toggle">Alles toestaan/blokkeren</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Help</string>
     <string name="activity_main_menu_refresh">Apps vernieuwen</string>
     <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_dns">DNS blokkeren</string>
+    <string name="activity_main_menu_language">Taal</string>
 
     <string name="activity_logs_menu_clear_logs">Logboek wissen</string>
     <string name="activity_logs_menu_share_logs">Logboek delen</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Voer hieronder een subnet in om verkeer daarheen toe te staan, ook van geblokkeerde apps:</string>
     <string name="dialog_subnet_message2">(Dit is bedoeld voor een vertrouwd lokaal subnet. Weet je niet wat je doet, schakel deze optie dan niet in en tik op Wissen om te stoppen!)</string>
     <string name="dialog_allow">Toestaan</string>
+    <string name="dialog_block">Blokkeren</string>
     <string name="dialog_clear">Wissen</string>
 
     <string name="filter_text">Voer zoektekst in</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Kan de firewall niet starten nadat hij is beëindigd! Start hem handmatig...</string>
     <string name="notify_autofw">Nieuwe apps worden bij de installatie geblokkeerd, totdat je ze toestaat.\n\nDit duurt even, dus een nieuwe app kan korte tijd internet bereiken.</string>
     <string name="push_service">Bezorgt de meldingen van de meeste apps</string>
-    <string name="push_service_blocked">Geblokkeerd: andere apps kunnen meldingen missen</string>
+    <string name="push_service_blocked"><annotation state="blocked">Geblokkeerd:</annotation> andere apps kunnen meldingen missen</string>
     <string name="push_service_block">%s bezorgt de meldingen van de meeste apps. Als je dit blokkeert, kunnen ook de apps die je toestaat ze missen.\n\nBlokkeren?</string>
-    <string name="dialog_toggleAll_push">%s wordt niet met de andere geblokkeerd, omdat het de meldingen van de meeste apps bezorgt. Tik erop in de lijst om het te blokkeren.</string>
 
     <string name="LoadingApps">Lijst met apps laden</string>
     <string name="cleared">Logboek gewist</string>
 
     <string name="InfoLoadingApps">Alleen apps met internettoegang worden getoond</string>
     <string name="always_on_info">Android laat alleen uzelf dit inschakelen. Daarna kan geen andere VPN-app de firewall vervangen.\n\n1. Tik op OK en daarna op het tandwiel naast Eclusa Firewall.\n2. Schakel ‘Always-on VPN’ in.\n3. Laat ‘Verbindingen zonder VPN blokkeren’ uitgeschakeld, anders hebben ook de apps die u toestaat geen internet meer.</string>
+    <string name="dns_info">Geblokkeerde apps kunnen ook geen servernamen opzoeken. Een app zou daar gegevens in kunnen verbergen, dus dit is veiliger.\n\nAls je een privé-DNS-provider hebt ingesteld, test Android die wanneer de regels veranderen en meldt dan: ‘Geen toegang tot privé-DNS-server’. Dat kun je negeren: de apps die je toestaat blijven werken.\n\nAls je DNS toestaat, verschijnt de waarschuwing niet meer, maar je loopt een risico: een geblokkeerde app kan nog steeds geen verbinding maken, maar kan wel gegevens versturen in de namen die hij opzoekt.</string>
+    <string name="language_system">Systeemtaal</string>
 
     <string name="cannot_open">Deze telefoon heeft daar geen app of scherm voor</string>
     <string name="new_apps">Nieuwe apps</string>

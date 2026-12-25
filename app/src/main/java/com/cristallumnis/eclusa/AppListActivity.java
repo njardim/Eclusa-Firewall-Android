@@ -19,8 +19,10 @@ abstract class AppListActivity extends BaseActivity {
 
     AppInfoAdapter adapter;
     boolean systemApps = false; // or the ones of the user
-
+    private boolean sortAgain = false; // after the next scan
     private Dialog progress = null;
+
+    private static final String SYSTEM_APPS = "systemApps"; // when Android starts this screen again
 
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @Override
@@ -55,7 +57,17 @@ abstract class AppListActivity extends BaseActivity {
             popup.setOnMenuItemClickListener(this::menuTapped);
             popup.show();
         });
-        setUpSearch(R.id.activity_main_filter_text, R.id.activity_main_filter_icon);
+        setUpSearch(R.id.activity_main_filter_icon);
+
+        if (savedInstanceState != null) {
+            systemApps = savedInstanceState.getBoolean(SYSTEM_APPS);
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putBoolean(SYSTEM_APPS, systemApps);
     }
 
     abstract int title();
@@ -73,6 +85,7 @@ abstract class AppListActivity extends BaseActivity {
             systemApps = !systemApps;
             showApps();
         } else if (id == R.id.action_refresh) {
+            sortAgain = true;
             showProgress();
             Global.getAppListBackground();
         }
@@ -118,9 +131,14 @@ abstract class AppListActivity extends BaseActivity {
         }
     }
 
-    // After a scan. Most find the same apps, and then the list must not move
+    // After a scan. Most find the same apps, and then the list must not move unless the user wants that
     void appsChanged() {
-        adapter.update(apps());
+        if (sortAgain) {
+            sortAgain = false;
+            showApps();
+        } else {
+            adapter.update(apps());
+        }
     }
 
     // The user wants to see other apps, or another order

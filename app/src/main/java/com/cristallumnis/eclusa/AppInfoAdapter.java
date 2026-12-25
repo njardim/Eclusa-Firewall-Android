@@ -10,7 +10,11 @@ import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.provider.Settings;
+import android.text.Annotation;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -104,7 +108,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         strikeThrough(name, !app.enabled);
 
         TextView note = row.findViewById(R.id.activity_main_row_app_note);
-        note.setText(blocked ? R.string.push_service_blocked : R.string.push_service);
+        note.setText(blocked ? blockedNote() : getContext().getText(R.string.push_service));
         note.setVisibility(app.push ? View.VISIBLE : View.GONE);
 
         ImageView state = row.findViewById(R.id.activity_main_row_fwstate_icon);
@@ -128,6 +132,16 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
             showDetails(app, details);
         }
         return row;
+    }
+
+    // The translations mark the part of the text that has to stand out
+    private CharSequence blockedNote() {
+        SpannableString note = new SpannableString(getContext().getText(R.string.push_service_blocked));
+        for (Annotation mark : note.getSpans(0, note.length(), Annotation.class)) {
+            note.setSpan(new ForegroundColorSpan(getContext().getColor(R.color.blocked)),
+                    note.getSpanStart(mark), note.getSpanEnd(mark), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return note;
     }
 
     private void showDetails(AppInfo app, ViewGroup details) {

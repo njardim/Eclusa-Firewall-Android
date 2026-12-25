@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aipeanna le cosc</string>
+    <string name="apps_header">Rochtain idirlín</string>
 
     <string name="activity_main_menu_apps_system">Taispeáin aipeanna an chórais</string>
     <string name="activity_main_menu_apps_toggle">Ceadaigh/coisc gach ceann</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Cabhair</string>
     <string name="activity_main_menu_refresh">Athnuaigh aipeanna</string>
     <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_dns">Coisc DNS</string>
+    <string name="activity_main_menu_language">Teanga</string>
 
     <string name="activity_logs_menu_clear_logs">Glan an loga</string>
     <string name="activity_logs_menu_share_logs">Comhroinn an loga</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Chun trácht chuig folíonra a cheadú, fiú ó aipeanna coiscthe, cuir isteach thíos é:</string>
     <string name="dialog_subnet_message2">(Is d\'fholíonra logánta iontaofa é seo. Mura bhfuil a fhios agat cad atá ar siúl agat, ná cuir an rogha seo ar siúl agus tapáil Glan chun imeacht!)</string>
     <string name="dialog_allow">Ceadaigh</string>
+    <string name="dialog_block">Coisc</string>
     <string name="dialog_clear">Glan</string>
 
     <string name="filter_text">Cuir isteach téacs cuardaigh</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Níorbh fhéidir an balla dóiteáin a thosú tar éis dó stopadh! Tosaigh de láimh é...</string>
     <string name="notify_autofw">Cuirtear cosc ar aipeanna nua nuair a shuiteáiltear iad, go dtí go gceadaíonn tú iad.\n\nTógann sé seo nóiméad, mar sin d\'fhéadfadh aip nua an t-idirlíon a bhaint amach ar feadh tamaill ghearr.</string>
     <string name="push_service">Seachadann sé fógraí fhormhór na n-aipeanna</string>
-    <string name="push_service_blocked">Coiscthe: d\'fhéadfadh aipeanna eile fógraí a chailleadh</string>
+    <string name="push_service_blocked"><annotation state="blocked">Coiscthe:</annotation> d\'fhéadfadh aipeanna eile fógraí a chailleadh</string>
     <string name="push_service_block">Seachadann %s fógraí fhormhór na n-aipeanna. Má choisceann tú é, d\'fhéadfadh na haipeanna a cheadaíonn tú iad a chailleadh freisin.\n\nÉ a chosc?</string>
-    <string name="dialog_toggleAll_push">Ní choisctear %s leis na cinn eile, mar go seachadann sé fógraí fhormhór na n-aipeanna. Chun é a chosc, tapáil sa liosta é.</string>
 
     <string name="LoadingApps">Liosta na n-aipeanna á lódáil</string>
     <string name="cleared">Glanadh an loga</string>
 
     <string name="InfoLoadingApps">Ní thaispeántar ach aipeanna a bhfuil rochtain idirlín acu</string>
     <string name="always_on_info">Ní ligeann Android ach duitse é seo a chur ar siúl. Ina dhiaidh sin ní féidir le haon aip VPN eile áit an bhalla dóiteáin a ghlacadh.\n\n1. Tapáil OK, agus ansin an giar in aice le Eclusa Firewall.\n2. Cuir “Always-on VPN” ar siúl.\n3. Fág “Block connections without VPN” múchta, nó caillfidh na haipeanna a cheadaíonn tú an tIdirlíon freisin.</string>
+    <string name="dns_info">Ní féidir le haipeanna coiscthe ainmneacha freastalaithe a chuardach ach oiread. D\'fhéadfadh aip sonraí a cheilt iontu, mar sin tá sé níos sábháilte mar seo.\n\nMá shocraigh tú soláthraí DNS príobháideach, tástálann Android é nuair a athraíonn na rialacha agus deir sé: “Private DNS server cannot be accessed”. Is féidir leat neamhaird a dhéanamh de sin: leanann na haipeanna a cheadaíonn tú ag obair.\n\nMá cheadaíonn tú DNS, ní fheicfidh tú an rabhadh a thuilleadh, ach tá riosca ann: ní féidir le haip choiscthe ceangal fós, ach d\'fhéadfadh sí sonraí a sheoladh sna hainmneacha a chuardaíonn sí.</string>
+    <string name="language_system">Teanga an chórais</string>
 
     <string name="cannot_open">Níl aip ná scáileán ag an bhfón seo chuige sin</string>
     <string name="new_apps">Aipeanna nua</string>

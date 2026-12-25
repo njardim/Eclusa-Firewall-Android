@@ -1,7 +1,7 @@
 <!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="apps_to_block">Apps to Firewall</string>
+    <string name="apps_header">Apps to Firewall</string>
 
     <string name="activity_main_menu_apps_system">View System Apps</string>
     <string name="activity_main_menu_apps_toggle">Allow/Block All</string>
@@ -15,6 +15,8 @@
     <string name="activity_main_menu_help">Help</string>
     <string name="activity_main_menu_refresh">Refresh Apps</string>
     <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_dns">Block DNS</string>
+    <string name="activity_main_menu_language">Language</string>
 
     <string name="activity_logs_menu_clear_logs">Clear Logs</string>
     <string name="activity_logs_menu_share_logs">Share Logs</string>
@@ -34,6 +36,7 @@
     <string name="dialog_subnet_message">To allow traffic to a subnet even from blocked apps enter the subnet below:</string>
     <string name="dialog_subnet_message2">(This is designed for a trusted local subnet. If you do not know what you are doing, do not enable this option and press Clear to exit!)</string>
     <string name="dialog_allow">Allow</string>
+    <string name="dialog_block">Block</string>
     <string name="dialog_clear">Clear</string>
 
     <string name="filter_text">Enter text to filter</string>
@@ -53,30 +56,31 @@
     <string name="notify_firewall_fail4">Cannot start Firewall after termination! Start manually...</string>
     <string name="notify_autofw">New apps are blocked when they are installed, until you allow them.\n\nThis takes a moment, so a new app may reach the Internet for a short time.</string>
     <string name="push_service">Delivers the notifications of most apps</string>
-    <string name="push_service_blocked">Blocked: other apps may miss notifications</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blocked:</annotation> other apps may miss notifications</string>
     <string name="push_service_block">%s delivers the notifications of most apps. If you block it, the apps that you allow may miss them too.\n\nBlock it?</string>
-    <string name="dialog_toggleAll_push">%s is not blocked with the others, because it delivers the notifications of most apps. To block it, tap it in the list.</string>
 
     <string name="LoadingApps">Loading App List</string>
     <string name="cleared">Log Cleared</string>
 
     <string name="InfoLoadingApps">Only apps with Internet access will be displayed</string>
-    <string name="always_on_info">Android only lets you turn this on yourself. Then no other VPN app can replace the firewall.\n\n1. Tap OK, and then the gear next to Eclusa Firewall.\n2. Turn on “Always-on VPN”.\n3. Leave “Block connections without VPN” off, or the apps that you allow lose the Internet too.</string>
+    <string name="always_on_info">Android only lets you turn this ON yourself. Then no other VPN app can replace the firewall.\n\n1. Tap OK, and then the gear next to Eclusa Firewall.\n2. Turn ON “Always-on VPN”.\n3. Leave “Block connections without VPN” OFF, or the apps that you allow lose the Internet too.</string>
+    <string name="dns_info">Blocked apps cannot look up server names either. An app could hide data in them, so this is safer.\n\nIf you have set a private DNS provider, Android tests it when the rules change, and says “Private DNS server cannot be accessed”. You can ignore that: the apps that you allow still work.\n\nIf you allow DNS, Android stops saying so, but you take a risk: a blocked app still cannot connect, but could send data out in the names that it looks up.</string>
+    <string name="language_system">System language</string>
 
     <string name="cannot_open">This phone has no app or screen for that</string>
     <string name="new_apps">New Apps</string>
     <string name="new_apps_blocked">New apps blocked</string>
     <string name="new_apps_found">New apps found</string>
-    <string name="notify_firewall_on">The firewall is on</string>
-    <string name="notify_firewall_off">The firewall is off</string>
-    <string name="notify_firewall_lost">The firewall is off! Another VPN replaced it, or Android stopped it.</string>
-    <string name="channel_state">Firewall on or off</string>
+    <string name="notify_firewall_on">The firewall is ON</string>
+    <string name="notify_firewall_off">The firewall is OFF</string>
+    <string name="notify_firewall_lost">The firewall is OFF! Another VPN replaced it, or Android stopped it.</string>
+    <string name="channel_state">Firewall ON or OFF</string>
     <string name="channel_problems">Problems with the firewall</string>
     <string name="subnet_none">None</string>
     <string name="dialog_subnet_invalid">This is not a valid subnet</string>
     <string name="select_app">Select App</string>
     <string name="widget_app">Firewall App</string>
-    <string name="logs_off">The logs are off. To turn them on, choose a level in the menu: from 1, what the firewall does, to 4, every detail.</string>
+    <string name="logs_off">The logs are OFF. To turn them ON, choose a level in the menu: from 1, what the firewall does, to 4, every detail.</string>
     <string name="menu">Menu</string>
     <string name="show_details">Details</string>
     <string name="state_allowed">Allowed</string>

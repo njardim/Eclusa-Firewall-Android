@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aplikasi untuk diblokir</string>
+    <string name="apps_header">Akses internet</string>
 
     <string name="activity_main_menu_apps_system">Lihat aplikasi sistem</string>
     <string name="activity_main_menu_apps_toggle">Izinkan/blokir semua</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Bantuan</string>
     <string name="activity_main_menu_refresh">Muat ulang aplikasi</string>
     <string name="activity_main_menu_always">VPN selalu aktif</string>
+    <string name="activity_main_menu_dns">Blokir DNS</string>
+    <string name="activity_main_menu_language">Bahasa</string>
 
     <string name="activity_logs_menu_clear_logs">Hapus log</string>
     <string name="activity_logs_menu_share_logs">Bagikan log</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Untuk mengizinkan lalu lintas ke subnet, bahkan dari aplikasi yang diblokir, masukkan subnet di bawah:</string>
     <string name="dialog_subnet_message2">(Ini dirancang untuk subnet lokal yang tepercaya. Jika Anda tidak yakin, jangan aktifkan opsi ini dan ketuk Hapus untuk keluar!)</string>
     <string name="dialog_allow">Izinkan</string>
+    <string name="dialog_block">Blokir</string>
     <string name="dialog_clear">Hapus</string>
 
     <string name="filter_text">Masukkan teks pencarian</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Tidak dapat memulai firewall setelah dihentikan! Mulai secara manual...</string>
     <string name="notify_autofw">Aplikasi baru diblokir saat dipasang, sampai Anda mengizinkannya.\n\nIni perlu waktu sejenak, jadi aplikasi baru mungkin dapat mengakses internet untuk waktu yang singkat.</string>
     <string name="push_service">Mengirimkan notifikasi sebagian besar aplikasi</string>
-    <string name="push_service_blocked">Diblokir: aplikasi lain mungkin tidak menerima notifikasi</string>
+    <string name="push_service_blocked"><annotation state="blocked">Diblokir:</annotation> aplikasi lain mungkin tidak menerima notifikasi</string>
     <string name="push_service_block">%s mengirimkan notifikasi sebagian besar aplikasi. Jika Anda memblokirnya, aplikasi yang Anda izinkan mungkin juga tidak menerimanya.\n\nBlokir?</string>
-    <string name="dialog_toggleAll_push">%s tidak diblokir bersama yang lain karena mengirimkan notifikasi sebagian besar aplikasi. Untuk memblokirnya, ketuk di daftar.</string>
 
     <string name="LoadingApps">Memuat daftar aplikasi</string>
     <string name="cleared">Log dihapus</string>
 
     <string name="InfoLoadingApps">Hanya aplikasi dengan akses internet yang ditampilkan</string>
     <string name="always_on_info">Android hanya mengizinkan Anda sendiri yang mengaktifkan ini. Setelah itu, tidak ada aplikasi VPN lain yang dapat menggantikan firewall.\n\n1. Ketuk Oke, lalu ikon roda gigi di samping Eclusa Firewall.\n2. Aktifkan “VPN selalu aktif”.\n3. Biarkan “Memblokir koneksi tanpa VPN” nonaktif, atau aplikasi yang Anda izinkan juga kehilangan internet.</string>
+    <string name="dns_info">Aplikasi yang diblokir juga tidak dapat mencari nama server. Aplikasi dapat menyembunyikan data di dalamnya, jadi cara ini lebih aman.\n\nJika Anda menetapkan penyedia DNS pribadi, Android mengujinya saat aturan berubah dan menampilkan: “Server DNS pribadi tidak dapat diakses”. Anda dapat mengabaikannya: aplikasi yang Anda izinkan tetap berfungsi.\n\nJika Anda mengizinkan DNS, peringatan itu tidak muncul lagi, tetapi ada risikonya: aplikasi yang diblokir tetap tidak dapat terhubung, tetapi dapat mengirim data dalam nama yang dicarinya.</string>
+    <string name="language_system">Bahasa sistem</string>
 
     <string name="cannot_open">Ponsel ini tidak memiliki aplikasi atau layar untuk itu</string>
     <string name="new_apps">Aplikasi baru</string>

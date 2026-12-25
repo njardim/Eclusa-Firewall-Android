@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Ứng dụng cần chặn</string>
+    <string name="apps_header">Truy cập Internet</string>
 
     <string name="activity_main_menu_apps_system">Xem ứng dụng hệ thống</string>
     <string name="activity_main_menu_apps_toggle">Cho phép/chặn tất cả</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Trợ giúp</string>
     <string name="activity_main_menu_refresh">Làm mới ứng dụng</string>
     <string name="activity_main_menu_always">VPN luôn bật</string>
+    <string name="activity_main_menu_dns">Chặn DNS</string>
+    <string name="activity_main_menu_language">Ngôn ngữ</string>
 
     <string name="activity_logs_menu_clear_logs">Xóa nhật ký</string>
     <string name="activity_logs_menu_share_logs">Chia sẻ nhật ký</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Để cho phép lưu lượng đến một mạng con, kể cả từ ứng dụng bị chặn, hãy nhập mạng con bên dưới:</string>
     <string name="dialog_subnet_message2">(Tùy chọn này dành cho mạng con cục bộ đáng tin cậy. Nếu bạn không biết mình đang làm gì, đừng bật tùy chọn này và nhấn Xóa để thoát!)</string>
     <string name="dialog_allow">Cho phép</string>
+    <string name="dialog_block">Chặn</string>
     <string name="dialog_clear">Xóa</string>
 
     <string name="filter_text">Nhập nội dung cần tìm</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Không thể khởi động tường lửa sau khi bị dừng! Hãy khởi động thủ công...</string>
     <string name="notify_autofw">Ứng dụng mới bị chặn khi được cài đặt, cho đến khi bạn cho phép.\n\nViệc này mất một chút thời gian nên ứng dụng mới có thể truy cập Internet trong thời gian ngắn.</string>
     <string name="push_service">Gửi thông báo của hầu hết ứng dụng</string>
-    <string name="push_service_blocked">Đã chặn: các ứng dụng khác có thể bỏ lỡ thông báo</string>
+    <string name="push_service_blocked"><annotation state="blocked">Đã chặn:</annotation> các ứng dụng khác có thể bỏ lỡ thông báo</string>
     <string name="push_service_block">%s gửi thông báo của hầu hết ứng dụng. Nếu bạn chặn, các ứng dụng bạn cho phép cũng có thể bỏ lỡ thông báo.\n\nChặn?</string>
-    <string name="dialog_toggleAll_push">%s không bị chặn cùng các ứng dụng khác vì gửi thông báo của hầu hết ứng dụng. Để chặn, hãy nhấn vào mục này trong danh sách.</string>
 
     <string name="LoadingApps">Đang tải danh sách ứng dụng</string>
     <string name="cleared">Đã xóa nhật ký</string>
 
     <string name="InfoLoadingApps">Chỉ hiển thị các ứng dụng có quyền truy cập Internet</string>
     <string name="always_on_info">Android chỉ cho phép chính bạn bật tùy chọn này. Sau đó, không ứng dụng VPN nào khác có thể thay thế tường lửa.\n\n1. Nhấn OK, sau đó nhấn vào bánh răng bên cạnh Eclusa Firewall.\n2. Bật “VPN luôn bật”.\n3. Để “Chặn các đường kết nối không qua VPN” ở trạng thái tắt, nếu không các ứng dụng bạn cho phép cũng sẽ mất Internet.</string>
+    <string name="dns_info">Ứng dụng bị chặn cũng không thể tra cứu tên máy chủ. Một ứng dụng có thể giấu dữ liệu trong đó, nên cách này an toàn hơn.\n\nNếu bạn đã đặt nhà cung cấp DNS riêng tư, Android sẽ kiểm tra khi quy tắc thay đổi và báo: “Không thể truy cập máy chủ DNS riêng tư”. Bạn có thể bỏ qua: các ứng dụng bạn cho phép vẫn hoạt động.\n\nNếu bạn cho phép DNS, cảnh báo sẽ không còn xuất hiện, nhưng có rủi ro: ứng dụng bị chặn vẫn không thể kết nối, nhưng có thể gửi dữ liệu trong những tên mà nó tra cứu.</string>
+    <string name="language_system">Ngôn ngữ hệ thống</string>
 
     <string name="cannot_open">Điện thoại này không có ứng dụng hoặc màn hình cho việc đó</string>
     <string name="new_apps">Ứng dụng mới</string>

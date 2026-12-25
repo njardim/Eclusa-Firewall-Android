@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Apps x\'timblokka</string>
+    <string name="apps_header">Aċċess għall-internet</string>
 
     <string name="activity_main_menu_apps_system">Uri l-apps tas-sistema</string>
     <string name="activity_main_menu_apps_toggle">Ħalli/imblokka kollox</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Għajnuna</string>
     <string name="activity_main_menu_refresh">Aġġorna l-apps</string>
     <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_dns">Imblokka d-DNS</string>
+    <string name="activity_main_menu_language">Lingwa</string>
 
     <string name="activity_logs_menu_clear_logs">Ħassar il-log</string>
     <string name="activity_logs_menu_share_logs">Ixxerja l-log</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Biex tħalli t-traffiku lejn subnet, anke minn apps imblukkati, daħħalha hawn taħt:</string>
     <string name="dialog_subnet_message2">(Din hija għal subnet lokali fdata. Jekk ma tafx x\'qed tagħmel, tixgħelx din l-għażla u agħfas Ħassar biex toħroġ!)</string>
     <string name="dialog_allow">Ħalli</string>
+    <string name="dialog_block">Imblokka</string>
     <string name="dialog_clear">Ħassar</string>
 
     <string name="filter_text">Daħħal it-test li qed tfittex</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Il-firewall ma setax jibda wara li twaqqaf! Ibdieh int...</string>
     <string name="notify_autofw">Apps ġodda jiġu mblukkati meta jiġu installati, sakemm tħallihom int.\n\nDan jieħu ftit ħin, għalhekk app ġdida tista\' taċċessa l-internet għal żmien qasir.</string>
     <string name="push_service">Iwassal in-notifiki ta\' ħafna mill-apps</string>
-    <string name="push_service_blocked">Imblukkat: apps oħra jistgħu jitilfu notifiki</string>
+    <string name="push_service_blocked"><annotation state="blocked">Imblukkat:</annotation> apps oħra jistgħu jitilfu notifiki</string>
     <string name="push_service_block">%s iwassal in-notifiki ta\' ħafna mill-apps. Jekk timblukkah, jistgħu jitilfuhom ukoll l-apps li tħalli.\n\nTimblukkah?</string>
-    <string name="dialog_toggleAll_push">%s mhux imblukkat mal-oħrajn, għax iwassal in-notifiki ta\' ħafna mill-apps. Biex timblukkah, agħfas fuqu fil-lista.</string>
 
     <string name="LoadingApps">Il-lista tal-apps qed titgħabba</string>
     <string name="cleared">Il-log tħassar</string>
 
     <string name="InfoLoadingApps">Jintwerew biss l-apps b\'aċċess għall-internet</string>
     <string name="always_on_info">Android iħalli biss lilek tixgħel dan. Wara, l-ebda app oħra tal-VPN ma tista\' tieħu post il-firewall.\n\n1. Agħfas OK, u mbagħad ir-rota tas-snien ħdejn Eclusa Firewall.\n2. Ixgħel “Always-on VPN”.\n3. Ħalli “Block connections without VPN” mitfi, inkella l-apps li tippermetti jitilfu l-Internet ukoll.</string>
+    <string name="dns_info">L-apps imblukkati lanqas ma jistgħu jfittxu ismijiet ta\' servers. App tista\' taħbi data fihom, għalhekk hekk huwa aktar sigur.\n\nJekk issettjajt fornitur ta\' DNS privat, Android jittestjah meta jinbidlu r-regoli u jgħid: “Private DNS server cannot be accessed”. Tista\' tinjorah: l-apps li tħalli jibqgħu jaħdmu.\n\nJekk tħalli d-DNS, it-twissija ma tidhirx aktar, imma tieħu riskju: app imblukkata xorta ma tistax tikkonnettja, imma tista\' tibgħat data fl-ismijiet li tfittex.</string>
+    <string name="language_system">Lingwa tas-sistema</string>
 
     <string name="cannot_open">Dan it-telefown m\'għandux app jew skrin għal dan</string>
     <string name="new_apps">Apps ġodda</string>

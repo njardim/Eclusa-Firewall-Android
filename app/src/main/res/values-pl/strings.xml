@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aplikacje do zablokowania</string>
+    <string name="apps_header">Dostęp do internetu</string>
 
     <string name="activity_main_menu_apps_system">Pokaż aplikacje systemowe</string>
     <string name="activity_main_menu_apps_toggle">Zezwól/zablokuj wszystko</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Pomoc</string>
     <string name="activity_main_menu_refresh">Odśwież aplikacje</string>
     <string name="activity_main_menu_always">Stały VPN</string>
+    <string name="activity_main_menu_dns">Blokuj DNS</string>
+    <string name="activity_main_menu_language">Język</string>
 
     <string name="activity_logs_menu_clear_logs">Wyczyść dziennik</string>
     <string name="activity_logs_menu_share_logs">Udostępnij dziennik</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Aby zezwolić na ruch do podsieci, także z zablokowanych aplikacji, wpisz ją poniżej:</string>
     <string name="dialog_subnet_message2">(Ta opcja jest przeznaczona dla zaufanej podsieci lokalnej. Jeśli nie wiesz, co robisz, nie włączaj jej i dotknij Wyczyść, aby wyjść!)</string>
     <string name="dialog_allow">Zezwól</string>
+    <string name="dialog_block">Zablokuj</string>
     <string name="dialog_clear">Wyczyść</string>
 
     <string name="filter_text">Wpisz szukany tekst</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Nie udało się uruchomić zapory po jej zamknięciu! Uruchom ją ręcznie...</string>
     <string name="notify_autofw">Nowe aplikacje są blokowane po zainstalowaniu, dopóki na nie nie zezwolisz.\n\nTo chwilę trwa, więc nowa aplikacja może przez krótki czas mieć dostęp do internetu.</string>
     <string name="push_service">Dostarcza powiadomienia większości aplikacji</string>
-    <string name="push_service_blocked">Zablokowane: inne aplikacje mogą nie otrzymać powiadomień</string>
+    <string name="push_service_blocked"><annotation state="blocked">Zablokowane:</annotation> inne aplikacje mogą nie otrzymać powiadomień</string>
     <string name="push_service_block">%s dostarcza powiadomienia większości aplikacji. Po zablokowaniu mogą ich nie otrzymywać także aplikacje, na które zezwalasz.\n\nZablokować?</string>
-    <string name="dialog_toggleAll_push">%s nie jest blokowane razem z innymi, ponieważ dostarcza powiadomienia większości aplikacji. Aby zablokować, dotknij tej pozycji na liście.</string>
 
     <string name="LoadingApps">Wczytywanie listy aplikacji</string>
     <string name="cleared">Dziennik wyczyszczony</string>
 
     <string name="InfoLoadingApps">Pokazywane są tylko aplikacje z dostępem do internetu</string>
     <string name="always_on_info">Android pozwala włączyć to tylko Tobie. Potem żadna inna aplikacja VPN nie może zastąpić zapory.\n\n1. Kliknij OK, a potem koło zębate obok Eclusa Firewall.\n2. Włącz „Stały VPN”.\n3. Pozostaw opcję „Blokuj połączenia bez VPN” wyłączoną, bo inaczej dozwolone aplikacje też stracą dostęp do internetu.</string>
+    <string name="dns_info">Zablokowane aplikacje nie mogą też wyszukiwać nazw serwerów. Aplikacja mogłaby ukryć w nich dane, więc tak jest bezpieczniej.\n\nJeśli masz ustawionego dostawcę prywatnego DNS, Android sprawdza go po zmianie reguł i zgłasza: „Brak dostępu do prywatnego serwera DNS”. Możesz to zignorować: aplikacje, na które zezwalasz, nadal działają.\n\nJeśli zezwolisz na DNS, ostrzeżenie przestanie się pojawiać, ale podejmujesz ryzyko: zablokowana aplikacja nadal nie może się połączyć, ale może wysłać dane w nazwach, które wyszukuje.</string>
+    <string name="language_system">Język systemu</string>
 
     <string name="cannot_open">Ten telefon nie ma do tego aplikacji ani ekranu</string>
     <string name="new_apps">Nowe aplikacje</string>

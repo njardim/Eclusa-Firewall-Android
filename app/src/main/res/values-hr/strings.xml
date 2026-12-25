@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aplikacije za blokiranje</string>
+    <string name="apps_header">Pristup internetu</string>
 
     <string name="activity_main_menu_apps_system">Prikaži aplikacije sustava</string>
     <string name="activity_main_menu_apps_toggle">Dopusti/blokiraj sve</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Pomoć</string>
     <string name="activity_main_menu_refresh">Osvježi aplikacije</string>
     <string name="activity_main_menu_always">Uvijek uključena VPN mreža</string>
+    <string name="activity_main_menu_dns">Blokiraj DNS</string>
+    <string name="activity_main_menu_language">Jezik</string>
 
     <string name="activity_logs_menu_clear_logs">Očisti zapisnik</string>
     <string name="activity_logs_menu_share_logs">Podijeli zapisnik</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Da biste dopustili promet prema podmreži čak i blokiranim aplikacijama, unesite je u nastavku:</string>
     <string name="dialog_subnet_message2">(Namijenjeno pouzdanoj lokalnoj podmreži. Ako ne znate što radite, nemojte uključiti ovu opciju i dodirnite Očisti za izlaz!)</string>
     <string name="dialog_allow">Dopusti</string>
+    <string name="dialog_block">Blokiraj</string>
     <string name="dialog_clear">Očisti</string>
 
     <string name="filter_text">Unesite tekst za pretraživanje</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Vatrozid se nije mogao pokrenuti nakon prekida! Pokrenite ga ručno...</string>
     <string name="notify_autofw">Nove aplikacije blokiraju se pri instalaciji dok ih ne dopustite.\n\nZa to treba trenutak pa nova aplikacija može nakratko pristupiti internetu.</string>
     <string name="push_service">Dostavlja obavijesti većine aplikacija</string>
-    <string name="push_service_blocked">Blokirano: druge aplikacije mogu propustiti obavijesti</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokirano:</annotation> druge aplikacije mogu propustiti obavijesti</string>
     <string name="push_service_block">%s dostavlja obavijesti većine aplikacija. Ako to blokirate, mogu ih propustiti i aplikacije koje dopuštate.\n\nBlokirati?</string>
-    <string name="dialog_toggleAll_push">%s nije blokirano s ostalima jer dostavlja obavijesti većine aplikacija. Da biste to blokirali, dodirnite stavku na popisu.</string>
 
     <string name="LoadingApps">Učitavanje popisa aplikacija</string>
     <string name="cleared">Zapisnik je očišćen</string>
 
     <string name="InfoLoadingApps">Prikazuju se samo aplikacije s pristupom internetu</string>
     <string name="always_on_info">Android samo vama dopušta da ovo uključite. Nakon toga nijedna druga VPN aplikacija ne može zamijeniti vatrozid.\n\n1. Dodirnite U redu, a zatim zupčanik pokraj Eclusa Firewall.\n2. Uključite „Uvijek uključena VPN mreža”.\n3. Ostavite „Blokiraj veze bez VPN-a” isključeno, inače će i dopuštene aplikacije ostati bez interneta.</string>
+    <string name="dns_info">Blokirane aplikacije ne mogu tražiti ni nazive poslužitelja. Aplikacija bi u njima mogla sakriti podatke, pa je ovako sigurnije.\n\nAko ste postavili privatnog davatelja DNS-a, Android ga provjerava kad se pravila promijene i javlja: „Nije moguće pristupiti privatnom DNS poslužitelju”. To možete zanemariti: aplikacije koje dopuštate i dalje rade.\n\nAko dopustite DNS, upozorenje se više ne pojavljuje, ali preuzimate rizik: blokirana aplikacija i dalje se ne može povezati, ali može poslati podatke u nazivima koje traži.</string>
+    <string name="language_system">Jezik sustava</string>
 
     <string name="cannot_open">Ovaj telefon nema aplikaciju ni zaslon za to</string>
     <string name="new_apps">Nove aplikacije</string>

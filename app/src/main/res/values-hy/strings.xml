@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Արգելափակվող հավելվածներ</string>
+    <string name="apps_header">Ինտերնետի հասանելիություն</string>
 
     <string name="activity_main_menu_apps_system">Ցույց տալ համակարգի հավելվածները</string>
     <string name="activity_main_menu_apps_toggle">Թույլատրել/արգելափակել բոլորը</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Օգնություն</string>
     <string name="activity_main_menu_refresh">Թարմացնել հավելվածները</string>
     <string name="activity_main_menu_always">Միշտ ակտիվ VPN</string>
+    <string name="activity_main_menu_dns">Արգելափակել DNS-ը</string>
+    <string name="activity_main_menu_language">Լեզու</string>
 
     <string name="activity_logs_menu_clear_logs">Մաքրել մատյանը</string>
     <string name="activity_logs_menu_share_logs">Կիսվել մատյանով</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Նույնիսկ արգելափակված հավելվածներից դեպի ենթացանց երթևեկությունը թույլատրելու համար մուտքագրեք այն ստորև՝</string>
     <string name="dialog_subnet_message2">(Սա նախատեսված է վստահելի տեղական ենթացանցի համար։ Եթե չգիտեք, թե ինչ եք անում, մի՛ միացրեք այս ընտրանքը և դուրս գալու համար հպեք «Մաքրել» կոճակին։)</string>
     <string name="dialog_allow">Թույլատրել</string>
+    <string name="dialog_block">Արգելափակել</string>
     <string name="dialog_clear">Մաքրել</string>
 
     <string name="filter_text">Մուտքագրեք որոնվող տեքստը</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Փակվելուց հետո չհաջողվեց գործարկել հրապատը։ Գործարկեք այն ձեռքով...</string>
     <string name="notify_autofw">Նոր հավելվածներն արգելափակվում են տեղադրվելիս, մինչև դրանք թույլատրեք։\n\nՍա մի փոքր ժամանակ է պահանջում, ուստի նոր հավելվածը կարող է կարճ ժամանակով օգտվել ինտերնետից։</string>
     <string name="push_service">Առաքում է հավելվածների մեծ մասի ծանուցումները</string>
-    <string name="push_service_blocked">Արգելափակված է․ մյուս հավելվածները կարող են ծանուցումներ բաց թողնել</string>
+    <string name="push_service_blocked"><annotation state="blocked">Արգելափակված է․</annotation> մյուս հավելվածները կարող են ծանուցումներ բաց թողնել</string>
     <string name="push_service_block">%s հավելվածն առաքում է հավելվածների մեծ մասի ծանուցումները։ Եթե այն արգելափակեք, ձեր թույլատրած հավելվածները նույնպես կարող են դրանք բաց թողնել։\n\nԱրգելափակե՞լ։</string>
-    <string name="dialog_toggleAll_push">%s հավելվածը մյուսների հետ չի արգելափակվում, քանի որ առաքում է հավելվածների մեծ մասի ծանուցումները։ Արգելափակելու համար հպեք դրան ցանկում։</string>
 
     <string name="LoadingApps">Հավելվածների ցանկը բեռնվում է</string>
     <string name="cleared">Մատյանը մաքրված է</string>
 
     <string name="InfoLoadingApps">Ցուցադրվում են միայն ինտերնետից օգտվող հավելվածները</string>
     <string name="always_on_info">Android-ը թույլ է տալիս միայն ձեզ միացնել սա։ Դրանից հետո ոչ մի այլ VPN հավելված չի կարող փոխարինել հրապատին։\n\n1. Հպեք «Եղավ» կոճակին, ապա ատամնանիվին Eclusa Firewall-ի կողքին։\n2. Միացրեք «Միշտ ակտիվ VPN»։\n3. Թողեք «Արգելափակել առանց VPN-ի միացումները» անջատված, այլապես թույլատրված հավելվածները նույնպես կմնան առանց ինտերնետի։</string>
+    <string name="dns_info">Արգելափակված հավելվածները չեն կարող նաև սերվերների անուններ փնտրել։ Հավելվածը կարող է դրանցում տվյալներ թաքցնել, ուստի այսպես ավելի անվտանգ է։\n\nԵթե մասնավոր DNS մատակարար եք ընտրել, Android-ը ստուգում է այն, երբ կանոնները փոխվում են, և հայտնում է՝ «Մասնավոր DNS սերվերն անհասանելի է»։ Կարող եք անտեսել դա. ձեր թույլատրած հավելվածները շարունակում են աշխատել։\n\nԵթե թույլատրեք DNS-ը, զգուշացումն այլևս չի երևա, բայց ռիսկի եք դիմում. արգելափակված հավելվածը դարձյալ չի կարող միանալ, բայց կարող է տվյալներ ուղարկել իր փնտրած անուններում։</string>
+    <string name="language_system">Համակարգի լեզու</string>
 
     <string name="cannot_open">Այս հեռախոսում դրա համար հավելված կամ էկրան չկա</string>
     <string name="new_apps">Նոր հավելվածներ</string>

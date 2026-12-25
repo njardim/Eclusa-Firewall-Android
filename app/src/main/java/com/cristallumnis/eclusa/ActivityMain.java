@@ -3,14 +3,20 @@ package com.cristallumnis.eclusa;
 
 import android.Manifest;
 import android.app.AlertDialog;
+import android.app.LocaleConfig;
+import android.app.LocaleManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
+import android.icu.text.DisplayContext;
+import android.icu.text.LocaleDisplayNames;
+import android.icu.util.ULocale;
 import android.net.Uri;
 import android.net.VpnService;
 import android.os.Bundle;
+import android.os.LocaleList;
 import android.provider.Settings;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -25,8 +31,10 @@ import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.text.Collator;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class ActivityMain extends AppListActivity {
 
@@ -35,9 +43,10 @@ public class ActivityMain extends AppListActivity {
     // To block Google Play services, which needs a confirmation: see Widget2Provider
     static final String EXTRA_BLOCK_PUSH_SERVICE = "blockPushService";
 
-    private AlertDialog newApps = null;
-    private AlertDialog alwaysOn = null;
-    private AlertDialog firewall = null;
+    private AlertDialog question = null; // that the user reads now, see askNext()
+    private boolean starting = false; // the user wants the firewall on, but there may be more to ask first
+
+    private static final String STARTING = "starting"; // when Android starts this screen again
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +59,16 @@ public class ActivityMain extends AppListActivity {
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
+
+        if (savedInstanceState != null) {
+            starting = savedInstanceState.getBoolean(STARTING);
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putBoolean(STARTING, starting);
     }
 
     @Override
@@ -85,14 +104,39 @@ public class ActivityMain extends AppListActivity {
         message.setText(getFirewallOffMessage());
         message.setVisibility(on ? View.GONE : View.VISIBLE);
 
-        // Once: it is the choice of the user. And one thing at a time
-        if (on && (newApps == null) && !Global.prefs().getBoolean("settingsAlwaysOnAsked", false)
-                && !ServiceFW.isAlwaysOnVpn()) {
-            suggestAlwaysOn();
+        askNext();
+    }
+
+    // What the user has to know or to decide, one thing at a time
+    private void askNext() {
+        if (question != null) {
+            return;
         }
-        if (!on && (newApps == null) && Global.isAskFirst()) {
+        boolean on = Global.getFirewallState();
+        List<AppInfo> newApps = newApps();
+        if (!newApps.isEmpty()) {
+            showNewApps(newApps);
+        } else if ((on || starting) && Global.isDnsWarningNew()) {
+            chooseDns();
+        } else if (starting) {
+            starting = false;
+            startFirewall();
+        } else if (on && !Global.prefs().getBoolean("settingsAlwaysOnAsked", false) && !ServiceFW.isAlwaysOnVpn()) {
+            suggestAlwaysOn(); // once: it is the choice of the user
+        } else if (!on && Global.isAskFirst()) {
             confirmFirewallStateChange();
         }
+    }
+
+    private void ask(AlertDialog.Builder dialog, Runnable answered) {
+        if (question != null) {
+            return; // two quick taps
+        }
+        question = dialog.setOnDismissListener(d -> {
+            question = null;
+            answered.run();
+            askNext();
+        }).show();
     }
 
     // The shield is part of the text, so that it can go on in a second line in any language
@@ -110,29 +154,24 @@ public class ActivityMain extends AppListActivity {
     }
 
     private void confirmFirewallStateChange() {
-        if (firewall != null) {
-            return;
-        }
         boolean on = Global.getFirewallState();
-        firewall = new AlertDialog.Builder(this)
+        ask(new AlertDialog.Builder(this)
                 .setTitle(on ? R.string.disable_firewall : R.string.enable_firewall)
                 .setMessage(on ? R.string.disable_firewall_message : R.string.enable_firewall_message)
                 .setPositiveButton(android.R.string.ok, (dialog, button) -> {
                     if (on) {
                         Global.sendCommand(Global.FIREWALL_STOP);
                     } else {
-                        startFirewall();
+                        starting = true;
                     }
                 })
-                .setNegativeButton(android.R.string.cancel, null)
-                .setOnDismissListener(dialog -> {
-                    firewall = null;
+                .setNegativeButton(android.R.string.cancel, null),
+                () -> {
                     if (Global.isAskFirst()) {
                         Global.setAskFirst(false);
                         Global.setFirewallWanted(false); // until it is on
                     }
-                })
-                .show();
+                });
     }
 
     // The first time, or after another VPN, Android asks the user first
@@ -159,20 +198,59 @@ public class ActivityMain extends AppListActivity {
 
     // Android leaves it to the user, and has no screen that goes straight to this option
     private void suggestAlwaysOn() {
-        if (alwaysOn != null) {
-            return;
-        }
-        alwaysOn = new AlertDialog.Builder(this)
+        ask(new AlertDialog.Builder(this)
                 .setTitle(R.string.activity_main_menu_always)
                 .setMessage(R.string.always_on_info)
                 .setPositiveButton(android.R.string.ok,
                         (dialog, button) -> Global.open(this, new Intent(Settings.ACTION_VPN_SETTINGS)))
-                .setNegativeButton(android.R.string.cancel, null)
-                .setOnDismissListener(dialog -> {
-                    Global.prefs().edit().putBoolean("settingsAlwaysOnAsked", true).apply();
-                    alwaysOn = null;
+                .setNegativeButton(android.R.string.cancel, null),
+                () -> Global.prefs().edit().putBoolean("settingsAlwaysOnAsked", true).apply());
+    }
+
+    // Safe, or without the warnings of Android about private DNS. It stays blocked unless the user allows it
+    private void chooseDns() {
+        ask(new AlertDialog.Builder(this)
+                .setTitle(R.string.activity_main_menu_dns)
+                .setMessage(R.string.dns_info)
+                .setPositiveButton(R.string.dialog_block, null)
+                .setNegativeButton(R.string.dialog_allow, (dialog, button) -> Global.setBlocksDns(false)),
+                Global::setDnsAsked);
+    }
+
+    // Android keeps the choice, also has it in its own settings, and starts our screens again in that language
+    private void chooseLanguage() {
+        LocaleManager android = getSystemService(LocaleManager.class);
+        LocaleList supported = new LocaleConfig(this).getSupportedLocales();
+        List<Locale> languages = new ArrayList<>();
+        for (int i = 0; i < supported.size(); i++) {
+            languages.add(supported.get(i));
+        }
+        languages.sort((a, b) -> Collator.getInstance(Locale.ROOT).compare(nameOf(a), nameOf(b)));
+
+        List<String> names = new ArrayList<>();
+        names.add(getString(R.string.language_system));
+        int selected = 0;
+        LocaleList chosen = android.getApplicationLocales();
+        for (Locale language : languages) {
+            names.add(nameOf(language));
+            if (!chosen.isEmpty() && language.getLanguage().equals(chosen.get(0).getLanguage())) {
+                selected = names.size() - 1;
+            }
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.activity_main_menu_language)
+                .setSingleChoiceItems(names.toArray(new String[0]), selected, (dialog, option) -> {
+                    dialog.dismiss();
+                    android.setApplicationLocales(option == 0
+                            ? LocaleList.getEmptyLocaleList() : new LocaleList(languages.get(option - 1)));
                 })
                 .show();
+    }
+
+    // As its speakers write it, or they would not find it in a language that they do not read
+    private static String nameOf(Locale language) {
+        return LocaleDisplayNames.getInstance(ULocale.forLocale(language),
+                DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE).localeDisplayName(language);
     }
 
     @Override
@@ -180,6 +258,7 @@ public class ActivityMain extends AppListActivity {
         Menu menu = popup.getMenu();
         menu.findItem(R.id.action_boot).setChecked(Global.settingsEnableBoot);
         menu.findItem(R.id.action_autofw).setChecked(Global.blocksNewApps());
+        menu.findItem(R.id.action_dns).setChecked(Global.blocksDns());
         menu.findItem(R.id.action_always).setChecked(ServiceFW.isAlwaysOnVpn());
         String subnet = Global.getSubnet();
         menu.findItem(R.id.action_subnet).setTitle(getString(R.string.activity_main_menu_subnet)
@@ -206,12 +285,20 @@ public class ActivityMain extends AppListActivity {
             if (Global.blocksNewApps()) {
                 Global.infoMessage(this, R.string.dialog_warning, getString(R.string.notify_autofw));
             }
+        } else if (id == R.id.action_dns) {
+            if (Global.blocksDns()) {
+                chooseDns();
+            } else {
+                Global.setBlocksDns(true);
+            }
         } else if (id == R.id.action_subnet) {
             enterSubnet();
         } else if (id == R.id.action_apps_sort) {
             sortOptionPicker();
         } else if (id == R.id.action_logs) {
             startActivity(new Intent(this, ActivityLogs.class));
+        } else if (id == R.id.action_language) {
+            chooseLanguage();
         } else if (id == R.id.action_help) {
             showHelp();
         } else {
@@ -282,16 +369,9 @@ public class ActivityMain extends AppListActivity {
     }
 
     private void toggleAll() {
-        StringBuilder message = new StringBuilder(getString(
-                systemApps ? R.string.dialog_toggleAll_message_system : R.string.dialog_toggleAll_message));
-        for (AppInfo app : apps()) {
-            if (app.push) {
-                message.append("\n\n").append(getString(R.string.dialog_toggleAll_push, app.name));
-            }
-        }
         new AlertDialog.Builder(this)
                 .setTitle(R.string.dialog_toggleAll)
-                .setMessage(message)
+                .setMessage(systemApps ? R.string.dialog_toggleAll_message_system : R.string.dialog_toggleAll_message)
                 .setPositiveButton(R.string.dialog_blockAll, (dialog, button) -> setAll(Rules.BLOCKED))
                 .setNeutralButton(R.string.dialog_allowAll, (dialog, button) -> setAll(Rules.ALLOWED))
                 .setNegativeButton(android.R.string.cancel, null)
@@ -300,14 +380,19 @@ public class ActivityMain extends AppListActivity {
 
     private void setAll(int fw) {
         List<Integer> uids = new ArrayList<>();
+        AppInfo push = null;
         for (AppInfo app : apps()) {
-            // The user has to choose that one by itself, see Global.toggleApp()
-            if (!app.push || !Rules.isBlocked(fw)) {
+            if (app.push && Rules.isBlocked(fw) && !Rules.isBlocked(app.fw)) {
+                push = app;
+            } else {
                 uids.add(app.UID2);
             }
         }
         Global.setApps(uids, fw);
         adapter.notifyDataSetChanged();
+        if (push != null) {
+            tapped(push); // this asks first
+        }
     }
 
     private void sortOptionPicker() {
@@ -326,7 +411,7 @@ public class ActivityMain extends AppListActivity {
     @Override
     void appsChanged() {
         super.appsChanged();
-        showNewApps();
+        askNext();
         blockPushService();
     }
 
@@ -342,18 +427,19 @@ public class ActivityMain extends AppListActivity {
         }
     }
 
-    // They stay new until the user closes this
-    private void showNewApps() {
+    private static List<AppInfo> newApps() {
         List<AppInfo> apps = new ArrayList<>();
         for (AppInfo app : Global.appListFW.values()) {
             if (Rules.isNew(app.fw)) {
                 apps.add(app);
             }
         }
-        if (apps.isEmpty() || (newApps != null)) {
-            return;
-        }
         AppInfo.sort(apps, AppInfo.SORT_NAME);
+        return apps;
+    }
+
+    // They stay new until the user closes this
+    private void showNewApps(List<AppInfo> apps) {
         Global.notificationManager.cancel(Global.NOTIFICATION_NEW_APPS);
 
         ListView list = new ListView(this);
@@ -364,16 +450,13 @@ public class ActivityMain extends AppListActivity {
         list.setDivider(null);
         int padding = Math.round(16 * getResources().getDisplayMetrics().density);
         list.setPadding(padding, 0, padding, 0);
-        newApps = new AlertDialog.Builder(this)
+        ask(new AlertDialog.Builder(this)
                 .setTitle(R.string.new_apps)
                 .setView(list)
-                .setPositiveButton(android.R.string.ok, null)
-                .setOnDismissListener(dialog -> {
+                .setPositiveButton(android.R.string.ok, null),
+                () -> {
                     apps.forEach(Global::setKnown);
-                    newApps = null;
                     this.adapter.notifyDataSetChanged();
-                    firewallChanged(); // may have something to ask
-                })
-                .show();
+                });
     }
 }

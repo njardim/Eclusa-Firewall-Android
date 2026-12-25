@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Blokuojamos programos</string>
+    <string name="apps_header">Prieiga prie interneto</string>
 
     <string name="activity_main_menu_apps_system">Rodyti sistemos programas</string>
     <string name="activity_main_menu_apps_toggle">Leisti/blokuoti visas</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Pagalba</string>
     <string name="activity_main_menu_refresh">Atnaujinti programas</string>
     <string name="activity_main_menu_always">Visada įjungtas VPN</string>
+    <string name="activity_main_menu_dns">Blokuoti DNS</string>
+    <string name="activity_main_menu_language">Kalba</string>
 
     <string name="activity_logs_menu_clear_logs">Išvalyti žurnalą</string>
     <string name="activity_logs_menu_share_logs">Bendrinti žurnalą</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Norėdami leisti srautą į potinklį net iš užblokuotų programų, įveskite jį toliau:</string>
     <string name="dialog_subnet_message2">(Tai skirta patikimam vietiniam potinkliui. Jei nežinote, ką darote, neįjunkite šios parinkties ir palieskite „Išvalyti“, kad išeitumėte!)</string>
     <string name="dialog_allow">Leisti</string>
+    <string name="dialog_block">Blokuoti</string>
     <string name="dialog_clear">Išvalyti</string>
 
     <string name="filter_text">Įveskite ieškomą tekstą</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Nepavyko paleisti užkardos po to, kai ji buvo nutraukta! Paleiskite ją patys...</string>
     <string name="notify_autofw">Naujos programos įdiegiant užblokuojamos, kol jas leisite.\n\nTai šiek tiek užtrunka, todėl nauja programa trumpai gali pasiekti internetą.</string>
     <string name="push_service">Pristato daugumos programų pranešimus</string>
-    <string name="push_service_blocked">Užblokuota: kitos programos gali negauti pranešimų</string>
+    <string name="push_service_blocked"><annotation state="blocked">Užblokuota:</annotation> kitos programos gali negauti pranešimų</string>
     <string name="push_service_block">%s pristato daugumos programų pranešimus. Užblokavus jų gali negauti ir programos, kurias leidžiate.\n\nBlokuoti?</string>
-    <string name="dialog_toggleAll_push">%s neblokuojama kartu su kitomis, nes pristato daugumos programų pranešimus. Norėdami užblokuoti, palieskite sąraše.</string>
 
     <string name="LoadingApps">Įkeliamas programų sąrašas</string>
     <string name="cleared">Žurnalas išvalytas</string>
 
     <string name="InfoLoadingApps">Rodomos tik prieigą prie interneto turinčios programos</string>
     <string name="always_on_info">„Android“ leidžia tai įjungti tik jums. Po to jokia kita VPN programa negalės pakeisti užkardos.\n\n1. Palieskite „Gerai“, tada krumpliaratį šalia Eclusa Firewall.\n2. Įjunkite „Visada įjungtas VPN“.\n3. „Blokuoti ryšius be VPN“ palikite išjungtą, kitaip be interneto liks ir leidžiamos programos.</string>
+    <string name="dns_info">Užblokuotos programos taip pat negali ieškoti serverių vardų. Programa galėtų juose paslėpti duomenis, todėl taip saugiau.\n\nJei nustatėte privataus DNS teikėją, „Android“ jį tikrina pasikeitus taisyklėms ir praneša: „Privataus DNS serverio negalima pasiekti“. Galite to nepaisyti: jūsų leidžiamos programos veikia toliau.\n\nJei leisite DNS, įspėjimas neberodomas, bet rizikuojate: užblokuota programa vis tiek negali prisijungti, bet gali siųsti duomenis varduose, kurių ieško.</string>
+    <string name="language_system">Sistemos kalba</string>
 
     <string name="cannot_open">Šiame telefone nėra tam skirtos programos ar ekrano</string>
     <string name="new_apps">Naujos programos</string>

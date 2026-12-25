@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aplikace k blokování</string>
+    <string name="apps_header">Přístup k internetu</string>
 
     <string name="activity_main_menu_apps_system">Zobrazit systémové aplikace</string>
     <string name="activity_main_menu_apps_toggle">Povolit/blokovat vše</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Nápověda</string>
     <string name="activity_main_menu_refresh">Obnovit aplikace</string>
     <string name="activity_main_menu_always">Trvalá síť VPN</string>
+    <string name="activity_main_menu_dns">Blokovat DNS</string>
+    <string name="activity_main_menu_language">Jazyk</string>
 
     <string name="activity_logs_menu_clear_logs">Vymazat protokol</string>
     <string name="activity_logs_menu_share_logs">Sdílet protokol</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Chcete-li povolit provoz do podsítě i blokovaným aplikacím, zadejte ji níže:</string>
     <string name="dialog_subnet_message2">(Určeno pro důvěryhodnou místní podsíť. Pokud nevíte, co děláte, tuto možnost nezapínejte a klepnutím na Vymazat odejděte!)</string>
     <string name="dialog_allow">Povolit</string>
+    <string name="dialog_block">Blokovat</string>
     <string name="dialog_clear">Vymazat</string>
 
     <string name="filter_text">Zadejte hledaný text</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Firewall se po ukončení nepodařilo spustit! Spusťte ho ručně...</string>
     <string name="notify_autofw">Nové aplikace se po instalaci blokují, dokud je nepovolíte.\n\nChvíli to trvá, takže nová aplikace může mít krátce přístup k internetu.</string>
     <string name="push_service">Doručuje oznámení většiny aplikací</string>
-    <string name="push_service_blocked">Blokováno: jiným aplikacím mohou chybět oznámení</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokováno:</annotation> jiným aplikacím mohou chybět oznámení</string>
     <string name="push_service_block">%s doručuje oznámení většiny aplikací. Pokud položku zablokujete, nemusí je dostávat ani aplikace, které povolíte.\n\nBlokovat?</string>
-    <string name="dialog_toggleAll_push">%s se s ostatními neblokuje, protože doručuje oznámení většiny aplikací. Chcete-li položku zablokovat, klepněte na ni v seznamu.</string>
 
     <string name="LoadingApps">Načítání seznamu aplikací</string>
     <string name="cleared">Protokol vymazán</string>
 
     <string name="InfoLoadingApps">Zobrazují se jen aplikace s přístupem k internetu</string>
     <string name="always_on_info">Android dovolí zapnout toto jen vám. Pak už firewall nemůže nahradit žádná jiná aplikace VPN.\n\n1. Klepněte na OK a potom na ozubené kolo vedle Eclusa Firewall.\n2. Zapněte „Trvalá síť VPN“.\n3. „Blokovat připojení bez VPN“ nechte vypnuté, jinak přijdou o internet i povolené aplikace.</string>
+    <string name="dns_info">Blokované aplikace nemohou vyhledávat ani názvy serverů. Aplikace by v nich mohla ukrýt data, takže je to bezpečnější.\n\nPokud jste nastavili soukromého poskytovatele DNS, Android ho při změně pravidel otestuje a hlásí: „Nelze získat přístup k soukromému serveru DNS“. Můžete to ignorovat: aplikace, které povolíte, fungují dál.\n\nKdyž DNS povolíte, upozornění zmizí, ale riskujete: blokovaná aplikace se stále nepřipojí, ale může odeslat data v názvech, které vyhledává.</string>
+    <string name="language_system">Jazyk systému</string>
 
     <string name="cannot_open">Tento telefon na to nemá aplikaci ani obrazovku</string>
     <string name="new_apps">Nové aplikace</string>

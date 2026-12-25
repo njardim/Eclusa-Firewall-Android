@@ -27,12 +27,14 @@ public class ServiceFW extends VpnService {
     private static final String VPN_ADDRESS = "10.6.6.6";
     private static final int PHONE_START_WAIT = 1000; // milliseconds, once each time the phone starts
     private static final int SCAN_INTERVAL = 3600000; // milliseconds
+    private static final int RULES_WAIT = 2000; // milliseconds, after the last rule that the user changes
 
     static ParcelFileDescriptor vpnInterface = null;
 
     // What the running VPN was created with
     private static Set<Integer> blockedUids = Collections.emptySet();
     private static String excludedSubnet = "";
+    private static boolean dnsBlocked = true;
 
     // If the new VPN names the same apps as the old one, Android keeps the UIDs of the old one.
     // But an app that is installed again has another UID, and would not be blocked. So the list
@@ -52,6 +54,10 @@ public class ServiceFW extends VpnService {
             handler.postDelayed(this, SCAN_INTERVAL);
         }
     };
+
+    // The user often changes more than one rule, and each new VPN has a price: see openTunnel(). So
+    // wait until they are done. The rules are stored already, and nothing else waits for this.
+    private final Runnable applyRules = () -> startVPN(Global.FIREWALL_RESTART);
 
     //
     // Android binds to us while the VPN is up. When our process dies, Android 17 can remove that
@@ -99,7 +105,9 @@ public class ServiceFW extends VpnService {
 
         // Without a DNS server Android sends the queries of blocked apps to the normal network.
         // Nothing listens on our own address, and an excluded subnet cannot route it elsewhere.
-        builder.addDnsServer(VPN_ADDRESS);
+        if (Global.blocksDns()) {
+            builder.addDnsServer(VPN_ADDRESS);
+        }
 
         builder.addRoute("0.0.0.0", 0);
         builder.addRoute("::", 0);
@@ -253,7 +261,9 @@ public class ServiceFW extends VpnService {
         // An old VPN stays up until the new one has replaced it. Closing it first would let
         // every blocked app out in between. If the new one fails we still have the old one.
         // There is still a short gap: Android 17 removes the rules of the old VPN just before it
-        // adds those of the new one. Nothing we can do about that, except not replacing it.
+        // adds those of the new one. And if we block DNS, Android tests a private DNS provider in
+        // each new VPN, and warns the user that it failed. Nothing we can do about either, except
+        // not replacing it.
         ParcelFileDescriptor newInterface = builder.establish();
         if (newInterface == null) {
             return false;
@@ -263,6 +273,7 @@ public class ServiceFW extends VpnService {
         blockedUids = uids;
         namedTwice = nameTwice;
         excludedSubnet = Global.getSubnet();
+        dnsBlocked = Global.blocksDns();
         return true;
     }
 
@@ -279,12 +290,13 @@ public class ServiceFW extends VpnService {
     }
 
     private void startVPN(String command) {
+        handler.removeCallbacks(applyRules); // this does
         Set<Integer> uids = new HashSet<>();
         Builder builder = buildVPN(uids);
 
         // Replacing the VPN lets blocked apps out for a moment: see openTunnel()
         boolean upToDate = Global.getFirewallState() && uids.equals(blockedUids)
-                && Global.getSubnet().equals(excludedSubnet);
+                && Global.getSubnet().equals(excludedSubnet) && (Global.blocksDns() == dnsBlocked);
         if (upToDate && !unattended) {
             Logs.myLog("ServiceFW - VPN already up to date", 2);
             Global.notificationManager.cancel(Global.NOTIFICATION_PROBLEM);
@@ -319,6 +331,7 @@ public class ServiceFW extends VpnService {
 
     private void closeVPN() {
         handler.removeCallbacks(scan);
+        handler.removeCallbacks(applyRules);
         closeTunnel();
         if (Global.getFirewallState()) {
             Global.setFirewallState(false);
@@ -379,13 +392,18 @@ public class ServiceFW extends VpnService {
                     startVPN(command);
                 }
                 break;
+            case Global.FIREWALL_RULES:
+                if (Global.isFirewallWanted()) {
+                    handler.removeCallbacks(applyRules);
+                    handler.postDelayed(applyRules, RULES_WAIT);
+                }
+                break;
             case Global.FIREWALL_BOOT:
             case Global.FIREWALL_WIDGET:
             case Global.FIREWALL_QS:
             case Global.FIREWALL_REPLACE:
                 // Android wants this from everybody who uses start()
-                startForeground(Global.NOTIFICATION_ON, Global.notification(
-                        Global.CHANNEL_START_STOP, getString(R.string.notify_firewall_on)).build());
+                startForeground(Global.NOTIFICATION_ON, Global.notificationOn());
                 startVPN(command);
                 break;
             default:

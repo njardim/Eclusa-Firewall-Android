@@ -1,7 +1,7 @@
 <!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="apps_to_block">Додатки для блокування</string>
+    <string name="apps_header">Доступ до інтернету</string>
 
     <string name="activity_main_menu_apps_system">Показати системні додатки</string>
     <string name="activity_main_menu_apps_toggle">Дозволити/Блокувати всі</string>
@@ -32,6 +32,7 @@
     <string name="dialog_subnet_message">Щоб дозволити трафік у підмережу навіть із заблокованних додатків, введіть адресу підмережі нище:</string>
     <string name="dialog_subnet_message2">(Дана функція розроблена для довіренної локальної підмережі. Якщо ви не знаєте що робите, не вмикайте цю функцію і натисніть «Очистити» для виходу!)</string>
     <string name="dialog_allow">Дозволити</string>
+    <string name="dialog_block">Заблокувати</string>
     <string name="dialog_clear">Очистити</string>
 
     <string name="filter_text">Введіть текст для пошуку</string>
@@ -51,6 +52,8 @@
     <string name="notify_firewall_fail4">Не вдається запустити брандмауер після вимкнення! Запустити його вручну...</string>
 
     <string name="activity_main_menu_always">Постійна мережа VPN</string>
+    <string name="activity_main_menu_dns">Блокувати DNS</string>
+    <string name="activity_main_menu_language">Мова</string>
 
     <string name="LoadingApps">Завантаження списку додатків</string>
     <string name="cleared">Журнал очищено</string>
@@ -60,10 +63,11 @@
     <string name="activity_main_menu_autofw">Блокувати нові додатки</string>
     <string name="notify_autofw">Нові додатки блокуються під час встановлення, доки ви їх не дозволите.\n\nЦе відбувається не миттєво, тому новий додаток може ненадовго отримати доступ до Інтернету.</string>
     <string name="push_service">Доставляє сповіщення більшості додатків</string>
-    <string name="push_service_blocked">Заблоковано: сповіщення можуть не надходити</string>
+    <string name="push_service_blocked"><annotation state="blocked">Заблоковано:</annotation> сповіщення можуть не надходити</string>
     <string name="push_service_block">%s доставляє сповіщення більшості додатків. Якщо заблокувати, їх можуть не отримувати й дозволені додатки.\n\nЗаблокувати?</string>
-    <string name="dialog_toggleAll_push">%s не блокується разом з іншими, бо доставляє сповіщення більшості додатків. Щоб заблокувати, натисніть на нього у списку.</string>
     <string name="always_on_info">Android дозволяє ввімкнути це лише вам. Після цього жоден інший додаток VPN не зможе замінити брандмауер.\n\n1. Натисніть OK, а потім на шестірню поруч із Eclusa Firewall.\n2. Увімкніть «Постійна мережа VPN».\n3. Не вмикайте «Блокувати підключення не через VPN», інакше дозволені додатки також залишаться без інтернету.</string>
+    <string name="dns_info">Заблоковані додатки також не можуть запитувати імена серверів. Додаток міг би сховати в них дані, тому так безпечніше.\n\nЯкщо ви вказали постачальника приватного DNS, Android перевіряє його, коли змінюються правила, і повідомляє: «Немає доступу до приватного DNS-сервера». На це можна не зважати: дозволені додатки працюють далі.\n\nЯкщо дозволити DNS, попередження зникне, але ви ризикуєте: заблокований додаток і далі не зможе під\'єднатися, але зможе надіслати дані в іменах, які запитує.</string>
+    <string name="language_system">Мова системи</string>
 
     <string name="cannot_open">На цьому телефоні немає відповідного додатка або екрана</string>
     <string name="new_apps">Нові додатки</string>

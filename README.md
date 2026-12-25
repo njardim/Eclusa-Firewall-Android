@@ -16,11 +16,13 @@
 
 ## Download
 
+**Requires Android 14 or newer.** Android refuses to install it on an older version, and does not always say why.
+
 Get the APK from the [latest release](../../releases/latest), open it on the phone, and let Android install it. It asks once if your browser may install apps. A newer version installs over it and keeps your choices.
 
 ## How to use it
 
-1. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them.
+1. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them. While the firewall is on, a tap takes effect about two seconds after the last one, so that several count as one change.
 2. Tap the shield at the top to turn the firewall on. Android asks once if it may act as a VPN.
 3. Turn on *Always-on VPN* when the app suggests it. Only you can do that, in the settings of Android, and then no other VPN app can replace the firewall. **Leave *Block connections without VPN* off**, or the apps that you allow lose the Internet too.
 
@@ -29,14 +31,17 @@ There are two widgets, one for the firewall and one for a single app, and a tile
 | Menu | What it does |
 |---|---|
 | View System Apps | Shows the apps that came with the phone. Some of them need the network for the phone to work |
-| Allow/Block All | Allows or blocks every app in the list. Blocking leaves out Google Play services, see [Notifications](#notifications) |
+| Allow/Block All | Allows or blocks every app in the list. It asks before it blocks Google Play services too, see [Notifications](#notifications) |
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
-| Sort View | By name, or with the allowed or the blocked apps first |
 | Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on. On unless you turn it off |
 | Firewall New Apps | Blocks new apps until you allow them. On unless you turn it off |
+| Block DNS | Blocked apps cannot look up server names either. On unless you turn it off, see [Private DNS](#private-dns) |
 | Always-on VPN | Shows if it is on, and how to turn it on |
-| Refresh Apps | Reads the list of installed apps again |
+| Sort View | By name, or with the allowed or the blocked apps first |
+| Refresh Apps | Reads the installed apps again, and puts the list in order |
 | View Logs | What the firewall did. Off until you choose a level in the menu of that screen |
+| Language | The language of the app, if you want another one than the phone has |
+| Help | Opens this page |
 
 ## How it works
 
@@ -44,9 +49,20 @@ Android lets one app act as a VPN. This one puts the apps that you block in a tu
 
 ## Notifications
 
-Most apps do not fetch their own notifications: Google Play services does it for all of them. If it is blocked, the apps that you allow go silent too. So *Block All* leaves it out, the list says what it is for, and the firewall asks before it blocks it. It is under *View System Apps*, and you can still block it.
+Most apps do not fetch their own notifications: Google Play services does it for all of them. If it is blocked, the apps that you allow go silent too. So the list says what it is for, and the firewall asks before it blocks it, also after *Block All*. It is under *View System Apps*, and you can still block it.
 
 It gives blocked apps no Internet access. They may still show a notification that Google Play services received for them.
+
+## Private DNS
+
+If you have set a private DNS provider in Android, it may say "Private DNS server cannot be accessed" when the rules change. Android tests the provider through the firewall's tunnel, and nothing gets out of there: blocked apps cannot even look up a name. The apps that you allow are not affected, so you can ignore the message.
+
+The firewall explains this before you turn it on, and lets you choose:
+
+- **Block** (recommended): nothing of a blocked app gets out, and Android may show its message.
+- **Allow**: no message, but a risk. A blocked app still cannot connect to any server. But it can look up names, and that shows your DNS provider which servers it wants. An app that was made for it can hide data in those names, and get it out that way.
+
+You can change it later with *Block DNS* in the menu. Without a provider of your own, Android does not run that test, and the firewall does not ask.
 
 ## What it cannot do
 
@@ -58,7 +74,7 @@ No firewall without root can do everything. This one:
 - only covers the profile where you install it, not a work profile;
 - lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
 - cannot block anything before Android starts it. It is up before the apps that ask to start with the phone. But Android starts a few things even earlier, such as the keyboard, accessibility services and parts of itself;
-- cannot pass Android's test of a private DNS provider. If you have set one, Android may say "Private DNS server cannot be accessed" each time the rules change. It tests the provider through the firewall's tunnel, and nothing gets out of there: blocked apps cannot even look up a name. The apps that you allow are not affected, so you can ignore the message;
+- cannot block DNS and also pass Android's test of a private DNS provider, see [Private DNS](#private-dns);
 - cannot stop what others fetch for a blocked app. Google Play services, for instance, gets notifications and ads for many apps;
 - cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
 
@@ -77,7 +93,7 @@ The list of your apps stays on your phone. It can only leave if you share the lo
 
 ## Languages
 
-The app speaks 49 languages, one version of each: the 16 most spoken languages of the world, and the main official languages of the countries of Europe. Most translations were made with AI, and no native speaker has checked those yet: corrections are welcome.
+The app speaks 49 languages, one version of each. It uses the one of the phone, or the one that you choose in its menu. There are the 16 most spoken languages of the world, and the main official languages of the countries of Europe. Most translations were made with AI, and no native speaker has checked those yet: corrections are welcome.
 
 ## Build it
 

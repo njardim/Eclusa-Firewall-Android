@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">بلاک کرنے کے لیے ایپس</string>
+    <string name="apps_header">انٹرنیٹ تک رسائی</string>
 
     <string name="activity_main_menu_apps_system">سسٹم ایپس دیکھیں</string>
     <string name="activity_main_menu_apps_toggle">سب کو اجازت دیں/بلاک کریں</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">مدد</string>
     <string name="activity_main_menu_refresh">ایپس تازہ کریں</string>
     <string name="activity_main_menu_always">ہمیشہ آن VPN</string>
+    <string name="activity_main_menu_dns">DNS بلاک کریں</string>
+    <string name="activity_main_menu_language">زبان</string>
 
     <string name="activity_logs_menu_clear_logs">لاگ صاف کریں</string>
     <string name="activity_logs_menu_share_logs">لاگ شیئر کریں</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">بلاک کردہ ایپس سے بھی کسی سب نیٹ تک ٹریفک کی اجازت دینے کے لیے نیچے سب نیٹ درج کریں:</string>
     <string name="dialog_subnet_message2">(یہ قابل اعتماد مقامی سب نیٹ کے لیے ہے۔ اگر آپ کو معلوم نہیں کہ آپ کیا کر رہے ہیں تو یہ اختیار آن نہ کریں اور باہر نکلنے کے لیے \"صاف کریں\" پر تھپتھپائیں!)</string>
     <string name="dialog_allow">اجازت دیں</string>
+    <string name="dialog_block">بلاک کریں</string>
     <string name="dialog_clear">صاف کریں</string>
 
     <string name="filter_text">تلاش کے لیے متن درج کریں</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">بند ہونے کے بعد فائر وال شروع نہیں ہو سکا! اسے خود شروع کریں...</string>
     <string name="notify_autofw">نئی ایپس انسٹال ہوتے ہی بلاک ہو جاتی ہیں، جب تک آپ انہیں اجازت نہ دیں۔\n\nاس میں تھوڑا وقت لگتا ہے، اس لیے نئی ایپ مختصر وقت کے لیے انٹرنیٹ تک پہنچ سکتی ہے۔</string>
     <string name="push_service">زیادہ تر ایپس کی اطلاعات پہنچاتا ہے</string>
-    <string name="push_service_blocked">بلاک شدہ: دوسری ایپس کی اطلاعات رہ سکتی ہیں</string>
+    <string name="push_service_blocked"><annotation state="blocked">بلاک شدہ:</annotation> دوسری ایپس کی اطلاعات رہ سکتی ہیں</string>
     <string name="push_service_block">%s زیادہ تر ایپس کی اطلاعات پہنچاتا ہے۔ اگر آپ اسے بلاک کریں تو آپ کی اجازت یافتہ ایپس کی اطلاعات بھی رہ سکتی ہیں۔\n\nاسے بلاک کریں؟</string>
-    <string name="dialog_toggleAll_push">%s کو باقی کے ساتھ بلاک نہیں کیا جاتا، کیونکہ یہ زیادہ تر ایپس کی اطلاعات پہنچاتا ہے۔ اسے بلاک کرنے کے لیے فہرست میں اس پر تھپتھپائیں۔</string>
 
     <string name="LoadingApps">ایپس کی فہرست لوڈ ہو رہی ہے</string>
     <string name="cleared">لاگ صاف ہو گیا</string>
 
     <string name="InfoLoadingApps">صرف انٹرنیٹ تک رسائی والی ایپس دکھائی جاتی ہیں</string>
     <string name="always_on_info">Android اسے آن کرنے کی اجازت صرف آپ کو دیتا ہے۔ اس کے بعد کوئی دوسری VPN ایپ فائر وال کی جگہ نہیں لے سکتی۔\n\n1. ٹھیک ہے پر تھپتھپائیں، پھر Eclusa Firewall کے ساتھ والے گیئر پر تھپتھپائیں۔\n2. \"ہمیشہ آن VPN\" کو آن کریں۔\n3. \"بنا VPN والے کنکشنز کو مسدود کریں\" کو آف رہنے دیں، ورنہ جن ایپس کو آپ اجازت دیتے ہیں وہ بھی انٹرنیٹ سے محروم ہو جائیں گی۔</string>
+    <string name="dns_info">بلاک شدہ ایپس سرور کے نام بھی تلاش نہیں کر سکتیں۔ کوئی ایپ ان میں ڈیٹا چھپا سکتی ہے، اس لیے یہ زیادہ محفوظ ہے۔\n\nاگر آپ نے نجی DNS فراہم کنندہ سیٹ کیا ہے تو قواعد بدلنے پر Android اسے جانچتا ہے اور بتاتا ہے: \"‏نجی DNS سرور تک رسائی حاصل نہیں کی جا سکی\"۔ آپ اسے نظر انداز کر سکتے ہیں: آپ کی اجازت یافتہ ایپس کام کرتی رہتی ہیں۔\n\nDNS کی اجازت دینے پر یہ انتباہ نظر نہیں آئے گا، لیکن آپ خطرہ مول لیتے ہیں: بلاک شدہ ایپ پھر بھی منسلک نہیں ہو سکتی، لیکن جو نام وہ تلاش کرتی ہے ان میں ڈیٹا بھیج سکتی ہے۔</string>
+    <string name="language_system">سسٹم کی زبان</string>
 
     <string name="cannot_open">اس فون میں اس کے لیے کوئی ایپ یا اسکرین نہیں ہے</string>
     <string name="new_apps">نئی ایپس</string>

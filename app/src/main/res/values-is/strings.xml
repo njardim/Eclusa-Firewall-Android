@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Forrit til að loka á</string>
+    <string name="apps_header">Aðgangur að internetinu</string>
 
     <string name="activity_main_menu_apps_system">Sýna kerfisforrit</string>
     <string name="activity_main_menu_apps_toggle">Leyfa/loka á allt</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Hjálp</string>
     <string name="activity_main_menu_refresh">Endurnýja forrit</string>
     <string name="activity_main_menu_always">VPN alltaf virkt</string>
+    <string name="activity_main_menu_dns">Loka á DNS</string>
+    <string name="activity_main_menu_language">Tungumál</string>
 
     <string name="activity_logs_menu_clear_logs">Hreinsa annál</string>
     <string name="activity_logs_menu_share_logs">Deila annál</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Sláðu inn undirnet hér að neðan til að leyfa umferð til þess, einnig frá forritum sem lokað er á:</string>
     <string name="dialog_subnet_message2">(Þetta er ætlað fyrir staðbundið undirnet sem þú treystir. Ef þú veist ekki hvað þú ert að gera skaltu ekki kveikja á þessu heldur ýta á Hreinsa til að hætta!)</string>
     <string name="dialog_allow">Leyfa</string>
+    <string name="dialog_block">Loka á</string>
     <string name="dialog_clear">Hreinsa</string>
 
     <string name="filter_text">Sláðu inn leitartexta</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Ekki tókst að ræsa eldvegginn eftir að honum var lokað! Ræstu hann handvirkt...</string>
     <string name="notify_autofw">Lokað er á ný forrit þegar þau eru sett upp, þar til þú leyfir þau.\n\nÞetta tekur andartak og því gæti nýtt forrit komist á internetið í stutta stund.</string>
     <string name="push_service">Sér um tilkynningar flestra forrita</string>
-    <string name="push_service_blocked">Lokað: önnur forrit gætu misst af tilkynningum</string>
+    <string name="push_service_blocked"><annotation state="blocked">Lokað:</annotation> önnur forrit gætu misst af tilkynningum</string>
     <string name="push_service_block">%s sér um tilkynningar flestra forrita. Ef þú lokar á það gætu forritin sem þú leyfir einnig misst af þeim.\n\nLoka á það?</string>
-    <string name="dialog_toggleAll_push">%s er ekki lokað með hinum, því það sér um tilkynningar flestra forrita. Ýttu á það á listanum til að loka á það.</string>
 
     <string name="LoadingApps">Hleð inn forritalista</string>
     <string name="cleared">Annáll hreinsaður</string>
 
     <string name="InfoLoadingApps">Aðeins forrit með aðgang að internetinu eru sýnd</string>
     <string name="always_on_info">Android leyfir aðeins þér að kveikja á þessu. Eftir það getur ekkert annað VPN-forrit komið í stað eldveggjarins.\n\n1. Ýttu á Í lagi og síðan á tannhjólið við hliðina á Eclusa Firewall.\n2. Kveiktu á „VPN alltaf virkt“.\n3. Hafðu slökkt á „Loka á tengingar sem eru ekki með VPN“, annars missa forritin sem þú leyfir líka netið.</string>
+    <string name="dns_info">Forrit sem lokað er á geta ekki heldur flett upp nöfnum netþjóna. Forrit gæti falið gögn í þeim, svo þetta er öruggara.\n\nEf þú hefur valið DNS-einkaþjónustu prófar Android hana þegar reglurnar breytast og birtir: „Ekki næst í DNS-einkaþjón“. Þú getur hunsað það: forritin sem þú leyfir virka áfram.\n\nEf þú leyfir DNS hættir viðvörunin að birtast, en þú tekur áhættu: forrit sem lokað er á getur enn ekki tengst, en gæti sent gögn í nöfnunum sem það flettir upp.</string>
+    <string name="language_system">Tungumál kerfisins</string>
 
     <string name="cannot_open">Þessi sími er ekki með forrit eða skjá fyrir það</string>
     <string name="new_apps">Ný forrit</string>

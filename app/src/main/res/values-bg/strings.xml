@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Приложения за блокиране</string>
+    <string name="apps_header">Достъп до интернет</string>
 
     <string name="activity_main_menu_apps_system">Показване на системните приложения</string>
     <string name="activity_main_menu_apps_toggle">Разрешаване/блокиране на всички</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Помощ</string>
     <string name="activity_main_menu_refresh">Опресняване на приложенията</string>
     <string name="activity_main_menu_always">Винаги включена VPN</string>
+    <string name="activity_main_menu_dns">Блокиране на DNS</string>
+    <string name="activity_main_menu_language">Език</string>
 
     <string name="activity_logs_menu_clear_logs">Изчистване на дневника</string>
     <string name="activity_logs_menu_share_logs">Споделяне на дневника</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">За да разрешите трафика към подмрежа дори от блокирани приложения, въведете я по-долу:</string>
     <string name="dialog_subnet_message2">(Предназначено е за надеждна локална подмрежа. Ако не знаете какво правите, не включвайте тази опция и докоснете „Изчистване“ за изход!)</string>
     <string name="dialog_allow">Разрешаване</string>
+    <string name="dialog_block">Блокиране</string>
     <string name="dialog_clear">Изчистване</string>
 
     <string name="filter_text">Въведете текст за търсене</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Защитната стена не можа да се стартира след прекъсването! Стартирайте я ръчно...</string>
     <string name="notify_autofw">Новите приложения се блокират при инсталиране, докато не ги разрешите.\n\nТова отнема момент, затова ново приложение може за кратко да има достъп до интернет.</string>
     <string name="push_service">Доставя известията на повечето приложения</string>
-    <string name="push_service_blocked">Блокирано: други приложения може да пропуснат известия</string>
+    <string name="push_service_blocked"><annotation state="blocked">Блокирано:</annotation> други приложения може да пропуснат известия</string>
     <string name="push_service_block">%s доставя известията на повечето приложения. Ако го блокирате, може да ги пропуснат и приложенията, които разрешавате.\n\nДа се блокира ли?</string>
-    <string name="dialog_toggleAll_push">%s не се блокира с останалите, защото доставя известията на повечето приложения. За да го блокирате, докоснете го в списъка.</string>
 
     <string name="LoadingApps">Зареждане на списъка с приложения</string>
     <string name="cleared">Дневникът е изчистен</string>
 
     <string name="InfoLoadingApps">Показват се само приложенията с достъп до интернет</string>
     <string name="always_on_info">Android позволява само на вас да включите това. След това никое друго приложение за VPN не може да замени защитната стена.\n\n1. Докоснете „ОК“, а след това зъбното колело до Eclusa Firewall.\n2. Включете „Винаги включена VPN“.\n3. Оставете „Блокиране на връзките без VPN“ изключено, иначе и разрешените приложения ще останат без интернет.</string>
+    <string name="dns_info">Блокираните приложения не могат да търсят и имена на сървъри. Приложение може да скрие данни в тях, затова така е по-сигурно.\n\nАко сте задали доставчик на частен DNS, Android го проверява при промяна на правилата и съобщава: „Не може да се осъществи достъп до частния DNS сървър“. Можете да не обръщате внимание: приложенията, които разрешавате, продължават да работят.\n\nАко разрешите DNS, предупреждението изчезва, но поемате риск: блокираното приложение пак не може да се свърже, но може да изпрати данни в имената, които търси.</string>
+    <string name="language_system">Език на системата</string>
 
     <string name="cannot_open">Този телефон няма приложение или екран за това</string>
     <string name="new_apps">Нови приложения</string>

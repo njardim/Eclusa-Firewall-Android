@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">التطبيقات المراد حظرها</string>
+    <string name="apps_header">الوصول إلى الإنترنت</string>
 
     <string name="activity_main_menu_apps_system">عرض تطبيقات النظام</string>
     <string name="activity_main_menu_apps_toggle">السماح للكل/حظر الكل</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">مساعدة</string>
     <string name="activity_main_menu_refresh">تحديث التطبيقات</string>
     <string name="activity_main_menu_always">شبكة VPN قيد التشغيل دائمًا</string>
+    <string name="activity_main_menu_dns">حظر DNS</string>
+    <string name="activity_main_menu_language">اللغة</string>
 
     <string name="activity_logs_menu_clear_logs">مسح السجل</string>
     <string name="activity_logs_menu_share_logs">مشاركة السجل</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">للسماح بالاتصال بشبكة فرعية حتى من التطبيقات المحظورة، أدخل الشبكة الفرعية أدناه:</string>
     <string name="dialog_subnet_message2">(هذا الخيار مخصص لشبكة فرعية محلية موثوق بها. إذا لم تكن متأكدًا مما تفعله، فلا تفعّل هذا الخيار وانقر على \"مسح\" للخروج!)</string>
     <string name="dialog_allow">سماح</string>
+    <string name="dialog_block">حظر</string>
     <string name="dialog_clear">مسح</string>
 
     <string name="filter_text">أدخل نص البحث</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">تعذّر تشغيل جدار الحماية بعد إنهائه! شغّله يدويًا...</string>
     <string name="notify_autofw">يتم حظر التطبيقات الجديدة عند تثبيتها إلى أن تسمح لها.\n\nيستغرق ذلك لحظات، لذا قد يصل تطبيق جديد إلى الإنترنت لفترة قصيرة.</string>
     <string name="push_service">يسلّم إشعارات معظم التطبيقات</string>
-    <string name="push_service_blocked">محظور: قد تفوت الإشعارات تطبيقات أخرى</string>
+    <string name="push_service_blocked"><annotation state="blocked">محظور:</annotation> قد تفوت الإشعارات تطبيقات أخرى</string>
     <string name="push_service_block">%s يسلّم إشعارات معظم التطبيقات. إذا حظرته، فقد تفوت الإشعارات أيضًا التطبيقات التي تسمح لها.\n\nهل تريد حظره؟</string>
-    <string name="dialog_toggleAll_push">%s غير محظور مع البقية لأنه يسلّم إشعارات معظم التطبيقات. لحظره، انقر عليه في القائمة.</string>
 
     <string name="LoadingApps">جارٍ تحميل قائمة التطبيقات</string>
     <string name="cleared">تم مسح السجل</string>
 
     <string name="InfoLoadingApps">تظهر فقط التطبيقات التي لديها إذن الوصول إلى الإنترنت</string>
     <string name="always_on_info">لا يسمح Android بتفعيل هذا الخيار إلا لك. بعد ذلك لن يتمكن أي تطبيق VPN آخر من الحلول محل جدار الحماية.\n\n1. انقر على \"حسنًا\"، ثم على رمز الترس بجانب Eclusa Firewall.\n2. فعّل \"شبكة VPN قيد التشغيل دائمًا\".\n3. اترك \"حظر أي اتصالات بدون شبكة VPN\" غير مفعّل، وإلا ستفقد التطبيقات التي تسمح بها الإنترنت أيضًا.</string>
+    <string name="dns_info">لا يمكن للتطبيقات المحظورة البحث عن أسماء الخوادم أيضًا. قد يخفي التطبيق بيانات فيها، لذا فهذا أكثر أمانًا.\n\nإذا أعددت موفّر DNS خاصًا، فسيختبره Android عند تغيير القواعد ويعرض: \"لا يمكن الوصول إلى خادم أسماء نظام نطاقات خاص\". يمكنك تجاهل ذلك: تستمر التطبيقات التي تسمح لها في العمل.\n\nإذا سمحت بـ DNS، فلن يظهر هذا التحذير، لكنك تتحمّل خطرًا: يظل التطبيق المحظور غير قادر على الاتصال، لكن يمكنه إرسال بيانات ضمن الأسماء التي يبحث عنها.</string>
+    <string name="language_system">لغة النظام</string>
 
     <string name="cannot_open">لا يتوفر على هذا الهاتف تطبيق أو شاشة لذلك</string>
     <string name="new_apps">تطبيقات جديدة</string>

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aplicaciones para bloquear</string>
+    <string name="apps_header">Acceso a Internet</string>
 
     <string name="activity_main_menu_apps_system">Ver aplicaciones del sistema</string>
     <string name="activity_main_menu_apps_toggle">Permitir/bloquear todo</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Ayuda</string>
     <string name="activity_main_menu_refresh">Actualizar aplicaciones</string>
     <string name="activity_main_menu_always">VPN siempre activada</string>
+    <string name="activity_main_menu_dns">Bloquear DNS</string>
+    <string name="activity_main_menu_language">Idioma</string>
 
     <string name="activity_logs_menu_clear_logs">Borrar registros</string>
     <string name="activity_logs_menu_share_logs">Compartir registros</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Para permitir el tráfico hacia una subred, incluso de las aplicaciones bloqueadas, escríbela abajo:</string>
     <string name="dialog_subnet_message2">(Está pensado para una subred local de confianza. Si no sabes lo que haces, no actives esta opción y toca Borrar para salir.)</string>
     <string name="dialog_allow">Permitir</string>
+    <string name="dialog_block">Bloquear</string>
     <string name="dialog_clear">Borrar</string>
 
     <string name="filter_text">Escribe el texto que buscas</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">¡No se ha podido activar el cortafuegos después de cerrarse! Actívalo a mano...</string>
     <string name="notify_autofw">Las aplicaciones nuevas se bloquean al instalarse, hasta que las permitas.\n\nEsto tarda un momento, así que una aplicación nueva puede acceder a Internet durante un breve periodo.</string>
     <string name="push_service">Entrega las notificaciones de la mayoría de las aplicaciones</string>
-    <string name="push_service_blocked">Bloqueado: otras aplicaciones pueden perder notificaciones</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bloqueado:</annotation> otras aplicaciones pueden perder notificaciones</string>
     <string name="push_service_block">%s entrega las notificaciones de la mayoría de las aplicaciones. Si lo bloqueas, las aplicaciones que permites también pueden perderlas.\n\n¿Bloquear?</string>
-    <string name="dialog_toggleAll_push">%s no se bloquea con los demás, porque entrega las notificaciones de la mayoría de las aplicaciones. Para bloquearlo, tócalo en la lista.</string>
 
     <string name="LoadingApps">Cargando la lista de aplicaciones</string>
     <string name="cleared">Registro borrado</string>
 
     <string name="InfoLoadingApps">Solo se muestran las aplicaciones con acceso a Internet</string>
     <string name="always_on_info">Android solo te deja activar esto a ti. Después, ninguna otra aplicación de VPN puede sustituir al cortafuegos.\n\n1. Toca Aceptar y luego el engranaje junto a Eclusa Firewall.\n2. Activa «VPN siempre activada».\n3. Deja «Bloquear conexiones sin VPN» desactivado; si no, las aplicaciones que permites también se quedarán sin Internet.</string>
+    <string name="dns_info">Las aplicaciones bloqueadas tampoco pueden buscar nombres de servidores. Una aplicación podría esconder datos en ellos, por eso es más seguro así.\n\nSi has configurado un proveedor de DNS privado, Android lo prueba cuando cambian las reglas y avisa: «No se ha podido acceder al servidor DNS privado». Puedes ignorarlo: las aplicaciones que permites siguen funcionando.\n\nSi permites el DNS, el aviso deja de aparecer, pero corres un riesgo: una aplicación bloqueada sigue sin poder conectarse, pero podría enviar datos en los nombres que busca.</string>
+    <string name="language_system">Idioma del sistema</string>
 
     <string name="cannot_open">Este teléfono no tiene ninguna aplicación o pantalla para eso</string>
     <string name="new_apps">Aplicaciones nuevas</string>

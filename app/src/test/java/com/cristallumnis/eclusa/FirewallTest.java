@@ -309,6 +309,106 @@ public class FirewallTest extends FirewallTestCase {
         assertTrue(Global.getFirewallState());
     }
 
+    private int tunnels() {
+        return ShadowVpnBuilder.established.size();
+    }
+
+    /** Each new tunnel lets blocked apps out for a moment, and Android may warn about its DNS. */
+    @Test
+    public void severalChangesReplaceTheTunnelOnce() {
+        installAllowed("alpha.app", 10123);
+        installAllowed("beta.app", 10124);
+        ServiceFW service = service();
+        send(service, Global.FIREWALL_START);
+        drainStartedServices();
+        assertEquals(1, tunnels());
+
+        for (int uid : new int[]{10123, 10124}) {
+            Global.toggleApp(uid);
+            assertEquals(Global.FIREWALL_RULES, nextCommand());
+            send(service, Global.FIREWALL_RULES);
+            ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS);
+            assertEquals(1, tunnels());
+        }
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS);
+
+        assertEquals(2, tunnels());
+        assertTrue(ShadowVpnBuilder.last().allowed.containsAll(Arrays.asList("alpha.app", "beta.app")));
+        ShadowLooper.idleMainLooper(1, TimeUnit.MINUTES);
+        assertEquals(2, tunnels());
+    }
+
+    @Test
+    public void changeThatTheUserUndoesKeepsTheTunnel() {
+        installAllowed("alpha.app", 10123);
+        ServiceFW service = service();
+        send(service, Global.FIREWALL_START);
+
+        for (int i = 0; i < 2; i++) {
+            toggle(10123);
+            send(service, Global.FIREWALL_RULES);
+        }
+        ShadowLooper.idleMainLooper(1, TimeUnit.MINUTES);
+
+        assertEquals(1, tunnels());
+    }
+
+    @Test
+    public void changeThatWaitsDoesNotTurnTheFirewallOnAgain() {
+        installAllowed("alpha.app", 10123);
+        ServiceFW service = service();
+        send(service, Global.FIREWALL_START);
+        toggle(10123);
+        send(service, Global.FIREWALL_RULES);
+
+        send(service, Global.FIREWALL_STOP);
+        ShadowLooper.idleMainLooper(1, TimeUnit.MINUTES);
+
+        assertFalse(Global.getFirewallState());
+        assertEquals(1, tunnels());
+    }
+
+    /** Such as a new app, that has to be blocked at once. */
+    @Test
+    public void whatCannotWaitTakesTheOtherChangesWithIt() {
+        installAllowed("alpha.app", 10123);
+        ServiceFW service = service();
+        send(service, Global.FIREWALL_START);
+        toggle(10123);
+        send(service, Global.FIREWALL_RULES);
+
+        send(service, Global.FIREWALL_RESTART);
+        assertEquals(2, tunnels());
+        assertTrue(ShadowVpnBuilder.last().allowed.contains("alpha.app"));
+
+        ShadowLooper.idleMainLooper(1, TimeUnit.MINUTES);
+        assertEquals(2, tunnels());
+    }
+
+    /** Only if the user takes the risk. The rest stays blocked. */
+    @Test
+    public void userCanLetBlockedAppsUseDns() {
+        installBlocked("alpha.app", 10123);
+        ServiceFW service = service();
+        send(service, Global.FIREWALL_START);
+        assertEquals(Collections.singletonList("10.6.6.6"), ShadowVpnBuilder.last().dns);
+        drainStartedServices();
+
+        Global.setBlocksDns(false);
+        assertEquals(Global.FIREWALL_RESTART, nextCommand());
+        send(service, Global.FIREWALL_RESTART);
+
+        assertEquals(2, tunnels());
+        assertTrue(ShadowVpnBuilder.last().dns.isEmpty());
+        assertEquals(Arrays.asList("0.0.0.0/0", "::/0"), ShadowVpnBuilder.last().routes);
+        assertTrue(ShadowVpnBuilder.last().allowed.contains("alpha.app"));
+
+        Global.setBlocksDns(true);
+        send(service, Global.FIREWALL_RESTART);
+        assertEquals(3, tunnels());
+        assertEquals(Collections.singletonList("10.6.6.6"), ShadowVpnBuilder.last().dns);
+    }
+
     @Test
     public void tunnelIsNotReplacedByTheSameTunnel() {
         ServiceFW service = startedFirewall();

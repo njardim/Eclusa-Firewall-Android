@@ -4,4 +4,5 @@
     tools:ignore="MissingTranslation">
 
     <string name="app_name">Eclusa Firewall</string>
+    <string name="log_level_off">0 (OFF)</string>
 </resources>

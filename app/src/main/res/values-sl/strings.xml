@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aplikacije za blokiranje</string>
+    <string name="apps_header">Dostop do interneta</string>
 
     <string name="activity_main_menu_apps_system">Pokaži sistemske aplikacije</string>
     <string name="activity_main_menu_apps_toggle">Dovoli/blokiraj vse</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Pomoč</string>
     <string name="activity_main_menu_refresh">Osveži aplikacije</string>
     <string name="activity_main_menu_always">Stalno vklopljen VPN</string>
+    <string name="activity_main_menu_dns">Blokiraj DNS</string>
+    <string name="activity_main_menu_language">Jezik</string>
 
     <string name="activity_logs_menu_clear_logs">Počisti dnevnik</string>
     <string name="activity_logs_menu_share_logs">Deli dnevnik</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Če želite dovoliti promet v podomrežje tudi blokiranim aplikacijam, ga vnesite spodaj:</string>
     <string name="dialog_subnet_message2">(Namenjeno zaupanja vrednemu lokalnemu podomrežju. Če ne veste, kaj počnete, te možnosti ne vklopite in se za izhod dotaknite Počisti!)</string>
     <string name="dialog_allow">Dovoli</string>
+    <string name="dialog_block">Blokiraj</string>
     <string name="dialog_clear">Počisti</string>
 
     <string name="filter_text">Vnesite iskano besedilo</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Požarnega zidu po prekinitvi ni bilo mogoče zagnati! Zaženite ga ročno...</string>
     <string name="notify_autofw">Nove aplikacije so po namestitvi blokirane, dokler jih ne dovolite.\n\nTo traja trenutek, zato lahko nova aplikacija za kratek čas dostopa do interneta.</string>
     <string name="push_service">Dostavlja obvestila večine aplikacij</string>
-    <string name="push_service_blocked">Blokirano: druge aplikacije morda ne bodo prejele obvestil</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokirano:</annotation> druge aplikacije morda ne bodo prejele obvestil</string>
     <string name="push_service_block">%s dostavlja obvestila večine aplikacij. Če to blokirate, jih morda ne bodo prejele niti aplikacije, ki jih dovolite.\n\nŽelite blokirati?</string>
-    <string name="dialog_toggleAll_push">%s ni blokirano z drugimi, ker dostavlja obvestila večine aplikacij. Če želite to blokirati, se dotaknite vnosa na seznamu.</string>
 
     <string name="LoadingApps">Nalaganje seznama aplikacij</string>
     <string name="cleared">Dnevnik je počiščen</string>
 
     <string name="InfoLoadingApps">Prikazane so samo aplikacije z dostopom do interneta</string>
     <string name="always_on_info">Android to dovoli vklopiti samo vam. Potem nobena druga aplikacija VPN ne more nadomestiti požarnega zidu.\n\n1. Dotaknite se možnosti V redu in nato zobnika ob Eclusa Firewall.\n2. Vklopite »Stalno vklopljen VPN«.\n3. Možnost »Blokiraj povezave brez omrežja VPN« pustite izklopljeno, sicer tudi dovoljene aplikacije ostanejo brez interneta.</string>
+    <string name="dns_info">Blokirane aplikacije ne morejo iskati niti imen strežnikov. Aplikacija bi lahko vanje skrila podatke, zato je tako varneje.\n\nČe ste nastavili ponudnika zasebnega strežnika DNS, ga Android ob spremembi pravil preizkusi in sporoči: »Do zasebnega strežnika DNS ni mogoče dostopati«. To lahko prezrete: aplikacije, ki jih dovolite, delujejo naprej.\n\nČe dovolite DNS, se opozorilo ne prikaže več, vendar tvegate: blokirana aplikacija se še vedno ne more povezati, lahko pa pošlje podatke v imenih, ki jih išče.</string>
+    <string name="language_system">Jezik sistema</string>
 
     <string name="cannot_open">Ta telefon nima aplikacije ali zaslona za to</string>
     <string name="new_apps">Nove aplikacije</string>

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">ブロックするアプリ</string>
+    <string name="apps_header">インターネット アクセス</string>
 
     <string name="activity_main_menu_apps_system">システムアプリを表示</string>
     <string name="activity_main_menu_apps_toggle">すべて許可/ブロック</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">ヘルプ</string>
     <string name="activity_main_menu_refresh">アプリを更新</string>
     <string name="activity_main_menu_always">常時接続 VPN</string>
+    <string name="activity_main_menu_dns">DNS をブロック</string>
+    <string name="activity_main_menu_language">言語</string>
 
     <string name="activity_logs_menu_clear_logs">ログを消去</string>
     <string name="activity_logs_menu_share_logs">ログを共有</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">ブロックしたアプリからもサブネットへの通信を許可するには、下にサブネットを入力してください:</string>
     <string name="dialog_subnet_message2">（信頼できるローカルサブネット用の機能です。よくわからない場合は有効にせず、「消去」をタップして終了してください。）</string>
     <string name="dialog_allow">許可</string>
+    <string name="dialog_block">ブロック</string>
     <string name="dialog_clear">消去</string>
 
     <string name="filter_text">検索する文字を入力</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">終了後にファイアウォールを開始できませんでした。手動で開始してください...</string>
     <string name="notify_autofw">新しいアプリは、許可するまでインストール時にブロックされます。\n\n処理に少し時間がかかるため、新しいアプリが短時間インターネットにアクセスする可能性があります。</string>
     <string name="push_service">ほとんどのアプリの通知を配信します</string>
-    <string name="push_service_blocked">ブロック中: 他のアプリの通知が届かない可能性があります</string>
+    <string name="push_service_blocked"><annotation state="blocked">ブロック中:</annotation> 他のアプリの通知が届かない可能性があります</string>
     <string name="push_service_block">%s はほとんどのアプリの通知を配信します。ブロックすると、許可したアプリの通知も届かなくなる可能性があります。\n\nブロックしますか？</string>
-    <string name="dialog_toggleAll_push">%s はほとんどのアプリの通知を配信するため、他のアプリと一緒にはブロックされません。ブロックするには、リストでタップしてください。</string>
 
     <string name="LoadingApps">アプリの一覧を読み込み中</string>
     <string name="cleared">ログを消去しました</string>
 
     <string name="InfoLoadingApps">インターネットにアクセスできるアプリのみが表示されます</string>
     <string name="always_on_info">Android では、これを有効にできるのは自分だけです。有効にすると、他の VPN アプリがファイアウォールに取って代わることはできません。\n\n1. [OK] をタップし、Eclusa Firewall の横にある歯車をタップします。\n2. 「常時接続 VPN」を有効にします。\n3. 「VPN 以外の接続のブロック」は無効のままにします。有効にすると、許可したアプリもインターネットを使えなくなります。</string>
+    <string name="dns_info">ブロックしたアプリは、サーバー名を調べることもできません。アプリがサーバー名にデータを隠す可能性があるため、この方が安全です。\n\nプライベート DNS プロバイダを設定している場合、ルールが変わるたびに Android がテストを行い、「プライベート DNS サーバーにアクセスできません」と表示します。無視してかまいません。許可したアプリは引き続き動作します。\n\nDNS を許可すると警告は表示されなくなりますが、リスクがあります。ブロックしたアプリは引き続き接続できませんが、調べる名前に含めてデータを送信する可能性があります。</string>
+    <string name="language_system">システムの言語</string>
 
     <string name="cannot_open">このスマートフォンには、この操作に対応するアプリや画面がありません</string>
     <string name="new_apps">新しいアプリ</string>

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Bloķējamās lietotnes</string>
+    <string name="apps_header">Piekļuve internetam</string>
 
     <string name="activity_main_menu_apps_system">Rādīt sistēmas lietotnes</string>
     <string name="activity_main_menu_apps_toggle">Atļaut/bloķēt visas</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Palīdzība</string>
     <string name="activity_main_menu_refresh">Atsvaidzināt lietotnes</string>
     <string name="activity_main_menu_always">Vienmēr ieslēgts VPN</string>
+    <string name="activity_main_menu_dns">Bloķēt DNS</string>
+    <string name="activity_main_menu_language">Valoda</string>
 
     <string name="activity_logs_menu_clear_logs">Notīrīt žurnālu</string>
     <string name="activity_logs_menu_share_logs">Kopīgot žurnālu</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Lai atļautu datplūsmu uz apakštīklu pat no bloķētām lietotnēm, ievadiet to tālāk:</string>
     <string name="dialog_subnet_message2">(Tas ir paredzēts uzticamam lokālajam apakštīklam. Ja nezināt, ko darāt, neieslēdziet šo opciju un pieskarieties “Notīrīt”, lai izietu!)</string>
     <string name="dialog_allow">Atļaut</string>
+    <string name="dialog_block">Bloķēt</string>
     <string name="dialog_clear">Notīrīt</string>
 
     <string name="filter_text">Ievadiet meklējamo tekstu</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Ugunsmūri neizdevās palaist pēc tā aizvēršanas! Palaidiet to manuāli...</string>
     <string name="notify_autofw">Jaunas lietotnes instalēšanas brīdī tiek bloķētas, līdz tās atļaujat.\n\nTas aizņem brīdi, tāpēc jauna lietotne īsu laiku var piekļūt internetam.</string>
     <string name="push_service">Piegādā vairuma lietotņu paziņojumus</string>
-    <string name="push_service_blocked">Bloķēts: citas lietotnes var nesaņemt paziņojumus</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bloķēts:</annotation> citas lietotnes var nesaņemt paziņojumus</string>
     <string name="push_service_block">%s piegādā vairuma lietotņu paziņojumus. Ja to bloķēsiet, tos var nesaņemt arī jūsu atļautās lietotnes.\n\nVai bloķēt?</string>
-    <string name="dialog_toggleAll_push">%s netiek bloķēts kopā ar pārējām, jo piegādā vairuma lietotņu paziņojumus. Lai to bloķētu, pieskarieties tam sarakstā.</string>
 
     <string name="LoadingApps">Notiek lietotņu saraksta ielāde</string>
     <string name="cleared">Žurnāls notīrīts</string>
 
     <string name="InfoLoadingApps">Tiek rādītas tikai lietotnes ar piekļuvi internetam</string>
     <string name="always_on_info">Android ļauj to ieslēgt tikai jums pašam. Pēc tam neviena cita VPN lietotne nevar aizstāt ugunsmūri.\n\n1. Pieskarieties Labi un pēc tam zobratam blakus Eclusa Firewall.\n2. Ieslēdziet “Vienmēr ieslēgts VPN”.\n3. Atstājiet “Bloķēt savienojumus bez VPN” izslēgtu, citādi arī atļautās lietotnes paliks bez interneta.</string>
+    <string name="dns_info">Bloķētās lietotnes nevar arī meklēt serveru nosaukumus. Lietotne tajos varētu paslēpt datus, tāpēc tā ir drošāk.\n\nJa esat iestatījis privātu DNS nodrošinātāju, Android to pārbauda, kad mainās kārtulas, un ziņo: “Nevar piekļūt privātam DNS serverim.” To varat neņemt vērā: jūsu atļautās lietotnes turpina darboties.\n\nJa atļausiet DNS, brīdinājums vairs netiks rādīts, taču jūs riskējat: bloķēta lietotne joprojām nevar izveidot savienojumu, bet var nosūtīt datus nosaukumos, ko tā meklē.</string>
+    <string name="language_system">Sistēmas valoda</string>
 
     <string name="cannot_open">Šajā tālrunī nav tam paredzētas lietotnes vai ekrāna</string>
     <string name="new_apps">Jaunas lietotnes</string>

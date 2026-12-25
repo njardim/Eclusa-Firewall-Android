@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">బ్లాక్ చేయాల్సిన యాప్‌లు</string>
+    <string name="apps_header">ఇంటర్నెట్ యాక్సెస్</string>
 
     <string name="activity_main_menu_apps_system">సిస్టమ్ యాప్‌లను చూడండి</string>
     <string name="activity_main_menu_apps_toggle">అన్నింటినీ అనుమతించండి/బ్లాక్ చేయండి</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">సహాయం</string>
     <string name="activity_main_menu_refresh">యాప్‌లను రిఫ్రెష్ చేయండి</string>
     <string name="activity_main_menu_always">ఎల్లప్పుడూ-ఆన్‌లో ఉండే VPN</string>
+    <string name="activity_main_menu_dns">DNSను బ్లాక్ చేయండి</string>
+    <string name="activity_main_menu_language">భాష</string>
 
     <string name="activity_logs_menu_clear_logs">లాగ్‌ను తొలగించండి</string>
     <string name="activity_logs_menu_share_logs">లాగ్‌ను షేర్ చేయండి</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">బ్లాక్ చేసిన యాప్‌ల నుండి కూడా సబ్‌నెట్‌కు ట్రాఫిక్‌ను అనుమతించడానికి, దిగువ సబ్‌నెట్‌ను ఎంటర్ చేయండి:</string>
     <string name="dialog_subnet_message2">(ఇది విశ్వసనీయ లోకల్ సబ్‌నెట్ కోసం. మీరు ఏమి చేస్తున్నారో తెలియకపోతే, ఈ ఆప్షన్‌ను ఆన్ చేయకండి, నిష్క్రమించడానికి \"తొలగించండి\"ని ట్యాప్ చేయండి!)</string>
     <string name="dialog_allow">అనుమతించండి</string>
+    <string name="dialog_block">బ్లాక్ చేయండి</string>
     <string name="dialog_clear">తొలగించండి</string>
 
     <string name="filter_text">వెతకడానికి టెక్స్ట్‌ను ఎంటర్ చేయండి</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">ఆపివేయబడిన తర్వాత ఫైర్‌వాల్‌ను ప్రారంభించడం సాధ్యం కాలేదు! మీరే ప్రారంభించండి...</string>
     <string name="notify_autofw">కొత్త యాప్‌లు ఇన్‌స్టాల్ అయినప్పుడు, మీరు అనుమతించే వరకు బ్లాక్ చేయబడతాయి.\n\nదీనికి కొంత సమయం పడుతుంది, కాబట్టి కొత్త యాప్ కొద్దిసేపు ఇంటర్నెట్‌ను యాక్సెస్ చేయవచ్చు.</string>
     <string name="push_service">చాలా యాప్‌ల నోటిఫికేషన్‌లను అందిస్తుంది</string>
-    <string name="push_service_blocked">బ్లాక్ చేయబడింది: ఇతర యాప్‌లు నోటిఫికేషన్‌లను కోల్పోవచ్చు</string>
+    <string name="push_service_blocked"><annotation state="blocked">బ్లాక్ చేయబడింది:</annotation> ఇతర యాప్‌లు నోటిఫికేషన్‌లను కోల్పోవచ్చు</string>
     <string name="push_service_block">%s చాలా యాప్‌ల నోటిఫికేషన్‌లను అందిస్తుంది. మీరు దీన్ని బ్లాక్ చేస్తే, మీరు అనుమతించే యాప్‌లు కూడా వాటిని కోల్పోవచ్చు.\n\nబ్లాక్ చేయాలా?</string>
-    <string name="dialog_toggleAll_push">%s చాలా యాప్‌ల నోటిఫికేషన్‌లను అందిస్తుంది కాబట్టి, ఇతర వాటితో పాటు బ్లాక్ చేయబడదు. దీన్ని బ్లాక్ చేయడానికి, లిస్ట్‌లో దీన్ని ట్యాప్ చేయండి.</string>
 
     <string name="LoadingApps">యాప్‌ల లిస్ట్ లోడ్ అవుతోంది</string>
     <string name="cleared">లాగ్ తొలగించబడింది</string>
 
     <string name="InfoLoadingApps">ఇంటర్నెట్ యాక్సెస్ ఉన్న యాప్‌లు మాత్రమే చూపబడతాయి</string>
     <string name="always_on_info">దీన్ని ఆన్ చేయడానికి Android మిమ్మల్ని మాత్రమే అనుమతిస్తుంది. ఆ తర్వాత వేరే ఏ VPN యాప్ కూడా ఫైర్‌వాల్ స్థానాన్ని తీసుకోలేదు.\n\n1. సరేను ట్యాప్ చేసి, ఆపై Eclusa Firewall పక్కన ఉన్న గేర్‌ను ట్యాప్ చేయండి.\n2. “ఎల్లప్పుడూ-ఆన్‌లో ఉండే VPN”ను ఆన్ చేయండి.\n3. “VPN లేని కనెక్షన్‌లను బ్లాక్ చేయండి”ను ఆఫ్‌లో ఉంచండి, లేదంటే మీరు అనుమతించిన యాప్‌లు కూడా ఇంటర్నెట్‌ను కోల్పోతాయి.</string>
+    <string name="dns_info">బ్లాక్ చేసిన యాప్‌లు సర్వర్ పేర్లను కూడా వెతకలేవు. ఒక యాప్ వాటిలో డేటాను దాచగలదు, కాబట్టి ఇలా ఉంటే మరింత సురక్షితం.\n\nమీరు ప్రైవేట్ DNS ప్రొవైడర్‌ను సెట్ చేసి ఉంటే, నియమాలు మారినప్పుడు Android దాన్ని పరీక్షించి ఇలా చెబుతుంది: “ప్రైవేట్ DNS సర్వర్‌ను యాక్సెస్ చేయడం సాధ్యపడదు”. మీరు దీన్ని విస్మరించవచ్చు: మీరు అనుమతించిన యాప్‌లు పని చేస్తూనే ఉంటాయి.\n\nDNSను అనుమతిస్తే ఈ హెచ్చరిక ఇక కనిపించదు, కానీ ప్రమాదం ఉంటుంది: బ్లాక్ చేసిన యాప్ అప్పటికీ కనెక్ట్ కాలేదు, కానీ అది వెతికే పేర్లలో డేటాను పంపగలదు.</string>
+    <string name="language_system">సిస్టమ్ భాష</string>
 
     <string name="cannot_open">ఈ ఫోన్‌లో దీని కోసం యాప్ లేదా స్క్రీన్ లేదు</string>
     <string name="new_apps">కొత్త యాప్‌లు</string>

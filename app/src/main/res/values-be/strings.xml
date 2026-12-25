@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Праграмы для блакіравання</string>
+    <string name="apps_header">Доступ да інтэрнэту</string>
 
     <string name="activity_main_menu_apps_system">Паказаць сістэмныя праграмы</string>
     <string name="activity_main_menu_apps_toggle">Дазволіць/заблакіраваць усе</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Даведка</string>
     <string name="activity_main_menu_refresh">Абнавіць праграмы</string>
     <string name="activity_main_menu_always">Заўсёды ўключаная VPN</string>
+    <string name="activity_main_menu_dns">Блакіраваць DNS</string>
+    <string name="activity_main_menu_language">Мова</string>
 
     <string name="activity_logs_menu_clear_logs">Ачысціць журнал</string>
     <string name="activity_logs_menu_share_logs">Падзяліцца журналам</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Каб дазволіць трафік у падсетку нават заблакіраваным праграмам, увядзіце яе ніжэй:</string>
     <string name="dialog_subnet_message2">(Гэта прызначана для надзейнай лакальнай падсеткі. Калі вы не ведаеце, што робіце, не ўключайце гэты параметр і націсніце «Ачысціць», каб выйсці!)</string>
     <string name="dialog_allow">Дазволіць</string>
+    <string name="dialog_block">Заблакіраваць</string>
     <string name="dialog_clear">Ачысціць</string>
 
     <string name="filter_text">Увядзіце тэкст для пошуку</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Не ўдалося запусціць брандмаўар пасля завяршэння! Запусціце яго ўручную...</string>
     <string name="notify_autofw">Новыя праграмы блакіруюцца пры ўсталяванні, пакуль вы іх не дазволіце.\n\nГэта займае імгненне, таму новая праграма можа ненадоўга атрымаць доступ да інтэрнэту.</string>
     <string name="push_service">Дастаўляе апавяшчэнні большасці праграм</string>
-    <string name="push_service_blocked">Заблакіравана: іншыя праграмы могуць прапусціць апавяшчэнні</string>
+    <string name="push_service_blocked"><annotation state="blocked">Заблакіравана:</annotation> іншыя праграмы могуць прапусціць апавяшчэнні</string>
     <string name="push_service_block">%s дастаўляе апавяшчэнні большасці праграм. Калі заблакіраваць гэта, іх могуць прапусціць і праграмы, якія вы дазваляеце.\n\nЗаблакіраваць?</string>
-    <string name="dialog_toggleAll_push">%s не блакіруецца разам з іншымі, бо дастаўляе апавяшчэнні большасці праграм. Каб заблакіраваць, націсніце на гэты пункт у спісе.</string>
 
     <string name="LoadingApps">Загрузка спіса праграм</string>
     <string name="cleared">Журнал ачышчаны</string>
 
     <string name="InfoLoadingApps">Паказваюцца толькі праграмы з доступам да інтэрнэту</string>
     <string name="always_on_info">Android дазваляе ўключыць гэта толькі вам. Пасля гэтага ніякая іншая праграма VPN не зможа замяніць брандмаўар.\n\n1. Націсніце OK, а потым шасцярэньку побач з Eclusa Firewall.\n2. Уключыце «Заўсёды ўключаная VPN».\n3. Не ўключайце «Блакіраваць злучэнні без VPN», інакш дазволеныя праграмы таксама страцяць доступ да інтэрнэту.</string>
+    <string name="dns_info">Заблакіраваныя праграмы таксама не могуць шукаць імёны сервераў. Праграма магла б схаваць у іх даныя, таму так бяспечней.\n\nКалі вы наладзілі прыватны DNS-сервер, Android правярае яго пры змене правіл і паведамляе: «Не ўдалося атрымаць доступ да прыватнага DNS-сервера». На гэта можна не зважаць: дазволеныя праграмы працуюць далей.\n\nКалі дазволіць DNS, папярэджанне знікне, але вы рызыкуеце: заблакіраваная праграма ўсё роўна не зможа падключыцца, але зможа адправіць даныя ў імёнах, якія шукае.</string>
+    <string name="language_system">Мова сістэмы</string>
 
     <string name="cannot_open">На гэтым тэлефоне няма праграмы або экрана для гэтага</string>
     <string name="new_apps">Новыя праграмы</string>

@@ -1,7 +1,7 @@
 <!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="apps_to_block">Applications à bloquer</string>
+    <string name="apps_header">Accès à Internet</string>
 
     <string name="activity_main_menu_apps_system">Afficher les applications système</string>
     <string name="activity_main_menu_apps_toggle">Autoriser/Bloquer tout</string>
@@ -15,6 +15,8 @@
     <string name="activity_main_menu_help">Aide</string>
     <string name="activity_main_menu_refresh">Rafraîchir les applications</string>
     <string name="activity_main_menu_always">VPN permanent</string>
+    <string name="activity_main_menu_dns">Bloquer le DNS</string>
+    <string name="activity_main_menu_language">Langue</string>
 
     <string name="activity_logs_menu_clear_logs">Effacer les logs</string>
     <string name="activity_logs_menu_share_logs">Partager les logs</string>
@@ -34,6 +36,7 @@
     <string name="dialog_subnet_message">Pour autoriser le trafic vers un sous-réseau, même à partir d\'applications bloquées, entrez le sous-réseau ci-dessous :</string>
     <string name="dialog_subnet_message2">(Ceci est conçu pour un sous-réseau local de confiance. Si vous ne savez pas ce que vous faites, n\'activez pas cette option et appuyez sur Effacer pour quitter !)</string>
     <string name="dialog_allow">Autoriser</string>
+    <string name="dialog_block">Bloquer</string>
     <string name="dialog_clear">Effacer</string>
 
     <string name="filter_text">Entrez le texte à filtrer</string>
@@ -53,15 +56,16 @@
     <string name="notify_firewall_fail4">Impossible de redémarrer le pare-feu après l\'arrêt ! Démarrez manuellement...</string>
     <string name="notify_autofw">Les nouvelles applications sont bloquées dès leur installation, jusqu\'à ce que vous les autorisiez.\n\nCela prend un instant : une nouvelle application peut donc accéder brièvement à Internet.</string>
     <string name="push_service">Transmet les notifications de la plupart des applications</string>
-    <string name="push_service_blocked">Bloqué : des notifications peuvent manquer</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bloqué :</annotation> des notifications peuvent manquer</string>
     <string name="push_service_block">%s transmet les notifications de la plupart des applications. Si vous le bloquez, même les applications autorisées peuvent ne plus en recevoir.\n\nBloquer ?</string>
-    <string name="dialog_toggleAll_push">%s n\'est pas bloqué avec les autres, car il transmet les notifications de la plupart des applications. Pour le bloquer, touchez-le dans la liste.</string>
 
     <string name="LoadingApps">Chargement de la liste des applications</string>
     <string name="cleared">Log effacé</string>
 
     <string name="InfoLoadingApps">Seules les applications ayant accès à Internet seront affichées</string>
     <string name="always_on_info">Android ne laisse que vous activer cette option. Ensuite, aucune autre application VPN ne peut remplacer le pare-feu.\n\n1. Appuyez sur OK, puis sur la roue dentée à côté d\'Eclusa Firewall.\n2. Activez « VPN permanent ».\n3. Laissez « Bloquer les connexions sans VPN » désactivé, sinon les applications que vous autorisez perdent aussi Internet.</string>
+    <string name="dns_info">Les applications bloquées ne peuvent pas non plus rechercher des noms de serveurs. Une application pourrait y cacher des données : c\'est donc plus sûr ainsi.\n\nSi vous avez défini un fournisseur de DNS privé, Android le teste quand les règles changent et affiche : « Impossible d\'accéder au serveur DNS privé ». Vous pouvez l\'ignorer : les applications autorisées continuent de fonctionner.\n\nSi vous autorisez le DNS, l\'avertissement disparaît, mais vous prenez un risque : une application bloquée ne peut toujours pas se connecter, mais elle pourrait envoyer des données dans les noms qu\'elle recherche.</string>
+    <string name="language_system">Langue du système</string>
 
     <string name="cannot_open">Ce téléphone n\'a ni application ni écran pour cela</string>
     <string name="new_apps">Nouvelles applications</string>

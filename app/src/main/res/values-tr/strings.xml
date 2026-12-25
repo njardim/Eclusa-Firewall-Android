@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Engellenecek uygulamalar</string>
+    <string name="apps_header">İnternet erişimi</string>
 
     <string name="activity_main_menu_apps_system">Sistem uygulamalarını göster</string>
     <string name="activity_main_menu_apps_toggle">Tümüne izin ver/engelle</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Yardım</string>
     <string name="activity_main_menu_refresh">Uygulamaları yenile</string>
     <string name="activity_main_menu_always">Her zaman açık VPN</string>
+    <string name="activity_main_menu_dns">DNS\'yi engelle</string>
+    <string name="activity_main_menu_language">Dil</string>
 
     <string name="activity_logs_menu_clear_logs">Günlüğü temizle</string>
     <string name="activity_logs_menu_share_logs">Günlüğü paylaş</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Engellenen uygulamalardan bile bir alt ağa trafiğe izin vermek için alt ağı aşağıya girin:</string>
     <string name="dialog_subnet_message2">(Bu, güvenilir bir yerel alt ağ içindir. Ne yaptığınızı bilmiyorsanız bu seçeneği etkinleştirmeyin ve çıkmak için Temizle\'ye dokunun!)</string>
     <string name="dialog_allow">İzin ver</string>
+    <string name="dialog_block">Engelle</string>
     <string name="dialog_clear">Temizle</string>
 
     <string name="filter_text">Aranacak metni girin</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Güvenlik duvarı sonlandırıldıktan sonra başlatılamadı! Elle başlatın...</string>
     <string name="notify_autofw">Yeni uygulamalar yüklendiklerinde, siz izin verene kadar engellenir.\n\nBu biraz sürer, bu nedenle yeni bir uygulama kısa bir süre internete erişebilir.</string>
     <string name="push_service">Çoğu uygulamanın bildirimlerini iletir</string>
-    <string name="push_service_blocked">Engellendi: diğer uygulamalar bildirimleri kaçırabilir</string>
+    <string name="push_service_blocked"><annotation state="blocked">Engellendi:</annotation> diğer uygulamalar bildirimleri kaçırabilir</string>
     <string name="push_service_block">%s, çoğu uygulamanın bildirimlerini iletir. Engellerseniz izin verdiğiniz uygulamalar da bildirimleri kaçırabilir.\n\nEngellensin mi?</string>
-    <string name="dialog_toggleAll_push">%s, çoğu uygulamanın bildirimlerini ilettiği için diğerleriyle birlikte engellenmez. Engellemek için listede ona dokunun.</string>
 
     <string name="LoadingApps">Uygulama listesi yükleniyor</string>
     <string name="cleared">Günlük temizlendi</string>
 
     <string name="InfoLoadingApps">Yalnızca internet erişimi olan uygulamalar gösterilir</string>
     <string name="always_on_info">Android bunu yalnızca sizin açmanıza izin verir. Sonrasında başka hiçbir VPN uygulaması güvenlik duvarının yerini alamaz.\n\n1. Tamam\'a, ardından Eclusa Firewall\'un yanındaki dişliye dokunun.\n2. “Her zaman açık VPN” seçeneğini açın.\n3. “VPN\'si olmayan bağlantıları engelle” seçeneğini kapalı bırakın, yoksa izin verdiğiniz uygulamalar da internetsiz kalır.</string>
+    <string name="dns_info">Engellenen uygulamalar sunucu adlarını da sorgulayamaz. Bir uygulama bunlara veri gizleyebilir, bu yüzden böylesi daha güvenlidir.\n\nBir gizli DNS sağlayıcısı ayarladıysanız Android, kurallar değiştiğinde onu test eder ve şunu bildirir: “Gizli DNS sunucusuna erişilemiyor”. Bunu yok sayabilirsiniz: izin verdiğiniz uygulamalar çalışmaya devam eder.\n\nDNS\'ye izin verirseniz uyarı artık görünmez, ancak risk alırsınız: engellenen bir uygulama yine bağlanamaz, ancak sorguladığı adların içinde veri gönderebilir.</string>
+    <string name="language_system">Sistem dili</string>
 
     <string name="cannot_open">Bu telefonda bunun için bir uygulama veya ekran yok</string>
     <string name="new_apps">Yeni uygulamalar</string>

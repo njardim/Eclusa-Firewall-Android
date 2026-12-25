@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Appar att blockera</string>
+    <string name="apps_header">Internetåtkomst</string>
 
     <string name="activity_main_menu_apps_system">Visa systemappar</string>
     <string name="activity_main_menu_apps_toggle">Tillåt/blockera alla</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Hjälp</string>
     <string name="activity_main_menu_refresh">Uppdatera appar</string>
     <string name="activity_main_menu_always">Alltid på-VPN</string>
+    <string name="activity_main_menu_dns">Blockera DNS</string>
+    <string name="activity_main_menu_language">Språk</string>
 
     <string name="activity_logs_menu_clear_logs">Rensa loggen</string>
     <string name="activity_logs_menu_share_logs">Dela loggen</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Ange ett undernät nedan för att tillåta trafik till det, även från blockerade appar:</string>
     <string name="dialog_subnet_message2">(Detta är avsett för ett lokalt undernät som du litar på. Om du inte vet vad du gör ska du inte aktivera detta, utan trycka på Rensa för att avsluta!)</string>
     <string name="dialog_allow">Tillåt</string>
+    <string name="dialog_block">Blockera</string>
     <string name="dialog_clear">Rensa</string>
 
     <string name="filter_text">Ange söktext</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Det gick inte att starta brandväggen efter att den avslutats! Starta den manuellt...</string>
     <string name="notify_autofw">Nya appar blockeras när de installeras, tills du tillåter dem.\n\nDet tar en stund, så en ny app kan nå internet under en kort tid.</string>
     <string name="push_service">Levererar aviseringar för de flesta appar</string>
-    <string name="push_service_blocked">Blockerad: andra appar kan missa aviseringar</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blockerad:</annotation> andra appar kan missa aviseringar</string>
     <string name="push_service_block">%s levererar aviseringar för de flesta appar. Om du blockerar den kan apparna som du tillåter också missa dem.\n\nVill du blockera den?</string>
-    <string name="dialog_toggleAll_push">%s blockeras inte med de andra, eftersom den levererar aviseringar för de flesta appar. Tryck på den i listan för att blockera den.</string>
 
     <string name="LoadingApps">Läser in applistan</string>
     <string name="cleared">Loggen har rensats</string>
 
     <string name="InfoLoadingApps">Endast appar med internetåtkomst visas</string>
     <string name="always_on_info">Android låter bara dig själv aktivera detta. Sedan kan ingen annan VPN-app ersätta brandväggen.\n\n1. Tryck på OK och sedan på kugghjulet bredvid Eclusa Firewall.\n2. Aktivera ”Alltid på-VPN”.\n3. Låt ”Blockera anslutningar utan VPN” vara avstängt, annars förlorar även apparna du tillåter internet.</string>
+    <string name="dns_info">Blockerade appar kan inte heller slå upp servernamn. En app skulle kunna gömma data i dem, så det är säkrare så här.\n\nOm du har angett en privat DNS-leverantör testar Android den när reglerna ändras och meddelar: ”Det går inte att komma åt den privata DNS-servern.” Det kan du ignorera: apparna som du tillåter fungerar fortfarande.\n\nOm du tillåter DNS visas varningen inte längre, men du tar en risk: en blockerad app kan fortfarande inte ansluta, men den kan skicka data i namnen som den slår upp.</string>
+    <string name="language_system">Systemspråk</string>
 
     <string name="cannot_open">Den här telefonen har ingen app eller skärm för det</string>
     <string name="new_apps">Nya appar</string>

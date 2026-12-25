@@ -69,15 +69,7 @@
         android:textSize="16sp"
         android:visibility="gone" />
 
-    <EditText
-        android:id="@+id/activity_main_filter_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginEnd="10dp"
-        android:hint="@string/filter_text"
-        android:inputType="text|textNoSuggestions" />
+    <include layout="@layout/search_bar" />
 
     <TextView
         android:id="@+id/activity_main_apps_header"
@@ -89,7 +81,7 @@
         android:paddingTop="12dp"
         android:paddingEnd="5dp"
         android:paddingBottom="4dp"
-        android:text="@string/apps_to_block"
+        android:text="@string/apps_header"
         android:textColor="@color/brand"
         android:textSize="14sp" />
 

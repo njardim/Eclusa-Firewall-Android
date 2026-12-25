@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
-    <string name="apps_to_block">Zu blockierende Apps</string>
+    <string name="apps_header">Internetzugriff</string>
     <string name="activity_main_menu_apps_system">Zeige System-Apps</string>
     <string name="activity_main_menu_apps_toggle">Sperre/Erlaube alle</string>
     <string name="activity_main_menu_apps_user">Zeige Nutzer-Apps</string>
@@ -13,6 +13,8 @@
     <string name="activity_main_menu_help">Hilfe</string>
     <string name="activity_main_menu_refresh">Lade Apps neu</string>
     <string name="activity_main_menu_always">Durchgehend aktives VPN</string>
+    <string name="activity_main_menu_dns">DNS blockieren</string>
+    <string name="activity_main_menu_language">Sprache</string>
     <string name="activity_logs_menu_clear_logs">Lösche Protokolle</string>
     <string name="activity_logs_menu_share_logs">Teile Protokolle</string>
     <string name="activity_logs_menu_refresh">Neu laden</string>
@@ -27,6 +29,7 @@
     <string name="dialog_subnet_message">Um auch geblockten Apps Verbindungen in ein lokales Subnetz zu erlauben, unten das Subnetz eingeben:</string>
     <string name="dialog_subnet_message2">(Dies ist für ein vertrauenswürdiges lokals Subnetz gedacht. Aktivieren Sie es nur, wenn Sie wissen, was Sie tun. Ansonsten drücken Sie  \"Löschen\")</string>
     <string name="dialog_allow">Erlauben</string>
+    <string name="dialog_block">Blockieren</string>
     <string name="dialog_clear">Löschen</string>
     <string name="filter_text">Text zum Filtern eingeben</string>
     <string name="enable_firewall">Aktiviere Firewall</string>
@@ -41,15 +44,16 @@
     <string name="notify_firewall_fail4">Konnte Firewall nach Beendigung nicht starten!  Manuell starten...</string>
     <string name="notify_autofw">Neue Apps werden bei der Installation blockiert, bis Sie sie erlauben.\n\nDas dauert einen Moment. Eine neue App kann daher kurz auf das Internet zugreifen.</string>
     <string name="push_service">Liefert die Benachrichtigungen der meisten Apps</string>
-    <string name="push_service_blocked">Blockiert: Benachrichtigungen anderer Apps können fehlen</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blockiert:</annotation> Benachrichtigungen anderer Apps können fehlen</string>
     <string name="push_service_block">%s liefert die Benachrichtigungen der meisten Apps. Wenn Sie es blockieren, können sie auch bei erlaubten Apps fehlen.\n\nBlockieren?</string>
-    <string name="dialog_toggleAll_push">%s wird nicht mit den anderen blockiert, weil es die Benachrichtigungen der meisten Apps liefert. Zum Blockieren in der Liste darauf tippen.</string>
     <string name="LoadingApps">Lade App-Liste</string>
     <string name="cleared">Protokoll geleert</string>
     <string name="InfoLoadingApps">Nur Apps mit Internetzugriff werden angezeigt</string>
 
     <string name="dialog_toggleAll_message">Um alle Benutzer-Apps zu sperren oder zu erlauben, wählen Sie unten die entsprechende Schaltfläche.</string>
     <string name="always_on_info">Android lässt nur Sie selbst dies einschalten. Danach kann keine andere VPN-App die Firewall ersetzen.\n\n1. Tippen Sie auf OK und dann auf das Zahnrad neben Eclusa Firewall.\n2. Schalten Sie „Durchgehend aktives VPN“ ein.\n3. Lassen Sie „Verbindungen ohne VPN blockieren“ ausgeschaltet, sonst haben auch die erlaubten Apps kein Internet mehr.</string>
+    <string name="dns_info">Blockierte Apps können auch keine Servernamen abfragen. Eine App könnte darin Daten verstecken, daher ist das sicherer.\n\nWenn Sie einen Anbieter für privates DNS festgelegt haben, testet Android ihn bei jeder Änderung der Regeln und meldet: „Auf den Server des privaten DNS kann nicht zugegriffen werden“. Das können Sie ignorieren: Erlaubte Apps funktionieren weiterhin.\n\nWenn Sie DNS erlauben, erscheint die Warnung nicht mehr, aber Sie gehen ein Risiko ein: Eine blockierte App kann sich weiterhin nicht verbinden, aber in den abgefragten Namen Daten senden.</string>
+    <string name="language_system">Systemsprache</string>
 
     <string name="cannot_open">Dafür gibt es auf diesem Gerät keine App oder Einstellung</string>
     <string name="new_apps">Neue Apps</string>

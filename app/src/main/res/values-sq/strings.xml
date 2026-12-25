@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Aplikacionet për t\'u bllokuar</string>
+    <string name="apps_header">Qasja në internet</string>
 
     <string name="activity_main_menu_apps_system">Shfaq aplikacionet e sistemit</string>
     <string name="activity_main_menu_apps_toggle">Lejo/blloko të gjitha</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Ndihmë</string>
     <string name="activity_main_menu_refresh">Rifresko aplikacionet</string>
     <string name="activity_main_menu_always">Rrjeti VPN gjithmonë aktiv</string>
+    <string name="activity_main_menu_dns">Blloko DNS</string>
+    <string name="activity_main_menu_language">Gjuha</string>
 
     <string name="activity_logs_menu_clear_logs">Pastro regjistrin</string>
     <string name="activity_logs_menu_share_logs">Ndaj regjistrin</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Për të lejuar trafikun drejt një nënrrjeti edhe nga aplikacionet e bllokuara, shkruajeni më poshtë:</string>
     <string name="dialog_subnet_message2">(Kjo është për një nënrrjet lokal të besuar. Nëse nuk e dini se çfarë po bëni, mos e aktivizoni këtë opsion dhe prekni Pastro për të dalë!)</string>
     <string name="dialog_allow">Lejo</string>
+    <string name="dialog_block">Blloko</string>
     <string name="dialog_clear">Pastro</string>
 
     <string name="filter_text">Shkruani tekstin për kërkim</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Muri mbrojtës nuk u nis dot pasi u mbyll! Niseni vetë...</string>
     <string name="notify_autofw">Aplikacionet e reja bllokohen kur instalohen, derisa t\'i lejoni.\n\nKjo kërkon një çast, prandaj një aplikacion i ri mund të ketë qasje në internet për pak kohë.</string>
     <string name="push_service">Dërgon njoftimet e shumicës së aplikacioneve</string>
-    <string name="push_service_blocked">Bllokuar: aplikacione të tjera mund të humbin njoftime</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bllokuar:</annotation> aplikacione të tjera mund të humbin njoftime</string>
     <string name="push_service_block">%s dërgon njoftimet e shumicës së aplikacioneve. Nëse e bllokoni, mund t\'i humbin edhe aplikacionet që lejoni.\n\nTë bllokohet?</string>
-    <string name="dialog_toggleAll_push">%s nuk bllokohet me të tjerët, sepse dërgon njoftimet e shumicës së aplikacioneve. Për ta bllokuar, prekeni në listë.</string>
 
     <string name="LoadingApps">Po ngarkohet lista e aplikacioneve</string>
     <string name="cleared">Regjistri u pastrua</string>
 
     <string name="InfoLoadingApps">Shfaqen vetëm aplikacionet me qasje në internet</string>
     <string name="always_on_info">Android ju lejon vetëm ju ta aktivizoni këtë. Pas kësaj asnjë aplikacion tjetër VPN nuk mund ta zëvendësojë murin mbrojtës.\n\n1. Trokitni te OK dhe pastaj te ingranazhi pranë Eclusa Firewall.\n2. Aktivizoni “Rrjeti VPN gjithmonë aktiv”.\n3. Lëreni “Blloko lidhjet pa rrjetin VPN” të çaktivizuar, përndryshe edhe aplikacionet që lejoni mbeten pa internet.</string>
+    <string name="dns_info">Aplikacionet e bllokuara nuk mund të kërkojnë as emra serverësh. Një aplikacion mund të fshehë të dhëna në to, prandaj kështu është më e sigurt.\n\nNëse keni caktuar një ofrues privat të DNS, Android e teston kur ndryshojnë rregullat dhe njofton: “Serveri privat DNS nuk mund të qaset”. Mund ta shpërfillni: aplikacionet që lejoni vazhdojnë të punojnë.\n\nNëse e lejoni DNS, paralajmërimi nuk shfaqet më, por rrezikoni: një aplikacion i bllokuar ende nuk mund të lidhet, por mund të dërgojë të dhëna në emrat që kërkon.</string>
+    <string name="language_system">Gjuha e sistemit</string>
 
     <string name="cannot_open">Ky telefon nuk ka aplikacion ose ekran për këtë</string>
     <string name="new_apps">Aplikacione të reja</string>

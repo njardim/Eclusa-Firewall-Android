@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Estettävät sovellukset</string>
+    <string name="apps_header">Pääsy internetiin</string>
 
     <string name="activity_main_menu_apps_system">Näytä järjestelmäsovellukset</string>
     <string name="activity_main_menu_apps_toggle">Salli/estä kaikki</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Ohje</string>
     <string name="activity_main_menu_refresh">Päivitä sovellukset</string>
     <string name="activity_main_menu_always">Aina käytössä oleva VPN</string>
+    <string name="activity_main_menu_dns">Estä DNS</string>
+    <string name="activity_main_menu_language">Kieli</string>
 
     <string name="activity_logs_menu_clear_logs">Tyhjennä loki</string>
     <string name="activity_logs_menu_share_logs">Jaa loki</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Jos haluat sallia liikenteen aliverkkoon myös estetyistä sovelluksista, anna se alla:</string>
     <string name="dialog_subnet_message2">(Tämä on tarkoitettu luotetulle paikalliselle aliverkolle. Jos et tiedä, mitä teet, älä ota tätä käyttöön vaan poistu napauttamalla Tyhjennä!)</string>
     <string name="dialog_allow">Salli</string>
+    <string name="dialog_block">Estä</string>
     <string name="dialog_clear">Tyhjennä</string>
 
     <string name="filter_text">Kirjoita hakuteksti</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Palomuuria ei voitu käynnistää sen sulkeuduttua! Käynnistä se itse...</string>
     <string name="notify_autofw">Uudet sovellukset estetään, kun ne asennetaan, kunnes sallit ne.\n\nTämä kestää hetken, joten uusi sovellus voi päästä internetiin lyhyen aikaa.</string>
     <string name="push_service">Toimittaa useimpien sovellusten ilmoitukset</string>
-    <string name="push_service_blocked">Estetty: muilta sovelluksilta voi jäädä ilmoituksia saamatta</string>
+    <string name="push_service_blocked"><annotation state="blocked">Estetty:</annotation> muilta sovelluksilta voi jäädä ilmoituksia saamatta</string>
     <string name="push_service_block">%s toimittaa useimpien sovellusten ilmoitukset. Jos estät sen, myös sallimasi sovellukset voivat jäädä ilman niitä.\n\nEstetäänkö?</string>
-    <string name="dialog_toggleAll_push">%s ei esty muiden mukana, koska se toimittaa useimpien sovellusten ilmoitukset. Voit estää sen napauttamalla sitä luettelossa.</string>
 
     <string name="LoadingApps">Ladataan sovellusluetteloa</string>
     <string name="cleared">Loki tyhjennetty</string>
 
     <string name="InfoLoadingApps">Vain sovellukset, joilla on internetyhteys, näytetään</string>
     <string name="always_on_info">Android antaa vain sinun itse ottaa tämän käyttöön. Sen jälkeen mikään muu VPN-sovellus ei voi korvata palomuuria.\n\n1. Napauta OK ja sitten ratasta kohdan Eclusa Firewall vieressä.\n2. Ota käyttöön ”Aina käytössä oleva VPN”.\n3. Jätä ”Estä yhteydet, jotka eivät käytä VPN:ää” pois käytöstä, muuten sallimasi sovelluksetkin menettävät internetin.</string>
+    <string name="dns_info">Estetyt sovellukset eivät voi myöskään hakea palvelinten nimiä. Sovellus voisi piilottaa niihin tietoja, joten näin on turvallisempaa.\n\nJos olet määrittänyt yksityisen DNS-palveluntarjoajan, Android testaa sen sääntöjen muuttuessa ja ilmoittaa: ”Ei pääsyä yksityiselle DNS-palvelimelle”. Voit jättää tämän huomiotta: sallimasi sovellukset toimivat edelleen.\n\nJos sallit DNS:n, varoitusta ei enää näytetä, mutta otat riskin: estetty sovellus ei edelleenkään saa yhteyttä, mutta se voi lähettää tietoja hakemissaan nimissä.</string>
+    <string name="language_system">Järjestelmän kieli</string>
 
     <string name="cannot_open">Tässä puhelimessa ei ole sovellusta tai näyttöä sitä varten</string>
     <string name="new_apps">Uudet sovellukset</string>

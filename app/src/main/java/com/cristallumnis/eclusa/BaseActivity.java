@@ -19,6 +19,7 @@ import java.util.Locale;
 /** What newer versions of Android expect from every screen, and the search that each has. */
 abstract class BaseActivity extends Activity {
 
+    private View searchBar;
     private EditText searchField;
 
     @Override
@@ -48,9 +49,11 @@ abstract class BaseActivity extends Activity {
     }
 
     // Every screen has a list to search, and an icon that shows and hides the field for that
-    void setUpSearch(int fieldId, int iconId) {
-        searchField = findViewById(fieldId);
-        searchField.setVisibility(View.GONE);
+    void setUpSearch(int iconId) {
+        searchBar = findViewById(R.id.search_bar);
+        searchField = findViewById(R.id.search_text);
+        View clear = findViewById(R.id.search_clear);
+        clear.setOnClickListener(v -> searchField.setText(""));
         searchField.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -58,6 +61,7 @@ abstract class BaseActivity extends Activity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
+                clear.setVisibility(s.length() == 0 ? View.GONE : View.VISIBLE);
                 search(s.toString());
             }
 
@@ -68,7 +72,7 @@ abstract class BaseActivity extends Activity {
 
         findViewById(iconId).setOnClickListener(v -> {
             if (!closeSearch()) {
-                searchField.setVisibility(View.VISIBLE);
+                searchBar.setVisibility(View.VISIBLE);
                 searchField.setFocusableInTouchMode(true);
                 searchField.requestFocus();
                 // Of this field: Android 17 ignores toggleSoftInput()
@@ -93,11 +97,11 @@ abstract class BaseActivity extends Activity {
 
     // Returns false if it was not open
     boolean closeSearch() {
-        if (searchField.getVisibility() != View.VISIBLE) {
+        if (searchBar.getVisibility() != View.VISIBLE) {
             return false;
         }
         keyboard().hideSoftInputFromWindow(searchField.getWindowToken(), 0);
-        searchField.setVisibility(View.GONE);
+        searchBar.setVisibility(View.GONE);
         searchField.setText("");
         return true;
     }

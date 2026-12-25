@@ -17,12 +17,15 @@ import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import android.os.LocaleList;
 import android.os.UserManager;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
+import android.service.notification.StatusBarNotification;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -63,6 +66,7 @@ public class Global extends Application {
     static final int NOTIFICATION_NEW_APPS = 200;
     static final int NOTIFICATION_PROBLEM = 555;
     static NotificationManager notificationManager;
+    private LocaleList languages; // that our notifications are in
 
     private static volatile boolean firewallState = false;
 
@@ -81,6 +85,7 @@ public class Global extends Application {
     // What the service has to do, and why
     static final String FIREWALL_START = "fw_start";
     static final String FIREWALL_RESTART = "fw_restart";
+    static final String FIREWALL_RULES = "fw_rules";
     static final String FIREWALL_BOOT = "fw_boot";
     static final String FIREWALL_REPLACE = "fw_replace";
     static final String FIREWALL_QS = "fw_start_qs";
@@ -106,9 +111,7 @@ public class Global extends Application {
             ServiceFW.phoneStarted();
         }
 
-        createNotificationChannel(CHANNEL_START_STOP, R.string.channel_state);
-        createNotificationChannel(CHANNEL_NEW_APPS, R.string.new_apps);
-        createNotificationChannel(CHANNEL_ABORT, R.string.channel_problems);
+        createNotificationChannels();
 
         // The firewall starts before the user unlocks the phone, and the rest has to wait for that
         if (!isUserUnlocked()) {
@@ -140,6 +143,22 @@ public class Global extends Application {
         Logs.myLog("Global - onCreate()", 2);
 
         unlocked();
+    }
+
+    // The user can change the language while we run. Our screens start again, but not what Android shows for us
+    @Override
+    public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        if (configuration.getLocales().equals(languages)) {
+            return;
+        }
+        createNotificationChannels();
+        updateMyWidgets();
+        for (StatusBarNotification shown : notificationManager.getActiveNotifications()) {
+            if (shown.getId() == NOTIFICATION_ON) { // the only one that stays
+                notificationManager.notify(NOTIFICATION_ON, notificationOn());
+            }
+        }
     }
 
     private static boolean isUserUnlocked() {
@@ -202,6 +221,38 @@ public class Global extends Application {
     static void setSubnet(String subnet) {
         prefs().edit().putString("settingsSubnet", subnet).apply();
         restartFirewall();
+    }
+
+    // Can blocked apps look up the address of a server? They cannot connect to it in any case
+    static boolean blocksDns() {
+        return prefs().getBoolean("settingsBlockDns", true);
+    }
+
+    static void setBlocksDns(boolean blocks) {
+        prefs().edit().putBoolean("settingsBlockDns", blocks).apply();
+        restartFirewall();
+    }
+
+    //
+    // Android warns about this each time that a rule changes, but only if the user has set a private
+    // DNS provider: see ServiceFW.openTunnel(). Explain it once, before the first time.
+    //
+    static boolean isDnsWarningNew() {
+        return blocksDns() && hasPrivateDns() && !prefs().getBoolean("settingsDnsAsked", false);
+    }
+
+    static void setDnsAsked() {
+        prefs().edit().putBoolean("settingsDnsAsked", true).apply();
+    }
+
+    // Not with the ConnectivityManager: that needs a permission, and any app can read this
+    private static boolean hasPrivateDns() {
+        try {
+            return "hostname".equals(Settings.Global.getString(mContext.getContentResolver(), "private_dns_mode"));
+        } catch (SecurityException e) {
+            Logs.myLog("Cannot read the DNS settings: " + e, 1); // not on every phone, it seems
+            return false;
+        }
     }
 
     // Unless the user turned it off, only the user can let a new app out
@@ -297,11 +348,11 @@ public class Global extends Application {
         new AlertDialog.Builder(context)
                 .setTitle(R.string.dialog_warning)
                 .setMessage(context.getString(R.string.push_service_block, app.name))
-                .setPositiveButton(android.R.string.ok, (dialog, button) -> {
+                .setPositiveButton(R.string.dialog_block, (dialog, button) -> {
                     setApps(Collections.singletonList(app.UID2), Rules.BLOCKED);
                     done.run();
                 })
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.dialog_allow, null)
                 .show();
     }
 
@@ -311,7 +362,9 @@ public class Global extends Application {
             Logs.myLog("User sets u" + uid + " = " + fw, 2);
         }
         updateMyWidgets();
-        restartFirewall();
+        if (getFirewallState()) {
+            sendCommand(FIREWALL_RULES);
+        }
     }
 
     // Not while a scan reads the same rule: see updateRule()
@@ -566,6 +619,14 @@ public class Global extends Application {
         return bitmap;
     }
 
+    // Again if the language changes
+    private void createNotificationChannels() {
+        languages = getResources().getConfiguration().getLocales();
+        createNotificationChannel(CHANNEL_START_STOP, R.string.channel_state);
+        createNotificationChannel(CHANNEL_NEW_APPS, R.string.new_apps);
+        createNotificationChannel(CHANNEL_ABORT, R.string.channel_problems);
+    }
+
     // Android needs one, and with it the user can choose what to see
     private static void createNotificationChannel(String channelId, int channelName) {
         NotificationChannel channel = new NotificationChannel(channelId, mContext.getString(channelName),
@@ -588,6 +649,12 @@ public class Global extends Application {
                 .setColor(mContext.getColor(R.color.brand))
                 .setAutoCancel(true)
                 .setContentIntent(openGUI());
+    }
+
+    // While the firewall runs in the foreground
+    static Notification notificationOn() {
+        return notification(CHANNEL_START_STOP, mContext.getString(R.string.notify_firewall_on))
+                .setOnlyAlertOnce(true).build();
     }
 
     // Replaces the one before

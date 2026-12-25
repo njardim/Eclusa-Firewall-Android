@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Apps, der skal blokeres</string>
+    <string name="apps_header">Internetadgang</string>
 
     <string name="activity_main_menu_apps_system">Vis systemapps</string>
     <string name="activity_main_menu_apps_toggle">Tillad/bloker alle</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Hjælp</string>
     <string name="activity_main_menu_refresh">Opdater apps</string>
     <string name="activity_main_menu_always">Konstant VPN</string>
+    <string name="activity_main_menu_dns">Bloker DNS</string>
+    <string name="activity_main_menu_language">Sprog</string>
 
     <string name="activity_logs_menu_clear_logs">Ryd log</string>
     <string name="activity_logs_menu_share_logs">Del log</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Indtast et undernet herunder for at tillade trafik til det, også fra blokerede apps:</string>
     <string name="dialog_subnet_message2">(Dette er beregnet til et lokalt undernet, som du har tillid til. Hvis du ikke ved, hvad du gør, skal du ikke slå dette til, men trykke på Ryd for at afslutte!)</string>
     <string name="dialog_allow">Tillad</string>
+    <string name="dialog_block">Bloker</string>
     <string name="dialog_clear">Ryd</string>
 
     <string name="filter_text">Indtast søgetekst</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Firewallen kunne ikke startes, efter at den blev afsluttet! Start den manuelt...</string>
     <string name="notify_autofw">Nye apps blokeres, når de installeres, indtil du tillader dem.\n\nDet tager et øjeblik, så en ny app kan nå internettet i kort tid.</string>
     <string name="push_service">Leverer notifikationer til de fleste apps</string>
-    <string name="push_service_blocked">Blokeret: andre apps kan gå glip af notifikationer</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokeret:</annotation> andre apps kan gå glip af notifikationer</string>
     <string name="push_service_block">%s leverer notifikationer til de fleste apps. Hvis du blokerer den, kan de apps, du tillader, også gå glip af dem.\n\nVil du blokere den?</string>
-    <string name="dialog_toggleAll_push">%s blokeres ikke sammen med de andre, fordi den leverer notifikationer til de fleste apps. Tryk på den på listen for at blokere den.</string>
 
     <string name="LoadingApps">Indlæser listen over apps</string>
     <string name="cleared">Loggen er ryddet</string>
 
     <string name="InfoLoadingApps">Kun apps med internetadgang vises</string>
     <string name="always_on_info">Android lader kun dig selv slå dette til. Derefter kan ingen anden VPN-app erstatte firewallen.\n\n1. Tryk på OK og derefter på tandhjulet ved siden af Eclusa Firewall.\n2. Slå “Konstant VPN” til.\n3. Lad “Bloker forbindelser uden VPN” være slået fra, ellers mister de apps, du tillader, også internettet.</string>
+    <string name="dns_info">Blokerede apps kan heller ikke slå servernavne op. En app kunne skjule data i dem, så det er sikrere sådan.\n\nHvis du har angivet en privat DNS-udbyder, tester Android den, når reglerne ændres, og melder: “Der er ikke adgang til den private DNS-server”. Det kan du ignorere: De apps, du tillader, virker stadig.\n\nHvis du tillader DNS, forsvinder advarslen, men du løber en risiko: En blokeret app kan stadig ikke oprette forbindelse, men den kan sende data i de navne, den slår op.</string>
+    <string name="language_system">Systemets sprog</string>
 
     <string name="cannot_open">Denne telefon har ingen app eller skærm til det</string>
     <string name="new_apps">Nye apps</string>

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">Apper som skal blokkeres</string>
+    <string name="apps_header">Internettilgang</string>
 
     <string name="activity_main_menu_apps_system">Vis systemapper</string>
     <string name="activity_main_menu_apps_toggle">Tillat/blokker alle</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">Hjelp</string>
     <string name="activity_main_menu_refresh">Oppdater apper</string>
     <string name="activity_main_menu_always">Alltid-på-VPN</string>
+    <string name="activity_main_menu_dns">Blokker DNS</string>
+    <string name="activity_main_menu_language">Språk</string>
 
     <string name="activity_logs_menu_clear_logs">Tøm loggen</string>
     <string name="activity_logs_menu_share_logs">Del loggen</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">Skriv inn et subnett nedenfor for å tillate trafikk til det, også fra blokkerte apper:</string>
     <string name="dialog_subnet_message2">(Dette er ment for et lokalt subnett du stoler på. Hvis du ikke vet hva du gjør, må du ikke slå på dette, men trykke på Tøm for å avslutte!)</string>
     <string name="dialog_allow">Tillat</string>
+    <string name="dialog_block">Blokker</string>
     <string name="dialog_clear">Tøm</string>
 
     <string name="filter_text">Skriv inn søketekst</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">Kunne ikke starte brannmuren etter at den ble avsluttet! Start den manuelt...</string>
     <string name="notify_autofw">Nye apper blokkeres når de installeres, til du tillater dem.\n\nDette tar et øyeblikk, så en ny app kan nå internett en kort stund.</string>
     <string name="push_service">Leverer varslene til de fleste apper</string>
-    <string name="push_service_blocked">Blokkert: andre apper kan gå glipp av varsler</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokkert:</annotation> andre apper kan gå glipp av varsler</string>
     <string name="push_service_block">%s leverer varslene til de fleste apper. Hvis du blokkerer den, kan appene du tillater, også gå glipp av dem.\n\nVil du blokkere den?</string>
-    <string name="dialog_toggleAll_push">%s blokkeres ikke sammen med de andre, fordi den leverer varslene til de fleste apper. Trykk på den i listen for å blokkere den.</string>
 
     <string name="LoadingApps">Laster inn applisten</string>
     <string name="cleared">Loggen er tømt</string>
 
     <string name="InfoLoadingApps">Bare apper med internettilgang vises</string>
     <string name="always_on_info">Android lar bare deg selv slå på dette. Etterpå kan ingen annen VPN-app erstatte brannmuren.\n\n1. Trykk på OK og deretter på tannhjulet ved siden av Eclusa Firewall.\n2. Slå på «Alltid-på-VPN».\n3. La «Blokker tilkoblinger uten VPN» være av, ellers mister også appene du tillater, internett.</string>
+    <string name="dns_info">Blokkerte apper kan heller ikke slå opp tjenernavn. En app kunne skjult data i dem, så det er tryggere slik.\n\nHvis du har angitt en privat DNS-leverandør, tester Android den når reglene endres, og sier: «Den private DNS-tjeneren kan ikke nås». Det kan du se bort fra: Appene du tillater, virker fortsatt.\n\nHvis du tillater DNS, forsvinner advarselen, men du tar en risiko: En blokkert app kan fortsatt ikke koble til, men den kan sende data i navnene den slår opp.</string>
+    <string name="language_system">Systemspråk</string>
 
     <string name="cannot_open">Denne telefonen har ingen app eller skjerm for det</string>
     <string name="new_apps">Nye apper</string>

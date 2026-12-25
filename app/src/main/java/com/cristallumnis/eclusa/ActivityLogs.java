@@ -22,7 +22,7 @@ public class ActivityLogs extends BaseActivity {
         adapter = new LogAdapter(this);
         ((ListView) findViewById(R.id.activity_logs_listview)).setAdapter(adapter);
         findViewById(R.id.activity_logs_menu_icon).setOnClickListener(this::showMenu);
-        setUpSearch(R.id.activity_logs_filter_text, R.id.activity_logs_search_icon);
+        setUpSearch(R.id.activity_logs_search_icon);
     }
 
     @Override

@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="apps_to_block">ब्लॉक करने के लिए ऐप्लिकेशन</string>
+    <string name="apps_header">इंटरनेट ऐक्सेस</string>
 
     <string name="activity_main_menu_apps_system">सिस्टम ऐप्लिकेशन देखें</string>
     <string name="activity_main_menu_apps_toggle">सभी को अनुमति दें/ब्लॉक करें</string>
@@ -14,6 +14,8 @@
     <string name="activity_main_menu_help">सहायता</string>
     <string name="activity_main_menu_refresh">ऐप्लिकेशन रीफ़्रेश करें</string>
     <string name="activity_main_menu_always">वीपीएन हमेशा चालू रखें</string>
+    <string name="activity_main_menu_dns">DNS ब्लॉक करें</string>
+    <string name="activity_main_menu_language">भाषा</string>
 
     <string name="activity_logs_menu_clear_logs">लॉग मिटाएँ</string>
     <string name="activity_logs_menu_share_logs">लॉग शेयर करें</string>
@@ -33,6 +35,7 @@
     <string name="dialog_subnet_message">ब्लॉक किए गए ऐप्लिकेशन से भी किसी सबनेट तक ट्रैफ़िक की अनुमति देने के लिए, नीचे सबनेट डालें:</string>
     <string name="dialog_subnet_message2">(यह भरोसेमंद लोकल सबनेट के लिए है। अगर आपको इसकी जानकारी नहीं है, तो इसे चालू न करें और बाहर निकलने के लिए \"मिटाएँ\" पर टैप करें!)</string>
     <string name="dialog_allow">अनुमति दें</string>
+    <string name="dialog_block">ब्लॉक करें</string>
     <string name="dialog_clear">मिटाएँ</string>
 
     <string name="filter_text">खोजने के लिए टेक्स्ट डालें</string>
@@ -52,15 +55,16 @@
     <string name="notify_firewall_fail4">बंद किए जाने के बाद फ़ायरवॉल शुरू नहीं हो सका! इसे खुद शुरू करें...</string>
     <string name="notify_autofw">नए ऐप्लिकेशन इंस्टॉल होते ही ब्लॉक हो जाते हैं, जब तक आप उन्हें अनुमति न दें।\n\nइसमें थोड़ा समय लगता है, इसलिए नया ऐप्लिकेशन कुछ देर के लिए इंटरनेट इस्तेमाल कर सकता है।</string>
     <string name="push_service">ज़्यादातर ऐप्लिकेशन की सूचनाएँ पहुँचाता है</string>
-    <string name="push_service_blocked">ब्लॉक किया गया: दूसरे ऐप्लिकेशन की सूचनाएँ छूट सकती हैं</string>
+    <string name="push_service_blocked"><annotation state="blocked">ब्लॉक किया गया:</annotation> दूसरे ऐप्लिकेशन की सूचनाएँ छूट सकती हैं</string>
     <string name="push_service_block">%s ज़्यादातर ऐप्लिकेशन की सूचनाएँ पहुँचाता है। इसे ब्लॉक करने पर, आपके अनुमति दिए गए ऐप्लिकेशन की सूचनाएँ भी छूट सकती हैं।\n\nइसे ब्लॉक करें?</string>
-    <string name="dialog_toggleAll_push">%s को बाकी के साथ ब्लॉक नहीं किया गया, क्योंकि यह ज़्यादातर ऐप्लिकेशन की सूचनाएँ पहुँचाता है। इसे ब्लॉक करने के लिए, सूची में इस पर टैप करें।</string>
 
     <string name="LoadingApps">ऐप्लिकेशन की सूची लोड हो रही है</string>
     <string name="cleared">लॉग मिटाया गया</string>
 
     <string name="InfoLoadingApps">सिर्फ़ इंटरनेट इस्तेमाल करने वाले ऐप्लिकेशन दिखाए जाते हैं</string>
     <string name="always_on_info">Android इसे सिर्फ़ आपको चालू करने देता है। इसके बाद कोई दूसरा वीपीएन ऐप्लिकेशन फ़ायरवॉल की जगह नहीं ले सकता।\n\n1. ठीक है पर टैप करें, फिर Eclusa Firewall के बगल में दिए गए गियर पर टैप करें।\n2. “वीपीएन हमेशा चालू रखें” को चालू करें।\n3. “बिना वीपीएन वाले कनेक्शन ब्लॉक करें” को बंद रहने दें, नहीं तो जिन ऐप्लिकेशन को आप अनुमति देते हैं, वे भी इंटरनेट खो देंगे।</string>
+    <string name="dns_info">ब्लॉक किए गए ऐप्लिकेशन सर्वर के नाम भी नहीं खोज सकते। कोई ऐप्लिकेशन उनमें डेटा छिपा सकता है, इसलिए यह ज़्यादा सुरक्षित है।\n\nअगर आपने निजी डीएनएस सेवा देने वाली कंपनी सेट की है, तो नियम बदलने पर Android उसकी जाँच करता है और बताता है: “निजी डीएनएस सर्वर को ऐक्सेस नहीं किया जा सकता”। आप इसे अनदेखा कर सकते हैं: जिन ऐप्लिकेशन को आपने अनुमति दी है वे काम करते रहते हैं।\n\nDNS को अनुमति देने पर यह चेतावनी नहीं दिखेगी, लेकिन इसमें जोखिम है: ब्लॉक किया गया ऐप्लिकेशन तब भी कनेक्ट नहीं कर सकता, लेकिन वह जो नाम खोजता है उनमें डेटा भेज सकता है।</string>
+    <string name="language_system">सिस्टम की भाषा</string>
 
     <string name="cannot_open">इस फ़ोन में इसके लिए कोई ऐप्लिकेशन या स्क्रीन नहीं है</string>
     <string name="new_apps">नए ऐप्लिकेशन</string>
