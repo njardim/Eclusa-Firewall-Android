@@ -206,6 +206,13 @@ public class GuiTest extends FirewallTestCase {
         tapWidget(11);
         press(AlertDialog.BUTTON_NEGATIVE); // it is allowed already
 
+        screen = tapWidget(11);
+        AlertDialog old = latestDialog();
+        ((ActivityConfirm) screen).onStop(); // the user went to another screen
+        ShadowLooper.idleMainLooper();
+        assertFalse(old.isShowing());
+        assertTrue(screen.isFinishing());
+
         tapWidget(33);
         press(AlertDialog.BUTTON_NEGATIVE);
 

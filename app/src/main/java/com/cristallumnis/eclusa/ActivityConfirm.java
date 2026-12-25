@@ -11,6 +11,8 @@ import android.os.Bundle;
 /** The user tapped on a widget. That is easy to do by accident, so ask: only a dialog, over the home screen. */
 public class ActivityConfirm extends Activity {
 
+    private AlertDialog dialog;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,7 +30,16 @@ public class ActivityConfirm extends Activity {
         if (question == null) {
             finish();
         } else {
-            question.setOnDismissListener(dialog -> finish()).show();
+            dialog = question.setOnDismissListener(closed -> finish()).show();
+        }
+    }
+
+    // The user left without an answer, and would find an old question later
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (dialog != null) {
+            dialog.dismiss();
         }
     }
 
