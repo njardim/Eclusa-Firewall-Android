@@ -1,46 +1,33 @@
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
 
-    <string name="fileFormat">yyyy-MM-dd</string>
-
-    <string name="activity_main_menu_title">Apps to Firewall</string>
+    <string name="apps_header">Internet access</string>
 
     <string name="activity_main_menu_apps_system">View System Apps</string>
     <string name="activity_main_menu_apps_toggle">Allow/Block All</string>
     <string name="activity_main_menu_apps_user">View User Apps</string>
     <string name="activity_main_menu_apps_sort">Sort View</string>
 
-    <string name="activity_main_menu_zero">Zero Stats</string>
-    <string name="activity_main_menu_notifications">Notifications</string>
     <string name="activity_main_menu_boot">Firewall on Boot</string>
-    <string name="activity_main_menu_restart">Firewall Restart</string>
     <string name="activity_main_menu_subnet">Allow Local:&#160;</string>
     <string name="activity_main_menu_logs">View Logs</string>
-    <string name="activity_main_menu_stats">View Data Usage</string>
     <string name="activity_main_menu_autofw">Firewall New Apps</string>
     <string name="activity_main_menu_help">Help</string>
-    <string name="activity_main_menu_donate">Donate</string>
     <string name="activity_main_menu_refresh">Refresh Apps</string>
-    <string name="activity_main_menu_always">Always on...</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_language">Language</string>
 
-    <string name="activity_logs_menu_traffic_logs">Traffic Logs</string>
-    <string name="activity_logs_menu_view_blocked">View Blocked</string>
-    <string name="activity_logs_menu_view_allowed">View Allowed</string>
     <string name="activity_logs_menu_clear_logs">Clear Logs</string>
-    <string name="activity_logs_menu_detailed">Detailed Logs</string>
-    <string name="activity_logs_menu_copy_logs">Copy Logs</string>
     <string name="activity_logs_menu_share_logs">Share Logs</string>
-    <string name="activity_logs_menu_share_logcat">Share Logcat</string>
-    <string name="activity_logs_menu_log_level">Set Log Level</string>
     <string name="activity_logs_menu_refresh">Refresh</string>
 
     <string name="log_level_set">Select Logging Level</string>
-    <string name="log_level_message1">New log level will take affect from now.</string>
-    <string name="log_level_message2" formatted="false">Setting log level to %s will produce a lot of logging and decrease performance.</string>
+    <string name="log_level">Logging Level</string>
+    <string name="log_level_off">0 (OFF)</string>
 
     <string name="sort_option_set">Select sorting option</string>
 
     <string name="dialog_warning">Warning!</string>
-    <string name="dialog_info">Info!</string>
     <string name="dialog_blockAll">Block All</string>
     <string name="dialog_allowAll">Allow All</string>
     <string name="dialog_toggleAll">Allow/Block All Apps</string>
@@ -48,63 +35,59 @@
     <string name="dialog_toggleAll_message_system">To block or allow all system apps select the appropriate button below.</string>
     <string name="dialog_subnet">Allow A Local Subnet</string>
     <string name="dialog_subnet_message">To allow traffic to a subnet even from blocked apps enter the subnet below:</string>
-    <string name="dialog_subnet_message2">(This is designed for a trusted local subnet. If you do not know what you are doing, do not enable this option and press Clear to exit!)</string>
+    <string name="dialog_subnet_message2">(This is designed for a trusted local subnet. If you are not sure, press Clear.)</string>
     <string name="dialog_allow">Allow</string>
+    <string name="dialog_block">Block</string>
     <string name="dialog_clear">Clear</string>
 
     <string name="filter_text">Enter text to filter</string>
 
-    <string name="apps_loading">Loading App Info %d\n\n(Only apps with Internet access will be displayed)</string>
-    <string name="app_disabled">App is disabled! Enable to see app information.</string>
-    <string name="app_unknown">Cannot find app!</string>
-
     <string name="enable_firewall">Enable Firewall</string>
-    <string name="enable_firewall_message">This will enable the Firewall and deny Internet access to any applications you have specified.\n\nProceed?</string>
+    <string name="enable_firewall_message">This will enable the firewall. The apps that you blocked will lose Internet access.</string>
+    <string name="enable">Enable</string>
 
     <string name="disable_firewall">Disable Firewall</string>
-    <string name="disable_firewall_message">This will disable the Firewall. All applications will be able to access the Internet.\n\nProceed?</string>
+    <string name="disable_firewall_message">This will disable the firewall. All apps will be able to access the Internet.</string>
+    <string name="disable">Disable</string>
 
     <string name="firewall_start_part1">Firewall OFF. Press</string>
     <string name="firewall_start_part2">to turn ON.</string>
 
-    <string name="notfity_deny" formatted="false">Data from %s blocked</string>
-    <string name="notfity_blocked">Data blocked by firewall</string>
-    <string name="notify_firewall_start">Firewall started</string>
     <string name="notify_firewall_fail1">Cannot start Firewall! Please try again...</string>
     <string name="notify_firewall_fail2" formatted="false">Cannot start Firewall: %s</string>
     <string name="notify_firewall_fail3">Cannot start Firewall on boot! Start manually...</string>
     <string name="notify_firewall_fail4">Cannot start Firewall after termination! Start manually...</string>
-    <string name="notify_firewall_stopped">Firewall stopped!</string>
-    <string name="notify_firewall_terminated">Firewall terminated! Enable "Firewall Restart" under options for auto restart.</string>
-    <string name="notify_firewall_restart">Firewall terminated! But restarting. This prevents any other Firewall or VPN working on your phone. To stop this behaviour, disable "Firewall Restart" under options.</string>
-    <string name="notify_firewall_block_all">Your version of Android does not support per app blocking.\n\nBlocking all Apps!</string>
-    <string name="notify_autofw">Experimental new feature.\n\nKarma will PERIODICALLY detect new apps in the background. Select this if you would like these apps to be firewalled when detected.\n\nThis is NOT instantaneous, therefore there may be a short time where these apps are NOT firewalled.</string>
+    <string name="notify_autofw">New apps are blocked when they are installed, until you allow them.\n\nThis takes a moment, so a new app may reach the Internet for a short time.</string>
+    <string name="push_service">Delivers the notifications of most apps</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blocked:</annotation> other apps may miss notifications</string>
+    <string name="push_service_block">%s delivers most of the notifications of your apps. If you block it, the apps with Internet access may stop getting notifications.</string>
+    <string name="widget_allow">Do you want to allow Internet access for this app?</string>
+    <string name="widget_block">Do you want to block Internet access for this app?</string>
 
-    <string name="app_data_boot" formatted="false">Data since boot:</string>
-    <string name="app_data_boot_up" formatted="false">%s</string>
-    <string name="app_data_boot_down" formatted="false">%s</string>
-
-    <string name="app_data_date_string0">Firewall not active</string>
-    <string name="app_data_date_string1">No data since firewall active</string>
-    <string name="app_data_date_string2">No data since rule change</string>
-    <string name="app_data_date_string3">Data:</string>
-    <string name="app_data_date_string4">Data Blocked:</string>
-    <string name="app_data_date_string5">Data Local:</string>
-    <string name="app_data_date_string6">Android 10: See Data Usage</string>
     <string name="LoadingApps">Loading App List</string>
-    <string name="blocked">Blocked:</string>
-    <string name="allowed">Allowed:</string>
     <string name="cleared">Log Cleared</string>
-    <string name="timeFormat">%H:%M %a %d %b</string>
 
-    <string name="BuildingApps">Building App List</string>
     <string name="InfoLoadingApps">Only apps with Internet access will be displayed</string>
-    <string name="dialog_enable_always_on_info">Please enable Always-on VPN in Android settings...</string>
-    <string name="dialog_enable_boot_info">You may also need to enable Always-on VPN in Android settings...</string>
+    <string name="always_on_info">Turn this ON so that no VPN app can replace Eclusa Firewall.\n\n1. Tap OK, and then the gear next to Eclusa Firewall.\n2. Turn ON “Always-on VPN”.\n3. Leave “Block connections without VPN” OFF, or the apps that you allow lose Internet access.</string>
+    <string name="language_system">System language</string>
 
-
-    <string-array name="number_array">
-        <item>255</item>
-        <item>0</item>
-    </string-array>
+    <string name="cannot_open">This phone has no app or screen for that</string>
+    <string name="new_apps">New Apps</string>
+    <string name="new_apps_blocked">New apps blocked</string>
+    <string name="new_apps_found">New apps found</string>
+    <string name="notify_firewall_on">The firewall is ON</string>
+    <string name="notify_firewall_off">The firewall is OFF</string>
+    <string name="notify_firewall_lost">The firewall is OFF! Another VPN replaced it, or Android stopped it.</string>
+    <string name="channel_state">Firewall ON or OFF</string>
+    <string name="channel_problems">Problems with the firewall</string>
+    <string name="subnet_none">None</string>
+    <string name="dialog_subnet_invalid">This is not a valid subnet</string>
+    <string name="select_app">Select App</string>
+    <string name="widget_app">Firewall App</string>
+    <string name="logs_off">The logs are OFF. To turn them ON, choose a level in the menu: from 1, what the firewall does, to 4, every detail.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Details</string>
+    <string name="state_allowed">Allowed</string>
+    <string name="state_blocked">Blocked</string>
+    <string name="activity_logs_menu_logcat">Log to Logcat</string>
 </resources>

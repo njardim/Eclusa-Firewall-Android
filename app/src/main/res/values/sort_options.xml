@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
-
-    <string-array name="sortOptions">
-        <item>Apps A-Z</item>
-        <item>Allow Apps A-Z</item>
-        <item>Deny Apps A-Z</item>
-        <item>Apps by last data</item>
-        <item>Allow Apps by last data</item>
-        <item>Deny Apps by blocked data</item>
-    </string-array>
 
     <string-array name="sortOptionsNew">
         <item>Apps A-Z</item>
-        <item>Allow Apps A-Z</item>
-        <item>Deny Apps A-Z</item>
+        <item>Allowed apps A-Z</item>
+        <item>Blocked apps A-Z</item>
     </string-array>
 </resources>

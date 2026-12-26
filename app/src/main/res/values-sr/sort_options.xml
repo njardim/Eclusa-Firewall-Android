@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Апликације А-Ш</item>
+        <item>Дозвољене апликације А-Ш</item>
+        <item>Блокиране апликације А-Ш</item>
+    </string-array>
+</resources>

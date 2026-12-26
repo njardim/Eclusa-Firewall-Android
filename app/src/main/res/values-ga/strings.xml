@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Rochtain idirlín</string>
+
+    <string name="activity_main_menu_apps_system">Taispeáin aipeanna an chórais</string>
+    <string name="activity_main_menu_apps_toggle">Ceadaigh/coisc gach ceann</string>
+    <string name="activity_main_menu_apps_user">Taispeáin aipeanna an úsáideora</string>
+    <string name="activity_main_menu_apps_sort">Sórtáil an liosta</string>
+
+    <string name="activity_main_menu_boot">Ar siúl ag tosú an fhóin</string>
+    <string name="activity_main_menu_subnet">Líonra logánta:&#160;</string>
+    <string name="activity_main_menu_logs">Taispeáin an loga</string>
+    <string name="activity_main_menu_autofw">Coisc aipeanna nua</string>
+    <string name="activity_main_menu_help">Cabhair</string>
+    <string name="activity_main_menu_refresh">Athnuaigh aipeanna</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_language">Teanga</string>
+
+    <string name="activity_logs_menu_clear_logs">Glan an loga</string>
+    <string name="activity_logs_menu_share_logs">Comhroinn an loga</string>
+    <string name="activity_logs_menu_refresh">Athnuaigh</string>
+
+    <string name="log_level_set">Roghnaigh leibhéal an loga</string>
+    <string name="log_level">Leibhéal an loga</string>
+    <string name="log_level_off">0 (MÚCHTA)</string>
+
+    <string name="sort_option_set">Roghnaigh an t-ord</string>
+
+    <string name="dialog_warning">Rabhadh!</string>
+    <string name="dialog_blockAll">Coisc gach ceann</string>
+    <string name="dialog_allowAll">Ceadaigh gach ceann</string>
+    <string name="dialog_toggleAll">Ceadaigh/coisc gach aip</string>
+    <string name="dialog_toggleAll_message">Chun gach aip úsáideora a chosc nó a cheadú, tapáil an cnaipe cuí.</string>
+    <string name="dialog_toggleAll_message_system">Chun gach aip chórais a chosc nó a cheadú, tapáil an cnaipe cuí.</string>
+    <string name="dialog_subnet">Ceadaigh folíonra logánta</string>
+    <string name="dialog_subnet_message">Chun trácht chuig folíonra a cheadú, fiú ó aipeanna coiscthe, cuir isteach thíos é:</string>
+    <string name="dialog_subnet_message2">(Is d\'fholíonra logánta iontaofa é seo. Mura bhfuil tú cinnte, tapáil Glan.)</string>
+    <string name="dialog_allow">Ceadaigh</string>
+    <string name="dialog_block">Coisc</string>
+    <string name="dialog_clear">Glan</string>
+
+    <string name="filter_text">Cuir isteach téacs cuardaigh</string>
+
+    <string name="enable_firewall">Cuir an balla dóiteáin ar siúl</string>
+    <string name="enable_firewall_message">Cuirfear an balla dóiteáin ar siúl agus ní bheidh rochtain ar an idirlíon ag na haipeanna a roghnaigh tú.</string>
+    <string name="enable">Cuir ar siúl</string>
+
+    <string name="disable_firewall">Múch an balla dóiteáin</string>
+    <string name="disable_firewall_message">Múchfar an balla dóiteáin. Beidh rochtain ar an idirlíon ag gach aip.</string>
+    <string name="disable">Múch</string>
+
+    <string name="firewall_start_part1">Tá an balla dóiteáin MÚCHTA. Tapáil</string>
+    <string name="firewall_start_part2">chun é a chur AR SIÚL.</string>
+
+    <string name="notify_firewall_fail1">Ní féidir an balla dóiteáin a thosú! Bain triail eile as...</string>
+    <string name="notify_firewall_fail2" formatted="false">Ní féidir an balla dóiteáin a thosú: %s</string>
+    <string name="notify_firewall_fail3">Níorbh fhéidir an balla dóiteáin a thosú nuair a thosaigh an fón! Tosaigh de láimh é...</string>
+    <string name="notify_firewall_fail4">Níorbh fhéidir an balla dóiteáin a thosú tar éis dó stopadh! Tosaigh de láimh é...</string>
+    <string name="notify_autofw">Cuirtear cosc ar aipeanna nua nuair a shuiteáiltear iad, go dtí go gceadaíonn tú iad.\n\nTógann sé seo nóiméad, mar sin d\'fhéadfadh aip nua an t-idirlíon a bhaint amach ar feadh tamaill ghearr.</string>
+    <string name="push_service">Seachadann sé fógraí fhormhór na n-aipeanna</string>
+    <string name="push_service_blocked"><annotation state="blocked">Coiscthe:</annotation> d\'fhéadfadh aipeanna eile fógraí a chailleadh</string>
+    <string name="push_service_block">Seachadann %s formhór fhógraí na n-aipeanna atá agat. Má choisceann tú é, d\'fhéadfadh aipeanna a bhfuil rochtain idirlín acu stopadh d\'fhógraí a fháil.</string>
+    <string name="widget_allow">Ar mhaith leat rochtain idirlín na haipe seo a cheadú?</string>
+    <string name="widget_block">Ar mhaith leat rochtain idirlín na haipe seo a chosc?</string>
+
+    <string name="LoadingApps">Liosta na n-aipeanna á lódáil</string>
+    <string name="cleared">Glanadh an loga</string>
+
+    <string name="InfoLoadingApps">Ní thaispeántar ach aipeanna a bhfuil rochtain idirlín acu</string>
+    <string name="always_on_info">Cuir é seo ar siúl ionas nach nglacfaidh aon aip VPN áit Eclusa Firewall.\n\n1. Tapáil OK, agus ansin an giar in aice le Eclusa Firewall.\n2. Cuir “Always-on VPN” ar siúl.\n3. Fág “Block connections without VPN” múchta, nó caillfidh na haipeanna a cheadaíonn tú rochtain idirlín.</string>
+    <string name="language_system">Teanga an chórais</string>
+
+    <string name="cannot_open">Níl aip ná scáileán ag an bhfón seo chuige sin</string>
+    <string name="new_apps">Aipeanna nua</string>
+    <string name="new_apps_blocked">Aipeanna nua coiscthe</string>
+    <string name="new_apps_found">Aimsíodh aipeanna nua</string>
+    <string name="notify_firewall_on">Tá an balla dóiteáin ar siúl</string>
+    <string name="notify_firewall_off">Tá an balla dóiteáin múchta</string>
+    <string name="notify_firewall_lost">Tá an balla dóiteáin múchta! Tháinig VPN eile ina áit, nó stop Android é.</string>
+    <string name="channel_state">Balla dóiteáin ar siúl nó múchta</string>
+    <string name="channel_problems">Fadhbanna leis an mballa dóiteáin</string>
+    <string name="subnet_none">Dada</string>
+    <string name="dialog_subnet_invalid">Ní folíonra bailí é seo</string>
+    <string name="select_app">Roghnaigh aip</string>
+    <string name="widget_app">Aip sa bhalla dóiteáin</string>
+    <string name="logs_off">Tá na logaí múchta. Chun iad a chur ar siúl, roghnaigh leibhéal sa roghchlár: ó 1, an méid a dhéanann an balla dóiteáin, go 4, gach sonra.</string>
+    <string name="menu">Roghchlár</string>
+    <string name="show_details">Sonraí</string>
+    <string name="state_allowed">Ceadaithe</string>
+    <string name="state_blocked">Coiscthe</string>
+    <string name="activity_logs_menu_logcat">Scríobh chuig Logcat</string>
+</resources>

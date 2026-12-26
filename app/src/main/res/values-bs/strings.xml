@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Pristup internetu</string>
+
+    <string name="activity_main_menu_apps_system">Prikaži sistemske aplikacije</string>
+    <string name="activity_main_menu_apps_toggle">Dozvoli/blokiraj sve</string>
+    <string name="activity_main_menu_apps_user">Prikaži korisničke aplikacije</string>
+    <string name="activity_main_menu_apps_sort">Poredaj listu</string>
+
+    <string name="activity_main_menu_boot">Uključi pri pokretanju</string>
+    <string name="activity_main_menu_subnet">Lokalna mreža:&#160;</string>
+    <string name="activity_main_menu_logs">Prikaži zapisnik</string>
+    <string name="activity_main_menu_autofw">Blokiraj nove aplikacije</string>
+    <string name="activity_main_menu_help">Pomoć</string>
+    <string name="activity_main_menu_refresh">Osvježi aplikacije</string>
+    <string name="activity_main_menu_always">Uvijek aktivni VPN</string>
+    <string name="activity_main_menu_language">Jezik</string>
+
+    <string name="activity_logs_menu_clear_logs">Obriši zapisnik</string>
+    <string name="activity_logs_menu_share_logs">Podijeli zapisnik</string>
+    <string name="activity_logs_menu_refresh">Osvježi</string>
+
+    <string name="log_level_set">Odaberite nivo zapisnika</string>
+    <string name="log_level">Nivo zapisnika</string>
+    <string name="log_level_off">0 (ISKLJUČENO)</string>
+
+    <string name="sort_option_set">Odaberite redoslijed</string>
+
+    <string name="dialog_warning">Upozorenje!</string>
+    <string name="dialog_blockAll">Blokiraj sve</string>
+    <string name="dialog_allowAll">Dozvoli sve</string>
+    <string name="dialog_toggleAll">Dozvoli/blokiraj sve aplikacije</string>
+    <string name="dialog_toggleAll_message">Da blokirate ili dozvolite sve korisničke aplikacije, dodirnite odgovarajuće dugme.</string>
+    <string name="dialog_toggleAll_message_system">Da blokirate ili dozvolite sve sistemske aplikacije, dodirnite odgovarajuće dugme.</string>
+    <string name="dialog_subnet">Dozvoli lokalnu podmrežu</string>
+    <string name="dialog_subnet_message">Da dozvolite promet prema podmreži čak i blokiranim aplikacijama, unesite je ispod:</string>
+    <string name="dialog_subnet_message2">(Namijenjeno pouzdanoj lokalnoj podmreži. Ako niste sigurni, dodirnite Obriši.)</string>
+    <string name="dialog_allow">Dozvoli</string>
+    <string name="dialog_block">Blokiraj</string>
+    <string name="dialog_clear">Obriši</string>
+
+    <string name="filter_text">Unesite tekst za pretraživanje</string>
+
+    <string name="enable_firewall">Uključi zaštitni zid</string>
+    <string name="enable_firewall_message">Zaštitni zid će se uključiti i odabrane aplikacije neće imati pristup internetu.</string>
+    <string name="enable">Uključi</string>
+
+    <string name="disable_firewall">Isključi zaštitni zid</string>
+    <string name="disable_firewall_message">Zaštitni zid će se isključiti. Sve aplikacije će imati pristup internetu.</string>
+    <string name="disable">Isključi</string>
+
+    <string name="firewall_start_part1">Zaštitni zid je ISKLJUČEN. Dodirnite</string>
+    <string name="firewall_start_part2">da ga UKLJUČITE.</string>
+
+    <string name="notify_firewall_fail1">Zaštitni zid se ne može pokrenuti! Pokušajte ponovo...</string>
+    <string name="notify_firewall_fail2" formatted="false">Zaštitni zid se ne može pokrenuti: %s</string>
+    <string name="notify_firewall_fail3">Zaštitni zid se nije mogao pokrenuti pri uključivanju telefona! Pokrenite ga ručno...</string>
+    <string name="notify_firewall_fail4">Zaštitni zid se nije mogao pokrenuti nakon prekida! Pokrenite ga ručno...</string>
+    <string name="notify_autofw">Nove aplikacije se blokiraju pri instalaciji dok ih ne dozvolite.\n\nZa to treba trenutak, pa nova aplikacija može nakratko pristupiti internetu.</string>
+    <string name="push_service">Dostavlja obavještenja većine aplikacija</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokirano:</annotation> druge aplikacije mogu propustiti obavještenja</string>
+    <string name="push_service_block">%s dostavlja većinu obavještenja vaših aplikacija. Ako to blokirate, aplikacije s pristupom internetu mogu prestati primati obavještenja.</string>
+    <string name="widget_allow">Dozvoliti pristup internetu za ovu aplikaciju?</string>
+    <string name="widget_block">Blokirati pristup internetu za ovu aplikaciju?</string>
+
+    <string name="LoadingApps">Učitavanje spiska aplikacija</string>
+    <string name="cleared">Zapisnik je obrisan</string>
+
+    <string name="InfoLoadingApps">Prikazuju se samo aplikacije s pristupom internetu</string>
+    <string name="always_on_info">Uključite ovo da nijedna VPN aplikacija ne može zamijeniti Eclusa Firewall.\n\n1. Dodirnite UREDU, a zatim zupčanik pored Eclusa Firewall.\n2. Uključite „Uvijek aktivni VPN“.\n3. Ostavite „Blokiraj veze bez VPN-a“ isključeno, inače će dozvoljene aplikacije izgubiti pristup internetu.</string>
+    <string name="language_system">Jezik sistema</string>
+
+    <string name="cannot_open">Ovaj telefon nema aplikaciju ni ekran za to</string>
+    <string name="new_apps">Nove aplikacije</string>
+    <string name="new_apps_blocked">Nove aplikacije su blokirane</string>
+    <string name="new_apps_found">Pronađene su nove aplikacije</string>
+    <string name="notify_firewall_on">Zaštitni zid je uključen</string>
+    <string name="notify_firewall_off">Zaštitni zid je isključen</string>
+    <string name="notify_firewall_lost">Zaštitni zid je isključen! Zamijenio ga je drugi VPN ili ga je zaustavio Android.</string>
+    <string name="channel_state">Zaštitni zid uključen ili isključen</string>
+    <string name="channel_problems">Problemi sa zaštitnim zidom</string>
+    <string name="subnet_none">Nema</string>
+    <string name="dialog_subnet_invalid">Ovo nije važeća podmreža</string>
+    <string name="select_app">Odaberite aplikaciju</string>
+    <string name="widget_app">Aplikacija u zaštitnom zidu</string>
+    <string name="logs_off">Zapisnici su isključeni. Da ih uključite, odaberite nivo u meniju: od 1, šta radi zaštitni zid, do 4, svi detalji.</string>
+    <string name="menu">Meni</string>
+    <string name="show_details">Detalji</string>
+    <string name="state_allowed">Dozvoljeno</string>
+    <string name="state_blocked">Blokirano</string>
+    <string name="activity_logs_menu_logcat">Zapisuj u Logcat</string>
+</resources>

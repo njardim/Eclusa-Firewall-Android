@@ -1,0 +1,10 @@
+<!-- This app is blocked -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/blocked"
+        android:pathData="M1.4,12a10.6,10.6 0,1 0,21.2,0a10.6,10.6 0,1 0,-21.2,0Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.4"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M7.6,12H16.4" />
+</vector>

@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Qasja në internet</string>
+
+    <string name="activity_main_menu_apps_system">Shfaq aplikacionet e sistemit</string>
+    <string name="activity_main_menu_apps_toggle">Lejo/blloko të gjitha</string>
+    <string name="activity_main_menu_apps_user">Shfaq aplikacionet e përdoruesit</string>
+    <string name="activity_main_menu_apps_sort">Rendit listën</string>
+
+    <string name="activity_main_menu_boot">Aktivizo në nisje</string>
+    <string name="activity_main_menu_subnet">Lejo rrjetin lokal:&#160;</string>
+    <string name="activity_main_menu_logs">Shfaq regjistrin</string>
+    <string name="activity_main_menu_autofw">Blloko aplikacionet e reja</string>
+    <string name="activity_main_menu_help">Ndihmë</string>
+    <string name="activity_main_menu_refresh">Rifresko aplikacionet</string>
+    <string name="activity_main_menu_always">Rrjeti VPN gjithmonë aktiv</string>
+    <string name="activity_main_menu_language">Gjuha</string>
+
+    <string name="activity_logs_menu_clear_logs">Pastro regjistrin</string>
+    <string name="activity_logs_menu_share_logs">Ndaj regjistrin</string>
+    <string name="activity_logs_menu_refresh">Rifresko</string>
+
+    <string name="log_level_set">Zgjidhni nivelin e regjistrit</string>
+    <string name="log_level">Niveli i regjistrit</string>
+    <string name="log_level_off">0 (ÇAKTIVIZUAR)</string>
+
+    <string name="sort_option_set">Zgjidhni renditjen</string>
+
+    <string name="dialog_warning">Kujdes!</string>
+    <string name="dialog_blockAll">Blloko të gjitha</string>
+    <string name="dialog_allowAll">Lejo të gjitha</string>
+    <string name="dialog_toggleAll">Lejo/blloko të gjitha aplikacionet</string>
+    <string name="dialog_toggleAll_message">Për të bllokuar ose lejuar të gjitha aplikacionet e përdoruesit, prekni butonin përkatës.</string>
+    <string name="dialog_toggleAll_message_system">Për të bllokuar ose lejuar të gjitha aplikacionet e sistemit, prekni butonin përkatës.</string>
+    <string name="dialog_subnet">Lejo një nënrrjet lokal</string>
+    <string name="dialog_subnet_message">Për të lejuar trafikun drejt një nënrrjeti edhe nga aplikacionet e bllokuara, shkruajeni më poshtë:</string>
+    <string name="dialog_subnet_message2">(Kjo është për një nënrrjet lokal të besuar. Nëse nuk jeni i sigurt, prekni Pastro.)</string>
+    <string name="dialog_allow">Lejo</string>
+    <string name="dialog_block">Blloko</string>
+    <string name="dialog_clear">Pastro</string>
+
+    <string name="filter_text">Shkruani tekstin për kërkim</string>
+
+    <string name="enable_firewall">Aktivizo murin mbrojtës</string>
+    <string name="enable_firewall_message">Muri mbrojtës do të aktivizohet dhe aplikacionet që keni zgjedhur nuk do të kenë qasje në internet.</string>
+    <string name="enable">Aktivizo</string>
+
+    <string name="disable_firewall">Çaktivizo murin mbrojtës</string>
+    <string name="disable_firewall_message">Muri mbrojtës do të çaktivizohet. Të gjitha aplikacionet do të kenë qasje në internet.</string>
+    <string name="disable">Çaktivizo</string>
+
+    <string name="firewall_start_part1">Muri mbrojtës është JOAKTIV. Prekni</string>
+    <string name="firewall_start_part2">për ta AKTIVIZUAR.</string>
+
+    <string name="notify_firewall_fail1">Muri mbrojtës nuk mund të niset! Provoni përsëri...</string>
+    <string name="notify_firewall_fail2" formatted="false">Muri mbrojtës nuk mund të niset: %s</string>
+    <string name="notify_firewall_fail3">Muri mbrojtës nuk u nis dot kur u ndez telefoni! Niseni vetë...</string>
+    <string name="notify_firewall_fail4">Muri mbrojtës nuk u nis dot pasi u mbyll! Niseni vetë...</string>
+    <string name="notify_autofw">Aplikacionet e reja bllokohen kur instalohen, derisa t\'i lejoni.\n\nKjo kërkon një çast, prandaj një aplikacion i ri mund të ketë qasje në internet për pak kohë.</string>
+    <string name="push_service">Dërgon njoftimet e shumicës së aplikacioneve</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bllokuar:</annotation> aplikacione të tjera mund të humbin njoftime</string>
+    <string name="push_service_block">%s dërgon shumicën e njoftimeve të aplikacioneve tuaja. Nëse e bllokoni, aplikacionet me qasje në internet mund të mos marrin më njoftime.</string>
+    <string name="widget_allow">Të lejohet qasja në internet për këtë aplikacion?</string>
+    <string name="widget_block">Të bllokohet qasja në internet për këtë aplikacion?</string>
+
+    <string name="LoadingApps">Po ngarkohet lista e aplikacioneve</string>
+    <string name="cleared">Regjistri u pastrua</string>
+
+    <string name="InfoLoadingApps">Shfaqen vetëm aplikacionet me qasje në internet</string>
+    <string name="always_on_info">Aktivizojeni këtë që asnjë aplikacion VPN të mos zëvendësojë Eclusa Firewall.\n\n1. Trokitni te OK dhe pastaj te ingranazhi pranë Eclusa Firewall.\n2. Aktivizoni “Rrjeti VPN gjithmonë aktiv”.\n3. Lëreni “Blloko lidhjet pa rrjetin VPN” të çaktivizuar, përndryshe aplikacionet që lejoni humbin qasjen në internet.</string>
+    <string name="language_system">Gjuha e sistemit</string>
+
+    <string name="cannot_open">Ky telefon nuk ka aplikacion ose ekran për këtë</string>
+    <string name="new_apps">Aplikacione të reja</string>
+    <string name="new_apps_blocked">Aplikacionet e reja u bllokuan</string>
+    <string name="new_apps_found">U gjetën aplikacione të reja</string>
+    <string name="notify_firewall_on">Muri mbrojtës është aktiv</string>
+    <string name="notify_firewall_off">Muri mbrojtës është joaktiv</string>
+    <string name="notify_firewall_lost">Muri mbrojtës është joaktiv! E zëvendësoi një VPN tjetër ose e ndaloi Android.</string>
+    <string name="channel_state">Muri mbrojtës aktiv ose joaktiv</string>
+    <string name="channel_problems">Probleme me murin mbrojtës</string>
+    <string name="subnet_none">Asnjë</string>
+    <string name="dialog_subnet_invalid">Ky nuk është nënrrjet i vlefshëm</string>
+    <string name="select_app">Zgjidhni aplikacionin</string>
+    <string name="widget_app">Aplikacion në murin mbrojtës</string>
+    <string name="logs_off">Regjistrat janë të çaktivizuar. Për t\'i aktivizuar, zgjidhni një nivel te menyja: nga 1, çfarë bën muri mbrojtës, deri te 4, të gjitha detajet.</string>
+    <string name="menu">Menyja</string>
+    <string name="show_details">Detajet</string>
+    <string name="state_allowed">Lejohet</string>
+    <string name="state_blocked">Bllokuar</string>
+    <string name="activity_logs_menu_logcat">Shkruaj në Logcat</string>
+</resources>

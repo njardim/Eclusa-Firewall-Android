@@ -1,0 +1,95 @@
+<!-- Modified for Eclusa Firewall: see LICENSE -->
+<resources>
+
+    <string name="apps_header">Доступ до інтернету</string>
+
+    <string name="activity_main_menu_apps_system">Показати системні додатки</string>
+    <string name="activity_main_menu_apps_toggle">Дозволити/Блокувати всі</string>
+    <string name="activity_main_menu_apps_user">Показати користувацькі додатки</string>
+    <string name="activity_main_menu_apps_sort">Сортувати список</string>
+
+    <string name="activity_main_menu_boot">Запуск при увімкненні</string>
+    <string name="activity_main_menu_subnet">Дозволити локально:&#160;</string>
+    <string name="activity_main_menu_logs">Показати журнал</string>
+    <string name="activity_main_menu_help">Допомога</string>
+    <string name="activity_main_menu_refresh">Оновити список додатків</string>
+
+    <string name="activity_logs_menu_clear_logs">Очистити журнал</string>
+    <string name="activity_logs_menu_share_logs">Share Logs</string>
+    <string name="activity_logs_menu_refresh">Оновити</string>
+
+    <string name="log_level_set">Виберіть рівень журналювання</string>
+    <string name="log_level">Рівень журналу</string>
+    <string name="log_level_off">0 (ВИМКНЕНО)</string>
+
+    <string name="sort_option_set">Виберіть порядок</string>
+
+    <string name="dialog_warning">Увага!</string>
+    <string name="dialog_blockAll">Блокувати всі</string>
+    <string name="dialog_allowAll">Дозволити всі</string>
+    <string name="dialog_toggleAll">Дозволити/Блокувати для всіх додатків</string>
+    <string name="dialog_toggleAll_message">Щоб заблокувати або дозволити доступ для всіх користувацьких додатків, натисніть відповідну кнопку нище.</string>
+    <string name="dialog_toggleAll_message_system">Щоб заблокувати або дозволити доступ для всіх системних додатків, натисніть відповідну кнопку нище.</string>
+    <string name="dialog_subnet">Дозволити доступ у локальну підмережу</string>
+    <string name="dialog_subnet_message">Щоб дозволити трафік у підмережу навіть із заблокованних додатків, введіть адресу підмережі нище:</string>
+    <string name="dialog_subnet_message2">(Дана функція розроблена для довіренної локальної підмережі. Якщо ви не впевнені, натисніть «Очистити».)</string>
+    <string name="dialog_allow">Дозволити</string>
+    <string name="dialog_block">Заблокувати</string>
+    <string name="dialog_clear">Очистити</string>
+
+    <string name="filter_text">Введіть текст для пошуку</string>
+
+    <string name="enable_firewall">Увімкнути брандмауер</string>
+    <string name="enable_firewall_message">Дана функція активує брандмауер и забороняє доступ до Інтернету для тих додатків, які ви вказали.</string>
+    <string name="enable">Увімкнути</string>
+
+    <string name="disable_firewall">Вимкнути брандмауер</string>
+    <string name="disable_firewall_message">Дана функція вимкне брандмауер. Всім додаткам буде відкрито доступ до мережі Інтернет.</string>
+    <string name="disable">Вимкнути</string>
+
+    <string name="firewall_start_part1">Брандмауер вимк. Натисніть</string>
+    <string name="firewall_start_part2">щоб увімк.</string>
+
+    <string name="notify_firewall_fail1">Не вдалося увімкнути брандмауер! Будь-даска спробуйте ще раз...</string>
+    <string name="notify_firewall_fail2" formatted="false">Не вдалося увімкнути брандмауер: %s</string>
+    <string name="notify_firewall_fail3">Не вдалося запустити брандмауер при увімкненні! Запустіть його вручну...Неможливо запустити брандмауер при увімкненні! Запустити</string>
+    <string name="notify_firewall_fail4">Не вдається запустити брандмауер після вимкнення! Запустити його вручну...</string>
+
+    <string name="activity_main_menu_always">Постійна мережа VPN</string>
+    <string name="activity_main_menu_language">Мова</string>
+
+    <string name="LoadingApps">Завантаження списку додатків</string>
+    <string name="cleared">Журнал очищено</string>
+
+    <string name="InfoLoadingApps">Будуть відображенні тільки додатки у котрих є доступ до мережі Інтернет</string>
+
+    <string name="activity_main_menu_autofw">Блокувати нові додатки</string>
+    <string name="notify_autofw">Нові додатки блокуються під час встановлення, доки ви їх не дозволите.\n\nЦе відбувається не миттєво, тому новий додаток може ненадовго отримати доступ до Інтернету.</string>
+    <string name="push_service">Доставляє сповіщення більшості додатків</string>
+    <string name="push_service_blocked"><annotation state="blocked">Заблоковано:</annotation> сповіщення можуть не надходити</string>
+    <string name="push_service_block">%s доставляє більшість сповіщень ваших додатків. Якщо заблокувати, додатки з доступом до інтернету можуть перестати отримувати сповіщення.</string>
+    <string name="widget_allow">Дозволити доступ до інтернету для цього додатка?</string>
+    <string name="widget_block">Заблокувати доступ до інтернету для цього додатка?</string>
+    <string name="always_on_info">Увімкніть це, щоб жоден додаток VPN не замінив Eclusa Firewall.\n\n1. Натисніть OK, а потім на шестірню поруч із Eclusa Firewall.\n2. Увімкніть «Постійна мережа VPN».\n3. Не вмикайте «Блокувати підключення не через VPN», інакше дозволені додатки втратять доступ до інтернету.</string>
+    <string name="language_system">Мова системи</string>
+
+    <string name="cannot_open">На цьому телефоні немає відповідного додатка або екрана</string>
+    <string name="new_apps">Нові додатки</string>
+    <string name="new_apps_blocked">Нові додатки заблоковано</string>
+    <string name="new_apps_found">Знайдено нові додатки</string>
+    <string name="notify_firewall_on">Брандмауер увімкнено</string>
+    <string name="notify_firewall_off">Брандмауер вимкнено</string>
+    <string name="notify_firewall_lost">Брандмауер вимкнено! Його замінила інша VPN або зупинила система Android.</string>
+    <string name="channel_state">Увімкнення та вимкнення брандмауера</string>
+    <string name="channel_problems">Проблеми з брандмауером</string>
+    <string name="subnet_none">немає</string>
+    <string name="dialog_subnet_invalid">Неприпустима підмережа</string>
+    <string name="select_app">Виберіть програму</string>
+    <string name="widget_app">Програма у брандмауері</string>
+    <string name="logs_off">Журнали вимкнено. Щоб увімкнути їх, виберіть рівень у меню: від 1, що робить брандмауер, до 4, усі подробиці.</string>
+    <string name="menu">Меню</string>
+    <string name="show_details">Подробиці</string>
+    <string name="state_allowed">Дозволено</string>
+    <string name="state_blocked">Заблоковано</string>
+    <string name="activity_logs_menu_logcat">Записувати в Logcat</string>
+</resources>

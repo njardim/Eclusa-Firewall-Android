@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Truy cập Internet</string>
+
+    <string name="activity_main_menu_apps_system">Xem ứng dụng hệ thống</string>
+    <string name="activity_main_menu_apps_toggle">Cho phép/chặn tất cả</string>
+    <string name="activity_main_menu_apps_user">Xem ứng dụng người dùng</string>
+    <string name="activity_main_menu_apps_sort">Sắp xếp danh sách</string>
+
+    <string name="activity_main_menu_boot">Bật khi khởi động</string>
+    <string name="activity_main_menu_subnet">Mạng cục bộ:&#160;</string>
+    <string name="activity_main_menu_logs">Xem nhật ký</string>
+    <string name="activity_main_menu_autofw">Chặn ứng dụng mới</string>
+    <string name="activity_main_menu_help">Trợ giúp</string>
+    <string name="activity_main_menu_refresh">Làm mới ứng dụng</string>
+    <string name="activity_main_menu_always">VPN luôn bật</string>
+    <string name="activity_main_menu_language">Ngôn ngữ</string>
+
+    <string name="activity_logs_menu_clear_logs">Xóa nhật ký</string>
+    <string name="activity_logs_menu_share_logs">Chia sẻ nhật ký</string>
+    <string name="activity_logs_menu_refresh">Làm mới</string>
+
+    <string name="log_level_set">Chọn mức nhật ký</string>
+    <string name="log_level">Mức nhật ký</string>
+    <string name="log_level_off">0 (TẮT)</string>
+
+    <string name="sort_option_set">Chọn thứ tự</string>
+
+    <string name="dialog_warning">Cảnh báo!</string>
+    <string name="dialog_blockAll">Chặn tất cả</string>
+    <string name="dialog_allowAll">Cho phép tất cả</string>
+    <string name="dialog_toggleAll">Cho phép/chặn tất cả ứng dụng</string>
+    <string name="dialog_toggleAll_message">Để chặn hoặc cho phép tất cả ứng dụng người dùng, hãy nhấn vào nút tương ứng.</string>
+    <string name="dialog_toggleAll_message_system">Để chặn hoặc cho phép tất cả ứng dụng hệ thống, hãy nhấn vào nút tương ứng.</string>
+    <string name="dialog_subnet">Cho phép mạng con cục bộ</string>
+    <string name="dialog_subnet_message">Để cho phép lưu lượng đến một mạng con, kể cả từ ứng dụng bị chặn, hãy nhập mạng con bên dưới:</string>
+    <string name="dialog_subnet_message2">(Tùy chọn này dành cho mạng con cục bộ đáng tin cậy. Nếu bạn không chắc chắn, hãy nhấn Xóa.)</string>
+    <string name="dialog_allow">Cho phép</string>
+    <string name="dialog_block">Chặn</string>
+    <string name="dialog_clear">Xóa</string>
+
+    <string name="filter_text">Nhập nội dung cần tìm</string>
+
+    <string name="enable_firewall">Bật tường lửa</string>
+    <string name="enable_firewall_message">Tường lửa sẽ được bật và các ứng dụng bạn đã chọn sẽ không truy cập được Internet.</string>
+    <string name="enable">Bật</string>
+
+    <string name="disable_firewall">Tắt tường lửa</string>
+    <string name="disable_firewall_message">Tường lửa sẽ bị tắt. Tất cả ứng dụng sẽ truy cập được Internet.</string>
+    <string name="disable">Tắt</string>
+
+    <string name="firewall_start_part1">Tường lửa đang TẮT. Nhấn</string>
+    <string name="firewall_start_part2">để BẬT.</string>
+
+    <string name="notify_firewall_fail1">Không thể khởi động tường lửa! Vui lòng thử lại...</string>
+    <string name="notify_firewall_fail2" formatted="false">Không thể khởi động tường lửa: %s</string>
+    <string name="notify_firewall_fail3">Không thể khởi động tường lửa khi mở máy! Hãy khởi động thủ công...</string>
+    <string name="notify_firewall_fail4">Không thể khởi động tường lửa sau khi bị dừng! Hãy khởi động thủ công...</string>
+    <string name="notify_autofw">Ứng dụng mới bị chặn khi được cài đặt, cho đến khi bạn cho phép.\n\nViệc này mất một chút thời gian nên ứng dụng mới có thể truy cập Internet trong thời gian ngắn.</string>
+    <string name="push_service">Gửi thông báo của hầu hết ứng dụng</string>
+    <string name="push_service_blocked"><annotation state="blocked">Đã chặn:</annotation> các ứng dụng khác có thể bỏ lỡ thông báo</string>
+    <string name="push_service_block">%s gửi phần lớn thông báo của các ứng dụng của bạn. Nếu bạn chặn, các ứng dụng có quyền truy cập Internet có thể không còn nhận được thông báo.</string>
+    <string name="widget_allow">Cho phép ứng dụng này truy cập Internet?</string>
+    <string name="widget_block">Chặn ứng dụng này truy cập Internet?</string>
+
+    <string name="LoadingApps">Đang tải danh sách ứng dụng</string>
+    <string name="cleared">Đã xóa nhật ký</string>
+
+    <string name="InfoLoadingApps">Chỉ hiển thị các ứng dụng có quyền truy cập Internet</string>
+    <string name="always_on_info">Bật tùy chọn này để không ứng dụng VPN nào thay thế Eclusa Firewall.\n\n1. Nhấn OK, sau đó nhấn vào bánh răng bên cạnh Eclusa Firewall.\n2. Bật “VPN luôn bật”.\n3. Để “Chặn các đường kết nối không qua VPN” ở trạng thái tắt, nếu không các ứng dụng bạn cho phép sẽ mất quyền truy cập Internet.</string>
+    <string name="language_system">Ngôn ngữ hệ thống</string>
+
+    <string name="cannot_open">Điện thoại này không có ứng dụng hoặc màn hình cho việc đó</string>
+    <string name="new_apps">Ứng dụng mới</string>
+    <string name="new_apps_blocked">Đã chặn ứng dụng mới</string>
+    <string name="new_apps_found">Đã tìm thấy ứng dụng mới</string>
+    <string name="notify_firewall_on">Tường lửa đang bật</string>
+    <string name="notify_firewall_off">Tường lửa đang tắt</string>
+    <string name="notify_firewall_lost">Tường lửa đang tắt! Một VPN khác đã thay thế hoặc Android đã dừng tường lửa.</string>
+    <string name="channel_state">Tường lửa bật hoặc tắt</string>
+    <string name="channel_problems">Sự cố với tường lửa</string>
+    <string name="subnet_none">Không có</string>
+    <string name="dialog_subnet_invalid">Đây không phải là mạng con hợp lệ</string>
+    <string name="select_app">Chọn ứng dụng</string>
+    <string name="widget_app">Ứng dụng trong tường lửa</string>
+    <string name="logs_off">Nhật ký đang tắt. Để bật, hãy chọn một mức trong menu: từ 1, những gì tường lửa làm, đến 4, mọi chi tiết.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Chi tiết</string>
+    <string name="state_allowed">Được phép</string>
+    <string name="state_blocked">Bị chặn</string>
+    <string name="activity_logs_menu_logcat">Ghi vào Logcat</string>
+</resources>

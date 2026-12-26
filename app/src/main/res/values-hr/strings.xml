@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Pristup internetu</string>
+
+    <string name="activity_main_menu_apps_system">Prikaži aplikacije sustava</string>
+    <string name="activity_main_menu_apps_toggle">Dopusti/blokiraj sve</string>
+    <string name="activity_main_menu_apps_user">Prikaži korisničke aplikacije</string>
+    <string name="activity_main_menu_apps_sort">Poredaj popis</string>
+
+    <string name="activity_main_menu_boot">Uključi pri pokretanju</string>
+    <string name="activity_main_menu_subnet">Lokalna mreža:&#160;</string>
+    <string name="activity_main_menu_logs">Prikaži zapisnik</string>
+    <string name="activity_main_menu_autofw">Blokiraj nove aplikacije</string>
+    <string name="activity_main_menu_help">Pomoć</string>
+    <string name="activity_main_menu_refresh">Osvježi aplikacije</string>
+    <string name="activity_main_menu_always">Uvijek uključena VPN mreža</string>
+    <string name="activity_main_menu_language">Jezik</string>
+
+    <string name="activity_logs_menu_clear_logs">Očisti zapisnik</string>
+    <string name="activity_logs_menu_share_logs">Podijeli zapisnik</string>
+    <string name="activity_logs_menu_refresh">Osvježi</string>
+
+    <string name="log_level_set">Odaberite razinu zapisnika</string>
+    <string name="log_level">Razina zapisnika</string>
+    <string name="log_level_off">0 (ISKLJUČENO)</string>
+
+    <string name="sort_option_set">Odaberite redoslijed</string>
+
+    <string name="dialog_warning">Upozorenje!</string>
+    <string name="dialog_blockAll">Blokiraj sve</string>
+    <string name="dialog_allowAll">Dopusti sve</string>
+    <string name="dialog_toggleAll">Dopusti/blokiraj sve aplikacije</string>
+    <string name="dialog_toggleAll_message">Da biste blokirali ili dopustili sve korisničke aplikacije, dodirnite odgovarajući gumb.</string>
+    <string name="dialog_toggleAll_message_system">Da biste blokirali ili dopustili sve aplikacije sustava, dodirnite odgovarajući gumb.</string>
+    <string name="dialog_subnet">Dopusti lokalnu podmrežu</string>
+    <string name="dialog_subnet_message">Da biste dopustili promet prema podmreži čak i blokiranim aplikacijama, unesite je u nastavku:</string>
+    <string name="dialog_subnet_message2">(Namijenjeno pouzdanoj lokalnoj podmreži. Ako niste sigurni, dodirnite Očisti.)</string>
+    <string name="dialog_allow">Dopusti</string>
+    <string name="dialog_block">Blokiraj</string>
+    <string name="dialog_clear">Očisti</string>
+
+    <string name="filter_text">Unesite tekst za pretraživanje</string>
+
+    <string name="enable_firewall">Uključi vatrozid</string>
+    <string name="enable_firewall_message">Vatrozid će se uključiti i odabrane aplikacije neće imati pristup internetu.</string>
+    <string name="enable">Uključi</string>
+
+    <string name="disable_firewall">Isključi vatrozid</string>
+    <string name="disable_firewall_message">Vatrozid će se isključiti. Sve aplikacije imat će pristup internetu.</string>
+    <string name="disable">Isključi</string>
+
+    <string name="firewall_start_part1">Vatrozid je ISKLJUČEN. Dodirnite</string>
+    <string name="firewall_start_part2">da ga UKLJUČITE.</string>
+
+    <string name="notify_firewall_fail1">Vatrozid se ne može pokrenuti! Pokušajte ponovno...</string>
+    <string name="notify_firewall_fail2" formatted="false">Vatrozid se ne može pokrenuti: %s</string>
+    <string name="notify_firewall_fail3">Vatrozid se nije mogao pokrenuti pri uključivanju telefona! Pokrenite ga ručno...</string>
+    <string name="notify_firewall_fail4">Vatrozid se nije mogao pokrenuti nakon prekida! Pokrenite ga ručno...</string>
+    <string name="notify_autofw">Nove aplikacije blokiraju se pri instalaciji dok ih ne dopustite.\n\nZa to treba trenutak pa nova aplikacija može nakratko pristupiti internetu.</string>
+    <string name="push_service">Dostavlja obavijesti većine aplikacija</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokirano:</annotation> druge aplikacije mogu propustiti obavijesti</string>
+    <string name="push_service_block">%s dostavlja većinu obavijesti vaših aplikacija. Ako to blokirate, aplikacije s pristupom internetu mogu prestati primati obavijesti.</string>
+    <string name="widget_allow">Dopustiti pristup internetu za ovu aplikaciju?</string>
+    <string name="widget_block">Blokirati pristup internetu za ovu aplikaciju?</string>
+
+    <string name="LoadingApps">Učitavanje popisa aplikacija</string>
+    <string name="cleared">Zapisnik je očišćen</string>
+
+    <string name="InfoLoadingApps">Prikazuju se samo aplikacije s pristupom internetu</string>
+    <string name="always_on_info">Uključite ovo da nijedna VPN aplikacija ne zamijeni Eclusa Firewall.\n\n1. Dodirnite U redu, a zatim zupčanik pokraj Eclusa Firewall.\n2. Uključite „Uvijek uključena VPN mreža”.\n3. Ostavite „Blokiraj veze bez VPN-a” isključeno, inače će dopuštene aplikacije izgubiti pristup internetu.</string>
+    <string name="language_system">Jezik sustava</string>
+
+    <string name="cannot_open">Ovaj telefon nema aplikaciju ni zaslon za to</string>
+    <string name="new_apps">Nove aplikacije</string>
+    <string name="new_apps_blocked">Nove aplikacije su blokirane</string>
+    <string name="new_apps_found">Pronađene su nove aplikacije</string>
+    <string name="notify_firewall_on">Vatrozid je uključen</string>
+    <string name="notify_firewall_off">Vatrozid je isključen</string>
+    <string name="notify_firewall_lost">Vatrozid je isključen! Zamijenio ga je drugi VPN ili ga je zaustavio Android.</string>
+    <string name="channel_state">Vatrozid uključen ili isključen</string>
+    <string name="channel_problems">Problemi s vatrozidom</string>
+    <string name="subnet_none">Nema</string>
+    <string name="dialog_subnet_invalid">Ovo nije valjana podmreža</string>
+    <string name="select_app">Odaberite aplikaciju</string>
+    <string name="widget_app">Aplikacija u vatrozidu</string>
+    <string name="logs_off">Zapisnici su isključeni. Da biste ih uključili, odaberite razinu u izborniku: od 1, što vatrozid radi, do 4, svi detalji.</string>
+    <string name="menu">Izbornik</string>
+    <string name="show_details">Detalji</string>
+    <string name="state_allowed">Dopušteno</string>
+    <string name="state_blocked">Blokirano</string>
+    <string name="activity_logs_menu_logcat">Zapisuj u Logcat</string>
+</resources>

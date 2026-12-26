@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Aċċess għall-internet</string>
+
+    <string name="activity_main_menu_apps_system">Uri l-apps tas-sistema</string>
+    <string name="activity_main_menu_apps_toggle">Ħalli/imblokka kollox</string>
+    <string name="activity_main_menu_apps_user">Uri l-apps tal-utent</string>
+    <string name="activity_main_menu_apps_sort">Issortja l-lista</string>
+
+    <string name="activity_main_menu_boot">Ixgħel mal-bidu tat-telefown</string>
+    <string name="activity_main_menu_subnet">Netwerk lokali:&#160;</string>
+    <string name="activity_main_menu_logs">Uri l-log</string>
+    <string name="activity_main_menu_autofw">Imblokka apps ġodda</string>
+    <string name="activity_main_menu_help">Għajnuna</string>
+    <string name="activity_main_menu_refresh">Aġġorna l-apps</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_language">Lingwa</string>
+
+    <string name="activity_logs_menu_clear_logs">Ħassar il-log</string>
+    <string name="activity_logs_menu_share_logs">Ixxerja l-log</string>
+    <string name="activity_logs_menu_refresh">Aġġorna</string>
+
+    <string name="log_level_set">Agħżel il-livell tal-log</string>
+    <string name="log_level">Livell tal-log</string>
+    <string name="log_level_off">0 (MITFI)</string>
+
+    <string name="sort_option_set">Agħżel l-ordni</string>
+
+    <string name="dialog_warning">Twissija!</string>
+    <string name="dialog_blockAll">Imblokka kollox</string>
+    <string name="dialog_allowAll">Ħalli kollox</string>
+    <string name="dialog_toggleAll">Ħalli/imblokka l-apps kollha</string>
+    <string name="dialog_toggleAll_message">Biex timblokka jew tħalli l-apps kollha tal-utent, agħfas il-buttuna xierqa.</string>
+    <string name="dialog_toggleAll_message_system">Biex timblokka jew tħalli l-apps kollha tas-sistema, agħfas il-buttuna xierqa.</string>
+    <string name="dialog_subnet">Ħalli subnet lokali</string>
+    <string name="dialog_subnet_message">Biex tħalli t-traffiku lejn subnet, anke minn apps imblukkati, daħħalha hawn taħt:</string>
+    <string name="dialog_subnet_message2">(Din hija għal subnet lokali fdata. Jekk m\'intix ċert, agħfas Ħassar.)</string>
+    <string name="dialog_allow">Ħalli</string>
+    <string name="dialog_block">Imblokka</string>
+    <string name="dialog_clear">Ħassar</string>
+
+    <string name="filter_text">Daħħal it-test li qed tfittex</string>
+
+    <string name="enable_firewall">Ixgħel il-firewall</string>
+    <string name="enable_firewall_message">Il-firewall se jinxtegħel u l-apps li għażilt ma jkollhomx aċċess għall-internet.</string>
+    <string name="enable">Ixgħel</string>
+
+    <string name="disable_firewall">Itfi l-firewall</string>
+    <string name="disable_firewall_message">Il-firewall se jintefa. L-apps kollha jkollhom aċċess għall-internet.</string>
+    <string name="disable">Itfi</string>
+
+    <string name="firewall_start_part1">Il-firewall MITFI. Agħfas</string>
+    <string name="firewall_start_part2">biex TIXGĦLU.</string>
+
+    <string name="notify_firewall_fail1">Il-firewall ma jistax jibda! Erġa\' pprova...</string>
+    <string name="notify_firewall_fail2" formatted="false">Il-firewall ma jistax jibda: %s</string>
+    <string name="notify_firewall_fail3">Il-firewall ma setax jibda meta nxtegħel it-telefown! Ibdieh int...</string>
+    <string name="notify_firewall_fail4">Il-firewall ma setax jibda wara li twaqqaf! Ibdieh int...</string>
+    <string name="notify_autofw">Apps ġodda jiġu mblukkati meta jiġu installati, sakemm tħallihom int.\n\nDan jieħu ftit ħin, għalhekk app ġdida tista\' taċċessa l-internet għal żmien qasir.</string>
+    <string name="push_service">Iwassal in-notifiki ta\' ħafna mill-apps</string>
+    <string name="push_service_blocked"><annotation state="blocked">Imblukkat:</annotation> apps oħra jistgħu jitilfu notifiki</string>
+    <string name="push_service_block">%s iwassal il-biċċa l-kbira tan-notifiki tal-apps tiegħek. Jekk timblukkah, l-apps b\'aċċess għall-internet jistgħu ma jibqgħux jirċievu notifiki.</string>
+    <string name="widget_allow">Trid tħalli l-aċċess għall-internet ta\' din l-app?</string>
+    <string name="widget_block">Trid timblokka l-aċċess għall-internet ta\' din l-app?</string>
+
+    <string name="LoadingApps">Il-lista tal-apps qed titgħabba</string>
+    <string name="cleared">Il-log tħassar</string>
+
+    <string name="InfoLoadingApps">Jintwerew biss l-apps b\'aċċess għall-internet</string>
+    <string name="always_on_info">Ixgħel dan biex l-ebda app tal-VPN ma tieħu post Eclusa Firewall.\n\n1. Agħfas OK, u mbagħad ir-rota tas-snien ħdejn Eclusa Firewall.\n2. Ixgħel “Always-on VPN”.\n3. Ħalli “Block connections without VPN” mitfi, inkella l-apps li tippermetti jitilfu l-aċċess għall-internet.</string>
+    <string name="language_system">Lingwa tas-sistema</string>
+
+    <string name="cannot_open">Dan it-telefown m\'għandux app jew skrin għal dan</string>
+    <string name="new_apps">Apps ġodda</string>
+    <string name="new_apps_blocked">Apps ġodda mblukkati</string>
+    <string name="new_apps_found">Instabu apps ġodda</string>
+    <string name="notify_firewall_on">Il-firewall mixgħul</string>
+    <string name="notify_firewall_off">Il-firewall mitfi</string>
+    <string name="notify_firewall_lost">Il-firewall mitfi! Ħa postu VPN ieħor, jew waqqfu Android.</string>
+    <string name="channel_state">Firewall mixgħul jew mitfi</string>
+    <string name="channel_problems">Problemi bil-firewall</string>
+    <string name="subnet_none">Xejn</string>
+    <string name="dialog_subnet_invalid">Din mhijiex subnet valida</string>
+    <string name="select_app">Agħżel app</string>
+    <string name="widget_app">App fil-firewall</string>
+    <string name="logs_off">Ir-reġistri huma mitfija. Biex tixgħelhom, agħżel livell fil-menu: minn 1, dak li jagħmel il-firewall, sa 4, kull dettall.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Dettalji</string>
+    <string name="state_allowed">Permessa</string>
+    <string name="state_blocked">Mblukkata</string>
+    <string name="activity_logs_menu_logcat">Ikteb f\'Logcat</string>
+</resources>

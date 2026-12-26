@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Internetadgang</string>
+
+    <string name="activity_main_menu_apps_system">Vis systemapps</string>
+    <string name="activity_main_menu_apps_toggle">Tillad/bloker alle</string>
+    <string name="activity_main_menu_apps_user">Vis brugerapps</string>
+    <string name="activity_main_menu_apps_sort">Sortér listen</string>
+
+    <string name="activity_main_menu_boot">Firewall ved opstart</string>
+    <string name="activity_main_menu_subnet">Tillad lokalt:&#160;</string>
+    <string name="activity_main_menu_logs">Vis log</string>
+    <string name="activity_main_menu_autofw">Bloker nye apps</string>
+    <string name="activity_main_menu_help">Hjælp</string>
+    <string name="activity_main_menu_refresh">Opdater apps</string>
+    <string name="activity_main_menu_always">Konstant VPN</string>
+    <string name="activity_main_menu_language">Sprog</string>
+
+    <string name="activity_logs_menu_clear_logs">Ryd log</string>
+    <string name="activity_logs_menu_share_logs">Del log</string>
+    <string name="activity_logs_menu_refresh">Opdater</string>
+
+    <string name="log_level_set">Vælg logniveau</string>
+    <string name="log_level">Logniveau</string>
+    <string name="log_level_off">0 (FRA)</string>
+
+    <string name="sort_option_set">Vælg rækkefølge</string>
+
+    <string name="dialog_warning">Advarsel!</string>
+    <string name="dialog_blockAll">Bloker alle</string>
+    <string name="dialog_allowAll">Tillad alle</string>
+    <string name="dialog_toggleAll">Tillad/bloker alle apps</string>
+    <string name="dialog_toggleAll_message">Tryk på den rigtige knap for at blokere eller tillade alle brugerapps.</string>
+    <string name="dialog_toggleAll_message_system">Tryk på den rigtige knap for at blokere eller tillade alle systemapps.</string>
+    <string name="dialog_subnet">Tillad et lokalt undernet</string>
+    <string name="dialog_subnet_message">Indtast et undernet herunder for at tillade trafik til det, også fra blokerede apps:</string>
+    <string name="dialog_subnet_message2">(Dette er beregnet til et lokalt undernet, som du har tillid til. Hvis du er i tvivl, skal du trykke på Ryd.)</string>
+    <string name="dialog_allow">Tillad</string>
+    <string name="dialog_block">Bloker</string>
+    <string name="dialog_clear">Ryd</string>
+
+    <string name="filter_text">Indtast søgetekst</string>
+
+    <string name="enable_firewall">Slå firewallen til</string>
+    <string name="enable_firewall_message">Firewallen slås til, og de apps, du har valgt, får ikke adgang til internettet.</string>
+    <string name="enable">Slå til</string>
+
+    <string name="disable_firewall">Slå firewallen fra</string>
+    <string name="disable_firewall_message">Firewallen slås fra. Alle apps får adgang til internettet.</string>
+    <string name="disable">Slå fra</string>
+
+    <string name="firewall_start_part1">Firewallen er SLÅET FRA. Tryk på</string>
+    <string name="firewall_start_part2">for at SLÅ DEN TIL.</string>
+
+    <string name="notify_firewall_fail1">Firewallen kan ikke startes! Prøv igen...</string>
+    <string name="notify_firewall_fail2" formatted="false">Firewallen kan ikke startes: %s</string>
+    <string name="notify_firewall_fail3">Firewallen kunne ikke startes ved opstart! Start den manuelt...</string>
+    <string name="notify_firewall_fail4">Firewallen kunne ikke startes, efter at den blev afsluttet! Start den manuelt...</string>
+    <string name="notify_autofw">Nye apps blokeres, når de installeres, indtil du tillader dem.\n\nDet tager et øjeblik, så en ny app kan nå internettet i kort tid.</string>
+    <string name="push_service">Leverer notifikationer til de fleste apps</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokeret:</annotation> andre apps kan gå glip af notifikationer</string>
+    <string name="push_service_block">%s leverer de fleste af dine apps\' notifikationer. Hvis du blokerer den, kan apps med internetadgang holde op med at få notifikationer.</string>
+    <string name="widget_allow">Vil du tillade internetadgang for denne app?</string>
+    <string name="widget_block">Vil du blokere internetadgang for denne app?</string>
+
+    <string name="LoadingApps">Indlæser listen over apps</string>
+    <string name="cleared">Loggen er ryddet</string>
+
+    <string name="InfoLoadingApps">Kun apps med internetadgang vises</string>
+    <string name="always_on_info">Slå dette til, så ingen VPN-app kan erstatte Eclusa Firewall.\n\n1. Tryk på OK og derefter på tandhjulet ved siden af Eclusa Firewall.\n2. Slå “Konstant VPN” til.\n3. Lad “Bloker forbindelser uden VPN” være slået fra, ellers mister de apps, du tillader, internetadgangen.</string>
+    <string name="language_system">Systemets sprog</string>
+
+    <string name="cannot_open">Denne telefon har ingen app eller skærm til det</string>
+    <string name="new_apps">Nye apps</string>
+    <string name="new_apps_blocked">Nye apps er blokeret</string>
+    <string name="new_apps_found">Nye apps fundet</string>
+    <string name="notify_firewall_on">Firewallen er slået til</string>
+    <string name="notify_firewall_off">Firewallen er slået fra</string>
+    <string name="notify_firewall_lost">Firewallen er slået fra! En anden VPN har erstattet den, eller Android har stoppet den.</string>
+    <string name="channel_state">Firewall til eller fra</string>
+    <string name="channel_problems">Problemer med firewallen</string>
+    <string name="subnet_none">Intet</string>
+    <string name="dialog_subnet_invalid">Dette er ikke et gyldigt undernet</string>
+    <string name="select_app">Vælg app</string>
+    <string name="widget_app">App i firewallen</string>
+    <string name="logs_off">Logfilerne er slået fra. Vælg et niveau i menuen for at slå dem til: fra 1, hvad firewallen gør, til 4, alle detaljer.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Detaljer</string>
+    <string name="state_allowed">Tilladt</string>
+    <string name="state_blocked">Blokeret</string>
+    <string name="activity_logs_menu_logcat">Skriv til Logcat</string>
+</resources>

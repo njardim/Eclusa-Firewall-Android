@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Εφαρμογές Α-Ω</item>
+        <item>Επιτρεπόμενες εφαρμογές Α-Ω</item>
+        <item>Αποκλεισμένες εφαρμογές Α-Ω</item>
+    </string-array>
+</resources>

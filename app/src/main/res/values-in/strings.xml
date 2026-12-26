@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Akses internet</string>
+
+    <string name="activity_main_menu_apps_system">Lihat aplikasi sistem</string>
+    <string name="activity_main_menu_apps_toggle">Izinkan/blokir semua</string>
+    <string name="activity_main_menu_apps_user">Lihat aplikasi pengguna</string>
+    <string name="activity_main_menu_apps_sort">Urutkan daftar</string>
+
+    <string name="activity_main_menu_boot">Aktif saat ponsel menyala</string>
+    <string name="activity_main_menu_subnet">Izinkan lokal:&#160;</string>
+    <string name="activity_main_menu_logs">Lihat log</string>
+    <string name="activity_main_menu_autofw">Blokir aplikasi baru</string>
+    <string name="activity_main_menu_help">Bantuan</string>
+    <string name="activity_main_menu_refresh">Muat ulang aplikasi</string>
+    <string name="activity_main_menu_always">VPN selalu aktif</string>
+    <string name="activity_main_menu_language">Bahasa</string>
+
+    <string name="activity_logs_menu_clear_logs">Hapus log</string>
+    <string name="activity_logs_menu_share_logs">Bagikan log</string>
+    <string name="activity_logs_menu_refresh">Muat ulang</string>
+
+    <string name="log_level_set">Pilih tingkat log</string>
+    <string name="log_level">Tingkat log</string>
+    <string name="log_level_off">0 (NONAKTIF)</string>
+
+    <string name="sort_option_set">Pilih urutan</string>
+
+    <string name="dialog_warning">Peringatan!</string>
+    <string name="dialog_blockAll">Blokir semua</string>
+    <string name="dialog_allowAll">Izinkan semua</string>
+    <string name="dialog_toggleAll">Izinkan/blokir semua aplikasi</string>
+    <string name="dialog_toggleAll_message">Untuk memblokir atau mengizinkan semua aplikasi pengguna, ketuk tombol yang sesuai.</string>
+    <string name="dialog_toggleAll_message_system">Untuk memblokir atau mengizinkan semua aplikasi sistem, ketuk tombol yang sesuai.</string>
+    <string name="dialog_subnet">Izinkan subnet lokal</string>
+    <string name="dialog_subnet_message">Untuk mengizinkan lalu lintas ke subnet, bahkan dari aplikasi yang diblokir, masukkan subnet di bawah:</string>
+    <string name="dialog_subnet_message2">(Ini dirancang untuk subnet lokal yang tepercaya. Jika Anda tidak yakin, ketuk Hapus.)</string>
+    <string name="dialog_allow">Izinkan</string>
+    <string name="dialog_block">Blokir</string>
+    <string name="dialog_clear">Hapus</string>
+
+    <string name="filter_text">Masukkan teks pencarian</string>
+
+    <string name="enable_firewall">Aktifkan firewall</string>
+    <string name="enable_firewall_message">Firewall akan diaktifkan dan aplikasi yang Anda pilih tidak dapat mengakses internet.</string>
+    <string name="enable">Aktifkan</string>
+
+    <string name="disable_firewall">Nonaktifkan firewall</string>
+    <string name="disable_firewall_message">Firewall akan dinonaktifkan. Semua aplikasi dapat mengakses internet.</string>
+    <string name="disable">Nonaktifkan</string>
+
+    <string name="firewall_start_part1">Firewall NONAKTIF. Ketuk</string>
+    <string name="firewall_start_part2">untuk MENGAKTIFKAN.</string>
+
+    <string name="notify_firewall_fail1">Tidak dapat memulai firewall! Coba lagi...</string>
+    <string name="notify_firewall_fail2" formatted="false">Tidak dapat memulai firewall: %s</string>
+    <string name="notify_firewall_fail3">Tidak dapat memulai firewall saat ponsel menyala! Mulai secara manual...</string>
+    <string name="notify_firewall_fail4">Tidak dapat memulai firewall setelah dihentikan! Mulai secara manual...</string>
+    <string name="notify_autofw">Aplikasi baru diblokir saat dipasang, sampai Anda mengizinkannya.\n\nIni perlu waktu sejenak, jadi aplikasi baru mungkin dapat mengakses internet untuk waktu yang singkat.</string>
+    <string name="push_service">Mengirimkan notifikasi sebagian besar aplikasi</string>
+    <string name="push_service_blocked"><annotation state="blocked">Diblokir:</annotation> aplikasi lain mungkin tidak menerima notifikasi</string>
+    <string name="push_service_block">%s mengirimkan sebagian besar notifikasi aplikasi Anda. Jika Anda memblokirnya, aplikasi yang memiliki akses internet mungkin tidak lagi menerima notifikasi.</string>
+    <string name="widget_allow">Izinkan akses internet untuk aplikasi ini?</string>
+    <string name="widget_block">Blokir akses internet untuk aplikasi ini?</string>
+
+    <string name="LoadingApps">Memuat daftar aplikasi</string>
+    <string name="cleared">Log dihapus</string>
+
+    <string name="InfoLoadingApps">Hanya aplikasi dengan akses internet yang ditampilkan</string>
+    <string name="always_on_info">Aktifkan ini agar tidak ada aplikasi VPN yang menggantikan Eclusa Firewall.\n\n1. Ketuk Oke, lalu ikon roda gigi di samping Eclusa Firewall.\n2. Aktifkan “VPN selalu aktif”.\n3. Biarkan “Memblokir koneksi tanpa VPN” nonaktif, atau aplikasi yang Anda izinkan kehilangan akses internet.</string>
+    <string name="language_system">Bahasa sistem</string>
+
+    <string name="cannot_open">Ponsel ini tidak memiliki aplikasi atau layar untuk itu</string>
+    <string name="new_apps">Aplikasi baru</string>
+    <string name="new_apps_blocked">Aplikasi baru diblokir</string>
+    <string name="new_apps_found">Aplikasi baru ditemukan</string>
+    <string name="notify_firewall_on">Firewall aktif</string>
+    <string name="notify_firewall_off">Firewall nonaktif</string>
+    <string name="notify_firewall_lost">Firewall nonaktif! VPN lain menggantikannya, atau Android menghentikannya.</string>
+    <string name="channel_state">Firewall aktif atau nonaktif</string>
+    <string name="channel_problems">Masalah pada firewall</string>
+    <string name="subnet_none">Tidak ada</string>
+    <string name="dialog_subnet_invalid">Ini bukan subnet yang valid</string>
+    <string name="select_app">Pilih aplikasi</string>
+    <string name="widget_app">Aplikasi di firewall</string>
+    <string name="logs_off">Log nonaktif. Untuk mengaktifkannya, pilih tingkat di menu: dari 1, apa yang dilakukan firewall, sampai 4, semua detail.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Detail</string>
+    <string name="state_allowed">Diizinkan</string>
+    <string name="state_blocked">Diblokir</string>
+    <string name="activity_logs_menu_logcat">Tulis ke Logcat</string>
+</resources>

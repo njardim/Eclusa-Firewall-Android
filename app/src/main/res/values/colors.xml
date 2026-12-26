@@ -1,0 +1,18 @@
+<resources>
+    <color name="brand">#35B8C6</color>
+    <color name="brand_dark">#0E2C48</color>
+
+    <!-- The same shield while the firewall is off -->
+    <color name="off_light">#A9B3BC</color>
+    <color name="off_water">#77828C</color>
+    <color name="off_dark">#434B54</color>
+
+    <!-- The background of every screen -->
+    <color name="background">#121212</color>
+    <!-- Of dialogs and menus -->
+    <color name="floating">#262B31</color>
+
+    <!-- An app -->
+    <color name="allowed">#2FB67C</color>
+    <color name="blocked">#E5484D</color>
+</resources>

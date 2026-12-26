@@ -1,82 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Eclusa Firewall: see LICENSE -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="24dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="24dp">
 
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    >
-    
-<LinearLayout 
-	android:layout_width="match_parent"
-	android:layout_height="wrap_content"
-	android:minWidth="600dp"
-	android:orientation="vertical" >
+    <ProgressBar
+        android:id="@+id/progBar"
+        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-				
-<LinearLayout 
-	android:layout_width="match_parent"
-	android:layout_height="wrap_content"
-	android:layout_marginLeft="20dp"
-	android:layout_marginRight="20dp"
-	android:orientation="vertical" >
-
-		<TextView
-			android:id="@+id/infoMessage"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="10dp"
-			android:layout_marginBottom="20dp"
-			android:textAppearance="?android:attr/textAppearanceMedium" />
-
-		
-		</LinearLayout>
-
-	<LinearLayout
-		style="?android:attr/buttonBarStyle"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:layout_gravity="center"
-		android:gravity="center_horizontal"
-		android:orientation="horizontal">
-
-		<ProgressBar
-			android:id="@+id/progBar"
-			style="@android:style/Widget.ProgressBar.Horizontal"
-			android:layout_marginLeft="20dp"
-			android:layout_marginRight="20dp"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:progress="0"/>
-
-
-	</LinearLayout>
-
-
-	<LinearLayout
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:layout_marginLeft="20dp"
-		android:layout_marginRight="20dp"
-		android:orientation="vertical" >
-
-		<TextView
-			android:id="@+id/infoMessage2"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="10dp"
-			android:layout_marginBottom="20dp"
-			android:textAppearance="?android:attr/textAppearanceMedium" />
-
-
-	</LinearLayout>
-
-
-	<View
-    android:layout_width="fill_parent"
-    android:layout_height="1dip"
-    android:background="?android:attr/dividerHorizontal" />
-		
-
-	</LinearLayout>
-
-</ScrollView>
-
+</FrameLayout>
