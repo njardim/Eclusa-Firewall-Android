@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">დახმარება</string>
     <string name="activity_main_menu_refresh">აპების განახლება</string>
     <string name="activity_main_menu_always">მუდამ VPN-ზე</string>
-    <string name="activity_main_menu_dns">DNS-ის დაბლოკვა</string>
     <string name="activity_main_menu_language">ენა</string>
 
     <string name="activity_logs_menu_clear_logs">ჟურნალის გასუფთავება</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">ნაჩვენებია მხოლოდ აპები, რომლებსაც ინტერნეტზე წვდომა აქვს</string>
     <string name="always_on_info">ჩართეთ ეს, რომ ვერცერთმა VPN აპმა ვერ ჩაანაცვლოს Eclusa Firewall.\n\n1. შეეხეთ „კარგი“-ს, შემდეგ კი კბილანას Eclusa Firewall-ის გვერდით.\n2. ჩართეთ „მუდამ VPN-ზე“.\n3. დატოვეთ „VPN-ის გარეშე კავშირების დაბლოკვა“ გამორთული, თორემ ნებადართული აპები დაკარგავს ინტერნეტზე წვდომას.</string>
-    <string name="dns_info">დაბლოკვა: თუ პირადი DNS პროვაიდერი გაქვთ მითითებული, მაგ., Cloudflare, Android ამ სერვერს ამოწმებს ყოველთვის, როცა Eclusa Firewall-ში აპის ნებართვებს ცვლით, და გაფრთხილებთ: „პირად DNS სერვერზე წვდომა შეუძლებელია“, რადგან ის დაბლოკილია. ამ გაფრთხილების უგულებელყოფა უსაფრთხოა: დაშვებული აპები გამართულად აგრძელებს მუშაობას.\n\nდაშვება: შეტყობინება „პირად DNS სერვერზე წვდომა შეუძლებელია“ არ გამოჩნდება, როცა Eclusa Firewall-ში აპის ნებართვებს შეცვლით, მაგრამ უსაფრთხოების რისკზე მიდიხართ, რადგან დაბლოკილ აპებსაც კი შეუძლია მონაცემების გარეთ გაგზავნა DNS ძიებების მეშვეობით.</string>
     <string name="language_system">სისტემის ენა</string>
 
     <string name="cannot_open">ამ ტელეფონს ამისთვის აპი ან ეკრანი არ აქვს</string>

@@ -33,12 +33,10 @@ public class ServiceFW extends VpnService {
     // What the running VPN was created with
     private static Set<Integer> blockedUids = Collections.emptySet();
     private static String excludedSubnet = "";
-    private static boolean dnsBlocked = true;
 
-    // If the new VPN names the same apps as the old one, Android does not replace the old one, but
-    // changes it. Then it keeps the old UIDs, and an app that is installed again would not be blocked.
-    // It also keeps what it found out about private DNS, and warns for minutes about what no longer is.
-    // So the list has to differ if either changes: naming ourselves twice does that, and blocks nothing more.
+    // If the new VPN names the same apps as the old one, Android keeps the UIDs of the old one.
+    // But an app that is installed again has another UID, and would not be blocked. So the list
+    // has to differ when the UIDs do: naming ourselves twice does that, and blocks nothing more.
     private static boolean namedTwice = false;
 
     // The tunnel is up, but no service was started that looks after it: see phoneStarted()
@@ -90,7 +88,7 @@ public class ServiceFW extends VpnService {
     }
 
     // Also puts the UIDs that this VPN will block in uids
-    private static Builder buildVPN(Set<Integer> uids, boolean blocksDns) {
+    private static Builder buildVPN(Set<Integer> uids) {
         Context context = Global.getContext();
 
         // It only wants to know the class of the service, so there does not have to be one yet
@@ -101,9 +99,9 @@ public class ServiceFW extends VpnService {
 
         // Without a DNS server Android sends the queries of blocked apps to the normal network.
         // Nothing listens on our own address, and an excluded subnet cannot route it elsewhere.
-        if (blocksDns) {
-            builder.addDnsServer(VPN_ADDRESS);
-        }
+        // If the user has set a private DNS provider, Android tests it in here each time a rule changes,
+        // and warns that it cannot be accessed. That is so: letting it through would let their queries out.
+        builder.addDnsServer(VPN_ADDRESS);
 
         builder.addRoute("0.0.0.0", 0);
         builder.addRoute("::", 0);
@@ -175,8 +173,7 @@ public class ServiceFW extends VpnService {
         }
         try {
             Set<Integer> uids = new HashSet<>();
-            boolean blocksDns = Global.blocksDns();
-            if (openTunnel(buildVPN(uids, blocksDns), uids, blocksDns)) {
+            if (openTunnel(buildVPN(uids), uids)) {
                 unattended = true;
                 Global.setFirewallState(true);
                 // Android applies the rules of the tunnel a moment after it gives it to us, and does
@@ -249,9 +246,8 @@ public class ServiceFW extends VpnService {
     }
 
     // Returns false if Android does not let us be the VPN. It can also throw an exception
-    private static boolean openTunnel(Builder builder, Set<Integer> uids, boolean blocksDns) {
-        boolean sameNetwork = uids.equals(blockedUids) && (blocksDns == dnsBlocked);
-        boolean nameTwice = sameNetwork ? namedTwice : !namedTwice;
+    private static boolean openTunnel(Builder builder, Set<Integer> uids) {
+        boolean nameTwice = uids.equals(blockedUids) ? namedTwice : !namedTwice;
         if (nameTwice) {
             addOurselves(builder);
         }
@@ -269,7 +265,6 @@ public class ServiceFW extends VpnService {
         blockedUids = uids;
         namedTwice = nameTwice;
         excludedSubnet = Global.getSubnet();
-        dnsBlocked = blocksDns;
         return true;
     }
 
@@ -287,12 +282,11 @@ public class ServiceFW extends VpnService {
 
     private void startVPN(String command) {
         Set<Integer> uids = new HashSet<>();
-        boolean blocksDns = Global.blocksDns(); // once: the user can change it in Android at any time
-        Builder builder = buildVPN(uids, blocksDns);
+        Builder builder = buildVPN(uids);
 
         // Replacing the VPN lets blocked apps out for a moment: see openTunnel()
         boolean upToDate = Global.getFirewallState() && uids.equals(blockedUids)
-                && Global.getSubnet().equals(excludedSubnet) && (blocksDns == dnsBlocked);
+                && Global.getSubnet().equals(excludedSubnet);
         if (upToDate && !unattended) {
             Logs.myLog("ServiceFW - VPN already up to date", 2);
             Global.notificationManager.cancel(Global.NOTIFICATION_PROBLEM);
@@ -300,7 +294,7 @@ public class ServiceFW extends VpnService {
         }
 
         try {
-            if (!upToDate && !openTunnel(builder, uids, blocksDns)) {
+            if (!upToDate && !openTunnel(builder, uids)) {
                 // Another app is the VPN now, so if we had a tunnel it is dead: do not say that we are
                 // on. Android did not tell us if that happened while it restarted us: do not take it back
                 Global.setFirewallWanted(false);

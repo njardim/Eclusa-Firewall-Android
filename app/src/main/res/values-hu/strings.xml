@@ -12,7 +12,6 @@
 
 	<string name="activity_main_menu_refresh">Alkalmazások frissítése</string>
 	<string name="activity_main_menu_always">Mindig bekapcsolt VPN</string>
-	<string name="activity_main_menu_dns">DNS letiltása</string>
 	<string name="activity_main_menu_language">Nyelv</string>
 	<string name="activity_logs_menu_clear_logs">Napló törlése</string>
 	<string name="activity_logs_menu_share_logs">Share Logs</string>
@@ -57,7 +56,6 @@
 	<string name="widget_allow">Bekapcsolja az alkalmazás internet-hozzáférését?</string>
 	<string name="widget_block">Kikapcsolja az alkalmazás internet-hozzáférését?</string>
 	<string name="always_on_info">Kapcsolja be, hogy egyetlen VPN-alkalmazás se vehesse át az Eclusa Firewall helyét.\n\n1. Koppintson az OK gombra, majd az Eclusa Firewall melletti fogaskerékre.\n2. Kapcsolja be: „Mindig bekapcsolt VPN”.\n3. Hagyja kikapcsolva: „VPN nélküli csatlakozások letiltása”, különben az engedélyezett alkalmazások elveszítik az internet-hozzáférést.</string>
-	<string name="dns_info">Letiltás: Ha privát DNS-szolgáltatót állított be, például a Cloudflare-t, az Android minden alkalommal ellenőrzi ezt a kiszolgálót, amikor az Eclusa Firewallban módosítja egy alkalmazás engedélyeit, és FIGYELMEZTET: „A privát DNS-kiszolgálóhoz nem lehet hozzáférni”, mert le van tiltva. Ezt a figyelmeztetést nyugodtan figyelmen kívül hagyhatja: az engedélyezett alkalmazások továbbra is megfelelően működnek.\n\nEngedélyezés: Az üzenet („A privát DNS-kiszolgálóhoz nem lehet hozzáférni”) nem jelenik meg, amikor az Eclusa Firewallban módosítja egy alkalmazás engedélyeit, de biztonsági kockázatot vállal, mert még a letiltott alkalmazások is küldhetnek ki adatokat DNS-lekérdezésekkel.</string>
 	<string name="language_system">Rendszer nyelve</string>
 
 	<string name="cannot_open">Ezen a telefonon nincs ehhez alkalmazás vagy képernyő</string>

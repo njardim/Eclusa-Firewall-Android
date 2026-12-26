@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">مساعدة</string>
     <string name="activity_main_menu_refresh">تحديث التطبيقات</string>
     <string name="activity_main_menu_always">شبكة VPN قيد التشغيل دائمًا</string>
-    <string name="activity_main_menu_dns">حظر DNS</string>
     <string name="activity_main_menu_language">اللغة</string>
 
     <string name="activity_logs_menu_clear_logs">مسح السجل</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">تظهر فقط التطبيقات التي لديها إذن الوصول إلى الإنترنت</string>
     <string name="always_on_info">فعّل هذا الخيار حتى لا يحل أي تطبيق VPN محل Eclusa Firewall.\n\n1. انقر على \"حسنًا\"، ثم على رمز الترس بجانب Eclusa Firewall.\n2. فعّل \"شبكة VPN قيد التشغيل دائمًا\".\n3. اترك \"حظر أي اتصالات بدون شبكة VPN\" غير مفعّل، وإلا ستفقد التطبيقات المسموح لها الوصول إلى الإنترنت.</string>
-    <string name="dns_info">حظر: إذا أعددت موفّر DNS خاصًا، مثل Cloudflare، فسيختبر Android هذا الخادم في كل مرة تغيّر فيها أذونات تطبيق في Eclusa Firewall ويحذّرك: \"لا يمكن الوصول إلى خادم أسماء نظام نطاقات خاص\"، لأنه محظور. يمكنك تجاهل هذا التحذير بأمان، فالتطبيقات المسموح لها تواصل العمل بشكل صحيح.\n\nسماح: لا تظهر الرسالة \"لا يمكن الوصول إلى خادم أسماء نظام نطاقات خاص\" عند تغيير أذونات تطبيق في Eclusa Firewall، لكنك تتحمّل خطرًا أمنيًا، لأن التطبيقات المحظورة نفسها يمكنها إرسال بيانات إلى الخارج عبر عمليات بحث DNS.</string>
     <string name="language_system">لغة النظام</string>
 
     <string name="cannot_open">لا يتوفر على هذا الهاتف تطبيق أو شاشة لذلك</string>

@@ -7,7 +7,6 @@ import static org.junit.Assert.assertTrue;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.Notification;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
@@ -21,9 +20,11 @@ import android.content.res.XmlResourceParser;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Insets;
+import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.net.Uri;
 import android.util.Xml;
 import android.view.View;
@@ -37,6 +38,7 @@ import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowActivity;
 import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowAppWidgetManager;
+import org.robolectric.shadows.ShadowDrawable;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowPendingIntent;
 import org.robolectric.shadows.ShadowVpnService;
@@ -241,14 +243,25 @@ public class PlatformTest extends FirewallTestCase {
         assertEquals(app.getPackageName() + ".fileprovider", log.getAuthority());
     }
 
-    // Android draws it in its own size, and enlarges that image
+    // Android draws it in its own size, and enlarges that image. The 64dp are those of the layout
     @Test
-    public void iconsOfTheFirewallWidgetAreSharp() {
-        View widget = View.inflate(Global.getContext(), R.layout.widget, null);
-        View image = widget.findViewById(R.id.widget_icon);
-        int shown = image.getLayoutParams().width - image.getPaddingLeft() - image.getPaddingRight();
-        for (int icon : new int[]{R.mipmap.ic_launcher, R.drawable.widget_off}) {
-            assertTrue(app.getDrawable(icon).getIntrinsicWidth() >= shown);
+    public void shieldsInWidgetsAreSharp() {
+        for (int icon : new int[]{R.mipmap.ic_launcher, R.drawable.widget_off,
+                R.drawable.widget_shield_on, R.drawable.widget_shield_off}) {
+            assertTrue(app.getDrawable(icon).getIntrinsicWidth() >= 64 * app.getResources().getDisplayMetrics().density);
+        }
+    }
+
+    // Only smaller: a quarter of the icon of an app, on its corner
+    @Test
+    public void shieldsInWidgetsAreOurIcons() {
+        int[][] pairs = {{R.drawable.widget_shield_on, R.mipmap.ic_launcher}, {R.drawable.widget_shield_off, R.drawable.widget_off}};
+        for (int[] pair : pairs) {
+            LayerDrawable shield = (LayerDrawable) app.getDrawable(pair[0]);
+            shield.setBounds(0, 0, 64, 64);
+            assertEquals(1, shield.getNumberOfLayers());
+            assertEquals(new Rect(32, 32, 64, 64), shield.getDrawable(0).getBounds());
+            assertEquals(pair[1], ((ShadowDrawable) Shadow.extract(shield.getDrawable(0))).getCreatedFromResId());
         }
     }
 

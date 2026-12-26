@@ -24,6 +24,18 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
+    <!-- The name in a widget, on a dark and on a light wallpaper: see StateWidget -->
+    <style name="NameOnDark">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:shadowColor">#D0000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">6</item>
+    </style>
+
+    <style name="NameOnLight">
+        <item name="android:textColor">#DD000000</item>
+    </style>
+
     <!-- See dialog_subnet -->
     <style name="SubnetNumber">
         <item name="android:layout_width">wrap_content</item>

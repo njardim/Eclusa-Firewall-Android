@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">ヘルプ</string>
     <string name="activity_main_menu_refresh">アプリを更新</string>
     <string name="activity_main_menu_always">常時接続 VPN</string>
-    <string name="activity_main_menu_dns">DNS をブロック</string>
     <string name="activity_main_menu_language">言語</string>
 
     <string name="activity_logs_menu_clear_logs">ログを消去</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">インターネットにアクセスできるアプリのみが表示されます</string>
     <string name="always_on_info">他の VPN アプリが Eclusa Firewall に取って代わらないように、これを有効にしてください。\n\n1. [OK] をタップし、Eclusa Firewall の横にある歯車をタップします。\n2. 「常時接続 VPN」を有効にします。\n3. 「VPN 以外の接続のブロック」は無効のままにします。有効にすると、許可したアプリがインターネットにアクセスできなくなります。</string>
-    <string name="dns_info">ブロック: Cloudflare などのプライベート DNS プロバイダを設定している場合、Eclusa Firewall でアプリの権限を変更するたびに Android がそのサーバーをテストし、「プライベート DNS サーバーにアクセスできません」と警告します。これはサーバーがブロックされているためです。この警告は無視しても安全です。許可したアプリは引き続き正しく動作します。\n\n許可: Eclusa Firewall でアプリの権限を変更しても「プライベート DNS サーバーにアクセスできません」というメッセージは表示されませんが、セキュリティ上のリスクがあります。ブロックしたアプリでも、DNS の検索を通じて外部にデータを送信できるためです。</string>
     <string name="language_system">システムの言語</string>
 
     <string name="cannot_open">このスマートフォンには、この操作に対応するアプリや画面がありません</string>

@@ -2,6 +2,7 @@ package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
@@ -11,26 +12,36 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.LocaleManager;
 import android.app.NotificationManager;
+import android.app.WallpaperColors;
+import android.app.WallpaperManager;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Handler;
 import android.provider.Settings;
 import android.text.Spanned;
+import android.text.TextPaint;
 import android.text.style.ForegroundColorSpan;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.text.style.TextAppearanceSpan;
+import android.util.SizeF;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.ProgressBar;
+import android.widget.RemoteViews;
 import android.widget.TextView;
 
 import org.junit.Test;
@@ -38,6 +49,9 @@ import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
 import org.robolectric.fakes.RoboMenuItem;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowAppWidgetManager;
@@ -121,7 +135,7 @@ public class GuiTest extends FirewallTestCase {
     /** Android opens the screen that the widget asks for. */
     private Activity tapWidget(int id) {
         startedActivities().clearNextStartedActivities();
-        widgets().getViewFor(id).findViewById(R.id.widget_icon).performClick();
+        widgets().getViewFor(id).findViewById(R.id.widget).performClick();
         ShadowLooper.idleMainLooper();
         Intent question = startedActivities().getNextStartedActivity();
         assertEquals(ActivityConfirm.class.getName(), question.getComponent().getClassName());
@@ -145,9 +159,19 @@ public class GuiTest extends FirewallTestCase {
         return opened;
     }
 
-    private void assertState(int drawable, int id) {
-        Drawable state = ((ImageView) widgets().getViewFor(id).findViewById(R.id.widget_state)).getDrawable();
-        assertEquals(drawable, (state == null) ? 0 : shadowOf(state).getCreatedFromResId());
+    private Drawable image(int id, int part) {
+        return ((ImageView) widgets().getViewFor(id).findViewById(part)).getDrawable();
+    }
+
+    private void assertShield(int drawable, int id) {
+        Drawable shield = image(id, R.id.widget_shield);
+        assertEquals(drawable, (shield == null) ? 0 : shadowOf(shield).getCreatedFromResId());
+    }
+
+    /** The name below the icon, and what a screen reader says. */
+    private void assertSays(String name, String state, int id) {
+        assertEquals(name, ((TextView) widgets().getViewFor(id).findViewById(R.id.widget_name)).getText().toString());
+        assertEquals(state, widgets().getViewFor(id).findViewById(R.id.widget).getContentDescription().toString());
     }
 
     private void startFirewall() {
@@ -156,7 +180,7 @@ public class GuiTest extends FirewallTestCase {
         drainStartedServices();
     }
 
-    /** As in the list: ON and green is allowed, OFF and red is blocked. */
+    /** The shield is in color if the app can use the Internet. */
     @Test
     public void eachWidgetChangesItsOwnApp() {
         installAllowed("alpha.app", ALPHA);
@@ -166,8 +190,9 @@ public class GuiTest extends FirewallTestCase {
         configureWidget(11, ALPHA);
         configureWidget(22, BETA);
         startFirewall();
-        assertState(R.drawable.widget_state_on, 11);
-        assertState(R.drawable.widget_state_on, 22);
+        assertShield(R.drawable.widget_shield_on, 11);
+        assertShield(R.drawable.widget_shield_on, 22);
+        assertSays("beta.app", "beta.app: Allowed", 22);
 
         Activity screen = tapWidget(22);
         assertEquals("beta.app", shadowOf(latestDialog()).getTitle());
@@ -179,14 +204,43 @@ public class GuiTest extends FirewallTestCase {
         assertEquals("Alpha", Rules.ALLOWED, Rules.get(ALPHA));
         assertEquals("Beta", Rules.BLOCKED, Rules.get(BETA));
         assertEquals(Global.FIREWALL_RESTART, nextCommand());
-        assertState(R.drawable.widget_state_on, 11);
-        assertState(R.drawable.widget_state_off, 22);
+        assertShield(R.drawable.widget_shield_on, 11);
+        assertShield(R.drawable.widget_shield_off, 22);
+        assertSays("beta.app", "beta.app: Blocked", 22);
 
         tapWidget(22);
         assertEquals(app.getString(R.string.widget_allow), message(latestDialog()));
         press(AlertDialog.BUTTON_NEGATIVE);
         assertEquals("Beta", Rules.ALLOWED, Rules.get(BETA));
-        assertState(R.drawable.widget_state_on, 22);
+        assertShield(R.drawable.widget_shield_on, 22);
+    }
+
+    private int colorOfIcon(int id) {
+        return ((BitmapDrawable) image(id, R.id.widget_icon)).getBitmap().getPixel(0, 0);
+    }
+
+    /** A black and a white icon have to look different too. */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // the other one draws no color filters
+    public void allOfAWidgetIsGrayWhileTheFirewallIsOff() {
+        installAllowed("alpha.app", ALPHA);
+        addWidget(11);
+        configureWidget(11, ALPHA);
+        for (int color : new int[]{Color.RED, Color.BLACK, Color.WHITE}) {
+            packages().setApplicationIcon("alpha.app", new ColorDrawable(color));
+            startFirewall();
+            assertEquals(color, colorOfIcon(11));
+
+            Global.setFirewallState(false);
+            ShadowLooper.idleMainLooper();
+            assertShield(R.drawable.widget_shield_off, 11);
+            assertSays("alpha.app", "alpha.app: The firewall is OFF", 11);
+            assertNotEquals(color, colorOfIcon(11));
+            for (int part : new int[]{Color.red(colorOfIcon(11)), Color.green(colorOfIcon(11)), Color.blue(colorOfIcon(11))}) {
+                assertTrue(part >= Color.red(app.getColor(R.color.off_dark)));
+                assertTrue(part <= Color.blue(app.getColor(R.color.off_light)));
+            }
+        }
     }
 
     /** A tap by accident. */
@@ -226,7 +280,8 @@ public class GuiTest extends FirewallTestCase {
         addWidget(33, Widget1Provider.class);
         Global.updateMyWidgets();
         ShadowLooper.idleMainLooper();
-        assertState(R.drawable.widget_state_off, 33);
+        assertEquals(R.drawable.widget_off, shadowOf(image(33, R.id.widget_icon)).getCreatedFromResId());
+        assertSays("Eclusa Firewall", "The firewall is OFF", 33);
 
         tapWidget(33);
         assertEquals(app.getString(R.string.enable_firewall_message), message(latestDialog()));
@@ -235,7 +290,9 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(Global.FIREWALL_WIDGET, nextCommand());
 
         startFirewall();
-        assertState(R.drawable.widget_state_on, 33);
+        assertEquals(R.mipmap.ic_launcher, shadowOf(image(33, R.id.widget_icon)).getCreatedFromResId());
+        assertSays("Eclusa Firewall", "The firewall is ON", 33);
+        assertShield(0, 33); // its icon is the shield
         tapWidget(33);
         assertEquals(app.getString(R.string.disable_firewall_message), message(latestDialog()));
         assertNull(nextCommand());
@@ -249,7 +306,6 @@ public class GuiTest extends FirewallTestCase {
         installBlocked("alpha.app", ALPHA);
         addWidget(11);
         configureWidget(11, ALPHA);
-        assertState(R.drawable.widget_state_on, 11);
 
         tapWidget(11);
 
@@ -263,7 +319,8 @@ public class GuiTest extends FirewallTestCase {
         addWidget(11);
         Global.updateMyWidgets();
         startFirewall();
-        assertState(0, 11);
+        assertShield(0, 11);
+        assertSays("Select App", "Select App", 11);
 
         tapWidget(11);
 
@@ -278,7 +335,7 @@ public class GuiTest extends FirewallTestCase {
         uninstall("alpha.app");
         Global.updateMyWidgets();
         ShadowLooper.idleMainLooper();
-        assertState(0, 11);
+        assertShield(0, 11);
 
         tapWidget(11);
 
@@ -406,39 +463,109 @@ public class GuiTest extends FirewallTestCase {
         addWidget(11);
         configureWidget(11, ALPHA);
         startFirewall();
-        assertState(R.drawable.widget_state_on, 11);
+        assertShield(R.drawable.widget_shield_on, 11);
 
         choose(mainScreen(), R.id.action_apps_toggle);
         press(AlertDialog.BUTTON_POSITIVE);
 
         assertEquals(Rules.BLOCKED, Rules.get(ALPHA));
-        assertState(R.drawable.widget_state_off, 11);
+        assertShield(R.drawable.widget_shield_off, 11);
     }
 
+    private int colorOfName(int id) {
+        TextView name = widgets().getViewFor(id).findViewById(R.id.widget_name);
+        TextPaint paint = new TextPaint();
+        ((Spanned) name.getText()).getSpans(0, 1, TextAppearanceSpan.class)[0].updateDrawState(paint);
+        return paint.getColor();
+    }
+
+    /** As the names of the apps around it. */
     @Test
-    public void theStateOfAWidgetIsOnItsIconInACellOfAnyShape() {
-        for (int[] cell : new int[][]{{200, 200}, {200, 300}, {300, 200}}) {
-            View widget = View.inflate(Global.getContext(), R.layout.widget, null);
-            ((ImageView) widget.findViewById(R.id.widget_state)).setImageResource(R.drawable.widget_state_on);
+    @Config(shadows = ShadowWallpaper.class)
+    public void nameInAWidgetCanBeReadOnAnyWallpaper() {
+        ShadowWallpaper.hints = 0;
+        app.onCreate();
+        addWidget(33, Widget1Provider.class);
+        Global.updateMyWidgets();
+        ShadowLooper.idleMainLooper();
+        assertEquals(Color.WHITE, colorOfName(33));
+
+        ShadowWallpaper.hints = WallpaperColors.HINT_SUPPORTS_DARK_TEXT;
+        ShadowWallpaper.changed();
+        ShadowLooper.idleMainLooper();
+        assertEquals(0, Color.red(colorOfName(33)));
+
+        ShadowWallpaper.hints = null; // Android does not know
+        ShadowWallpaper.changed();
+        ShadowLooper.idleMainLooper();
+        assertEquals(Color.WHITE, colorOfName(33));
+    }
+
+    /** The wallpaper of the phone. Robolectric has none. */
+    @Implements(WallpaperManager.class)
+    public static class ShadowWallpaper {
+        static Integer hints;
+        private static WallpaperManager.OnColorsChangedListener listener;
+
+        static void changed() {
+            listener.onColorsChanged(null, WallpaperManager.FLAG_SYSTEM);
+        }
+
+        @Implementation
+        protected WallpaperColors getWallpaperColors(int which) {
+            Color gray = Color.valueOf(Color.GRAY);
+            return (hints == null) ? null : new WallpaperColors(gray, null, null, hints);
+        }
+
+        @Implementation
+        protected void addOnColorsChangedListener(WallpaperManager.OnColorsChangedListener added, Handler handler) {
+            listener = added;
+        }
+    }
+
+    /** The home screen of Android chooses this, by the size of the widget. */
+    private RemoteViews forCell(RemoteViews views, int[] cell) {
+        return ReflectionHelpers.callInstanceMethod(views, "getRemoteViewsToApply",
+                ReflectionHelpers.ClassParameter.from(Context.class, app),
+                ReflectionHelpers.ClassParameter.from(SizeF.class, new SizeF(cell[0], cell[1])));
+    }
+
+    /** The shield is on the right corner at the bottom, and covers a quarter of the icon. The size is in pixels = dp here. */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // so that texts have a real size
+    public void widgetFitsInACellOfAnyShape() {
+        installAllowed("alpha.app", ALPHA);
+        Rules.setWidget(11, ALPHA);
+        packages().setApplicationIcon("alpha.app", app.getDrawable(R.drawable.ic_app));
+        for (int[] cell : new int[][]{{70, 100}, {200, 100}, {70, 200}, {40, 100}, {70, 60}, {70, 45}, {300, 300}}) {
+            ViewGroup widget = (ViewGroup) forCell(new Widget2Provider().draw(app, 11), cell).apply(app, null);
             widget.measure(View.MeasureSpec.makeMeasureSpec(cell[0], View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(cell[1], View.MeasureSpec.EXACTLY));
             widget.layout(0, 0, cell[0], cell[1]);
+            String size = cell[0] + "x" + cell[1];
+            TextView name = widget.findViewById(R.id.widget_name);
+            assertEquals(size, cell[1] < 78 ? 1 : 2, name.getMaxLines());
+            assertTrue(size, name.getHeight() >= name.getLineHeight() * name.getMaxLines());
 
-            // The state is as large as the widget, and the icon has a padding
             RectF icon = drawnAt(widget, R.id.widget_icon);
-            RectF state = drawnAt(widget, R.id.widget_state);
-            assertEquals(icon.centerX(), state.centerX(), 1);
-            assertEquals(icon.centerY(), state.centerY(), 1);
-            assertTrue(state.contains(icon));
+            RectF shield = drawnAt(widget, R.id.widget_shield);
+            assertEquals(size, icon.right, shield.right, 1);
+            assertEquals(size, icon.bottom, shield.bottom, 1);
+            assertEquals(size, icon.width(), shield.width(), 1); // its own left and upper half is empty
+            assertEquals(size, icon.width(), icon.height(), 1);
+            assertTrue(size, icon.width() <= 64 && icon.width() >= Math.min(64, Math.min(cell[0], cell[1] - 34)) - 1);
+            assertTrue(size, new RectF(0, 0, cell[0], cell[1]).contains(icon));
         }
     }
 
     /** Where the drawing of an image ends up in its widget */
-    private static RectF drawnAt(View widget, int id) {
+    private static RectF drawnAt(ViewGroup widget, int id) {
         ImageView image = widget.findViewById(id);
         RectF at = new RectF(image.getDrawable().getBounds());
         image.getImageMatrix().mapRect(at);
-        at.offset(image.getLeft() + image.getPaddingLeft(), image.getTop() + image.getPaddingTop());
+        Rect corner = new Rect();
+        widget.offsetDescendantRectToMyCoords(image, corner);
+        at.offset(corner.left, corner.top);
         return at;
     }
 
@@ -724,10 +851,9 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(Arrays.asList("Agenda", "Navegador"), listed(screen));
     }
 
-    /** Android has nothing to warn about, so we have nothing to explain. */
+    /** And only the first time one more, about the Always-on VPN. */
     @Test
-    public void firewallStartsWithoutAWordAboutDns() {
-        privateDns("one.one.one.one");
+    public void startOfTheFirewallAsksOneQuestion() {
         ActivityMain screen = mainScreen();
         ShadowLooper.idleMainLooper();
         ShadowDialog.reset();
@@ -754,61 +880,6 @@ public class GuiTest extends FirewallTestCase {
         screen.findViewById(R.id.activity_main_firewall_icon).performClick();
 
         assertEquals(1, ShadowDialog.getShownDialogs().size());
-    }
-
-    private Menu openMenu(ActivityMain screen) {
-        screen.findViewById(R.id.activity_main_menu_icon).performClick();
-        return ShadowPopupMenu.getLatestPopupMenu().getMenu();
-    }
-
-    private MenuItem menuItem(ActivityMain screen, int item) {
-        return openMenu(screen).findItem(item);
-    }
-
-    /** Right after "Always-on VPN", and OFF. */
-    @Test
-    public void menuShowsDnsOnceThereIsAProvider() {
-        ActivityMain screen = mainScreen();
-        for (String mode : new String[]{null, "opportunistic", "off"}) {
-            privateDns("one.one.one.one");
-            Settings.Global.putString(app.getContentResolver(), "private_dns_mode", mode);
-            assertFalse(menuItem(screen, R.id.action_dns).isVisible());
-        }
-
-        privateDns("one.one.one.one");
-        assertTrue(menuItem(screen, R.id.action_dns).isVisible());
-        assertFalse(menuItem(screen, R.id.action_dns).isChecked());
-
-        Global.setBlocksPrivateDns(true);
-        assertTrue(menuItem(screen, R.id.action_dns).isChecked());
-
-        Menu menu = openMenu(screen);
-        int dns = 0;
-        while (menu.getItem(dns).getItemId() != R.id.action_dns) {
-            dns++;
-        }
-        assertEquals(R.id.action_always, menu.getItem(dns - 1).getItemId());
-        assertEquals(R.id.action_apps_sort, menu.getItem(dns + 1).getItemId());
-    }
-
-    @Test
-    public void menuExplainsWhatBlockingDnsDoes() {
-        privateDns("one.one.one.one");
-        ActivityMain screen = mainScreen();
-
-        assertEquals(app.getString(R.string.dns_info), message(choose(screen, R.id.action_dns)));
-        assertFalse(Global.blocksDns());
-        press(AlertDialog.BUTTON_NEGATIVE);
-        assertFalse(Global.blocksDns());
-
-        tapMenu(screen, R.id.action_dns);
-        press(AlertDialog.BUTTON_POSITIVE);
-        assertTrue(Global.blocksDns());
-
-        ShadowDialog.reset();
-        tapMenu(screen, R.id.action_dns); // the warnings stop
-        assertNull(latestDialog());
-        assertFalse(Global.blocksDns());
     }
 
     private List<String> languageMenu(AlertDialog dialog) {

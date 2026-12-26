@@ -1,5 +1,5 @@
 <!-- The widget for one app, in the list of widgets -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/ic_app" android:left="4dp" android:top="4dp" android:right="4dp" android:bottom="4dp" />
-    <item android:drawable="@drawable/widget_state_on" />
+    <item android:drawable="@drawable/ic_app" android:width="64dp" android:height="64dp" />
+    <item android:drawable="@drawable/widget_shield_on" />
 </layer-list>

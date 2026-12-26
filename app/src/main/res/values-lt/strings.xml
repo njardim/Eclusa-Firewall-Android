@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Pagalba</string>
     <string name="activity_main_menu_refresh">Atnaujinti programas</string>
     <string name="activity_main_menu_always">Visada įjungtas VPN</string>
-    <string name="activity_main_menu_dns">Blokuoti DNS</string>
     <string name="activity_main_menu_language">Kalba</string>
 
     <string name="activity_logs_menu_clear_logs">Išvalyti žurnalą</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Rodomos tik prieigą prie interneto turinčios programos</string>
     <string name="always_on_info">Įjunkite tai, kad jokia VPN programa nepakeistų Eclusa Firewall.\n\n1. Palieskite „Gerai“, tada krumpliaratį šalia Eclusa Firewall.\n2. Įjunkite „Visada įjungtas VPN“.\n3. „Blokuoti ryšius be VPN“ palikite išjungtą, kitaip leidžiamos programos neteks prieigos prie interneto.</string>
-    <string name="dns_info">Blokuoti: Jei nustatėte privataus DNS teikėją, pvz., „Cloudflare“, „Android“ tikrina tą serverį kaskart, kai Eclusa Firewall pakeičiate programos leidimus, ir ĮSPĖJA: „Privataus DNS serverio negalima pasiekti“, nes jis užblokuotas. Šį įspėjimą galite saugiai ignoruoti: leidžiamos programos toliau tinkamai veikia.\n\nLeisti: Pranešimas „Privataus DNS serverio negalima pasiekti“ nerodomas, kai Eclusa Firewall pakeičiate programos leidimus, bet kyla saugumo rizika, nes net užblokuotos programos gali siųsti duomenis į išorę per DNS užklausas.</string>
     <string name="language_system">Sistemos kalba</string>
 
     <string name="cannot_open">Šiame telefone nėra tam skirtos programos ar ekrano</string>

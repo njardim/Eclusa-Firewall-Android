@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Ajutor</string>
     <string name="activity_main_menu_refresh">Actualizează aplicațiile</string>
     <string name="activity_main_menu_always">VPN activat permanent</string>
-    <string name="activity_main_menu_dns">Blochează DNS</string>
     <string name="activity_main_menu_language">Limbă</string>
 
     <string name="activity_logs_menu_clear_logs">Șterge jurnalul</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Sunt afișate doar aplicațiile cu acces la internet</string>
     <string name="always_on_info">Activați această opțiune pentru ca nicio aplicație VPN să nu înlocuiască Eclusa Firewall.\n\n1. Atingeți OK, apoi rotița de lângă Eclusa Firewall.\n2. Activați „VPN activat permanent”.\n3. Lăsați „Blochează conexiunile fără VPN” dezactivat, altfel aplicațiile permise pierd accesul la internet.</string>
-    <string name="dns_info">Blochează: Dacă ați setat un furnizor de DNS privat, de ex. Cloudflare, Android testează acel server de fiecare dată când modificați permisiunile unei aplicații în Eclusa Firewall și AVERTIZEAZĂ: „Serverul DNS privat nu poate fi accesat”, deoarece este blocat. Puteți ignora în siguranță acest avertisment: aplicațiile permise funcționează corect în continuare.\n\nPermite: Mesajul „Serverul DNS privat nu poate fi accesat” nu apare când modificați permisiunile unei aplicații în Eclusa Firewall, dar vă asumați un risc de securitate, deoarece chiar și aplicațiile blocate pot trimite date în exterior prin căutări DNS.</string>
     <string name="language_system">Limba sistemului</string>
 
     <string name="cannot_open">Acest telefon nu are o aplicație sau un ecran pentru asta</string>

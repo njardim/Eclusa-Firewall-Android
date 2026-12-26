@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Помоћ</string>
     <string name="activity_main_menu_refresh">Освежи апликације</string>
     <string name="activity_main_menu_always">Стално укључен VPN</string>
-    <string name="activity_main_menu_dns">Блокирај DNS</string>
     <string name="activity_main_menu_language">Језик</string>
 
     <string name="activity_logs_menu_clear_logs">Обриши евиденцију</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Приказују се само апликације са приступом интернету</string>
     <string name="always_on_info">Укључите ово да ниједна VPN апликација не замени Eclusa Firewall.\n\n1. Додирните Потврди, а затим зупчаник поред Eclusa Firewall.\n2. Укључите „Стално укључен VPN“.\n3. Оставите „Блокирај везе без VPN-а“ искључено, иначе ће дозвољене апликације изгубити приступ интернету.</string>
-    <string name="dns_info">Блокирај: Ако сте подесили добављача приватног DNS-а, нпр. Cloudflare, Android проверава тај сервер сваки пут када промените дозволе апликације у Eclusa Firewall и УПОЗОРАВА: „Приступ приватном DNS серверу није успео“, јер је блокиран. Ово упозорење можете безбедно да занемарите: дозвољене апликације и даље исправно раде.\n\nДозволи: Порука „Приступ приватном DNS серверу није успео“ се не појављује када промените дозволе апликације у Eclusa Firewall, али преузимате безбедносни ризик, јер чак и блокиране апликације могу да шаљу податке напоље путем DNS упита.</string>
     <string name="language_system">Језик система</string>
 
     <string name="cannot_open">Овај телефон нема апликацију ни екран за то</string>

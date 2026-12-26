@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Ndihmë</string>
     <string name="activity_main_menu_refresh">Rifresko aplikacionet</string>
     <string name="activity_main_menu_always">Rrjeti VPN gjithmonë aktiv</string>
-    <string name="activity_main_menu_dns">Blloko DNS</string>
     <string name="activity_main_menu_language">Gjuha</string>
 
     <string name="activity_logs_menu_clear_logs">Pastro regjistrin</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Shfaqen vetëm aplikacionet me qasje në internet</string>
     <string name="always_on_info">Aktivizojeni këtë që asnjë aplikacion VPN të mos zëvendësojë Eclusa Firewall.\n\n1. Trokitni te OK dhe pastaj te ingranazhi pranë Eclusa Firewall.\n2. Aktivizoni “Rrjeti VPN gjithmonë aktiv”.\n3. Lëreni “Blloko lidhjet pa rrjetin VPN” të çaktivizuar, përndryshe aplikacionet që lejoni humbin qasjen në internet.</string>
-    <string name="dns_info">Blloko: Nëse keni caktuar një ofrues privat të DNS, p.sh. Cloudflare, Android e teston atë server sa herë që ndryshoni lejet e një aplikacioni në Eclusa Firewall dhe PARALAJMËRON: “Serveri privat DNS nuk mund të qaset”, sepse është i bllokuar. Mund ta shpërfillni pa rrezik këtë paralajmërim: aplikacionet e lejuara vazhdojnë të punojnë siç duhet.\n\nLejo: Mesazhi “Serveri privat DNS nuk mund të qaset” nuk shfaqet kur ndryshoni lejet e një aplikacioni në Eclusa Firewall, por merrni një rrezik sigurie, sepse edhe aplikacionet e bllokuara mund të dërgojnë të dhëna jashtë përmes kërkimeve DNS.</string>
     <string name="language_system">Gjuha e sistemit</string>
 
     <string name="cannot_open">Ky telefon nuk ka aplikacion ose ekran për këtë</string>

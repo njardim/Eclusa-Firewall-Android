@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Ohje</string>
     <string name="activity_main_menu_refresh">Päivitä sovellukset</string>
     <string name="activity_main_menu_always">Aina käytössä oleva VPN</string>
-    <string name="activity_main_menu_dns">Estä DNS</string>
     <string name="activity_main_menu_language">Kieli</string>
 
     <string name="activity_logs_menu_clear_logs">Tyhjennä loki</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Vain sovellukset, joilla on internetyhteys, näytetään</string>
     <string name="always_on_info">Ota tämä käyttöön, jotta mikään VPN-sovellus ei korvaa Eclusa Firewallia.\n\n1. Napauta OK ja sitten ratasta kohdan Eclusa Firewall vieressä.\n2. Ota käyttöön ”Aina käytössä oleva VPN”.\n3. Jätä ”Estä yhteydet, jotka eivät käytä VPN:ää” pois käytöstä, muuten sallimasi sovellukset menettävät pääsyn internetiin.</string>
-    <string name="dns_info">Estä: Jos olet määrittänyt yksityisen DNS-palveluntarjoajan, esim. Cloudflaren, Android testaa palvelimen aina, kun muutat sovelluksen lupia Eclusa Firewallissa, ja VAROITTAA: ”Ei pääsyä yksityiselle DNS-palvelimelle”, koska palvelin on estetty. Voit huoletta ohittaa varoituksen: sallitut sovellukset toimivat edelleen oikein.\n\nSalli: Viestiä ”Ei pääsyä yksityiselle DNS-palvelimelle” ei näytetä, kun muutat sovelluksen lupia Eclusa Firewallissa, mutta otat tietoturvariskin, koska jopa estetyt sovellukset voivat lähettää tietoja ulos DNS-hakujen kautta.</string>
     <string name="language_system">Järjestelmän kieli</string>
 
     <string name="cannot_open">Tässä puhelimessa ei ole sovellusta tai näyttöä sitä varten</string>

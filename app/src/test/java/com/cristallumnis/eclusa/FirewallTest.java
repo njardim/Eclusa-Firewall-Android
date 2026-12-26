@@ -2,7 +2,6 @@ package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -13,6 +12,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
+import android.provider.Settings;
 
 import org.junit.Test;
 import org.robolectric.Robolectric;
@@ -25,7 +25,6 @@ import org.robolectric.shadows.ShadowVpnService;
 
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /** The firewall must stay on, and must not leak, whatever Android or other apps do to it. */
@@ -65,13 +64,19 @@ public class FirewallTest extends FirewallTestCase {
         assertFalse(app.getPackageManager().getActivityInfo(new ComponentName(app, ActivityConfirm.class), 0).exported);
     }
 
+    /** With a private DNS provider too, although Android then warns the user each time a rule changes. */
     @Test
     public void dnsOfBlockedAppsStaysInTheTunnel() {
-        startedFirewall();
+        for (String mode : new String[]{"off", "opportunistic", "hostname"}) {
+            newProcess();
+            Settings.Global.putString(app.getContentResolver(), "private_dns_mode", mode);
+            Settings.Global.putString(app.getContentResolver(), "private_dns_specifier", "one.one.one.one");
+            startedFirewall();
 
-        // The tunnel's own address: always local, even if the user excludes a subnet around it
-        assertEquals(1, ShadowVpnBuilder.last().dns.size());
-        assertTrue(ShadowVpnBuilder.last().addresses.containsAll(ShadowVpnBuilder.last().dns));
+            // The tunnel's own address: always local, even if the user excludes a subnet around it
+            assertEquals(1, ShadowVpnBuilder.last().dns.size());
+            assertTrue(ShadowVpnBuilder.last().addresses.containsAll(ShadowVpnBuilder.last().dns));
+        }
     }
 
     @Test
@@ -337,103 +342,6 @@ public class FirewallTest extends FirewallTestCase {
         assertEquals(++tunnels, tunnels());
         assertFalse(ServiceFW.isBlocking(10123));
         assertTrue(ServiceFW.isBlocking(10124));
-    }
-
-    private void assertBlocksDns(boolean blocks) {
-        assertEquals(blocks, Global.blocksDns());
-        assertEquals(blocks ? Collections.singletonList("10.6.6.6") : Collections.emptyList(),
-                ShadowVpnBuilder.last().dns);
-        assertEquals(Arrays.asList("0.0.0.0/0", "::/0"), ShadowVpnBuilder.last().routes); // the rest is, always
-        assertTrue(ShadowVpnBuilder.last().allowed.contains("alpha.app"));
-    }
-
-    /** Android would test it in the tunnel, and warn the user each time a rule changes. */
-    @Test
-    public void privateDnsIsNotBlocked() {
-        privateDns("one.one.one.one");
-        installBlocked("alpha.app", 10123);
-
-        send(service(), Global.FIREWALL_START);
-
-        assertBlocksDns(false);
-    }
-
-    /** Android tells us at once that there is a provider, also while no screen is open. */
-    @Test
-    public void dnsFollowsTheProviderWhileTheFirewallIsOn() {
-        installBlocked("alpha.app", 10123);
-        ServiceFW service = service();
-        send(service, Global.FIREWALL_START);
-        drainStartedServices();
-        assertBlocksDns(true);
-
-        privateDns("one.one.one.one");
-        send(service, nextCommand());
-        assertEquals(2, tunnels());
-        assertBlocksDns(false);
-        drainStartedServices();
-
-        privateDns(null);
-        send(service, nextCommand());
-        assertEquals(3, tunnels());
-        assertBlocksDns(true);
-    }
-
-    /** And that counts for any provider. */
-    @Test
-    public void userCanBlockPrivateDns() {
-        privateDns("one.one.one.one");
-        installBlocked("alpha.app", 10123);
-        ServiceFW service = service();
-        send(service, Global.FIREWALL_START);
-        drainStartedServices();
-
-        Global.setBlocksPrivateDns(true);
-        send(service, nextCommand());
-        assertBlocksDns(true);
-        drainStartedServices();
-
-        privateDns("dns.google");
-        for (String command = nextCommand(); command != null; command = nextCommand()) {
-            send(service, command);
-        }
-        assertEquals(2, tunnels());
-        assertBlocksDns(true);
-
-        Global.setBlocksPrivateDns(false);
-        send(service, Global.FIREWALL_RESTART);
-        assertBlocksDns(false);
-    }
-
-    /**
-     * With the same list of apps Android changes the network that is there, and does not test DNS again
-     * for up to ten minutes. So its warning would stay, although nothing is blocked any more.
-     */
-    @Test
-    public void androidGetsANewNetworkIfDnsChanges() {
-        privateDns("one.one.one.one");
-        installBlocked("alpha.app", 10123);
-        ServiceFW service = service();
-        send(service, Global.FIREWALL_START);
-        List<String> before = ShadowVpnBuilder.last().allowed;
-
-        for (boolean blocks : new boolean[]{true, false}) {
-            Global.setBlocksPrivateDns(blocks);
-            send(service, Global.FIREWALL_RESTART);
-            assertNotEquals(before, ShadowVpnBuilder.last().allowed);
-            before = ShadowVpnBuilder.last().allowed;
-        }
-
-        Global.setSubnet("192.168.1.0/24"); // this can change in the same network, without a gap
-        send(service, Global.FIREWALL_RESTART);
-        assertEquals(before, ShadowVpnBuilder.last().allowed);
-    }
-
-    @Test
-    public void newProviderDoesNotTurnTheFirewallOn() {
-        privateDns("one.one.one.one");
-
-        assertNull(nextCommand());
     }
 
     @Test

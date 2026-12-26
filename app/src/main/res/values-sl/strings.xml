@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Pomoč</string>
     <string name="activity_main_menu_refresh">Osveži aplikacije</string>
     <string name="activity_main_menu_always">Stalno vklopljen VPN</string>
-    <string name="activity_main_menu_dns">Blokiraj DNS</string>
     <string name="activity_main_menu_language">Jezik</string>
 
     <string name="activity_logs_menu_clear_logs">Počisti dnevnik</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Prikazane so samo aplikacije z dostopom do interneta</string>
     <string name="always_on_info">Vklopite to, da nobena aplikacija VPN ne nadomesti Eclusa Firewall.\n\n1. Dotaknite se možnosti V redu in nato zobnika ob Eclusa Firewall.\n2. Vklopite »Stalno vklopljen VPN«.\n3. Možnost »Blokiraj povezave brez omrežja VPN« pustite izklopljeno, sicer dovoljene aplikacije izgubijo dostop do interneta.</string>
-    <string name="dns_info">Blokiraj: Če ste nastavili ponudnika zasebnega strežnika DNS, npr. Cloudflare, Android ta strežnik preizkusi vsakič, ko v Eclusa Firewall spremenite dovoljenja aplikacije, in OPOZORI: »Do zasebnega strežnika DNS ni mogoče dostopati«, ker je blokiran. To opozorilo lahko brez skrbi prezrete: dovoljene aplikacije še naprej pravilno delujejo.\n\nDovoli: Sporočilo »Do zasebnega strežnika DNS ni mogoče dostopati« se ne prikaže, ko v Eclusa Firewall spremenite dovoljenja aplikacije, vendar tvegate varnost, ker lahko tudi blokirane aplikacije pošiljajo podatke navzven s poizvedbami DNS.</string>
     <string name="language_system">Jezik sistema</string>
 
     <string name="cannot_open">Ta telefon nima aplikacije ali zaslona za to</string>

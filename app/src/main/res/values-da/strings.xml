@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Hjælp</string>
     <string name="activity_main_menu_refresh">Opdater apps</string>
     <string name="activity_main_menu_always">Konstant VPN</string>
-    <string name="activity_main_menu_dns">Bloker DNS</string>
     <string name="activity_main_menu_language">Sprog</string>
 
     <string name="activity_logs_menu_clear_logs">Ryd log</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Kun apps med internetadgang vises</string>
     <string name="always_on_info">Slå dette til, så ingen VPN-app kan erstatte Eclusa Firewall.\n\n1. Tryk på OK og derefter på tandhjulet ved siden af Eclusa Firewall.\n2. Slå “Konstant VPN” til.\n3. Lad “Bloker forbindelser uden VPN” være slået fra, ellers mister de apps, du tillader, internetadgangen.</string>
-    <string name="dns_info">Bloker: Hvis du har angivet en privat DNS-udbyder, f.eks. Cloudflare, tester Android den server, hver gang du ændrer en apps tilladelser i Eclusa Firewall, og ADVARER: “Der er ikke adgang til den private DNS-server”, fordi den er blokeret. Du kan trygt ignorere advarslen: De tilladte apps virker stadig, som de skal.\n\nTillad: Meddelelsen “Der er ikke adgang til den private DNS-server” vises ikke, når du ændrer en apps tilladelser i Eclusa Firewall, men du løber en sikkerhedsrisiko, fordi selv blokerede apps kan sende data ud via DNS-opslag.</string>
     <string name="language_system">Systemets sprog</string>
 
     <string name="cannot_open">Denne telefon har ingen app eller skærm til det</string>

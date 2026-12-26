@@ -7,10 +7,10 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.WallpaperManager;
 import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
-import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -19,7 +19,6 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.database.ContentObserver;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
@@ -78,10 +77,6 @@ public class Global extends Application {
     static boolean settingsEnableBoot = true;
     static int settingsLogLevel = 0;
     static boolean settingsEnableLogcat = false;
-
-    // Settings of Android that the SDK does not name
-    private static final String PRIVATE_DNS_MODE = "private_dns_mode";
-    private static final String PRIVATE_DNS_PROVIDER = "private_dns_specifier";
 
     static final String HELP_URL = "https://github.com/njardim/Eclusa-Firewall-Android#readme";
 
@@ -145,16 +140,9 @@ public class Global extends Application {
             }
         }, packages);
 
-        // The user set or removed their private DNS provider: see blocksDns()
-        ContentObserver dns = new ContentObserver(new Handler(Looper.getMainLooper())) {
-            @Override
-            public void onChange(boolean selfChange) {
-                restartFirewall();
-            }
-        };
-        for (String setting : new String[]{PRIVATE_DNS_MODE, PRIVATE_DNS_PROVIDER}) {
-            getContentResolver().registerContentObserver(Settings.Global.getUriFor(setting), false, dns);
-        }
+        // The names in our widgets have to stay readable
+        WallpaperManager.getInstance(this).addOnColorsChangedListener(
+                (colors, which) -> updateMyWidgets(), new Handler(Looper.getMainLooper()));
 
         Logs.myLog("Global - onCreate()", 2);
 
@@ -237,33 +225,6 @@ public class Global extends Application {
     static void setSubnet(String subnet) {
         prefs().edit().putString("settingsSubnet", subnet).apply();
         restartFirewall();
-    }
-
-    //
-    // Can blocked apps look up the address of a server? They cannot connect to it in any case.
-    //
-    // If the user has set a private DNS provider, Android tests it in every VPN, and warns the user if
-    // that fails. So then we only block it if the user wants that. Otherwise nothing speaks against it.
-    //
-    static boolean blocksDns() {
-        return !hasPrivateDns() || prefs().getBoolean("settingsBlockPrivateDns", false);
-    }
-
-    static void setBlocksPrivateDns(boolean blocks) {
-        prefs().edit().putBoolean("settingsBlockPrivateDns", blocks).apply();
-        restartFirewall();
-    }
-
-    // Not with the ConnectivityManager: that needs a permission, and any app can read this
-    static boolean hasPrivateDns() {
-        ContentResolver android = mContext.getContentResolver();
-        try {
-            return "hostname".equals(Settings.Global.getString(android, PRIVATE_DNS_MODE))
-                    && !TextUtils.isEmpty(Settings.Global.getString(android, PRIVATE_DNS_PROVIDER));
-        } catch (SecurityException e) {
-            Logs.myLog("Cannot read the DNS settings: " + e, 1); // not on every phone, it seems
-            return false;
-        }
     }
 
     // Unless the user turned it off, only the user can let a new app out

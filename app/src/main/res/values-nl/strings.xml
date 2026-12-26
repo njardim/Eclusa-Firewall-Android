@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Help</string>
     <string name="activity_main_menu_refresh">Apps vernieuwen</string>
     <string name="activity_main_menu_always">Always-on VPN</string>
-    <string name="activity_main_menu_dns">DNS blokkeren</string>
     <string name="activity_main_menu_language">Taal</string>
 
     <string name="activity_logs_menu_clear_logs">Logboek wissen</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Alleen apps met internettoegang worden getoond</string>
     <string name="always_on_info">Schakel dit in, zodat geen enkele VPN-app Eclusa Firewall vervangt.\n\n1. Tik op OK en daarna op het tandwiel naast Eclusa Firewall.\n2. Schakel ‘Always-on VPN’ in.\n3. Laat ‘Verbindingen zonder VPN blokkeren’ uitgeschakeld, anders verliezen de apps die je toestaat hun internettoegang.</string>
-    <string name="dns_info">Blokkeren: Als je een privé-DNS-provider hebt ingesteld, bijv. Cloudflare, test Android die server telkens wanneer je in Eclusa Firewall de rechten van een app wijzigt en WAARSCHUWT: ‘Geen toegang tot privé-DNS-server’, omdat die geblokkeerd is. Je kunt deze waarschuwing veilig negeren: de toegestane apps blijven goed werken.\n\nToestaan: De melding ‘Geen toegang tot privé-DNS-server’ verschijnt niet wanneer je in Eclusa Firewall de rechten van een app wijzigt, maar je loopt een beveiligingsrisico, omdat zelfs geblokkeerde apps gegevens naar buiten kunnen sturen via DNS-zoekopdrachten.</string>
     <string name="language_system">Systeemtaal</string>
 
     <string name="cannot_open">Deze telefoon heeft daar geen app of scherm voor</string>

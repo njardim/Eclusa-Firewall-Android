@@ -168,16 +168,6 @@ public class ActivityMain extends AppListActivity {
                 () -> Global.prefs().edit().putBoolean("settingsAlwaysOnAsked", true).apply());
     }
 
-    // Android then warns the user each time a rule changes, so they have to know that before
-    private void blockDns() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.activity_main_menu_dns)
-                .setMessage(R.string.dns_info)
-                .setPositiveButton(R.string.dialog_block, (dialog, button) -> Global.setBlocksPrivateDns(true))
-                .setNegativeButton(R.string.dialog_allow, null)
-                .show();
-    }
-
     // Android keeps the choice, also has it in its own settings, and starts our screens again in that language
     private void chooseLanguage() {
         LocaleManager android = getSystemService(LocaleManager.class);
@@ -219,7 +209,6 @@ public class ActivityMain extends AppListActivity {
         Menu menu = popup.getMenu();
         menu.findItem(R.id.action_boot).setChecked(Global.settingsEnableBoot);
         menu.findItem(R.id.action_autofw).setChecked(Global.blocksNewApps());
-        menu.findItem(R.id.action_dns).setVisible(Global.hasPrivateDns()).setChecked(Global.blocksDns());
         menu.findItem(R.id.action_always).setChecked(ServiceFW.isAlwaysOnVpn());
         String subnet = Global.getSubnet();
         menu.findItem(R.id.action_subnet).setTitle(getString(R.string.activity_main_menu_subnet)
@@ -245,12 +234,6 @@ public class ActivityMain extends AppListActivity {
             Global.setBlocksNewApps(!Global.blocksNewApps());
             if (Global.blocksNewApps()) {
                 Global.infoMessage(this, R.string.dialog_warning, getString(R.string.notify_autofw));
-            }
-        } else if (id == R.id.action_dns) {
-            if (Global.blocksDns()) {
-                Global.setBlocksPrivateDns(false);
-            } else {
-                blockDns();
             }
         } else if (id == R.id.action_subnet) {
             enterSubnet();

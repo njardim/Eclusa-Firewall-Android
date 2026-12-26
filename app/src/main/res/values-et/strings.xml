@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Abi</string>
     <string name="activity_main_menu_refresh">Värskenda rakendusi</string>
     <string name="activity_main_menu_always">Alati sees VPN</string>
-    <string name="activity_main_menu_dns">Blokeeri DNS</string>
     <string name="activity_main_menu_language">Keel</string>
 
     <string name="activity_logs_menu_clear_logs">Tühjenda logi</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Kuvatakse ainult internetile juurdepääsuga rakendused</string>
     <string name="always_on_info">Lülitage see sisse, et ükski VPN-i rakendus ei saaks Eclusa Firewalli asendada.\n\n1. Puudutage nuppu OK ja seejärel hammasratast Eclusa Firewalli kõrval.\n2. Lülitage sisse „Alati sees VPN“.\n3. Jätke „VPN-ita ühenduste blokeerimine“ välja, muidu kaotavad lubatud rakendused juurdepääsu internetile.</string>
-    <string name="dns_info">Blokeeri: Kui olete määranud privaatse DNS-i pakkuja, nt Cloudflare, testib Android seda serverit iga kord, kui muudate Eclusa Firewallis rakenduse lubasid, ja HOIATAB: „Privaatsele DNS-serverile ei pääse juurde“, sest see on blokeeritud. Seda hoiatust võib julgelt eirata: lubatud rakendused töötavad edasi korralikult.\n\nLuba: Teadet „Privaatsele DNS-serverile ei pääse juurde“ ei kuvata, kui muudate Eclusa Firewallis rakenduse lubasid, kuid võtate turvariski, sest ka blokeeritud rakendused saavad DNS-päringute kaudu andmeid välja saata.</string>
     <string name="language_system">Süsteemi keel</string>
 
     <string name="cannot_open">Selles telefonis pole selle jaoks rakendust ega kuva</string>

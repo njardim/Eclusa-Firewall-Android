@@ -15,9 +15,6 @@
     <item android:id="@+id/action_always"
         android:title="@string/activity_main_menu_always"
         android:checkable="true" />
-    <item android:id="@+id/action_dns"
-        android:title="@string/activity_main_menu_dns"
-        android:checkable="true" />
     <item android:id="@+id/action_apps_sort"
         android:title="@string/activity_main_menu_apps_sort" />
     <item android:id="@+id/action_refresh"

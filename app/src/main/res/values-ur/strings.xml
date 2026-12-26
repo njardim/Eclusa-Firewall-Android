@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">مدد</string>
     <string name="activity_main_menu_refresh">ایپس تازہ کریں</string>
     <string name="activity_main_menu_always">ہمیشہ آن VPN</string>
-    <string name="activity_main_menu_dns">DNS بلاک کریں</string>
     <string name="activity_main_menu_language">زبان</string>
 
     <string name="activity_logs_menu_clear_logs">لاگ صاف کریں</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">صرف انٹرنیٹ تک رسائی والی ایپس دکھائی جاتی ہیں</string>
     <string name="always_on_info">اسے آن کریں تاکہ کوئی VPN ایپ Eclusa Firewall کی جگہ نہ لے سکے۔\n\n1. ٹھیک ہے پر تھپتھپائیں، پھر Eclusa Firewall کے ساتھ والے گیئر پر تھپتھپائیں۔\n2. \"ہمیشہ آن VPN\" کو آن کریں۔\n3. \"بنا VPN والے کنکشنز کو مسدود کریں\" کو آف رہنے دیں، ورنہ جن ایپس کو آپ اجازت دیتے ہیں وہ انٹرنیٹ تک رسائی کھو دیں گی۔</string>
-    <string name="dns_info">بلاک کریں: اگر آپ نے نجی DNS فراہم کنندہ سیٹ کیا ہے، مثلاً Cloudflare، تو Eclusa Firewall میں کسی ایپ کی اجازت بدلنے پر Android ہر بار اس سرور کو جانچتا ہے اور خبردار کرتا ہے: \"‏نجی DNS سرور تک رسائی حاصل نہیں کی جا سکی\"، کیونکہ وہ بلاک ہے۔ اس انتباہ کو نظر انداز کرنا محفوظ ہے: اجازت یافتہ ایپس ٹھیک سے کام کرتی رہتی ہیں۔\n\nاجازت دیں: Eclusa Firewall میں کسی ایپ کی اجازت بدلنے پر \"‏نجی DNS سرور تک رسائی حاصل نہیں کی جا سکی\" کا پیغام نظر نہیں آتا، لیکن سیکیورٹی کا خطرہ ہے، کیونکہ بلاک شدہ ایپس بھی DNS تلاش کے ذریعے ڈیٹا باہر بھیج سکتی ہیں۔</string>
     <string name="language_system">سسٹم کی زبان</string>
 
     <string name="cannot_open">اس فون میں اس کے لیے کوئی ایپ یا اسکرین نہیں ہے</string>

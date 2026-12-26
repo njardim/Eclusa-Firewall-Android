@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Ayuda</string>
     <string name="activity_main_menu_refresh">Actualizar aplicaciones</string>
     <string name="activity_main_menu_always">VPN siempre activada</string>
-    <string name="activity_main_menu_dns">Bloquear DNS</string>
     <string name="activity_main_menu_language">Idioma</string>
 
     <string name="activity_logs_menu_clear_logs">Borrar registros</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Solo se muestran las aplicaciones con acceso a Internet</string>
     <string name="always_on_info">Activa esta opción para que ninguna aplicación de VPN sustituya a Eclusa Firewall.\n\n1. Toca Aceptar y luego el engranaje junto a Eclusa Firewall.\n2. Activa «VPN siempre activada».\n3. Deja «Bloquear conexiones sin VPN» desactivado; si no, las aplicaciones que permites perderán el acceso a Internet.</string>
-    <string name="dns_info">Bloquear: Si has configurado un proveedor de DNS privado, p. ej., Cloudflare, Android prueba ese servidor cada vez que cambias los permisos de una aplicación en Eclusa Firewall y AVISA: «No se ha podido acceder al servidor DNS privado», porque está bloqueado. Puedes ignorar este aviso con seguridad: las aplicaciones permitidas siguen funcionando correctamente.\n\nPermitir: El mensaje «No se ha podido acceder al servidor DNS privado» no aparece cuando cambias los permisos de una aplicación en Eclusa Firewall, pero corres un riesgo de seguridad, porque incluso las aplicaciones bloqueadas pueden enviar datos al exterior mediante búsquedas de DNS.</string>
     <string name="language_system">Idioma del sistema</string>
 
     <string name="cannot_open">Este teléfono no tiene ninguna aplicación o pantalla para eso</string>

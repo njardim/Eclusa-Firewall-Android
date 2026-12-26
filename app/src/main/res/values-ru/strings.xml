@@ -18,7 +18,6 @@
     <string name="activity_logs_menu_share_logs">Share Logs</string>
     <string name="activity_logs_menu_refresh">Обновить</string>
     <string name="activity_main_menu_always">Постоянная VPN</string>
-    <string name="activity_main_menu_dns">Блокировать DNS</string>
     <string name="activity_main_menu_language">Язык</string>
 
     <string name="log_level_set">Выберите уровень журналирования</string>
@@ -68,7 +67,6 @@
     <string name="widget_allow">Включить доступ в интернет для этого приложения?</string>
     <string name="widget_block">Отключить доступ в интернет для этого приложения?</string>
     <string name="always_on_info">Включите это, чтобы никакое приложение VPN не заменило Eclusa Firewall.\n\n1. Нажмите ОК, а затем на шестерёнку рядом с Eclusa Firewall.\n2. Включите «Постоянная VPN».\n3. Не включайте «Блокировать соединения без VPN», иначе разрешённые приложения потеряют доступ в интернет.</string>
-    <string name="dns_info">Заблокировать: Если вы указали поставщика частного DNS, например Cloudflare, Android проверяет этот сервер каждый раз, когда вы меняете разрешения приложения в Eclusa Firewall, и ПРЕДУПРЕЖДАЕТ: «Доступа к частному DNS-серверу нет», потому что он заблокирован. Это предупреждение можно спокойно игнорировать: разрешённые приложения продолжают работать правильно.\n\nРазрешить: Сообщение «Доступа к частному DNS-серверу нет» не появляется, когда вы меняете разрешения приложения в Eclusa Firewall, но это угроза безопасности, потому что даже заблокированные приложения могут отправлять данные наружу через запросы DNS.</string>
     <string name="language_system">Язык системы</string>
 
     <string name="cannot_open">На этом телефоне нет подходящего приложения или экрана</string>

@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Օգնություն</string>
     <string name="activity_main_menu_refresh">Թարմացնել հավելվածները</string>
     <string name="activity_main_menu_always">Միշտ ակտիվ VPN</string>
-    <string name="activity_main_menu_dns">Արգելափակել DNS-ը</string>
     <string name="activity_main_menu_language">Լեզու</string>
 
     <string name="activity_logs_menu_clear_logs">Մաքրել մատյանը</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Ցուցադրվում են միայն ինտերնետից օգտվող հավելվածները</string>
     <string name="always_on_info">Միացրեք սա, որպեսզի ոչ մի VPN հավելված չփոխարինի Eclusa Firewall-ին։\n\n1. Հպեք «Եղավ» կոճակին, ապա ատամնանիվին Eclusa Firewall-ի կողքին։\n2. Միացրեք «Միշտ ակտիվ VPN»։\n3. Թողեք «Արգելափակել առանց VPN-ի միացումները» անջատված, այլապես թույլատրված հավելվածները կկորցնեն ինտերնետի հասանելիությունը։</string>
-    <string name="dns_info">Արգելափակել. Եթե մասնավոր DNS մատակարար եք ընտրել, օրինակ՝ Cloudflare, Android-ը ստուգում է այդ սերվերը ամեն անգամ, երբ Eclusa Firewall-ում փոխում եք որևէ հավելվածի թույլտվությունները, և ԶԳՈՒՇԱՑՆՈՒՄ Է՝ «Մասնավոր DNS սերվերն անհասանելի է», քանի որ այն արգելափակված է։ Կարող եք ապահով անտեսել այս զգուշացումը. թույլատրված հավելվածները շարունակում են ճիշտ աշխատել։\n\nԹույլատրել. «Մասնավոր DNS սերվերն անհասանելի է» հաղորդագրությունը չի երևա, երբ Eclusa Firewall-ում փոխեք հավելվածի թույլտվությունները, բայց դիմում եք անվտանգության ռիսկի, քանի որ նույնիսկ արգելափակված հավելվածները կարող են տվյալներ ուղարկել դուրս DNS հարցումների միջոցով։</string>
     <string name="language_system">Համակարգի լեզու</string>
 
     <string name="cannot_open">Այս հեռախոսում դրա համար հավելված կամ էկրան չկա</string>

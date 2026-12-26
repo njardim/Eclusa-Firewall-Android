@@ -8,4 +8,4 @@
     android:targetCellWidth="1"
     android:targetCellHeight="1"
     android:widgetCategory="home_screen|not_keyguard"
-    android:previewImage="@drawable/widget1_preview" />
+    android:previewImage="@mipmap/ic_launcher" />

@@ -14,7 +14,6 @@
     <string name="activity_main_menu_help">Даведка</string>
     <string name="activity_main_menu_refresh">Абнавіць праграмы</string>
     <string name="activity_main_menu_always">Заўсёды ўключаная VPN</string>
-    <string name="activity_main_menu_dns">Блакіраваць DNS</string>
     <string name="activity_main_menu_language">Мова</string>
 
     <string name="activity_logs_menu_clear_logs">Ачысціць журнал</string>
@@ -66,7 +65,6 @@
 
     <string name="InfoLoadingApps">Паказваюцца толькі праграмы з доступам да інтэрнэту</string>
     <string name="always_on_info">Уключыце гэта, каб ніякая праграма VPN не змагла замяніць Eclusa Firewall.\n\n1. Націсніце OK, а потым шасцярэньку побач з Eclusa Firewall.\n2. Уключыце «Заўсёды ўключаная VPN».\n3. Не ўключайце «Блакіраваць злучэнні без VPN», інакш дазволеныя праграмы страцяць доступ да інтэрнэту.</string>
-    <string name="dns_info">Заблакіраваць: Калі вы наладзілі прыватны DNS-сервер, напрыклад Cloudflare, Android правярае яго кожны раз, калі вы змяняеце дазволы праграмы ў Eclusa Firewall, і ПАПЯРЭДЖВАЕ: «Не ўдалося атрымаць доступ да прыватнага DNS-сервера», бо ён заблакіраваны. Гэта папярэджанне можна спакойна ігнараваць: дазволеныя праграмы працуюць як трэба.\n\nДазволіць: Паведамленне «Не ўдалося атрымаць доступ да прыватнага DNS-сервера» не з’яўляецца, калі вы змяняеце дазволы праграмы ў Eclusa Firewall, але гэта рызыка для бяспекі, бо нават заблакіраваныя праграмы могуць адпраўляць даныя вонкі праз запыты DNS.</string>
     <string name="language_system">Мова сістэмы</string>
 
     <string name="cannot_open">На гэтым тэлефоне няма праграмы або экрана для гэтага</string>
