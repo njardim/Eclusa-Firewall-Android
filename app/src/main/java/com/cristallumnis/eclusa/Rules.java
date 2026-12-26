@@ -99,14 +99,14 @@ final class Rules {
     }
 
     // The same for the apps that went while we did not run. Not for those that a restored device
-    // has yet to install, or that Android archived: they come back as the same app
+    // has yet to install
     static synchronized void forgetAllowed(Set<String> installed) {
         SharedPreferences.Editor edit = prefs().edit();
         for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
             if (entry.getKey().startsWith(RULE) && !isBlocked((Integer) entry.getValue())
                     && ((Integer) entry.getValue() != EXPECTED)) {
                 String packageName = entry.getKey().substring(RULE.length());
-                if (!installed.contains(packageName) && !isArchived(packageName)) {
+                if (!installed.contains(packageName) && isGone(packageName)) {
                     edit.remove(entry.getKey());
                 }
             }
@@ -114,16 +114,17 @@ final class Rules {
         edit.apply();
     }
 
-    // Since Android 15 the phone can remove an app that is not used, but keep its data and its icon
-    private static boolean isArchived(String packageName) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            return false;
-        }
+    // Since Android 15 the phone can archive an app that is not used: it goes, but its data and its
+    // icon stay, and it comes back as the same app. That can also happen during a scan, so this asks
+    // for both at once
+    private static boolean isGone(String packageName) {
+        long flags = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM)
+                ? PackageManager.MATCH_ARCHIVED_PACKAGES : 0;
         try {
-            return packageManager().getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(
-                    PackageManager.MATCH_ARCHIVED_PACKAGES)).getArchiveTimeMillis() > 0;
-        } catch (PackageManager.NameNotFoundException e) {
+            packageManager().getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(flags));
             return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            return true;
         }
     }
 

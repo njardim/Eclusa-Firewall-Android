@@ -102,3 +102,5 @@ The APK ends up in `app/apks`. GitHub also builds one after every merge, to try 
 ## License
 
 [Apache License 2.0](LICENSE). Files that were modified for Eclusa Firewall say so at the top.
+
+The Android robot in the pictures is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).

@@ -2,6 +2,7 @@ package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.pm.PackageInfo;
@@ -12,7 +13,8 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowApplicationPackageManager;
-import org.robolectric.util.ReflectionHelpers;
+
+import java.util.List;
 
 /** Rules belong to an app, not to a UID: Android gives the same UID to different apps. */
 public class RulesTest extends FirewallTestCase {
@@ -115,6 +117,18 @@ public class RulesTest extends FirewallTestCase {
     @Implements(className = "android.app.ApplicationPackageManager", isInAndroidSdk = false)
     public static class ShadowArchive extends ShadowApplicationPackageManager {
         static String archived;
+        static Runnable duringScan;
+
+        @Implementation
+        @Override
+        public List<PackageInfo> getInstalledPackages(int flags) {
+            List<PackageInfo> packages = super.getInstalledPackages(flags);
+            if (duringScan != null) {
+                duringScan.run();
+                duringScan = null;
+            }
+            return packages;
+        }
 
         @Implementation
         protected PackageInfo getPackageInfo(String packageName, PackageManager.PackageInfoFlags flags)
@@ -122,8 +136,6 @@ public class RulesTest extends FirewallTestCase {
             if (packageName.equals(archived) && ((flags.getValue() & PackageManager.MATCH_ARCHIVED_PACKAGES) != 0)) {
                 PackageInfo info = new PackageInfo();
                 info.packageName = packageName;
-                ReflectionHelpers.callInstanceMethod(info, "setArchiveTimeMillis",
-                        ReflectionHelpers.ClassParameter.from(long.class, 1L));
                 return info;
             }
             return super.getPackageInfo(packageName, (Object) flags);
@@ -148,7 +160,7 @@ public class RulesTest extends FirewallTestCase {
         } finally {
             ShadowArchive.archived = null;
         }
-        packageAdded("chat.app");
+        packageAdded("chat.app", true);
         waitForAppList();
 
         assertEquals(ALLOWED, rule(10200));
@@ -160,6 +172,26 @@ public class RulesTest extends FirewallTestCase {
         install("chat.app", 10200, "Chat");
         Global.getAppList();
         assertEquals(NEW, rule(10200));
+    }
+
+    /** The scan has a list without it, and then it is not archived anymore. */
+    @Test
+    @Config(minSdk = 35, shadows = ShadowArchive.class)
+    public void archivedAppKeepsItsRuleIfItComesBackDuringAScan() {
+        installAllowed("chat.app", 10200);
+        uninstall("chat.app");
+        ShadowArchive.archived = "chat.app";
+        ShadowArchive.duringScan = () -> {
+            ShadowArchive.archived = null;
+            install("chat.app", 10200, "Chat");
+        };
+
+        Global.getAppList();
+        assertNull(ShadowArchive.archived);
+        packageAdded("chat.app", true);
+        waitForAppList();
+
+        assertEquals(ALLOWED, rule(10200));
     }
 
     @Test
