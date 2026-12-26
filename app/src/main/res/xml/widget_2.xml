@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Eclusa Firewall: see LICENSE -->
+<!-- Not on the lock screen: like the tile, it must not let the blocked apps out for anybody who holds the phone -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:initialLayout="@layout/widget2_layout"
-    android:minHeight="40dp"
+    android:initialLayout="@layout/widget"
     android:minWidth="40dp"
-    android:updatePeriodMillis="600000"
-    android:configure="net.stargw.karma.Widget2Configure"
-    android:previewImage="@drawable/widget2_preview" >
-</appwidget-provider>
+    android:minHeight="40dp"
+    android:targetCellWidth="1"
+    android:targetCellHeight="1"
+    android:widgetCategory="home_screen|not_keyguard"
+    android:configure="com.cristallumnis.eclusa.Widget2Configure"
+    android:previewImage="@drawable/widget2_preview" />

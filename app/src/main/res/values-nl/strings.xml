@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Internettoegang</string>
+
+    <string name="activity_main_menu_apps_system">Systeemapps tonen</string>
+    <string name="activity_main_menu_apps_toggle">Alles toestaan/blokkeren</string>
+    <string name="activity_main_menu_apps_user">Gebruikersapps tonen</string>
+    <string name="activity_main_menu_apps_sort">Lijst sorteren</string>
+
+    <string name="activity_main_menu_boot">Aan bij opstarten</string>
+    <string name="activity_main_menu_subnet">Lokaal toestaan:&#160;</string>
+    <string name="activity_main_menu_logs">Logboek tonen</string>
+    <string name="activity_main_menu_autofw">Nieuwe apps blokkeren</string>
+    <string name="activity_main_menu_help">Help</string>
+    <string name="activity_main_menu_refresh">Apps vernieuwen</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_language">Taal</string>
+
+    <string name="activity_logs_menu_clear_logs">Logboek wissen</string>
+    <string name="activity_logs_menu_share_logs">Logboek delen</string>
+    <string name="activity_logs_menu_refresh">Vernieuwen</string>
+
+    <string name="log_level_set">Kies het logniveau</string>
+    <string name="log_level">Logniveau</string>
+    <string name="log_level_off">0 (UIT)</string>
+
+    <string name="sort_option_set">Kies de volgorde</string>
+
+    <string name="dialog_warning">Let op!</string>
+    <string name="dialog_blockAll">Alles blokkeren</string>
+    <string name="dialog_allowAll">Alles toestaan</string>
+    <string name="dialog_toggleAll">Alle apps toestaan/blokkeren</string>
+    <string name="dialog_toggleAll_message">Tik op de juiste knop om alle gebruikersapps te blokkeren of toe te staan.</string>
+    <string name="dialog_toggleAll_message_system">Tik op de juiste knop om alle systeemapps te blokkeren of toe te staan.</string>
+    <string name="dialog_subnet">Een lokaal subnet toestaan</string>
+    <string name="dialog_subnet_message">Voer hieronder een subnet in om verkeer daarheen toe te staan, ook van geblokkeerde apps:</string>
+    <string name="dialog_subnet_message2">(Dit is bedoeld voor een vertrouwd lokaal subnet. Twijfel je? Tik dan op Wissen.)</string>
+    <string name="dialog_allow">Toestaan</string>
+    <string name="dialog_block">Blokkeren</string>
+    <string name="dialog_clear">Wissen</string>
+
+    <string name="filter_text">Voer zoektekst in</string>
+
+    <string name="enable_firewall">Firewall inschakelen</string>
+    <string name="enable_firewall_message">De firewall wordt ingeschakeld en de apps die je hebt gekozen krijgen geen toegang tot internet.</string>
+    <string name="enable">Inschakelen</string>
+
+    <string name="disable_firewall">Firewall uitschakelen</string>
+    <string name="disable_firewall_message">De firewall wordt uitgeschakeld. Alle apps krijgen toegang tot internet.</string>
+    <string name="disable">Uitschakelen</string>
+
+    <string name="firewall_start_part1">Firewall UIT. Tik op</string>
+    <string name="firewall_start_part2">om hem AAN te zetten.</string>
+
+    <string name="notify_firewall_fail1">Kan de firewall niet starten! Probeer het opnieuw...</string>
+    <string name="notify_firewall_fail2" formatted="false">Kan de firewall niet starten: %s</string>
+    <string name="notify_firewall_fail3">Kan de firewall niet starten bij het opstarten! Start hem handmatig...</string>
+    <string name="notify_firewall_fail4">Kan de firewall niet starten nadat hij is beëindigd! Start hem handmatig...</string>
+    <string name="notify_autofw">Nieuwe apps worden bij de installatie geblokkeerd, totdat je ze toestaat.\n\nDit duurt even, dus een nieuwe app kan korte tijd internet bereiken.</string>
+    <string name="push_service">Bezorgt de meldingen van de meeste apps</string>
+    <string name="push_service_blocked"><annotation state="blocked">Geblokkeerd:</annotation> andere apps kunnen meldingen missen</string>
+    <string name="push_service_block">%s bezorgt de meeste meldingen van je apps. Als je dit blokkeert, krijgen apps met internettoegang mogelijk geen meldingen meer.</string>
+    <string name="widget_allow">Internettoegang voor deze app toestaan?</string>
+    <string name="widget_block">Internettoegang voor deze app blokkeren?</string>
+
+    <string name="LoadingApps">Lijst met apps laden</string>
+    <string name="cleared">Logboek gewist</string>
+
+    <string name="InfoLoadingApps">Alleen apps met internettoegang worden getoond</string>
+    <string name="always_on_info">Schakel dit in, zodat geen enkele VPN-app Eclusa Firewall vervangt.\n\n1. Tik op OK en daarna op het tandwiel naast Eclusa Firewall.\n2. Schakel ‘Always-on VPN’ in.\n3. Laat ‘Verbindingen zonder VPN blokkeren’ uitgeschakeld, anders verliezen de apps die je toestaat hun internettoegang.</string>
+    <string name="language_system">Systeemtaal</string>
+
+    <string name="cannot_open">Deze telefoon heeft daar geen app of scherm voor</string>
+    <string name="new_apps">Nieuwe apps</string>
+    <string name="new_apps_blocked">Nieuwe apps geblokkeerd</string>
+    <string name="new_apps_found">Nieuwe apps gevonden</string>
+    <string name="notify_firewall_on">De firewall is aan</string>
+    <string name="notify_firewall_off">De firewall is uit</string>
+    <string name="notify_firewall_lost">De firewall is uit! Een andere VPN heeft hem vervangen, of Android heeft hem gestopt.</string>
+    <string name="channel_state">Firewall aan of uit</string>
+    <string name="channel_problems">Problemen met de firewall</string>
+    <string name="subnet_none">Geen</string>
+    <string name="dialog_subnet_invalid">Dit is geen geldig subnet</string>
+    <string name="select_app">Kies een app</string>
+    <string name="widget_app">App in de firewall</string>
+    <string name="logs_off">De logboeken staan uit. Kies in het menu een niveau om ze aan te zetten: van 1, wat de firewall doet, tot 4, alle details.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Details</string>
+    <string name="state_allowed">Toegestaan</string>
+    <string name="state_blocked">Geblokkeerd</string>
+    <string name="activity_logs_menu_logcat">Naar Logcat schrijven</string>
+</resources>

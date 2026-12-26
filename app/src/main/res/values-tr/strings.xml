@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">İnternet erişimi</string>
+
+    <string name="activity_main_menu_apps_system">Sistem uygulamalarını göster</string>
+    <string name="activity_main_menu_apps_toggle">Tümüne izin ver/engelle</string>
+    <string name="activity_main_menu_apps_user">Kullanıcı uygulamalarını göster</string>
+    <string name="activity_main_menu_apps_sort">Listeyi sırala</string>
+
+    <string name="activity_main_menu_boot">Açılışta etkinleştir</string>
+    <string name="activity_main_menu_subnet">Yerel ağ:&#160;</string>
+    <string name="activity_main_menu_logs">Günlüğü göster</string>
+    <string name="activity_main_menu_autofw">Yeni uygulamaları engelle</string>
+    <string name="activity_main_menu_help">Yardım</string>
+    <string name="activity_main_menu_refresh">Uygulamaları yenile</string>
+    <string name="activity_main_menu_always">Her zaman açık VPN</string>
+    <string name="activity_main_menu_language">Dil</string>
+
+    <string name="activity_logs_menu_clear_logs">Günlüğü temizle</string>
+    <string name="activity_logs_menu_share_logs">Günlüğü paylaş</string>
+    <string name="activity_logs_menu_refresh">Yenile</string>
+
+    <string name="log_level_set">Günlük düzeyini seçin</string>
+    <string name="log_level">Günlük düzeyi</string>
+    <string name="log_level_off">0 (KAPALI)</string>
+
+    <string name="sort_option_set">Sırayı seçin</string>
+
+    <string name="dialog_warning">Uyarı!</string>
+    <string name="dialog_blockAll">Tümünü engelle</string>
+    <string name="dialog_allowAll">Tümüne izin ver</string>
+    <string name="dialog_toggleAll">Tüm uygulamalara izin ver/engelle</string>
+    <string name="dialog_toggleAll_message">Tüm kullanıcı uygulamalarını engellemek veya bunlara izin vermek için ilgili düğmeye dokunun.</string>
+    <string name="dialog_toggleAll_message_system">Tüm sistem uygulamalarını engellemek veya bunlara izin vermek için ilgili düğmeye dokunun.</string>
+    <string name="dialog_subnet">Yerel bir alt ağa izin ver</string>
+    <string name="dialog_subnet_message">Engellenen uygulamalardan bile bir alt ağa trafiğe izin vermek için alt ağı aşağıya girin:</string>
+    <string name="dialog_subnet_message2">(Bu, güvenilir bir yerel alt ağ içindir. Emin değilseniz Temizle\'ye dokunun.)</string>
+    <string name="dialog_allow">İzin ver</string>
+    <string name="dialog_block">Engelle</string>
+    <string name="dialog_clear">Temizle</string>
+
+    <string name="filter_text">Aranacak metni girin</string>
+
+    <string name="enable_firewall">Güvenlik duvarını aç</string>
+    <string name="enable_firewall_message">Güvenlik duvarı açılacak ve seçtiğiniz uygulamalar internete erişemeyecek.</string>
+    <string name="enable">Aç</string>
+
+    <string name="disable_firewall">Güvenlik duvarını kapat</string>
+    <string name="disable_firewall_message">Güvenlik duvarı kapatılacak. Tüm uygulamalar internete erişebilecek.</string>
+    <string name="disable">Kapat</string>
+
+    <string name="firewall_start_part1">Güvenlik duvarı KAPALI. AÇMAK için</string>
+    <string name="firewall_start_part2">simgesine dokunun.</string>
+
+    <string name="notify_firewall_fail1">Güvenlik duvarı başlatılamıyor! Tekrar deneyin...</string>
+    <string name="notify_firewall_fail2" formatted="false">Güvenlik duvarı başlatılamıyor: %s</string>
+    <string name="notify_firewall_fail3">Telefon açılırken güvenlik duvarı başlatılamadı! Elle başlatın...</string>
+    <string name="notify_firewall_fail4">Güvenlik duvarı sonlandırıldıktan sonra başlatılamadı! Elle başlatın...</string>
+    <string name="notify_autofw">Yeni uygulamalar yüklendiklerinde, siz izin verene kadar engellenir.\n\nBu biraz sürer, bu nedenle yeni bir uygulama kısa bir süre internete erişebilir.</string>
+    <string name="push_service">Çoğu uygulamanın bildirimlerini iletir</string>
+    <string name="push_service_blocked"><annotation state="blocked">Engellendi:</annotation> diğer uygulamalar bildirimleri kaçırabilir</string>
+    <string name="push_service_block">%s, uygulamalarınızın bildirimlerinin çoğunu iletir. Engellerseniz internet erişimi olan uygulamalar artık bildirim almayabilir.</string>
+    <string name="widget_allow">Bu uygulamanın internet erişimine izin verilsin mi?</string>
+    <string name="widget_block">Bu uygulamanın internet erişimi engellensin mi?</string>
+
+    <string name="LoadingApps">Uygulama listesi yükleniyor</string>
+    <string name="cleared">Günlük temizlendi</string>
+
+    <string name="InfoLoadingApps">Yalnızca internet erişimi olan uygulamalar gösterilir</string>
+    <string name="always_on_info">Hiçbir VPN uygulaması Eclusa Firewall\'un yerini almasın diye bunu açın.\n\n1. Tamam\'a, ardından Eclusa Firewall\'un yanındaki dişliye dokunun.\n2. “Her zaman açık VPN” seçeneğini açın.\n3. “VPN\'si olmayan bağlantıları engelle” seçeneğini kapalı bırakın, yoksa izin verdiğiniz uygulamalar internet erişimini kaybeder.</string>
+    <string name="language_system">Sistem dili</string>
+
+    <string name="cannot_open">Bu telefonda bunun için bir uygulama veya ekran yok</string>
+    <string name="new_apps">Yeni uygulamalar</string>
+    <string name="new_apps_blocked">Yeni uygulamalar engellendi</string>
+    <string name="new_apps_found">Yeni uygulamalar bulundu</string>
+    <string name="notify_firewall_on">Güvenlik duvarı açık</string>
+    <string name="notify_firewall_off">Güvenlik duvarı kapalı</string>
+    <string name="notify_firewall_lost">Güvenlik duvarı kapalı! Yerini başka bir VPN aldı veya Android durdurdu.</string>
+    <string name="channel_state">Güvenlik duvarı açık veya kapalı</string>
+    <string name="channel_problems">Güvenlik duvarı sorunları</string>
+    <string name="subnet_none">Yok</string>
+    <string name="dialog_subnet_invalid">Bu geçerli bir alt ağ değil</string>
+    <string name="select_app">Uygulama seçin</string>
+    <string name="widget_app">Güvenlik duvarındaki uygulama</string>
+    <string name="logs_off">Günlükler kapalı. Açmak için menüden bir düzey seçin: güvenlik duvarının yaptıkları için 1, tüm ayrıntılar için 4.</string>
+    <string name="menu">Menü</string>
+    <string name="show_details">Ayrıntılar</string>
+    <string name="state_allowed">İzin verildi</string>
+    <string name="state_blocked">Engellendi</string>
+    <string name="activity_logs_menu_logcat">Logcat\'e yaz</string>
+</resources>

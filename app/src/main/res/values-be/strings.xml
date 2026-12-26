@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Доступ да інтэрнэту</string>
+
+    <string name="activity_main_menu_apps_system">Паказаць сістэмныя праграмы</string>
+    <string name="activity_main_menu_apps_toggle">Дазволіць/заблакіраваць усе</string>
+    <string name="activity_main_menu_apps_user">Паказаць праграмы карыстальніка</string>
+    <string name="activity_main_menu_apps_sort">Сартаваць спіс</string>
+
+    <string name="activity_main_menu_boot">Уключаць пры запуску</string>
+    <string name="activity_main_menu_subnet">Лакальная сетка:&#160;</string>
+    <string name="activity_main_menu_logs">Паказаць журнал</string>
+    <string name="activity_main_menu_autofw">Блакіраваць новыя праграмы</string>
+    <string name="activity_main_menu_help">Даведка</string>
+    <string name="activity_main_menu_refresh">Абнавіць праграмы</string>
+    <string name="activity_main_menu_always">Заўсёды ўключаная VPN</string>
+    <string name="activity_main_menu_language">Мова</string>
+
+    <string name="activity_logs_menu_clear_logs">Ачысціць журнал</string>
+    <string name="activity_logs_menu_share_logs">Падзяліцца журналам</string>
+    <string name="activity_logs_menu_refresh">Абнавіць</string>
+
+    <string name="log_level_set">Выберыце ўзровень журнала</string>
+    <string name="log_level">Узровень журнала</string>
+    <string name="log_level_off">0 (ВЫКЛЮЧАНА)</string>
+
+    <string name="sort_option_set">Выберыце парадак</string>
+
+    <string name="dialog_warning">Увага!</string>
+    <string name="dialog_blockAll">Заблакіраваць усе</string>
+    <string name="dialog_allowAll">Дазволіць усе</string>
+    <string name="dialog_toggleAll">Дазволіць/заблакіраваць усе праграмы</string>
+    <string name="dialog_toggleAll_message">Каб заблакіраваць або дазволіць усе праграмы карыстальніка, націсніце адпаведную кнопку.</string>
+    <string name="dialog_toggleAll_message_system">Каб заблакіраваць або дазволіць усе сістэмныя праграмы, націсніце адпаведную кнопку.</string>
+    <string name="dialog_subnet">Дазволіць лакальную падсетку</string>
+    <string name="dialog_subnet_message">Каб дазволіць трафік у падсетку нават заблакіраваным праграмам, увядзіце яе ніжэй:</string>
+    <string name="dialog_subnet_message2">(Гэта прызначана для надзейнай лакальнай падсеткі. Калі вы не ўпэўнены, націсніце «Ачысціць».)</string>
+    <string name="dialog_allow">Дазволіць</string>
+    <string name="dialog_block">Заблакіраваць</string>
+    <string name="dialog_clear">Ачысціць</string>
+
+    <string name="filter_text">Увядзіце тэкст для пошуку</string>
+
+    <string name="enable_firewall">Уключыць брандмаўар</string>
+    <string name="enable_firewall_message">Брандмаўар будзе ўключаны, і выбраныя праграмы не будуць мець доступу да інтэрнэту.</string>
+    <string name="enable">Уключыць</string>
+
+    <string name="disable_firewall">Выключыць брандмаўар</string>
+    <string name="disable_firewall_message">Брандмаўар будзе выключаны. Усе праграмы будуць мець доступ да інтэрнэту.</string>
+    <string name="disable">Выключыць</string>
+
+    <string name="firewall_start_part1">Брандмаўар ВЫКЛЮЧАНЫ. Націсніце</string>
+    <string name="firewall_start_part2">каб УКЛЮЧЫЦЬ яго.</string>
+
+    <string name="notify_firewall_fail1">Не ўдалося запусціць брандмаўар! Паспрабуйце яшчэ раз...</string>
+    <string name="notify_firewall_fail2" formatted="false">Не ўдалося запусціць брандмаўар: %s</string>
+    <string name="notify_firewall_fail3">Не ўдалося запусціць брандмаўар пры ўключэнні тэлефона! Запусціце яго ўручную...</string>
+    <string name="notify_firewall_fail4">Не ўдалося запусціць брандмаўар пасля завяршэння! Запусціце яго ўручную...</string>
+    <string name="notify_autofw">Новыя праграмы блакіруюцца пры ўсталяванні, пакуль вы іх не дазволіце.\n\nГэта займае імгненне, таму новая праграма можа ненадоўга атрымаць доступ да інтэрнэту.</string>
+    <string name="push_service">Дастаўляе апавяшчэнні большасці праграм</string>
+    <string name="push_service_blocked"><annotation state="blocked">Заблакіравана:</annotation> іншыя праграмы могуць прапусціць апавяшчэнні</string>
+    <string name="push_service_block">%s дастаўляе большасць апавяшчэнняў вашых праграм. Калі заблакіраваць гэта, праграмы з доступам да інтэрнэту могуць перастаць атрымліваць апавяшчэнні.</string>
+    <string name="widget_allow">Дазволіць доступ да інтэрнэту для гэтай праграмы?</string>
+    <string name="widget_block">Заблакіраваць доступ да інтэрнэту для гэтай праграмы?</string>
+
+    <string name="LoadingApps">Загрузка спіса праграм</string>
+    <string name="cleared">Журнал ачышчаны</string>
+
+    <string name="InfoLoadingApps">Паказваюцца толькі праграмы з доступам да інтэрнэту</string>
+    <string name="always_on_info">Уключыце гэта, каб ніякая праграма VPN не змагла замяніць Eclusa Firewall.\n\n1. Націсніце OK, а потым шасцярэньку побач з Eclusa Firewall.\n2. Уключыце «Заўсёды ўключаная VPN».\n3. Не ўключайце «Блакіраваць злучэнні без VPN», інакш дазволеныя праграмы страцяць доступ да інтэрнэту.</string>
+    <string name="language_system">Мова сістэмы</string>
+
+    <string name="cannot_open">На гэтым тэлефоне няма праграмы або экрана для гэтага</string>
+    <string name="new_apps">Новыя праграмы</string>
+    <string name="new_apps_blocked">Новыя праграмы заблакіраваны</string>
+    <string name="new_apps_found">Знойдзены новыя праграмы</string>
+    <string name="notify_firewall_on">Брандмаўар уключаны</string>
+    <string name="notify_firewall_off">Брандмаўар выключаны</string>
+    <string name="notify_firewall_lost">Брандмаўар выключаны! Яго замяніла іншая VPN, або яго спыніў Android.</string>
+    <string name="channel_state">Брандмаўар уключаны або выключаны</string>
+    <string name="channel_problems">Праблемы з брандмаўарам</string>
+    <string name="subnet_none">Няма</string>
+    <string name="dialog_subnet_invalid">Гэта няправільная падсетка</string>
+    <string name="select_app">Выберыце праграму</string>
+    <string name="widget_app">Праграма ў брандмаўары</string>
+    <string name="logs_off">Журналы выключаны. Каб уключыць іх, выберыце ўзровень у меню: ад 1, што робіць брандмаўар, да 4, усе падрабязнасці.</string>
+    <string name="menu">Меню</string>
+    <string name="show_details">Падрабязнасці</string>
+    <string name="state_allowed">Дазволена</string>
+    <string name="state_blocked">Заблакіравана</string>
+    <string name="activity_logs_menu_logcat">Запісваць у Logcat</string>
+</resources>

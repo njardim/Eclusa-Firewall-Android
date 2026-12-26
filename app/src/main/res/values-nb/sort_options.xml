@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Apper A-Å</item>
+        <item>Tillatte apper A-Å</item>
+        <item>Blokkerte apper A-Å</item>
+    </string-array>
+</resources>

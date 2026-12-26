@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Forrit A-Ö</item>
+        <item>Leyfð forrit A-Ö</item>
+        <item>Lokuð forrit A-Ö</item>
+    </string-array>
+</resources>

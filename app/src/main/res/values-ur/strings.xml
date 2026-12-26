@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">انٹرنیٹ تک رسائی</string>
+
+    <string name="activity_main_menu_apps_system">سسٹم ایپس دیکھیں</string>
+    <string name="activity_main_menu_apps_toggle">سب کو اجازت دیں/بلاک کریں</string>
+    <string name="activity_main_menu_apps_user">صارف کی ایپس دیکھیں</string>
+    <string name="activity_main_menu_apps_sort">فہرست ترتیب دیں</string>
+
+    <string name="activity_main_menu_boot">فون آن ہونے پر شروع کریں</string>
+    <string name="activity_main_menu_subnet">مقامی نیٹ ورک:&#160;</string>
+    <string name="activity_main_menu_logs">لاگ دیکھیں</string>
+    <string name="activity_main_menu_autofw">نئی ایپس بلاک کریں</string>
+    <string name="activity_main_menu_help">مدد</string>
+    <string name="activity_main_menu_refresh">ایپس تازہ کریں</string>
+    <string name="activity_main_menu_always">ہمیشہ آن VPN</string>
+    <string name="activity_main_menu_language">زبان</string>
+
+    <string name="activity_logs_menu_clear_logs">لاگ صاف کریں</string>
+    <string name="activity_logs_menu_share_logs">لاگ شیئر کریں</string>
+    <string name="activity_logs_menu_refresh">تازہ کریں</string>
+
+    <string name="log_level_set">لاگ کی سطح منتخب کریں</string>
+    <string name="log_level">لاگ کی سطح</string>
+    <string name="log_level_off">0 (آف)</string>
+
+    <string name="sort_option_set">ترتیب منتخب کریں</string>
+
+    <string name="dialog_warning">انتباہ!</string>
+    <string name="dialog_blockAll">سب بلاک کریں</string>
+    <string name="dialog_allowAll">سب کو اجازت دیں</string>
+    <string name="dialog_toggleAll">تمام ایپس کو اجازت دیں/بلاک کریں</string>
+    <string name="dialog_toggleAll_message">صارف کی تمام ایپس کو بلاک کرنے یا اجازت دینے کے لیے مناسب بٹن پر تھپتھپائیں۔</string>
+    <string name="dialog_toggleAll_message_system">تمام سسٹم ایپس کو بلاک کرنے یا اجازت دینے کے لیے مناسب بٹن پر تھپتھپائیں۔</string>
+    <string name="dialog_subnet">مقامی سب نیٹ کو اجازت دیں</string>
+    <string name="dialog_subnet_message">بلاک کردہ ایپس سے بھی کسی سب نیٹ تک ٹریفک کی اجازت دینے کے لیے نیچے سب نیٹ درج کریں:</string>
+    <string name="dialog_subnet_message2">(یہ قابل اعتماد مقامی سب نیٹ کے لیے ہے۔ اگر آپ کو یقین نہ ہو تو \"صاف کریں\" پر تھپتھپائیں۔)</string>
+    <string name="dialog_allow">اجازت دیں</string>
+    <string name="dialog_block">بلاک کریں</string>
+    <string name="dialog_clear">صاف کریں</string>
+
+    <string name="filter_text">تلاش کے لیے متن درج کریں</string>
+
+    <string name="enable_firewall">فائر وال آن کریں</string>
+    <string name="enable_firewall_message">فائر وال آن ہو جائے گا اور آپ کی منتخب کردہ ایپس انٹرنیٹ تک رسائی حاصل نہیں کر سکیں گی۔</string>
+    <string name="enable">آن کریں</string>
+
+    <string name="disable_firewall">فائر وال آف کریں</string>
+    <string name="disable_firewall_message">فائر وال آف ہو جائے گا۔ تمام ایپس انٹرنیٹ تک رسائی حاصل کر سکیں گی۔</string>
+    <string name="disable">آف کریں</string>
+
+    <string name="firewall_start_part1">فائر وال آف ہے۔ آن کرنے کے لیے</string>
+    <string name="firewall_start_part2">پر تھپتھپائیں۔</string>
+
+    <string name="notify_firewall_fail1">فائر وال شروع نہیں ہو سکا! دوبارہ کوشش کریں...</string>
+    <string name="notify_firewall_fail2" formatted="false">فائر وال شروع نہیں ہو سکا: %s</string>
+    <string name="notify_firewall_fail3">فون آن ہونے پر فائر وال شروع نہیں ہو سکا! اسے خود شروع کریں...</string>
+    <string name="notify_firewall_fail4">بند ہونے کے بعد فائر وال شروع نہیں ہو سکا! اسے خود شروع کریں...</string>
+    <string name="notify_autofw">نئی ایپس انسٹال ہوتے ہی بلاک ہو جاتی ہیں، جب تک آپ انہیں اجازت نہ دیں۔\n\nاس میں تھوڑا وقت لگتا ہے، اس لیے نئی ایپ مختصر وقت کے لیے انٹرنیٹ تک پہنچ سکتی ہے۔</string>
+    <string name="push_service">زیادہ تر ایپس کی اطلاعات پہنچاتا ہے</string>
+    <string name="push_service_blocked"><annotation state="blocked">بلاک شدہ:</annotation> دوسری ایپس کی اطلاعات رہ سکتی ہیں</string>
+    <string name="push_service_block">%s آپ کی ایپس کی زیادہ تر اطلاعات پہنچاتا ہے۔ اگر آپ اسے بلاک کریں تو انٹرنیٹ تک رسائی والی ایپس کو اطلاعات ملنا بند ہو سکتی ہیں۔</string>
+    <string name="widget_allow">کیا اس ایپ کو انٹرنیٹ تک رسائی کی اجازت دینی ہے؟</string>
+    <string name="widget_block">کیا اس ایپ کی انٹرنیٹ تک رسائی بلاک کرنی ہے؟</string>
+
+    <string name="LoadingApps">ایپس کی فہرست لوڈ ہو رہی ہے</string>
+    <string name="cleared">لاگ صاف ہو گیا</string>
+
+    <string name="InfoLoadingApps">صرف انٹرنیٹ تک رسائی والی ایپس دکھائی جاتی ہیں</string>
+    <string name="always_on_info">اسے آن کریں تاکہ کوئی VPN ایپ Eclusa Firewall کی جگہ نہ لے سکے۔\n\n1. ٹھیک ہے پر تھپتھپائیں، پھر Eclusa Firewall کے ساتھ والے گیئر پر تھپتھپائیں۔\n2. \"ہمیشہ آن VPN\" کو آن کریں۔\n3. \"بنا VPN والے کنکشنز کو مسدود کریں\" کو آف رہنے دیں، ورنہ جن ایپس کو آپ اجازت دیتے ہیں وہ انٹرنیٹ تک رسائی کھو دیں گی۔</string>
+    <string name="language_system">سسٹم کی زبان</string>
+
+    <string name="cannot_open">اس فون میں اس کے لیے کوئی ایپ یا اسکرین نہیں ہے</string>
+    <string name="new_apps">نئی ایپس</string>
+    <string name="new_apps_blocked">نئی ایپس بلاک ہو گئیں</string>
+    <string name="new_apps_found">نئی ایپس ملیں</string>
+    <string name="notify_firewall_on">فائر وال آن ہے</string>
+    <string name="notify_firewall_off">فائر وال آف ہے</string>
+    <string name="notify_firewall_lost">فائر وال آف ہے! کسی دوسرے VPN نے اس کی جگہ لے لی یا Android نے اسے روک دیا۔</string>
+    <string name="channel_state">فائر وال آن یا آف</string>
+    <string name="channel_problems">فائر وال کے مسائل</string>
+    <string name="subnet_none">کوئی نہیں</string>
+    <string name="dialog_subnet_invalid">یہ درست سب نیٹ نہیں ہے</string>
+    <string name="select_app">ایپ منتخب کریں</string>
+    <string name="widget_app">فائر وال میں ایپ</string>
+    <string name="logs_off">لاگز آف ہیں۔ انہیں آن کرنے کے لیے مینو میں ایک سطح منتخب کریں: 1 یعنی فائر وال کیا کرتا ہے، سے 4 یعنی تمام تفصیلات تک۔</string>
+    <string name="menu">مینو</string>
+    <string name="show_details">تفصیلات</string>
+    <string name="state_allowed">اجازت ہے</string>
+    <string name="state_blocked">بلاک ہے</string>
+    <string name="activity_logs_menu_logcat">Logcat میں لکھیں</string>
+</resources>

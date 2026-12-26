@@ -1,0 +1,57 @@
+<!-- Modified for Eclusa Firewall: see LICENSE -->
+<resources>
+
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorAccent">@color/brand</item>
+        <item name="android:colorBackgroundFloating">@color/floating</item>
+        <item name="android:alertDialogTheme">@style/AppDialog</item>
+    </style>
+
+    <style name="AppDialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/brand</item>
+        <item name="android:colorBackgroundFloating">@color/floating</item>
+        <item name="android:dialogCornerRadius">16dp</item>
+    </style>
+
+    <!-- See ActivityConfirm -->
+    <style name="OnlyDialog" parent="AppTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- The name in a widget, on a dark and on a light wallpaper: see StateWidget -->
+    <style name="NameOnDark">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:shadowColor">#D0000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">6</item>
+    </style>
+
+    <style name="NameOnLight">
+        <item name="android:textColor">#DD000000</item>
+    </style>
+
+    <!-- See dialog_subnet -->
+    <style name="SubnetNumber">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:digits">0123456789</item>
+        <item name="android:gravity">center</item>
+        <item name="android:inputType">number</item>
+        <item name="android:minWidth">44dp</item>
+        <item name="android:selectAllOnFocus">true</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="SubnetSeparator">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+</resources>

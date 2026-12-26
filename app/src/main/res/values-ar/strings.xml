@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">الوصول إلى الإنترنت</string>
+
+    <string name="activity_main_menu_apps_system">عرض تطبيقات النظام</string>
+    <string name="activity_main_menu_apps_toggle">السماح للكل/حظر الكل</string>
+    <string name="activity_main_menu_apps_user">عرض تطبيقات المستخدم</string>
+    <string name="activity_main_menu_apps_sort">ترتيب القائمة</string>
+
+    <string name="activity_main_menu_boot">التشغيل عند بدء الهاتف</string>
+    <string name="activity_main_menu_subnet">الشبكة المحلية:&#160;</string>
+    <string name="activity_main_menu_logs">عرض السجل</string>
+    <string name="activity_main_menu_autofw">حظر التطبيقات الجديدة</string>
+    <string name="activity_main_menu_help">مساعدة</string>
+    <string name="activity_main_menu_refresh">تحديث التطبيقات</string>
+    <string name="activity_main_menu_always">شبكة VPN قيد التشغيل دائمًا</string>
+    <string name="activity_main_menu_language">اللغة</string>
+
+    <string name="activity_logs_menu_clear_logs">مسح السجل</string>
+    <string name="activity_logs_menu_share_logs">مشاركة السجل</string>
+    <string name="activity_logs_menu_refresh">تحديث</string>
+
+    <string name="log_level_set">اختر مستوى السجل</string>
+    <string name="log_level">مستوى السجل</string>
+    <string name="log_level_off">0 (متوقف)</string>
+
+    <string name="sort_option_set">اختر الترتيب</string>
+
+    <string name="dialog_warning">تحذير!</string>
+    <string name="dialog_blockAll">حظر الكل</string>
+    <string name="dialog_allowAll">السماح للكل</string>
+    <string name="dialog_toggleAll">السماح لكل التطبيقات/حظرها</string>
+    <string name="dialog_toggleAll_message">لحظر كل تطبيقات المستخدم أو السماح لها، انقر على الزر المناسب.</string>
+    <string name="dialog_toggleAll_message_system">لحظر كل تطبيقات النظام أو السماح لها، انقر على الزر المناسب.</string>
+    <string name="dialog_subnet">السماح بشبكة فرعية محلية</string>
+    <string name="dialog_subnet_message">للسماح بالاتصال بشبكة فرعية حتى من التطبيقات المحظورة، أدخل الشبكة الفرعية أدناه:</string>
+    <string name="dialog_subnet_message2">(هذا الخيار مخصص لشبكة فرعية محلية موثوق بها. إذا لم تكن متأكدًا، فانقر على \"مسح\".)</string>
+    <string name="dialog_allow">سماح</string>
+    <string name="dialog_block">حظر</string>
+    <string name="dialog_clear">مسح</string>
+
+    <string name="filter_text">أدخل نص البحث</string>
+
+    <string name="enable_firewall">تشغيل جدار الحماية</string>
+    <string name="enable_firewall_message">سيتم تشغيل جدار الحماية ولن تتمكن التطبيقات التي اخترتها من الوصول إلى الإنترنت.</string>
+    <string name="enable">تشغيل</string>
+
+    <string name="disable_firewall">إيقاف جدار الحماية</string>
+    <string name="disable_firewall_message">سيتم إيقاف جدار الحماية. ستتمكن كل التطبيقات من الوصول إلى الإنترنت.</string>
+    <string name="disable">إيقاف</string>
+
+    <string name="firewall_start_part1">جدار الحماية متوقف. انقر على</string>
+    <string name="firewall_start_part2">لتشغيله.</string>
+
+    <string name="notify_firewall_fail1">تعذّر تشغيل جدار الحماية! حاول مرة أخرى...</string>
+    <string name="notify_firewall_fail2" formatted="false">تعذّر تشغيل جدار الحماية: %s</string>
+    <string name="notify_firewall_fail3">تعذّر تشغيل جدار الحماية عند بدء الهاتف! شغّله يدويًا...</string>
+    <string name="notify_firewall_fail4">تعذّر تشغيل جدار الحماية بعد إنهائه! شغّله يدويًا...</string>
+    <string name="notify_autofw">يتم حظر التطبيقات الجديدة عند تثبيتها إلى أن تسمح لها.\n\nيستغرق ذلك لحظات، لذا قد يصل تطبيق جديد إلى الإنترنت لفترة قصيرة.</string>
+    <string name="push_service">يسلّم إشعارات معظم التطبيقات</string>
+    <string name="push_service_blocked"><annotation state="blocked">محظور:</annotation> قد تفوت الإشعارات تطبيقات أخرى</string>
+    <string name="push_service_block">%s يسلّم معظم إشعارات تطبيقاتك. إذا حظرته، فقد تتوقف التطبيقات التي لها وصول إلى الإنترنت عن تلقي الإشعارات.</string>
+    <string name="widget_allow">هل تريد السماح لهذا التطبيق بالوصول إلى الإنترنت؟</string>
+    <string name="widget_block">هل تريد حظر وصول هذا التطبيق إلى الإنترنت؟</string>
+
+    <string name="LoadingApps">جارٍ تحميل قائمة التطبيقات</string>
+    <string name="cleared">تم مسح السجل</string>
+
+    <string name="InfoLoadingApps">تظهر فقط التطبيقات التي لديها إذن الوصول إلى الإنترنت</string>
+    <string name="always_on_info">فعّل هذا الخيار حتى لا يحل أي تطبيق VPN محل Eclusa Firewall.\n\n1. انقر على \"حسنًا\"، ثم على رمز الترس بجانب Eclusa Firewall.\n2. فعّل \"شبكة VPN قيد التشغيل دائمًا\".\n3. اترك \"حظر أي اتصالات بدون شبكة VPN\" غير مفعّل، وإلا ستفقد التطبيقات المسموح لها الوصول إلى الإنترنت.</string>
+    <string name="language_system">لغة النظام</string>
+
+    <string name="cannot_open">لا يتوفر على هذا الهاتف تطبيق أو شاشة لذلك</string>
+    <string name="new_apps">تطبيقات جديدة</string>
+    <string name="new_apps_blocked">تم حظر تطبيقات جديدة</string>
+    <string name="new_apps_found">تم العثور على تطبيقات جديدة</string>
+    <string name="notify_firewall_on">جدار الحماية قيد التشغيل</string>
+    <string name="notify_firewall_off">جدار الحماية متوقف</string>
+    <string name="notify_firewall_lost">جدار الحماية متوقف! حلّت محله شبكة VPN أخرى أو أوقفه Android.</string>
+    <string name="channel_state">تشغيل جدار الحماية أو إيقافه</string>
+    <string name="channel_problems">مشاكل في جدار الحماية</string>
+    <string name="subnet_none">لا شيء</string>
+    <string name="dialog_subnet_invalid">هذه ليست شبكة فرعية صالحة</string>
+    <string name="select_app">اختر تطبيقًا</string>
+    <string name="widget_app">تطبيق في جدار الحماية</string>
+    <string name="logs_off">السجلات متوقفة. لتشغيلها، اختر مستوى من القائمة: من 1، أي ما يفعله جدار الحماية، إلى 4، أي كل التفاصيل.</string>
+    <string name="menu">القائمة</string>
+    <string name="show_details">التفاصيل</string>
+    <string name="state_allowed">مسموح</string>
+    <string name="state_blocked">محظور</string>
+    <string name="activity_logs_menu_logcat">الكتابة إلى Logcat</string>
+</resources>

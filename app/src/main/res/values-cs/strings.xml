@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Přístup k internetu</string>
+
+    <string name="activity_main_menu_apps_system">Zobrazit systémové aplikace</string>
+    <string name="activity_main_menu_apps_toggle">Povolit/blokovat vše</string>
+    <string name="activity_main_menu_apps_user">Zobrazit uživatelské aplikace</string>
+    <string name="activity_main_menu_apps_sort">Seřadit seznam</string>
+
+    <string name="activity_main_menu_boot">Zapnout po spuštění</string>
+    <string name="activity_main_menu_subnet">Místní síť:&#160;</string>
+    <string name="activity_main_menu_logs">Zobrazit protokol</string>
+    <string name="activity_main_menu_autofw">Blokovat nové aplikace</string>
+    <string name="activity_main_menu_help">Nápověda</string>
+    <string name="activity_main_menu_refresh">Obnovit aplikace</string>
+    <string name="activity_main_menu_always">Trvalá síť VPN</string>
+    <string name="activity_main_menu_language">Jazyk</string>
+
+    <string name="activity_logs_menu_clear_logs">Vymazat protokol</string>
+    <string name="activity_logs_menu_share_logs">Sdílet protokol</string>
+    <string name="activity_logs_menu_refresh">Obnovit</string>
+
+    <string name="log_level_set">Vyberte úroveň protokolu</string>
+    <string name="log_level">Úroveň protokolu</string>
+    <string name="log_level_off">0 (VYPNUTO)</string>
+
+    <string name="sort_option_set">Vyberte pořadí</string>
+
+    <string name="dialog_warning">Upozornění!</string>
+    <string name="dialog_blockAll">Blokovat vše</string>
+    <string name="dialog_allowAll">Povolit vše</string>
+    <string name="dialog_toggleAll">Povolit/blokovat všechny aplikace</string>
+    <string name="dialog_toggleAll_message">Chcete-li blokovat nebo povolit všechny uživatelské aplikace, klepněte na příslušné tlačítko.</string>
+    <string name="dialog_toggleAll_message_system">Chcete-li blokovat nebo povolit všechny systémové aplikace, klepněte na příslušné tlačítko.</string>
+    <string name="dialog_subnet">Povolit místní podsíť</string>
+    <string name="dialog_subnet_message">Chcete-li povolit provoz do podsítě i blokovaným aplikacím, zadejte ji níže:</string>
+    <string name="dialog_subnet_message2">(Určeno pro důvěryhodnou místní podsíť. Pokud si nejste jistí, klepněte na Vymazat.)</string>
+    <string name="dialog_allow">Povolit</string>
+    <string name="dialog_block">Blokovat</string>
+    <string name="dialog_clear">Vymazat</string>
+
+    <string name="filter_text">Zadejte hledaný text</string>
+
+    <string name="enable_firewall">Zapnout firewall</string>
+    <string name="enable_firewall_message">Firewall se zapne a vybrané aplikace nebudou mít přístup k internetu.</string>
+    <string name="enable">Zapnout</string>
+
+    <string name="disable_firewall">Vypnout firewall</string>
+    <string name="disable_firewall_message">Firewall se vypne. Všechny aplikace budou mít přístup k internetu.</string>
+    <string name="disable">Vypnout</string>
+
+    <string name="firewall_start_part1">Firewall je VYPNUTÝ. Klepnutím na</string>
+    <string name="firewall_start_part2">ho ZAPNETE.</string>
+
+    <string name="notify_firewall_fail1">Firewall nelze spustit! Zkuste to znovu...</string>
+    <string name="notify_firewall_fail2" formatted="false">Firewall nelze spustit: %s</string>
+    <string name="notify_firewall_fail3">Firewall se po zapnutí telefonu nepodařilo spustit! Spusťte ho ručně...</string>
+    <string name="notify_firewall_fail4">Firewall se po ukončení nepodařilo spustit! Spusťte ho ručně...</string>
+    <string name="notify_autofw">Nové aplikace se po instalaci blokují, dokud je nepovolíte.\n\nChvíli to trvá, takže nová aplikace může mít krátce přístup k internetu.</string>
+    <string name="push_service">Doručuje oznámení většiny aplikací</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokováno:</annotation> jiným aplikacím mohou chybět oznámení</string>
+    <string name="push_service_block">%s doručuje většinu oznámení vašich aplikací. Pokud položku zablokujete, aplikace s přístupem k internetu mohou přestat dostávat oznámení.</string>
+    <string name="widget_allow">Povolit této aplikaci přístup k internetu?</string>
+    <string name="widget_block">Blokovat této aplikaci přístup k internetu?</string>
+
+    <string name="LoadingApps">Načítání seznamu aplikací</string>
+    <string name="cleared">Protokol vymazán</string>
+
+    <string name="InfoLoadingApps">Zobrazují se jen aplikace s přístupem k internetu</string>
+    <string name="always_on_info">Zapněte tuto možnost, aby Eclusa Firewall nemohla nahradit žádná aplikace VPN.\n\n1. Klepněte na OK a potom na ozubené kolo vedle Eclusa Firewall.\n2. Zapněte „Trvalá síť VPN“.\n3. „Blokovat připojení bez VPN“ nechte vypnuté, jinak povolené aplikace ztratí přístup k internetu.</string>
+    <string name="language_system">Jazyk systému</string>
+
+    <string name="cannot_open">Tento telefon na to nemá aplikaci ani obrazovku</string>
+    <string name="new_apps">Nové aplikace</string>
+    <string name="new_apps_blocked">Nové aplikace zablokovány</string>
+    <string name="new_apps_found">Nalezeny nové aplikace</string>
+    <string name="notify_firewall_on">Firewall je zapnutý</string>
+    <string name="notify_firewall_off">Firewall je vypnutý</string>
+    <string name="notify_firewall_lost">Firewall je vypnutý! Nahradila ho jiná VPN nebo ho zastavil Android.</string>
+    <string name="channel_state">Firewall zapnutý nebo vypnutý</string>
+    <string name="channel_problems">Problémy s firewallem</string>
+    <string name="subnet_none">Žádná</string>
+    <string name="dialog_subnet_invalid">Toto není platná podsíť</string>
+    <string name="select_app">Vyberte aplikaci</string>
+    <string name="widget_app">Aplikace ve firewallu</string>
+    <string name="logs_off">Protokoly jsou vypnuté. Chcete-li je zapnout, vyberte v nabídce úroveň: od 1, co firewall dělá, po 4, všechny podrobnosti.</string>
+    <string name="menu">Nabídka</string>
+    <string name="show_details">Podrobnosti</string>
+    <string name="state_allowed">Povoleno</string>
+    <string name="state_blocked">Blokováno</string>
+    <string name="activity_logs_menu_logcat">Zapisovat do Logcatu</string>
+</resources>

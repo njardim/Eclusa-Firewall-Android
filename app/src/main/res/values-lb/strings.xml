@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Internetzougang</string>
+
+    <string name="activity_main_menu_apps_system">System-Appen uweisen</string>
+    <string name="activity_main_menu_apps_toggle">Alles erlaben/spären</string>
+    <string name="activity_main_menu_apps_user">Benotzer-Appen uweisen</string>
+    <string name="activity_main_menu_apps_sort">Lëscht zortéieren</string>
+
+    <string name="activity_main_menu_boot">Beim Start aschalten</string>
+    <string name="activity_main_menu_subnet">Lokaalt Netz:&#160;</string>
+    <string name="activity_main_menu_logs">Protokoll uweisen</string>
+    <string name="activity_main_menu_autofw">Nei Appen spären</string>
+    <string name="activity_main_menu_help">Hëllef</string>
+    <string name="activity_main_menu_refresh">Appen aktualiséieren</string>
+    <string name="activity_main_menu_always">Always-on VPN</string>
+    <string name="activity_main_menu_language">Sprooch</string>
+
+    <string name="activity_logs_menu_clear_logs">Protokoll läschen</string>
+    <string name="activity_logs_menu_share_logs">Protokoll deelen</string>
+    <string name="activity_logs_menu_refresh">Aktualiséieren</string>
+
+    <string name="log_level_set">Protokollstuf auswielen</string>
+    <string name="log_level">Protokollstuf</string>
+    <string name="log_level_off">0 (AUS)</string>
+
+    <string name="sort_option_set">Reiefolleg auswielen</string>
+
+    <string name="dialog_warning">Opgepasst!</string>
+    <string name="dialog_blockAll">Alles spären</string>
+    <string name="dialog_allowAll">Alles erlaben</string>
+    <string name="dialog_toggleAll">All Appen erlaben/spären</string>
+    <string name="dialog_toggleAll_message">Fir all Benotzer-Appen ze spären oder z\'erlaben, tippt op de passende Knäppchen.</string>
+    <string name="dialog_toggleAll_message_system">Fir all System-Appen ze spären oder z\'erlaben, tippt op de passende Knäppchen.</string>
+    <string name="dialog_subnet">E lokaalt Subnetz erlaben</string>
+    <string name="dialog_subnet_message">Fir de Verkéier an e Subnetz och vu gespaarten Appen aus z\'erlaben, gitt et hei drënner an:</string>
+    <string name="dialog_subnet_message2">(Dëst ass fir e vertrauenswierdegt lokaalt Subnetz geduecht. Wann Dir Iech net sécher sidd, tippt op Läschen.)</string>
+    <string name="dialog_allow">Erlaben</string>
+    <string name="dialog_block">Spären</string>
+    <string name="dialog_clear">Läschen</string>
+
+    <string name="filter_text">Text fir ze sichen aginn</string>
+
+    <string name="enable_firewall">Firewall aschalten</string>
+    <string name="enable_firewall_message">D\'Firewall gëtt ageschalt an déi Appen, déi Dir ausgewielt hutt, kënnen net op den Internet zougräifen.</string>
+    <string name="enable">Aschalten</string>
+
+    <string name="disable_firewall">Firewall ausschalten</string>
+    <string name="disable_firewall_message">D\'Firewall gëtt ausgeschalt. All Appen kënnen op den Internet zougräifen.</string>
+    <string name="disable">Ausschalten</string>
+
+    <string name="firewall_start_part1">Firewall ass AUS. Tippt op</string>
+    <string name="firewall_start_part2">fir se ANZESCHALTEN.</string>
+
+    <string name="notify_firewall_fail1">D\'Firewall konnt net gestart ginn! Probéiert nach eng Kéier...</string>
+    <string name="notify_firewall_fail2" formatted="false">D\'Firewall konnt net gestart ginn: %s</string>
+    <string name="notify_firewall_fail3">D\'Firewall konnt beim Start vum Telefon net gestart ginn! Start se manuell...</string>
+    <string name="notify_firewall_fail4">D\'Firewall konnt no hirem Ofbroch net gestart ginn! Start se manuell...</string>
+    <string name="notify_autofw">Nei Appen gi bei der Installatioun gespaart, bis Dir se erlaabt.\n\nDat dauert e Moment, dofir kann eng nei App kuerz op den Internet zougräifen.</string>
+    <string name="push_service">Liwwert d\'Notifikatioune vun de meeschten Appen</string>
+    <string name="push_service_blocked"><annotation state="blocked">Gespaart:</annotation> aner Appe kënnen Notifikatioune verpassen</string>
+    <string name="push_service_block">%s liwwert déi meescht Notifikatioune vun Ären Appen. Wann Dir et spaart, kréien Appe mat Internetzougang eventuell keng Notifikatioune méi.</string>
+    <string name="widget_allow">Internetzougang fir dës App erlaben?</string>
+    <string name="widget_block">Internetzougang fir dës App spären?</string>
+
+    <string name="LoadingApps">D\'Lëscht vun den Appe gëtt gelueden</string>
+    <string name="cleared">Protokoll geläscht</string>
+
+    <string name="InfoLoadingApps">Nëmmen Appe mat Internetzougang ginn ugewisen</string>
+    <string name="always_on_info">Schalt dëst an, fir datt keng VPN-App Eclusa Firewall ersetzt.\n\n1. Tippt op OK an dann op d\'Zännrad nieft Eclusa Firewall.\n2. Schalt „Always-on VPN“ an.\n3. Loosst „Block connections without VPN“ ausgeschalt, soss verléieren déi erlaabten Appen den Internetzougang.</string>
+    <string name="language_system">Systemsprooch</string>
+
+    <string name="cannot_open">Dësen Telefon huet dofir keng App a keen Ecran</string>
+    <string name="new_apps">Nei Appen</string>
+    <string name="new_apps_blocked">Nei Appe gespaart</string>
+    <string name="new_apps_found">Nei Appe fonnt</string>
+    <string name="notify_firewall_on">D\'Firewall ass un</string>
+    <string name="notify_firewall_off">D\'Firewall ass aus</string>
+    <string name="notify_firewall_lost">D\'Firewall ass aus! En anere VPN huet se ersat oder Android huet se gestoppt.</string>
+    <string name="channel_state">Firewall un oder aus</string>
+    <string name="channel_problems">Problemer mat der Firewall</string>
+    <string name="subnet_none">Keent</string>
+    <string name="dialog_subnet_invalid">Dëst ass kee gültegt Subnetz</string>
+    <string name="select_app">App auswielen</string>
+    <string name="widget_app">App an der Firewall</string>
+    <string name="logs_off">D\'Protokoller sinn ausgeschalt. Fir se anzeschalten, wielt eng Stuf am Menü: vun 1, wat d\'Firewall mécht, bis 4, all Detailer.</string>
+    <string name="menu">Menü</string>
+    <string name="show_details">Detailer</string>
+    <string name="state_allowed">Erlaabt</string>
+    <string name="state_blocked">Gespaart</string>
+    <string name="activity_logs_menu_logcat">A Logcat schreiwen</string>
+</resources>

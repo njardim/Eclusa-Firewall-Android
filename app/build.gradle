@@ -1,41 +1,72 @@
-apply plugin: 'com.android.application'
+// Modified for Eclusa Firewall: see LICENSE
+import com.android.build.api.artifact.SingleArtifact
+
+plugins {
+    id 'com.android.application'
+}
+
+// The one place to change it. Android compares the version code: 1.0 is 100, 1.1 is 101
+def appVersion = '1.0'
 
 android {
-    compileSdkVersion 29
-    lintOptions {abortOnError false}
+    namespace = 'com.cristallumnis.eclusa'
+    compileSdk = 37
 
     defaultConfig {
-        applicationId "net.stargw.fok"
-        minSdkVersion 21
-        targetSdkVersion 29
-        versionCode 66
-        versionName "66"
+        applicationId = 'com.cristallumnis.eclusa'
+        minSdk = 34
+        targetSdk = 37
+        versionCode = appVersion.tokenize('.').with { it[0].toInteger() * 100 + it[1].toInteger() }
+        versionName = appVersion
     }
+    // Leaves out what we do not use of the libraries, which is nearly all of them
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    namespace 'net.stargw.karma'
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            outputFileName = "${applicationId}-${variant.buildType.name}-v${defaultConfig.versionName}.apk"
-            Task swTask = project.task("zzz${variant.name}", type: Copy) {
-                from output.outputFile.getParent()
-                into file("apks")
-                include output.outputFileName
-                rename(output.outputFileName, output.outputFileName)
-
+    // One version of each language, a new translation has to be here too. The libraries bring others, such as pt-BR
+    androidResources {
+        generateLocaleConfig = true // tells Android, and the language menu, which ones there are
+        localeFilters += ['en', 'ar', 'az', 'be', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'es', 'et', 'fi', 'fr', 'ga',
+                          'hi', 'hr', 'hu', 'hy', 'in', 'is', 'it', 'ja', 'ka', 'lb', 'lt', 'lv', 'mk', 'mr', 'mt', 'nb', 'nl',
+                          'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'te', 'tr', 'uk', 'ur', 'vi', 'zh']
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                maxParallelForks = Math.max(1, Runtime.runtime.availableProcessors().intdiv(2))
+                // Robolectric needs these since Java 17
+                jvmArgs '--add-opens=java.base/java.lang=ALL-UNNAMED',
+                        '--add-opens=java.base/java.io=ALL-UNNAMED',
+                        '--add-opens=java.base/java.util=ALL-UNNAMED'
             }
-            variant.assemble.finalizedBy(swTask)
+        }
+    }
+}
+
+// Copy every APK to the apks folder, with a name that says what it is
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def suffix = variant.name.capitalize()
+        def copyApk = tasks.register("copy${suffix}Apk", Copy) {
+            from variant.artifacts.get(SingleArtifact.APK.INSTANCE)
+            include '*.apk'
+            into 'apks'
+            rename { "${variant.applicationId.get()}-${variant.name}-v${android.defaultConfig.versionName}.apk" }
+        }
+        tasks.matching { it.name == "assemble${suffix}" }.configureEach {
+            finalizedBy copyApk
         }
     }
 }
 
 dependencies {
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
-    testImplementation 'junit:junit:4.12'
-    implementation 'androidx.appcompat:appcompat:1.0.0'
+    implementation 'androidx.core:core:1.17.0'
 
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
 }

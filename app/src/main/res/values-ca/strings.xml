@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Accés a Internet</string>
+
+    <string name="activity_main_menu_apps_system">Mostra les aplicacions del sistema</string>
+    <string name="activity_main_menu_apps_toggle">Permet/bloqueja-ho tot</string>
+    <string name="activity_main_menu_apps_user">Mostra les aplicacions de l\'usuari</string>
+    <string name="activity_main_menu_apps_sort">Ordena la llista</string>
+
+    <string name="activity_main_menu_boot">Activa en arrencar</string>
+    <string name="activity_main_menu_subnet">Permet la xarxa local:&#160;</string>
+    <string name="activity_main_menu_logs">Mostra els registres</string>
+    <string name="activity_main_menu_autofw">Bloqueja les aplicacions noves</string>
+    <string name="activity_main_menu_help">Ajuda</string>
+    <string name="activity_main_menu_refresh">Actualitza les aplicacions</string>
+    <string name="activity_main_menu_always">VPN sempre activada</string>
+    <string name="activity_main_menu_language">Idioma</string>
+
+    <string name="activity_logs_menu_clear_logs">Esborra els registres</string>
+    <string name="activity_logs_menu_share_logs">Comparteix els registres</string>
+    <string name="activity_logs_menu_refresh">Actualitza</string>
+
+    <string name="log_level_set">Trieu el nivell de registre</string>
+    <string name="log_level">Nivell de registre</string>
+    <string name="log_level_off">0 (DESACTIVAT)</string>
+
+    <string name="sort_option_set">Trieu l\'ordre</string>
+
+    <string name="dialog_warning">Atenció!</string>
+    <string name="dialog_blockAll">Bloqueja-ho tot</string>
+    <string name="dialog_allowAll">Permet-ho tot</string>
+    <string name="dialog_toggleAll">Permet/bloqueja totes les aplicacions</string>
+    <string name="dialog_toggleAll_message">Per bloquejar o permetre totes les aplicacions de l\'usuari, toqueu el botó corresponent.</string>
+    <string name="dialog_toggleAll_message_system">Per bloquejar o permetre totes les aplicacions del sistema, toqueu el botó corresponent.</string>
+    <string name="dialog_subnet">Permet una subxarxa local</string>
+    <string name="dialog_subnet_message">Per permetre el trànsit cap a una subxarxa, fins i tot de les aplicacions bloquejades, escriviu-la a sota:</string>
+    <string name="dialog_subnet_message2">(És per a una subxarxa local de confiança. Si no n\'esteu segurs, toqueu Esborra.)</string>
+    <string name="dialog_allow">Permet</string>
+    <string name="dialog_block">Bloqueja</string>
+    <string name="dialog_clear">Esborra</string>
+
+    <string name="filter_text">Escriviu el text que busqueu</string>
+
+    <string name="enable_firewall">Activa el tallafoc</string>
+    <string name="enable_firewall_message">S\'activarà el tallafoc i les aplicacions que heu triat no tindran accés a Internet.</string>
+    <string name="enable">Activa</string>
+
+    <string name="disable_firewall">Desactiva el tallafoc</string>
+    <string name="disable_firewall_message">Es desactivarà el tallafoc. Totes les aplicacions podran accedir a Internet.</string>
+    <string name="disable">Desactiva</string>
+
+    <string name="firewall_start_part1">Tallafoc DESACTIVAT. Toqueu</string>
+    <string name="firewall_start_part2">per ACTIVAR-LO.</string>
+
+    <string name="notify_firewall_fail1">No s\'ha pogut activar el tallafoc! Torneu-ho a provar...</string>
+    <string name="notify_firewall_fail2" formatted="false">No s\'ha pogut activar el tallafoc: %s</string>
+    <string name="notify_firewall_fail3">No s\'ha pogut activar el tallafoc en arrencar! Activeu-lo manualment...</string>
+    <string name="notify_firewall_fail4">No s\'ha pogut activar el tallafoc després de tancar-se! Activeu-lo manualment...</string>
+    <string name="notify_autofw">Les aplicacions noves es bloquegen quan s\'instal·len, fins que les permeteu.\n\nAixò triga un moment, de manera que una aplicació nova pot accedir a Internet durant una estona curta.</string>
+    <string name="push_service">Lliura les notificacions de la majoria d\'aplicacions</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bloquejat:</annotation> altres aplicacions poden perdre notificacions</string>
+    <string name="push_service_block">%s lliura la majoria de les notificacions de les vostres aplicacions. Si el bloquegeu, les aplicacions amb accés a Internet poden deixar de rebre notificacions.</string>
+    <string name="widget_allow">Voleu permetre l\'accés a Internet d\'aquesta aplicació?</string>
+    <string name="widget_block">Voleu bloquejar l\'accés a Internet d\'aquesta aplicació?</string>
+
+    <string name="LoadingApps">S\'està carregant la llista d\'aplicacions</string>
+    <string name="cleared">S\'ha esborrat el registre</string>
+
+    <string name="InfoLoadingApps">Només es mostren les aplicacions amb accés a Internet</string>
+    <string name="always_on_info">Activeu aquesta opció perquè cap aplicació de VPN no substitueixi Eclusa Firewall.\n\n1. Toqueu D\'acord i després l\'engranatge que hi ha al costat d\'Eclusa Firewall.\n2. Activeu «VPN sempre activada».\n3. Deixeu «Bloqueja les connexions sense VPN» desactivat; si no, les aplicacions que permeteu perdran l\'accés a Internet.</string>
+    <string name="language_system">Idioma del sistema</string>
+
+    <string name="cannot_open">Aquest telèfon no té cap aplicació ni pantalla per a això</string>
+    <string name="new_apps">Aplicacions noves</string>
+    <string name="new_apps_blocked">Aplicacions noves bloquejades</string>
+    <string name="new_apps_found">Aplicacions noves trobades</string>
+    <string name="notify_firewall_on">El tallafoc està activat</string>
+    <string name="notify_firewall_off">El tallafoc està desactivat</string>
+    <string name="notify_firewall_lost">El tallafoc està desactivat! Una altra VPN l\'ha substituït o Android l\'ha aturat.</string>
+    <string name="channel_state">Tallafoc activat o desactivat</string>
+    <string name="channel_problems">Problemes amb el tallafoc</string>
+    <string name="subnet_none">Cap</string>
+    <string name="dialog_subnet_invalid">Aquesta subxarxa no és vàlida</string>
+    <string name="select_app">Trieu l\'aplicació</string>
+    <string name="widget_app">Aplicació al tallafoc</string>
+    <string name="logs_off">Els registres estan desactivats. Per activar-los, trieu un nivell al menú: des de l\'1, el que fa el tallafoc, fins al 4, tots els detalls.</string>
+    <string name="menu">Menú</string>
+    <string name="show_details">Detalls</string>
+    <string name="state_allowed">Permesa</string>
+    <string name="state_blocked">Bloquejada</string>
+    <string name="activity_logs_menu_logcat">Escriu a Logcat</string>
+</resources>

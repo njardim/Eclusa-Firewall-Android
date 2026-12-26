@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">İnternetə çıxış</string>
+
+    <string name="activity_main_menu_apps_system">Sistem tətbiqlərini göstər</string>
+    <string name="activity_main_menu_apps_toggle">Hamısına icazə ver/blokla</string>
+    <string name="activity_main_menu_apps_user">İstifadəçi tətbiqlərini göstər</string>
+    <string name="activity_main_menu_apps_sort">Siyahını sırala</string>
+
+    <string name="activity_main_menu_boot">Açılışda aktiv et</string>
+    <string name="activity_main_menu_subnet">Lokal şəbəkə:&#160;</string>
+    <string name="activity_main_menu_logs">Jurnalı göstər</string>
+    <string name="activity_main_menu_autofw">Yeni tətbiqləri blokla</string>
+    <string name="activity_main_menu_help">Yardım</string>
+    <string name="activity_main_menu_refresh">Tətbiqləri yenilə</string>
+    <string name="activity_main_menu_always">VPN həmişə aktiv</string>
+    <string name="activity_main_menu_language">Dil</string>
+
+    <string name="activity_logs_menu_clear_logs">Jurnalı təmizlə</string>
+    <string name="activity_logs_menu_share_logs">Jurnalı paylaş</string>
+    <string name="activity_logs_menu_refresh">Yenilə</string>
+
+    <string name="log_level_set">Jurnal səviyyəsini seçin</string>
+    <string name="log_level">Jurnal səviyyəsi</string>
+    <string name="log_level_off">0 (SÖNDÜRÜLÜB)</string>
+
+    <string name="sort_option_set">Sıranı seçin</string>
+
+    <string name="dialog_warning">Xəbərdarlıq!</string>
+    <string name="dialog_blockAll">Hamısını blokla</string>
+    <string name="dialog_allowAll">Hamısına icazə ver</string>
+    <string name="dialog_toggleAll">Bütün tətbiqlərə icazə ver/blokla</string>
+    <string name="dialog_toggleAll_message">Bütün istifadəçi tətbiqlərini bloklamaq və ya onlara icazə vermək üçün müvafiq düyməyə toxunun.</string>
+    <string name="dialog_toggleAll_message_system">Bütün sistem tətbiqlərini bloklamaq və ya onlara icazə vermək üçün müvafiq düyməyə toxunun.</string>
+    <string name="dialog_subnet">Lokal alt şəbəkəyə icazə ver</string>
+    <string name="dialog_subnet_message">Hətta bloklanmış tətbiqlərdən alt şəbəkəyə trafikə icazə vermək üçün onu aşağıda daxil edin:</string>
+    <string name="dialog_subnet_message2">(Bu, etibarlı lokal alt şəbəkə üçün nəzərdə tutulub. Əmin deyilsinizsə, Təmizlə düyməsinə toxunun.)</string>
+    <string name="dialog_allow">İcazə ver</string>
+    <string name="dialog_block">Blokla</string>
+    <string name="dialog_clear">Təmizlə</string>
+
+    <string name="filter_text">Axtarış mətnini daxil edin</string>
+
+    <string name="enable_firewall">Təhlükəsizlik divarını aç</string>
+    <string name="enable_firewall_message">Təhlükəsizlik divarı açılacaq və seçdiyiniz tətbiqlər internetə daxil ola bilməyəcək.</string>
+    <string name="enable">Aç</string>
+
+    <string name="disable_firewall">Təhlükəsizlik divarını söndür</string>
+    <string name="disable_firewall_message">Təhlükəsizlik divarı söndürüləcək. Bütün tətbiqlər internetə daxil ola biləcək.</string>
+    <string name="disable">Söndür</string>
+
+    <string name="firewall_start_part1">Təhlükəsizlik divarı SÖNÜLÜDÜR. AÇMAQ üçün</string>
+    <string name="firewall_start_part2">işarəsinə toxunun.</string>
+
+    <string name="notify_firewall_fail1">Təhlükəsizlik divarını başlatmaq mümkün deyil! Yenidən cəhd edin...</string>
+    <string name="notify_firewall_fail2" formatted="false">Təhlükəsizlik divarını başlatmaq mümkün deyil: %s</string>
+    <string name="notify_firewall_fail3">Telefon açılarkən təhlükəsizlik divarını başlatmaq mümkün olmadı! Əl ilə başladın...</string>
+    <string name="notify_firewall_fail4">Təhlükəsizlik divarını dayandırıldıqdan sonra başlatmaq mümkün olmadı! Əl ilə başladın...</string>
+    <string name="notify_autofw">Yeni tətbiqlər quraşdırılarkən siz icazə verənə qədər bloklanır.\n\nBu, bir az vaxt aparır, ona görə də yeni tətbiq qısa müddət internetə daxil ola bilər.</string>
+    <string name="push_service">Əksər tətbiqlərin bildirişlərini çatdırır</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bloklanıb:</annotation> digər tətbiqlər bildirişləri qaçıra bilər</string>
+    <string name="push_service_block">%s tətbiqlərinizin bildirişlərinin əksəriyyətini çatdırır. Onu bloklasanız, internetə çıxışı olan tətbiqlər bildiriş almaya bilər.</string>
+    <string name="widget_allow">Bu tətbiqin internetə çıxışına icazə verilsin?</string>
+    <string name="widget_block">Bu tətbiqin internetə çıxışı bloklansın?</string>
+
+    <string name="LoadingApps">Tətbiq siyahısı yüklənir</string>
+    <string name="cleared">Jurnal təmizləndi</string>
+
+    <string name="InfoLoadingApps">Yalnız internetə çıxışı olan tətbiqlər göstərilir</string>
+    <string name="always_on_info">Heç bir VPN tətbiqi Eclusa Firewall-u əvəz etməsin deyə bunu işə salın.\n\n1. OK düyməsinə, sonra Eclusa Firewall yanındakı dişli çarxa toxunun.\n2. “VPN həmişə aktiv” seçimini işə salın.\n3. “VPN\'siz bağlantıları blok edin” seçimini söndürülmüş saxlayın, əks halda icazə verdiyiniz tətbiqlər internetə çıxışı itirər.</string>
+    <string name="language_system">Sistem dili</string>
+
+    <string name="cannot_open">Bu telefonda bunun üçün tətbiq və ya ekran yoxdur</string>
+    <string name="new_apps">Yeni tətbiqlər</string>
+    <string name="new_apps_blocked">Yeni tətbiqlər bloklandı</string>
+    <string name="new_apps_found">Yeni tətbiqlər tapıldı</string>
+    <string name="notify_firewall_on">Təhlükəsizlik divarı açıqdır</string>
+    <string name="notify_firewall_off">Təhlükəsizlik divarı sönülüdür</string>
+    <string name="notify_firewall_lost">Təhlükəsizlik divarı sönülüdür! Onu başqa VPN əvəz edib və ya Android dayandırıb.</string>
+    <string name="channel_state">Təhlükəsizlik divarı açıq və ya sönülü</string>
+    <string name="channel_problems">Təhlükəsizlik divarı ilə bağlı problemlər</string>
+    <string name="subnet_none">Yoxdur</string>
+    <string name="dialog_subnet_invalid">Bu, düzgün alt şəbəkə deyil</string>
+    <string name="select_app">Tətbiq seçin</string>
+    <string name="widget_app">Təhlükəsizlik divarındakı tətbiq</string>
+    <string name="logs_off">Jurnallar söndürülüb. Onları işə salmaq üçün menyudan səviyyə seçin: 1 təhlükəsizlik divarının etdiklərini, 4 isə bütün təfərrüatları göstərir.</string>
+    <string name="menu">Menyu</string>
+    <string name="show_details">Təfərrüatlar</string>
+    <string name="state_allowed">İcazəlidir</string>
+    <string name="state_blocked">Bloklanıb</string>
+    <string name="activity_logs_menu_logcat">Logcat-ə yaz</string>
+</resources>

@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Accesso a Internet</string>
+
+    <string name="activity_main_menu_apps_system">Mostra app di sistema</string>
+    <string name="activity_main_menu_apps_toggle">Consenti/blocca tutto</string>
+    <string name="activity_main_menu_apps_user">Mostra app utente</string>
+    <string name="activity_main_menu_apps_sort">Ordina l\'elenco</string>
+
+    <string name="activity_main_menu_boot">Attiva all\'avvio</string>
+    <string name="activity_main_menu_subnet">Consenti rete locale:&#160;</string>
+    <string name="activity_main_menu_logs">Mostra registri</string>
+    <string name="activity_main_menu_autofw">Blocca app nuove</string>
+    <string name="activity_main_menu_help">Guida</string>
+    <string name="activity_main_menu_refresh">Aggiorna app</string>
+    <string name="activity_main_menu_always">VPN sempre attiva</string>
+    <string name="activity_main_menu_language">Lingua</string>
+
+    <string name="activity_logs_menu_clear_logs">Cancella registri</string>
+    <string name="activity_logs_menu_share_logs">Condividi registri</string>
+    <string name="activity_logs_menu_refresh">Aggiorna</string>
+
+    <string name="log_level_set">Scegli il livello di registro</string>
+    <string name="log_level">Livello di registro</string>
+    <string name="log_level_off">0 (DISATTIVATO)</string>
+
+    <string name="sort_option_set">Scegli l\'ordine</string>
+
+    <string name="dialog_warning">Attenzione!</string>
+    <string name="dialog_blockAll">Blocca tutto</string>
+    <string name="dialog_allowAll">Consenti tutto</string>
+    <string name="dialog_toggleAll">Consenti/blocca tutte le app</string>
+    <string name="dialog_toggleAll_message">Per bloccare o consentire tutte le app utente, tocca il pulsante corrispondente.</string>
+    <string name="dialog_toggleAll_message_system">Per bloccare o consentire tutte le app di sistema, tocca il pulsante corrispondente.</string>
+    <string name="dialog_subnet">Consenti una sottorete locale</string>
+    <string name="dialog_subnet_message">Per consentire il traffico verso una sottorete, anche dalle app bloccate, inseriscila qui sotto:</string>
+    <string name="dialog_subnet_message2">(È pensato per una sottorete locale attendibile. Se hai dubbi, tocca Cancella.)</string>
+    <string name="dialog_allow">Consenti</string>
+    <string name="dialog_block">Blocca</string>
+    <string name="dialog_clear">Cancella</string>
+
+    <string name="filter_text">Inserisci il testo da cercare</string>
+
+    <string name="enable_firewall">Attiva il firewall</string>
+    <string name="enable_firewall_message">Il firewall verrà attivato e le app che hai scelto non avranno accesso a Internet.</string>
+    <string name="enable">Attiva</string>
+
+    <string name="disable_firewall">Disattiva il firewall</string>
+    <string name="disable_firewall_message">Il firewall verrà disattivato. Tutte le app potranno accedere a Internet.</string>
+    <string name="disable">Disattiva</string>
+
+    <string name="firewall_start_part1">Firewall DISATTIVATO. Tocca</string>
+    <string name="firewall_start_part2">per ATTIVARLO.</string>
+
+    <string name="notify_firewall_fail1">Impossibile avviare il firewall! Riprova...</string>
+    <string name="notify_firewall_fail2" formatted="false">Impossibile avviare il firewall: %s</string>
+    <string name="notify_firewall_fail3">Impossibile avviare il firewall all\'accensione! Avvialo manualmente...</string>
+    <string name="notify_firewall_fail4">Impossibile avviare il firewall dopo la chiusura! Avvialo manualmente...</string>
+    <string name="notify_autofw">Le app nuove vengono bloccate quando sono installate, finché non le consenti.\n\nCi vuole un momento, quindi un\'app nuova può accedere a Internet per un breve periodo.</string>
+    <string name="push_service">Consegna le notifiche della maggior parte delle app</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bloccato:</annotation> altre app potrebbero perdere notifiche</string>
+    <string name="push_service_block">%s consegna la maggior parte delle notifiche delle tue app. Se lo blocchi, le app con accesso a Internet potrebbero non ricevere più notifiche.</string>
+    <string name="widget_allow">Vuoi consentire l\'accesso a Internet di questa app?</string>
+    <string name="widget_block">Vuoi bloccare l\'accesso a Internet di questa app?</string>
+
+    <string name="LoadingApps">Caricamento dell\'elenco delle app</string>
+    <string name="cleared">Registro cancellato</string>
+
+    <string name="InfoLoadingApps">Vengono mostrate solo le app con accesso a Internet</string>
+    <string name="always_on_info">Attiva questa opzione affinché nessuna app VPN sostituisca Eclusa Firewall.\n\n1. Tocca OK e poi l\'ingranaggio accanto a Eclusa Firewall.\n2. Attiva “VPN sempre attiva”.\n3. Lascia “Blocca connessioni senza VPN” disattivato, altrimenti le app che consenti perdono l\'accesso a Internet.</string>
+    <string name="language_system">Lingua di sistema</string>
+
+    <string name="cannot_open">Questo telefono non ha un\'app o una schermata per farlo</string>
+    <string name="new_apps">App nuove</string>
+    <string name="new_apps_blocked">App nuove bloccate</string>
+    <string name="new_apps_found">App nuove trovate</string>
+    <string name="notify_firewall_on">Il firewall è attivo</string>
+    <string name="notify_firewall_off">Il firewall è disattivato</string>
+    <string name="notify_firewall_lost">Il firewall è disattivato! Un\'altra VPN lo ha sostituito o Android lo ha fermato.</string>
+    <string name="channel_state">Firewall attivo o disattivato</string>
+    <string name="channel_problems">Problemi con il firewall</string>
+    <string name="subnet_none">Nessuna</string>
+    <string name="dialog_subnet_invalid">Questa sottorete non è valida</string>
+    <string name="select_app">Scegli l\'app</string>
+    <string name="widget_app">App nel firewall</string>
+    <string name="logs_off">I registri sono disattivati. Per attivarli, scegli un livello nel menu: da 1, ciò che fa il firewall, a 4, tutti i dettagli.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Dettagli</string>
+    <string name="state_allowed">Consentita</string>
+    <string name="state_blocked">Bloccata</string>
+    <string name="activity_logs_menu_logcat">Scrivi in Logcat</string>
+</resources>

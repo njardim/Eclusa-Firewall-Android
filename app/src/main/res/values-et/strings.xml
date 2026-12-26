@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Juurdepääs internetile</string>
+
+    <string name="activity_main_menu_apps_system">Kuva süsteemirakendused</string>
+    <string name="activity_main_menu_apps_toggle">Luba/blokeeri kõik</string>
+    <string name="activity_main_menu_apps_user">Kuva kasutaja rakendused</string>
+    <string name="activity_main_menu_apps_sort">Sordi loend</string>
+
+    <string name="activity_main_menu_boot">Lülita käivitamisel sisse</string>
+    <string name="activity_main_menu_subnet">Kohalik võrk:&#160;</string>
+    <string name="activity_main_menu_logs">Kuva logi</string>
+    <string name="activity_main_menu_autofw">Blokeeri uued rakendused</string>
+    <string name="activity_main_menu_help">Abi</string>
+    <string name="activity_main_menu_refresh">Värskenda rakendusi</string>
+    <string name="activity_main_menu_always">Alati sees VPN</string>
+    <string name="activity_main_menu_language">Keel</string>
+
+    <string name="activity_logs_menu_clear_logs">Tühjenda logi</string>
+    <string name="activity_logs_menu_share_logs">Jaga logi</string>
+    <string name="activity_logs_menu_refresh">Värskenda</string>
+
+    <string name="log_level_set">Valige logitase</string>
+    <string name="log_level">Logitase</string>
+    <string name="log_level_off">0 (VÄLJAS)</string>
+
+    <string name="sort_option_set">Valige järjestus</string>
+
+    <string name="dialog_warning">Hoiatus!</string>
+    <string name="dialog_blockAll">Blokeeri kõik</string>
+    <string name="dialog_allowAll">Luba kõik</string>
+    <string name="dialog_toggleAll">Luba/blokeeri kõik rakendused</string>
+    <string name="dialog_toggleAll_message">Kõigi kasutaja rakenduste blokeerimiseks või lubamiseks puudutage vastavat nuppu.</string>
+    <string name="dialog_toggleAll_message_system">Kõigi süsteemirakenduste blokeerimiseks või lubamiseks puudutage vastavat nuppu.</string>
+    <string name="dialog_subnet">Luba kohalik alamvõrk</string>
+    <string name="dialog_subnet_message">Et lubada liiklus alamvõrku ka blokeeritud rakendustest, sisestage see alla:</string>
+    <string name="dialog_subnet_message2">(See on mõeldud usaldusväärse kohaliku alamvõrgu jaoks. Kui te pole kindel, puudutage nuppu Tühjenda.)</string>
+    <string name="dialog_allow">Luba</string>
+    <string name="dialog_block">Blokeeri</string>
+    <string name="dialog_clear">Tühjenda</string>
+
+    <string name="filter_text">Sisestage otsitav tekst</string>
+
+    <string name="enable_firewall">Lülita tulemüür sisse</string>
+    <string name="enable_firewall_message">Tulemüür lülitatakse sisse ja teie valitud rakendused ei pääse internetti.</string>
+    <string name="enable">Lülita sisse</string>
+
+    <string name="disable_firewall">Lülita tulemüür välja</string>
+    <string name="disable_firewall_message">Tulemüür lülitatakse välja. Kõik rakendused pääsevad internetti.</string>
+    <string name="disable">Lülita välja</string>
+
+    <string name="firewall_start_part1">Tulemüür on VÄLJAS. Puudutage</string>
+    <string name="firewall_start_part2">et see SISSE lülitada.</string>
+
+    <string name="notify_firewall_fail1">Tulemüüri ei saa käivitada! Proovige uuesti...</string>
+    <string name="notify_firewall_fail2" formatted="false">Tulemüüri ei saa käivitada: %s</string>
+    <string name="notify_firewall_fail3">Tulemüüri ei õnnestunud telefoni käivitumisel käivitada! Käivitage see käsitsi...</string>
+    <string name="notify_firewall_fail4">Tulemüüri ei õnnestunud pärast sulgemist käivitada! Käivitage see käsitsi...</string>
+    <string name="notify_autofw">Uued rakendused blokeeritakse installimisel, kuni te need lubate.\n\nSee võtab hetke, seega võib uus rakendus lühikest aega internetti pääseda.</string>
+    <string name="push_service">Edastab enamiku rakenduste märguanded</string>
+    <string name="push_service_blocked"><annotation state="blocked">Blokeeritud:</annotation> teistel rakendustel võib märguandeid saamata jääda</string>
+    <string name="push_service_block">%s edastab enamiku teie rakenduste märguannetest. Kui selle blokeerite, ei pruugi internetile juurdepääsuga rakendused enam märguandeid saada.</string>
+    <string name="widget_allow">Kas lubada selle rakenduse juurdepääs internetile?</string>
+    <string name="widget_block">Kas blokeerida selle rakenduse juurdepääs internetile?</string>
+
+    <string name="LoadingApps">Rakenduste loendi laadimine</string>
+    <string name="cleared">Logi on tühjendatud</string>
+
+    <string name="InfoLoadingApps">Kuvatakse ainult internetile juurdepääsuga rakendused</string>
+    <string name="always_on_info">Lülitage see sisse, et ükski VPN-i rakendus ei saaks Eclusa Firewalli asendada.\n\n1. Puudutage nuppu OK ja seejärel hammasratast Eclusa Firewalli kõrval.\n2. Lülitage sisse „Alati sees VPN“.\n3. Jätke „VPN-ita ühenduste blokeerimine“ välja, muidu kaotavad lubatud rakendused juurdepääsu internetile.</string>
+    <string name="language_system">Süsteemi keel</string>
+
+    <string name="cannot_open">Selles telefonis pole selle jaoks rakendust ega kuva</string>
+    <string name="new_apps">Uued rakendused</string>
+    <string name="new_apps_blocked">Uued rakendused on blokeeritud</string>
+    <string name="new_apps_found">Leiti uusi rakendusi</string>
+    <string name="notify_firewall_on">Tulemüür on sees</string>
+    <string name="notify_firewall_off">Tulemüür on väljas</string>
+    <string name="notify_firewall_lost">Tulemüür on väljas! Selle asendas teine VPN või peatas Android.</string>
+    <string name="channel_state">Tulemüür sees või väljas</string>
+    <string name="channel_problems">Probleemid tulemüüriga</string>
+    <string name="subnet_none">Puudub</string>
+    <string name="dialog_subnet_invalid">See pole kehtiv alamvõrk</string>
+    <string name="select_app">Valige rakendus</string>
+    <string name="widget_app">Rakendus tulemüüris</string>
+    <string name="logs_off">Logid on välja lülitatud. Nende sisselülitamiseks valige menüüst tase: 1 on see, mida tulemüür teeb, ja 4 on kõik üksikasjad.</string>
+    <string name="menu">Menüü</string>
+    <string name="show_details">Üksikasjad</string>
+    <string name="state_allowed">Lubatud</string>
+    <string name="state_blocked">Blokeeritud</string>
+    <string name="activity_logs_menu_logcat">Kirjuta Logcati</string>
+</resources>

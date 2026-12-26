@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">ఇంటర్నెట్ యాక్సెస్</string>
+
+    <string name="activity_main_menu_apps_system">సిస్టమ్ యాప్‌లను చూడండి</string>
+    <string name="activity_main_menu_apps_toggle">అన్నింటినీ అనుమతించండి/బ్లాక్ చేయండి</string>
+    <string name="activity_main_menu_apps_user">యూజర్ యాప్‌లను చూడండి</string>
+    <string name="activity_main_menu_apps_sort">జాబితాను క్రమీకరించండి</string>
+
+    <string name="activity_main_menu_boot">ఫోన్ ఆన్ అయినప్పుడు ప్రారంభించండి</string>
+    <string name="activity_main_menu_subnet">లోకల్ నెట్‌వర్క్:&#160;</string>
+    <string name="activity_main_menu_logs">లాగ్‌ను చూడండి</string>
+    <string name="activity_main_menu_autofw">కొత్త యాప్‌లను బ్లాక్ చేయండి</string>
+    <string name="activity_main_menu_help">సహాయం</string>
+    <string name="activity_main_menu_refresh">యాప్‌లను రిఫ్రెష్ చేయండి</string>
+    <string name="activity_main_menu_always">ఎల్లప్పుడూ-ఆన్‌లో ఉండే VPN</string>
+    <string name="activity_main_menu_language">భాష</string>
+
+    <string name="activity_logs_menu_clear_logs">లాగ్‌ను తొలగించండి</string>
+    <string name="activity_logs_menu_share_logs">లాగ్‌ను షేర్ చేయండి</string>
+    <string name="activity_logs_menu_refresh">రిఫ్రెష్ చేయండి</string>
+
+    <string name="log_level_set">లాగ్ స్థాయిని ఎంచుకోండి</string>
+    <string name="log_level">లాగ్ స్థాయి</string>
+    <string name="log_level_off">0 (ఆఫ్)</string>
+
+    <string name="sort_option_set">క్రమాన్ని ఎంచుకోండి</string>
+
+    <string name="dialog_warning">హెచ్చరిక!</string>
+    <string name="dialog_blockAll">అన్నింటినీ బ్లాక్ చేయండి</string>
+    <string name="dialog_allowAll">అన్నింటినీ అనుమతించండి</string>
+    <string name="dialog_toggleAll">అన్ని యాప్‌లను అనుమతించండి/బ్లాక్ చేయండి</string>
+    <string name="dialog_toggleAll_message">అన్ని యూజర్ యాప్‌లను బ్లాక్ చేయడానికి లేదా అనుమతించడానికి సరైన బటన్‌ను ట్యాప్ చేయండి.</string>
+    <string name="dialog_toggleAll_message_system">అన్ని సిస్టమ్ యాప్‌లను బ్లాక్ చేయడానికి లేదా అనుమతించడానికి సరైన బటన్‌ను ట్యాప్ చేయండి.</string>
+    <string name="dialog_subnet">లోకల్ సబ్‌నెట్‌ను అనుమతించండి</string>
+    <string name="dialog_subnet_message">బ్లాక్ చేసిన యాప్‌ల నుండి కూడా సబ్‌నెట్‌కు ట్రాఫిక్‌ను అనుమతించడానికి, దిగువ సబ్‌నెట్‌ను ఎంటర్ చేయండి:</string>
+    <string name="dialog_subnet_message2">(ఇది విశ్వసనీయ లోకల్ సబ్‌నెట్ కోసం. మీకు ఖచ్చితంగా తెలియకపోతే, \"తొలగించండి\"ని ట్యాప్ చేయండి.)</string>
+    <string name="dialog_allow">అనుమతించండి</string>
+    <string name="dialog_block">బ్లాక్ చేయండి</string>
+    <string name="dialog_clear">తొలగించండి</string>
+
+    <string name="filter_text">వెతకడానికి టెక్స్ట్‌ను ఎంటర్ చేయండి</string>
+
+    <string name="enable_firewall">ఫైర్‌వాల్‌ను ఆన్ చేయండి</string>
+    <string name="enable_firewall_message">ఫైర్‌వాల్ ఆన్ అవుతుంది, మీరు ఎంచుకున్న యాప్‌లు ఇంటర్నెట్‌ను యాక్సెస్ చేయలేవు.</string>
+    <string name="enable">ఆన్ చేయండి</string>
+
+    <string name="disable_firewall">ఫైర్‌వాల్‌ను ఆఫ్ చేయండి</string>
+    <string name="disable_firewall_message">ఫైర్‌వాల్ ఆఫ్ అవుతుంది. అన్ని యాప్‌లు ఇంటర్నెట్‌ను యాక్సెస్ చేయగలవు.</string>
+    <string name="disable">ఆఫ్ చేయండి</string>
+
+    <string name="firewall_start_part1">ఫైర్‌వాల్ ఆఫ్‌లో ఉంది. ఆన్ చేయడానికి</string>
+    <string name="firewall_start_part2">ట్యాప్ చేయండి.</string>
+
+    <string name="notify_firewall_fail1">ఫైర్‌వాల్‌ను ప్రారంభించడం సాధ్యం కాలేదు! మళ్లీ ట్రై చేయండి...</string>
+    <string name="notify_firewall_fail2" formatted="false">ఫైర్‌వాల్‌ను ప్రారంభించడం సాధ్యం కాలేదు: %s</string>
+    <string name="notify_firewall_fail3">ఫోన్ ఆన్ అయినప్పుడు ఫైర్‌వాల్‌ను ప్రారంభించడం సాధ్యం కాలేదు! మీరే ప్రారంభించండి...</string>
+    <string name="notify_firewall_fail4">ఆపివేయబడిన తర్వాత ఫైర్‌వాల్‌ను ప్రారంభించడం సాధ్యం కాలేదు! మీరే ప్రారంభించండి...</string>
+    <string name="notify_autofw">కొత్త యాప్‌లు ఇన్‌స్టాల్ అయినప్పుడు, మీరు అనుమతించే వరకు బ్లాక్ చేయబడతాయి.\n\nదీనికి కొంత సమయం పడుతుంది, కాబట్టి కొత్త యాప్ కొద్దిసేపు ఇంటర్నెట్‌ను యాక్సెస్ చేయవచ్చు.</string>
+    <string name="push_service">చాలా యాప్‌ల నోటిఫికేషన్‌లను అందిస్తుంది</string>
+    <string name="push_service_blocked"><annotation state="blocked">బ్లాక్ చేయబడింది:</annotation> ఇతర యాప్‌లు నోటిఫికేషన్‌లను కోల్పోవచ్చు</string>
+    <string name="push_service_block">%s మీ యాప్‌ల నోటిఫికేషన్‌లలో ఎక్కువ భాగాన్ని అందిస్తుంది. మీరు దీన్ని బ్లాక్ చేస్తే, ఇంటర్నెట్ యాక్సెస్ ఉన్న యాప్‌లకు నోటిఫికేషన్‌లు రావడం ఆగిపోవచ్చు.</string>
+    <string name="widget_allow">ఈ యాప్‌కు ఇంటర్నెట్ యాక్సెస్‌ను అనుమతించాలా?</string>
+    <string name="widget_block">ఈ యాప్‌కు ఇంటర్నెట్ యాక్సెస్‌ను బ్లాక్ చేయాలా?</string>
+
+    <string name="LoadingApps">యాప్‌ల లిస్ట్ లోడ్ అవుతోంది</string>
+    <string name="cleared">లాగ్ తొలగించబడింది</string>
+
+    <string name="InfoLoadingApps">ఇంటర్నెట్ యాక్సెస్ ఉన్న యాప్‌లు మాత్రమే చూపబడతాయి</string>
+    <string name="always_on_info">ఏ VPN యాప్ కూడా Eclusa Firewall స్థానాన్ని తీసుకోకుండా దీన్ని ఆన్ చేయండి.\n\n1. సరేను ట్యాప్ చేసి, ఆపై Eclusa Firewall పక్కన ఉన్న గేర్‌ను ట్యాప్ చేయండి.\n2. “ఎల్లప్పుడూ-ఆన్‌లో ఉండే VPN”ను ఆన్ చేయండి.\n3. “VPN లేని కనెక్షన్‌లను బ్లాక్ చేయండి”ను ఆఫ్‌లో ఉంచండి, లేదంటే మీరు అనుమతించిన యాప్‌లు ఇంటర్నెట్ యాక్సెస్‌ను కోల్పోతాయి.</string>
+    <string name="language_system">సిస్టమ్ భాష</string>
+
+    <string name="cannot_open">ఈ ఫోన్‌లో దీని కోసం యాప్ లేదా స్క్రీన్ లేదు</string>
+    <string name="new_apps">కొత్త యాప్‌లు</string>
+    <string name="new_apps_blocked">కొత్త యాప్‌లు బ్లాక్ చేయబడ్డాయి</string>
+    <string name="new_apps_found">కొత్త యాప్‌లు కనుగొనబడ్డాయి</string>
+    <string name="notify_firewall_on">ఫైర్‌వాల్ ఆన్‌లో ఉంది</string>
+    <string name="notify_firewall_off">ఫైర్‌వాల్ ఆఫ్‌లో ఉంది</string>
+    <string name="notify_firewall_lost">ఫైర్‌వాల్ ఆఫ్‌లో ఉంది! మరొక VPN దీని స్థానాన్ని తీసుకుంది లేదా Android దీన్ని ఆపివేసింది.</string>
+    <string name="channel_state">ఫైర్‌వాల్ ఆన్ లేదా ఆఫ్</string>
+    <string name="channel_problems">ఫైర్‌వాల్‌తో సమస్యలు</string>
+    <string name="subnet_none">ఏదీ లేదు</string>
+    <string name="dialog_subnet_invalid">ఇది చెల్లుబాటు అయ్యే సబ్‌నెట్ కాదు</string>
+    <string name="select_app">యాప్‌ను ఎంచుకోండి</string>
+    <string name="widget_app">ఫైర్‌వాల్‌లోని యాప్</string>
+    <string name="logs_off">లాగ్‌లు ఆఫ్‌లో ఉన్నాయి. వాటిని ఆన్ చేయడానికి మెనూలో స్థాయిని ఎంచుకోండి: 1 అంటే ఫైర్‌వాల్ చేసే పని, 4 అంటే ప్రతి వివరం.</string>
+    <string name="menu">మెనూ</string>
+    <string name="show_details">వివరాలు</string>
+    <string name="state_allowed">అనుమతించబడింది</string>
+    <string name="state_blocked">బ్లాక్ చేయబడింది</string>
+    <string name="activity_logs_menu_logcat">Logcatకు రాయండి</string>
+</resources>

@@ -1,38 +1,26 @@
+<!-- Modified for Eclusa Firewall: see LICENSE -->
 <resources>
-	<string name="fileFormat">yyyy-MM-dd</string>
-	<string name="activity_main_menu_title">Alkalmazások</string>
+	<string name="apps_header">Internet-hozzáférés</string>
 	<string name="activity_main_menu_apps_system">Rendszer alkalmazások</string>
 	<string name="activity_main_menu_apps_toggle">Összes Engedélyezése/Letiltása</string>
 	<string name="activity_main_menu_apps_user">Felhasználói alkalmazások</string>
-	<string name="activity_main_menu_apps_sort">Rendezés</string>
-	<string name="activity_main_menu_zero">Nulla statisztika</string>
-	<string name="activity_main_menu_notifications">Értesítések</string>
+	<string name="activity_main_menu_apps_sort">Lista rendezése</string>
 	<string name="activity_main_menu_boot">Tűzfal indulás bootoláskor</string>
-	<string name="activity_main_menu_restart">Tűzfal újraindítása</string>
 	<string name="activity_main_menu_subnet">Alhálózat engedély: </string>
 	<string name="activity_main_menu_logs">Napló megnézése</string>
-	<string name="activity_main_menu_stats">Adat használat megnézése</string>
 	<string name="activity_main_menu_help">Súgó</string>
-	<string name="activity_main_menu_donate">Adományozás</string>
-
 
 	<string name="activity_main_menu_refresh">Alkalmazások frissítése</string>
-	<string name="activity_main_menu_always">Mindig Bekapcsolva...</string>
-	<string name="activity_logs_menu_traffic_logs">Forgalom napló</string>
-	<string name="activity_logs_menu_view_blocked">Letiltott megnézése</string>
-	<string name="activity_logs_menu_view_allowed">Engedélyezett megnézése</string>
+	<string name="activity_main_menu_always">Mindig bekapcsolt VPN</string>
+	<string name="activity_main_menu_language">Nyelv</string>
 	<string name="activity_logs_menu_clear_logs">Napló törlése</string>
-	<string name="activity_logs_menu_detailed">Részletes napló</string>
-	<string name="activity_logs_menu_copy_logs">Napló másolása</string>
 	<string name="activity_logs_menu_share_logs">Share Logs</string>
-	<string name="activity_logs_menu_log_level">Naplózás szint beállítása</string>
 	<string name="activity_logs_menu_refresh">Frissítés</string>
 	<string name="log_level_set">Naplózás szint kiválasztása</string>
-	<string name="log_level_message1">Az új naplószint mostantól alkalmazva.</string>
-	<string name="log_level_message2" formatted="false">A naplószint beállítása erre:%s, több naplózást okoz és csökkenti a teljesítményt.</string>
-	<string name="sort_option_set">Rendezés kiválasztása</string>
+    <string name="log_level">Naplózási szint</string>
+	<string name="log_level_off">0 (KI)</string>
+	<string name="sort_option_set">Sorrend kiválasztása</string>
 	<string name="dialog_warning">Figyelem!</string>
-	<string name="dialog_info">Információ!</string>
 	<string name="dialog_blockAll">Összes letiltása</string>
 	<string name="dialog_allowAll">Összes engedélyezése</string>
 	<string name="dialog_toggleAll">Összes Engedélyezése/Letiltása</string>
@@ -40,52 +28,56 @@
 	<string name="dialog_toggleAll_message_system">Az összes rendszer alkalmazás blokkolásához vagy engedélyezéséhez válassza ki a megfelelő gombot.</string>
 	<string name="dialog_subnet">Helyi alhálózat engedélyezése</string>
 	<string name="dialog_subnet_message">Ahhoz, hogy a blokkolt alkalmazásokból származó alhálózathoz tartozó forgalmat is megadhassa, adja meg az alábbi alhálózatot:</string>
-	<string name="dialog_subnet_message2">(Ez egy megbízható helyi alhálózathoz készült. Ha nem tudja, hogy mit csinál, ne engedélyezze ezt a lehetőséget, és a kilépéshez nyomja meg a Törlés gombot!)</string>
+	<string name="dialog_subnet_message2">(Ez egy megbízható helyi alhálózathoz készült. Ha nem biztos benne, nyomja meg a Törlés gombot.)</string>
 	<string name="dialog_allow">Engedélyezés</string>
+	<string name="dialog_block">Letiltás</string>
 	<string name="dialog_clear">Törlés</string>
 	<string name="filter_text">Írja be a szöveget a szűréshez</string>
-	<string name="apps_loading">Alkalmazás info betöltése %d\n\n(Csak az internet hozzáféréssel rendelkező alkalmazások jelennek meg)</string>
-	<string name="app_disabled">Az alkalmazás le van tiltva! Engedélyezéshez nézze meg az alkalmazás információkat.</string>
-	<string name="app_unknown">Az alkalmazás nem található!</string>
-	<string name="enable_firewall">Tűzfal engedélyezése</string>
-	<string name="enable_firewall_message">Ezzel engedélyezheti a tűzfalat, és megtagadhatja a megadott alkalmazásoknak az internet hozzáférést.\n\nFolytatja?</string>
-	<string name="disable_firewall">Tűzfal letiltása</string>
-	<string name="disable_firewall_message">Ez letiltja a tűzfalat. Az összes alkalmazás eléri az internetet.\n\nFolytatja?</string>
+	<string name="enable_firewall">Tűzfal bekapcsolása</string>
+	<string name="enable_firewall_message">A tűzfal bekapcsol, és a kiválasztott alkalmazások nem érik el az internetet.</string>
+    <string name="enable">Bekapcsolás</string>
+	<string name="disable_firewall">Tűzfal kikapcsolása</string>
+	<string name="disable_firewall_message">A tűzfal kikapcsol. Az összes alkalmazás eléri az internetet.</string>
+    <string name="disable">Kikapcsolás</string>
 	<string name="firewall_start_part1">Kikapcsolva.</string>
 	<string name="firewall_start_part2">bekapcsolja.</string>
-	<string name="notfity_deny" formatted="false">%s adatforgalma blokkolva</string>
-	<string name="notfity_blocked">Az adatforgalmat blokkolta a tűzfal</string>
-	<string name="notify_firewall_start">A tűzfal elindult</string>
 	<string name="notify_firewall_fail1">A tűzfal nem tudott elindulni! Kérjük próbálja meg újra...</string>
 	<string name="notify_firewall_fail2" formatted="false">A tűzfal nem tudott elindulni: %s</string>
 	<string name="notify_firewall_fail3">A tűzfal nem tudott elindulni bootoláskor. Indítsa el kézzel...</string>
 	<string name="notify_firewall_fail4">A tűzfal elindítása a befejezést követően nem lehetséges! Indítsa el kézzel...</string>
-	<string name="notify_firewall_stopped">A tűzfal leállt!</string>
-	<string name="notify_firewall_terminated">A tűzfal leállt! Engedélyezze az "Tűzfal újraindítása" opciót a beállításokban.</string>
-	<string name="notify_firewall_restart">A tűzfal leállt! De újraindult. Ez megakadályozza, hogy más tűzfal vagy VPN működjön a telefonon. Ezt a viselkedést leállíthatja, ha a beállításokban letiltja a "Tűzfal újraindítása" opciót.</string>
-	<string name="notify_firewall_block_all">Az Android verziója nem támogatja az alkalmazásonkénti blokkolást.\n\nAz összes alkalmazást blokkolja!</string>
-	<string name="app_data_boot" formatted="false">A rendszerindítás óta az adatforgalom:</string>
-	<string name="app_data_boot_up" formatted="false">%s</string>
-	<string name="app_data_boot_down" formatted="false">%s</string>
-	<string name="app_data_date_string0">A tűzfal nem aktív.</string>
-	<string name="app_data_date_string1">Nincs adatforgalom a tűzfal aktiválása óta</string>
-	<string name="app_data_date_string2">Nincs adatforgalom a szabály aktiválása óta</string>
-	<string name="app_data_date_string3">Adat:</string>
-	<string name="app_data_date_string4">Blokkolt adat:</string>
-	<string name="app_data_date_string5">Helyi adat:</string>
-	<string name="app_data_date_string6">Android 10: Adat használat megnézése</string>
 
 	<string name="LoadingApps">Alkalmazás lista betöltése</string>
-	<string name="blocked">Blokkolt:</string>
-	<string name="allowed">Engedélyezett:</string>
 	<string name="cleared">Napló törölve</string>
-    <string name="timeFormat">%H:%M %Y.%m.%d</string>
 
-	<string name="BuildingApps">Alkalmazás lista létrehozása</string>
 	<string name="InfoLoadingApps">Csak az internet hozzáféréssel rendelkező alkalmazások jelennek meg</string>
 
-	<string-array name="number_array">
-		<item>255</item>
-		<item>0</item>
-	</string-array>
+	<string name="activity_main_menu_autofw">Új alkalmazások tiltása</string>
+	<string name="notify_autofw">Az új alkalmazásokat a tűzfal telepítéskor letiltja, amíg Ön nem engedélyezi őket.\n\nEz eltart egy pillanatig, ezért egy új alkalmazás rövid ideig elérheti az internetet.</string>
+	<string name="push_service">A legtöbb alkalmazás értesítéseit kézbesíti</string>
+	<string name="push_service_blocked"><annotation state="blocked">Letiltva:</annotation> más alkalmazások értesítései elmaradhatnak</string>
+	<string name="push_service_block">Az Ön alkalmazásainak legtöbb értesítését ez kézbesíti: %s. Ha letiltja, előfordulhat, hogy az internet-hozzáféréssel rendelkező alkalmazások nem kapnak több értesítést.</string>
+	<string name="widget_allow">Engedélyezi az alkalmazás internet-hozzáférését?</string>
+	<string name="widget_block">Letiltja az alkalmazás internet-hozzáférését?</string>
+	<string name="always_on_info">Kapcsolja be, hogy egyetlen VPN-alkalmazás se vehesse át az Eclusa Firewall helyét.\n\n1. Koppintson az OK gombra, majd az Eclusa Firewall melletti fogaskerékre.\n2. Kapcsolja be: „Mindig bekapcsolt VPN”.\n3. Hagyja kikapcsolva: „VPN nélküli csatlakozások letiltása”, különben az engedélyezett alkalmazások elveszítik az internet-hozzáférést.</string>
+	<string name="language_system">Rendszer nyelve</string>
+
+	<string name="cannot_open">Ezen a telefonon nincs ehhez alkalmazás vagy képernyő</string>
+	<string name="new_apps">Új alkalmazások</string>
+	<string name="new_apps_blocked">Új alkalmazások letiltva</string>
+	<string name="new_apps_found">Új alkalmazások találhatók</string>
+	<string name="notify_firewall_on">A tűzfal be van kapcsolva</string>
+	<string name="notify_firewall_off">A tűzfal ki van kapcsolva</string>
+	<string name="notify_firewall_lost">A tűzfal ki van kapcsolva! Egy másik VPN váltotta fel, vagy az Android leállította.</string>
+	<string name="channel_state">Tűzfal be vagy ki</string>
+	<string name="channel_problems">Tűzfalproblémák</string>
+	<string name="subnet_none">Nincs</string>
+	<string name="dialog_subnet_invalid">Ez nem érvényes alhálózat</string>
+    <string name="select_app">Alkalmazás kiválasztása</string>
+    <string name="widget_app">Alkalmazás a tűzfalban</string>
+	<string name="logs_off">A naplók ki vannak kapcsolva. Bekapcsolásukhoz válasszon szintet a menüben: 1, amit a tűzfal tesz, egészen 4-ig, minden részlet.</string>
+	<string name="menu">Menü</string>
+	<string name="show_details">Részletek</string>
+	<string name="state_allowed">Engedélyezve</string>
+	<string name="state_blocked">Letiltva</string>
+    <string name="activity_logs_menu_logcat">Írás a Logcatbe</string>
 </resources>

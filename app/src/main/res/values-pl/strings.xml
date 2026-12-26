@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">Dostęp do internetu</string>
+
+    <string name="activity_main_menu_apps_system">Pokaż aplikacje systemowe</string>
+    <string name="activity_main_menu_apps_toggle">Zezwól/zablokuj wszystko</string>
+    <string name="activity_main_menu_apps_user">Pokaż aplikacje użytkownika</string>
+    <string name="activity_main_menu_apps_sort">Sortuj listę</string>
+
+    <string name="activity_main_menu_boot">Włącz przy uruchomieniu</string>
+    <string name="activity_main_menu_subnet">Sieć lokalna:&#160;</string>
+    <string name="activity_main_menu_logs">Pokaż dziennik</string>
+    <string name="activity_main_menu_autofw">Blokuj nowe aplikacje</string>
+    <string name="activity_main_menu_help">Pomoc</string>
+    <string name="activity_main_menu_refresh">Odśwież aplikacje</string>
+    <string name="activity_main_menu_always">Stały VPN</string>
+    <string name="activity_main_menu_language">Język</string>
+
+    <string name="activity_logs_menu_clear_logs">Wyczyść dziennik</string>
+    <string name="activity_logs_menu_share_logs">Udostępnij dziennik</string>
+    <string name="activity_logs_menu_refresh">Odśwież</string>
+
+    <string name="log_level_set">Wybierz poziom dziennika</string>
+    <string name="log_level">Poziom dziennika</string>
+    <string name="log_level_off">0 (WYŁĄCZONE)</string>
+
+    <string name="sort_option_set">Wybierz kolejność</string>
+
+    <string name="dialog_warning">Uwaga!</string>
+    <string name="dialog_blockAll">Zablokuj wszystko</string>
+    <string name="dialog_allowAll">Zezwól na wszystko</string>
+    <string name="dialog_toggleAll">Zezwól/zablokuj wszystkie aplikacje</string>
+    <string name="dialog_toggleAll_message">Aby zablokować wszystkie aplikacje użytkownika lub na nie zezwolić, dotknij odpowiedniego przycisku.</string>
+    <string name="dialog_toggleAll_message_system">Aby zablokować wszystkie aplikacje systemowe lub na nie zezwolić, dotknij odpowiedniego przycisku.</string>
+    <string name="dialog_subnet">Zezwól na podsieć lokalną</string>
+    <string name="dialog_subnet_message">Aby zezwolić na ruch do podsieci, także z zablokowanych aplikacji, wpisz ją poniżej:</string>
+    <string name="dialog_subnet_message2">(Ta opcja jest przeznaczona dla zaufanej podsieci lokalnej. Jeśli nie masz pewności, dotknij Wyczyść.)</string>
+    <string name="dialog_allow">Zezwól</string>
+    <string name="dialog_block">Zablokuj</string>
+    <string name="dialog_clear">Wyczyść</string>
+
+    <string name="filter_text">Wpisz szukany tekst</string>
+
+    <string name="enable_firewall">Włącz zaporę</string>
+    <string name="enable_firewall_message">Zapora zostanie włączona, a wybrane aplikacje nie będą miały dostępu do internetu.</string>
+    <string name="enable">Włącz</string>
+
+    <string name="disable_firewall">Wyłącz zaporę</string>
+    <string name="disable_firewall_message">Zapora zostanie wyłączona. Wszystkie aplikacje będą miały dostęp do internetu.</string>
+    <string name="disable">Wyłącz</string>
+
+    <string name="firewall_start_part1">Zapora WYŁĄCZONA. Dotknij</string>
+    <string name="firewall_start_part2">aby ją WŁĄCZYĆ.</string>
+
+    <string name="notify_firewall_fail1">Nie można uruchomić zapory! Spróbuj ponownie...</string>
+    <string name="notify_firewall_fail2" formatted="false">Nie można uruchomić zapory: %s</string>
+    <string name="notify_firewall_fail3">Nie udało się uruchomić zapory przy starcie telefonu! Uruchom ją ręcznie...</string>
+    <string name="notify_firewall_fail4">Nie udało się uruchomić zapory po jej zamknięciu! Uruchom ją ręcznie...</string>
+    <string name="notify_autofw">Nowe aplikacje są blokowane po zainstalowaniu, dopóki na nie nie zezwolisz.\n\nTo chwilę trwa, więc nowa aplikacja może przez krótki czas mieć dostęp do internetu.</string>
+    <string name="push_service">Dostarcza powiadomienia większości aplikacji</string>
+    <string name="push_service_blocked"><annotation state="blocked">Zablokowane:</annotation> inne aplikacje mogą nie otrzymać powiadomień</string>
+    <string name="push_service_block">%s dostarcza większość powiadomień Twoich aplikacji. Po zablokowaniu aplikacje z dostępem do internetu mogą przestać otrzymywać powiadomienia.</string>
+    <string name="widget_allow">Zezwolić tej aplikacji na dostęp do internetu?</string>
+    <string name="widget_block">Zablokować tej aplikacji dostęp do internetu?</string>
+
+    <string name="LoadingApps">Wczytywanie listy aplikacji</string>
+    <string name="cleared">Dziennik wyczyszczony</string>
+
+    <string name="InfoLoadingApps">Pokazywane są tylko aplikacje z dostępem do internetu</string>
+    <string name="always_on_info">Włącz tę opcję, aby żadna aplikacja VPN nie zastąpiła Eclusa Firewall.\n\n1. Kliknij OK, a potem koło zębate obok Eclusa Firewall.\n2. Włącz „Stały VPN”.\n3. Pozostaw opcję „Blokuj połączenia bez VPN” wyłączoną, bo inaczej dozwolone aplikacje stracą dostęp do internetu.</string>
+    <string name="language_system">Język systemu</string>
+
+    <string name="cannot_open">Ten telefon nie ma do tego aplikacji ani ekranu</string>
+    <string name="new_apps">Nowe aplikacje</string>
+    <string name="new_apps_blocked">Zablokowano nowe aplikacje</string>
+    <string name="new_apps_found">Znaleziono nowe aplikacje</string>
+    <string name="notify_firewall_on">Zapora jest włączona</string>
+    <string name="notify_firewall_off">Zapora jest wyłączona</string>
+    <string name="notify_firewall_lost">Zapora jest wyłączona! Zastąpił ją inny VPN lub zatrzymał ją Android.</string>
+    <string name="channel_state">Zapora włączona lub wyłączona</string>
+    <string name="channel_problems">Problemy z zaporą</string>
+    <string name="subnet_none">Brak</string>
+    <string name="dialog_subnet_invalid">To nie jest prawidłowa podsieć</string>
+    <string name="select_app">Wybierz aplikację</string>
+    <string name="widget_app">Aplikacja w zaporze</string>
+    <string name="logs_off">Dzienniki są wyłączone. Aby je włączyć, wybierz poziom w menu: od 1, czyli co robi zapora, do 4, czyli wszystkie szczegóły.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Szczegóły</string>
+    <string name="state_allowed">Dozwolona</string>
+    <string name="state_blocked">Zablokowana</string>
+    <string name="activity_logs_menu_logcat">Zapisuj w Logcat</string>
+</resources>

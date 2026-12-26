@@ -1,0 +1,4 @@
+<!-- The gray icon of the app, a quarter of its size, on the corner of the icon in a widget: that app is blocked, or the firewall is off -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/widget_off" android:left="32dp" android:top="32dp" android:width="32dp" android:height="32dp" />
+</layer-list>

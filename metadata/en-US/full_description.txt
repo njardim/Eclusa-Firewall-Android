@@ -1,6 +1,13 @@
-Karma Firewall app lets you take control back of your phone and block internet traffic to and from specific apps. This is a simple yet powerful firewall with an easy to use intuitive GUI which allows you to protect your sensitive data.
+Eclusa Firewall blocks apps from the Internet. Choose the apps, turn it on, and they are off the network, on Wi-Fi and on mobile data. You need no root and no technical knowledge.
 
-Ever wondered why lots of apps that have no need for Internet access require Internet Permissions? Its usually either to display adverts or send your sensitive data back to servers in USA, China or Russia. Karma Firewall can block this traffic and protect your personal data. You do not need any technical skills to use, no complicated IP Addressing, Ports, Packet Filtering etc. Simply select the apps you want to block, and you are protected.
+Many apps connect to the Internet although they do not need it, to show ads or to send data about you. Here you decide which ones may.
 
-Karma Firewall is the safest, most trusted Android Firewall. Karma FW is completely different from all other VPN Firewalls. We intercept no allowed traffic. Karma FW requires NO Internet permissions. Without Internet permissions Karma FW CANNOT steal your data and send it anywhere. 
+• No Internet permission: the firewall itself cannot send anything anywhere
+• New apps are blocked until you allow them
+• Does not look at your traffic, and does not touch the apps that you allow
+• Widgets, and a tile for the quick settings
+• No ads, no accounts, open source
 
+It asks to see all the apps on your phone, because it can only block the ones that it can see. The list stays on your phone. It can only leave if you share the logs yourself, or in the backup that Android makes of your settings, if you use that.
+
+It uses the VPN of Android to block apps, so you cannot use it together with another VPN. It blocks all the traffic of an app or none of it, and it cannot stop what other apps, such as Google Play services, fetch for an app that you block.

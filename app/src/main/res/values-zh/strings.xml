@@ -1,0 +1,92 @@
+<resources>
+
+    <string name="apps_header">互联网访问权限</string>
+
+    <string name="activity_main_menu_apps_system">显示系统应用</string>
+    <string name="activity_main_menu_apps_toggle">全部允许/阻止</string>
+    <string name="activity_main_menu_apps_user">显示用户应用</string>
+    <string name="activity_main_menu_apps_sort">对列表排序</string>
+
+    <string name="activity_main_menu_boot">开机启动</string>
+    <string name="activity_main_menu_subnet">允许本地网络：&#160;</string>
+    <string name="activity_main_menu_logs">查看日志</string>
+    <string name="activity_main_menu_autofw">阻止新应用</string>
+    <string name="activity_main_menu_help">帮助</string>
+    <string name="activity_main_menu_refresh">刷新应用</string>
+    <string name="activity_main_menu_always">始终开启的 VPN</string>
+    <string name="activity_main_menu_language">语言</string>
+
+    <string name="activity_logs_menu_clear_logs">清除日志</string>
+    <string name="activity_logs_menu_share_logs">分享日志</string>
+    <string name="activity_logs_menu_refresh">刷新</string>
+
+    <string name="log_level_set">选择日志级别</string>
+    <string name="log_level">日志级别</string>
+    <string name="log_level_off">0 (关闭)</string>
+
+    <string name="sort_option_set">选择顺序</string>
+
+    <string name="dialog_warning">警告！</string>
+    <string name="dialog_blockAll">全部阻止</string>
+    <string name="dialog_allowAll">全部允许</string>
+    <string name="dialog_toggleAll">允许/阻止所有应用</string>
+    <string name="dialog_toggleAll_message">要阻止或允许所有用户应用，请点按相应的按钮。</string>
+    <string name="dialog_toggleAll_message_system">要阻止或允许所有系统应用，请点按相应的按钮。</string>
+    <string name="dialog_subnet">允许本地子网</string>
+    <string name="dialog_subnet_message">如需允许访问某个子网（包括已阻止的应用），请在下方输入该子网：</string>
+    <string name="dialog_subnet_message2">（此选项适用于可信的本地子网。如果不确定，请点按“清除”。）</string>
+    <string name="dialog_allow">允许</string>
+    <string name="dialog_block">阻止</string>
+    <string name="dialog_clear">清除</string>
+
+    <string name="filter_text">输入要搜索的文字</string>
+
+    <string name="enable_firewall">开启防火墙</string>
+    <string name="enable_firewall_message">防火墙将会开启，您选择的应用将无法访问互联网。</string>
+    <string name="enable">开启</string>
+
+    <string name="disable_firewall">关闭防火墙</string>
+    <string name="disable_firewall_message">防火墙将会关闭。所有应用都可以访问互联网。</string>
+    <string name="disable">关闭</string>
+
+    <string name="firewall_start_part1">防火墙已关闭。点按</string>
+    <string name="firewall_start_part2">即可开启。</string>
+
+    <string name="notify_firewall_fail1">无法启动防火墙！请重试...</string>
+    <string name="notify_firewall_fail2" formatted="false">无法启动防火墙：%s</string>
+    <string name="notify_firewall_fail3">开机时无法启动防火墙！请手动启动...</string>
+    <string name="notify_firewall_fail4">防火墙被终止后无法重新启动！请手动启动...</string>
+    <string name="notify_autofw">新应用在安装时会被阻止，直到您允许为止。\n\n这需要一点时间，因此新应用可能会在短时间内访问互联网。</string>
+    <string name="push_service">负责传送大多数应用的通知</string>
+    <string name="push_service_blocked"><annotation state="blocked">已阻止：</annotation>其他应用可能会错过通知</string>
+    <string name="push_service_block">%s 负责传送您的应用的大部分通知。如果阻止它，可以访问互联网的应用可能会收不到通知。</string>
+    <string name="widget_allow">要允许此应用访问互联网吗？</string>
+    <string name="widget_block">要阻止此应用访问互联网吗？</string>
+
+    <string name="LoadingApps">正在加载应用列表</string>
+    <string name="cleared">日志已清除</string>
+
+    <string name="InfoLoadingApps">仅显示可以访问互联网的应用</string>
+    <string name="always_on_info">开启此功能，以免其他 VPN 应用取代 Eclusa Firewall。\n\n1. 点按“确定”，然后点按 Eclusa Firewall 旁边的齿轮图标。\n2. 开启“始终开启的 VPN”。\n3. 让“屏蔽未使用 VPN 的所有连接”保持关闭，否则您允许的应用将无法访问互联网。</string>
+    <string name="language_system">系统语言</string>
+
+    <string name="cannot_open">此手机没有可执行该操作的应用或界面</string>
+    <string name="new_apps">新应用</string>
+    <string name="new_apps_blocked">已阻止新应用</string>
+    <string name="new_apps_found">发现新应用</string>
+    <string name="notify_firewall_on">防火墙已开启</string>
+    <string name="notify_firewall_off">防火墙已关闭</string>
+    <string name="notify_firewall_lost">防火墙已关闭！其他 VPN 取代了它，或者 Android 将其停止。</string>
+    <string name="channel_state">防火墙开启或关闭</string>
+    <string name="channel_problems">防火墙问题</string>
+    <string name="subnet_none">无</string>
+    <string name="dialog_subnet_invalid">这不是有效的子网</string>
+    <string name="select_app">选择应用</string>
+    <string name="widget_app">防火墙应用</string>
+    <string name="logs_off">日志已关闭。要开启日志，请在菜单中选择一个级别：1 为防火墙的操作，4 为所有详细信息。</string>
+    <string name="menu">菜单</string>
+    <string name="show_details">详细信息</string>
+    <string name="state_allowed">已允许</string>
+    <string name="state_blocked">已阻止</string>
+    <string name="activity_logs_menu_logcat">写入 Logcat</string>
+</resources>
