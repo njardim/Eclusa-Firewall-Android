@@ -47,6 +47,7 @@ public class ActivityLogs extends BaseActivity {
         PopupMenu popup = new PopupMenu(this, icon);
         popup.inflate(R.menu.menu_logs);
         Menu menu = popup.getMenu();
+        menu.findItem(R.id.action_logging_level).getSubMenu().setHeaderTitle(R.string.log_level);
         menu.findItem(R.id.action_logcat).setChecked(Global.settingsEnableLogcat);
         menu.findItem(LEVELS[Global.settingsLogLevel]).setChecked(true);
         popup.setOnMenuItemClickListener(this::menuTapped);

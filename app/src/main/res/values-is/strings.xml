@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Endurnýja</string>
 
     <string name="log_level_set">Veldu annálsstig</string>
+    <string name="log_level">Annálsstig</string>
     <string name="log_level_off">0 (SLÖKKT)</string>
 
     <string name="sort_option_set">Veldu röð</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Sláðu inn leitartexta</string>
 
     <string name="enable_firewall">Kveikja á eldveggnum</string>
-    <string name="enable_firewall_message">Kveikt verður á eldveggnum og forritin sem þú valdir fá ekki aðgang að internetinu.\n\nHalda áfram?</string>
+    <string name="enable_firewall_message">Kveikt verður á eldveggnum og forritin sem þú valdir fá ekki aðgang að internetinu.</string>
+    <string name="enable">Kveikja</string>
 
     <string name="disable_firewall">Slökkva á eldveggnum</string>
-    <string name="disable_firewall_message">Slökkt verður á eldveggnum. Öll forrit fá aðgang að internetinu.\n\nHalda áfram?</string>
+    <string name="disable_firewall_message">Slökkt verður á eldveggnum. Öll forrit fá aðgang að internetinu.</string>
+    <string name="disable">Slökkva</string>
 
     <string name="firewall_start_part1">SLÖKKT er á eldveggnum. Ýttu á</string>
     <string name="firewall_start_part2">til að KVEIKJA á honum.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Sér um tilkynningar flestra forrita</string>
     <string name="push_service_blocked"><annotation state="blocked">Lokað:</annotation> önnur forrit gætu misst af tilkynningum</string>
     <string name="push_service_block">%s sér um flestar tilkynningar forritanna þinna. Ef þú lokar á það gætu forrit með aðgang að internetinu hætt að fá tilkynningar.</string>
-    <string name="widget_allow">Viltu kveikja á aðgangi þessa forrits að internetinu?</string>
-    <string name="widget_block">Viltu slökkva á aðgangi þessa forrits að internetinu?</string>
+    <string name="widget_allow">Viltu leyfa aðgang þessa forrits að internetinu?</string>
+    <string name="widget_block">Viltu loka á aðgang þessa forrits að internetinu?</string>
 
     <string name="LoadingApps">Hleð inn forritalista</string>
     <string name="cleared">Annáll hreinsaður</string>

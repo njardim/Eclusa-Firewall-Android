@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Uppdatera</string>
 
     <string name="log_level_set">Välj loggnivå</string>
+    <string name="log_level">Loggnivå</string>
     <string name="log_level_off">0 (AV)</string>
 
     <string name="sort_option_set">Välj ordning</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Ange söktext</string>
 
     <string name="enable_firewall">Slå på brandväggen</string>
-    <string name="enable_firewall_message">Brandväggen slås på och apparna som du har valt får ingen tillgång till internet.\n\nVill du fortsätta?</string>
+    <string name="enable_firewall_message">Brandväggen slås på och apparna som du har valt får ingen tillgång till internet.</string>
+    <string name="enable">Slå på</string>
 
     <string name="disable_firewall">Stäng av brandväggen</string>
-    <string name="disable_firewall_message">Brandväggen stängs av. Alla appar får tillgång till internet.\n\nVill du fortsätta?</string>
+    <string name="disable_firewall_message">Brandväggen stängs av. Alla appar får tillgång till internet.</string>
+    <string name="disable">Stäng av</string>
 
     <string name="firewall_start_part1">Brandväggen är AV. Tryck på</string>
     <string name="firewall_start_part2">för att slå PÅ den.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Levererar aviseringar för de flesta appar</string>
     <string name="push_service_blocked"><annotation state="blocked">Blockerad:</annotation> andra appar kan missa aviseringar</string>
     <string name="push_service_block">%s levererar de flesta av dina appars aviseringar. Om du blockerar den kan appar med internetåtkomst sluta få aviseringar.</string>
-    <string name="widget_allow">Vill du slå på internetåtkomst för den här appen?</string>
-    <string name="widget_block">Vill du stänga av internetåtkomst för den här appen?</string>
+    <string name="widget_allow">Vill du tillåta internetåtkomst för den här appen?</string>
+    <string name="widget_block">Vill du blockera internetåtkomst för den här appen?</string>
 
     <string name="LoadingApps">Läser in applistan</string>
     <string name="cleared">Loggen har rensats</string>

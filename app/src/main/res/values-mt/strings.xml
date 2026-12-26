@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Aġġorna</string>
 
     <string name="log_level_set">Agħżel il-livell tal-log</string>
+    <string name="log_level">Livell tal-log</string>
     <string name="log_level_off">0 (MITFI)</string>
 
     <string name="sort_option_set">Agħżel l-ordni</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Daħħal it-test li qed tfittex</string>
 
     <string name="enable_firewall">Ixgħel il-firewall</string>
-    <string name="enable_firewall_message">Il-firewall se jinxtegħel u l-apps li għażilt ma jkollhomx aċċess għall-internet.\n\nTkompli?</string>
+    <string name="enable_firewall_message">Il-firewall se jinxtegħel u l-apps li għażilt ma jkollhomx aċċess għall-internet.</string>
+    <string name="enable">Ixgħel</string>
 
     <string name="disable_firewall">Itfi l-firewall</string>
-    <string name="disable_firewall_message">Il-firewall se jintefa. L-apps kollha jkollhom aċċess għall-internet.\n\nTkompli?</string>
+    <string name="disable_firewall_message">Il-firewall se jintefa. L-apps kollha jkollhom aċċess għall-internet.</string>
+    <string name="disable">Itfi</string>
 
     <string name="firewall_start_part1">Il-firewall MITFI. Agħfas</string>
     <string name="firewall_start_part2">biex TIXGĦLU.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Iwassal in-notifiki ta\' ħafna mill-apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Imblukkat:</annotation> apps oħra jistgħu jitilfu notifiki</string>
     <string name="push_service_block">%s iwassal il-biċċa l-kbira tan-notifiki tal-apps tiegħek. Jekk timblukkah, l-apps b\'aċċess għall-internet jistgħu ma jibqgħux jirċievu notifiki.</string>
-    <string name="widget_allow">Trid tixgħel l-aċċess għall-internet ta\' din l-app?</string>
-    <string name="widget_block">Trid titfi l-aċċess għall-internet ta\' din l-app?</string>
+    <string name="widget_allow">Trid tħalli l-aċċess għall-internet ta\' din l-app?</string>
+    <string name="widget_block">Trid timblokka l-aċċess għall-internet ta\' din l-app?</string>
 
     <string name="LoadingApps">Il-lista tal-apps qed titgħabba</string>
     <string name="cleared">Il-log tħassar</string>

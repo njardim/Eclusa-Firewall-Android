@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -17,6 +18,7 @@ import org.junit.Test;
 import org.robolectric.fakes.RoboMenuItem;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowPopupMenu;
+import org.robolectric.util.ReflectionHelpers;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -75,6 +77,16 @@ public class LogsTest extends FirewallTestCase {
             assertEquals(level, Global.settingsLogLevel);
             assertEquals(level == 0 ? View.VISIBLE : View.GONE, screen.findViewById(R.id.activity_logs_off).getVisibility());
         }
+    }
+
+    /** The item says what to do. On top of the levels that would not fit in the menu. */
+    @Test
+    public void levelsHaveAShortTitle() {
+        screen(ActivityLogs.class).findViewById(R.id.activity_logs_menu_icon).performClick();
+        MenuItem levels = ShadowPopupMenu.getLatestPopupMenu().getMenu().findItem(R.id.action_logging_level);
+
+        assertEquals("Select Logging Level", levels.getTitle());
+        assertEquals("Logging Level", ReflectionHelpers.callInstanceMethod(levels.getSubMenu(), "getHeaderTitle"));
     }
 
     @Test

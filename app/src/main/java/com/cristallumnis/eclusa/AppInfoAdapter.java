@@ -37,7 +37,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
     private List<AppInfo> all = new ArrayList<>(); // also the ones that do not match the search
     private Map<AppInfo, String> names = new HashMap<>(); // the ones that all was sorted by
     private String search = "";
-    private final Set<AppInfo> expanded = new HashSet<>(); // shows its packages
+    private final Set<AppInfo> toggled = new HashSet<>(); // the user showed or hid its packages
     private final Map<AppInfo, Bitmap> icons = new HashMap<>(); // loading them is slow
 
     AppInfoAdapter(Context context, Consumer<AppInfo> tapped) {
@@ -69,16 +69,16 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         }
     }
 
-    // By name, or by package. Then we show the packages, or nobody knows why it is there
+    // By name, or by package
     void search(String text) {
         search = BaseActivity.simplify(text);
-        expanded.clear();
-        for (AppInfo app : all) {
-            if (!search.isEmpty() && !matchesName(app) && matchesPackage(app)) {
-                expanded.add(app);
-            }
-        }
+        toggled.clear();
         show();
+    }
+
+    // What the user finds shows its packages too, or nobody knows why it is there
+    private boolean showsPackages(AppInfo app) {
+        return toggled.contains(app) == search.isEmpty();
     }
 
     private void show() {
@@ -130,15 +130,15 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         ImageView icon = row.findViewById(R.id.activity_main_row_app_icon);
         icon.setImageBitmap(icons.computeIfAbsent(app, Global::getIcon));
         icon.setOnClickListener(v -> {
-            if (!expanded.remove(app)) {
-                expanded.add(app);
+            if (!toggled.remove(app)) {
+                toggled.add(app);
             }
             notifyDataSetChanged();
         });
 
         ViewGroup details = row.findViewById(R.id.activity_main_row_app_expand);
         details.removeAllViews();
-        if (expanded.contains(app)) {
+        if (showsPackages(app)) {
             showDetails(app, details);
         }
         return row;
@@ -164,6 +164,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
             }
 
             TextView text = addText(details, "(" + packageName + ")");
+            text.setSingleLine(false); // all of it: the user can look for any part
             text.setTypeface(null, Typeface.ITALIC);
             strikeThrough(text, !info.enabled);
             text.setOnClickListener(v -> Global.open(getContext(), new Intent(

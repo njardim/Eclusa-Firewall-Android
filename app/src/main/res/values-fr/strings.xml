@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">Rafraîchir</string>
 
     <string name="log_level_set">Sélectionnez le niveau de logs</string>
+    <string name="log_level">Niveau de logs</string>
     <string name="log_level_off">0 (DÉSACTIVÉ)</string>
   
     <string name="sort_option_set">Choisissez l\'ordre</string>
@@ -42,10 +43,12 @@
     <string name="filter_text">Entrez le texte à filtrer</string>
 
     <string name="enable_firewall">Activer le pare-feu</string>
-    <string name="enable_firewall_message">Cela activera le pare-feu et refusera l\'accès à Internet aux applications que vous avez spécifiées.\n\nContinuer ?</string>
+    <string name="enable_firewall_message">Cela activera le pare-feu et refusera l\'accès à Internet aux applications que vous avez spécifiées.</string>
+    <string name="enable">Activer</string>
 
     <string name="disable_firewall">Désactiver le pare-feu</string>
-    <string name="disable_firewall_message">Cela désactivera le pare-feu. Toutes les applications pourront accéder à Internet.\n\nContinuer ?</string>
+    <string name="disable_firewall_message">Cela désactivera le pare-feu. Toutes les applications pourront accéder à Internet.</string>
+    <string name="disable">Désactiver</string>
 
     <string name="firewall_start_part1">Pare-feu désactivé.</string>
     <string name="firewall_start_part2">pour l\'activer.</string>
@@ -58,8 +61,8 @@
     <string name="push_service">Transmet les notifications de la plupart des applications</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloqué :</annotation> des notifications peuvent manquer</string>
     <string name="push_service_block">%s transmet la plupart des notifications de vos applications. Si vous le bloquez, les applications ayant accès à Internet peuvent ne plus recevoir de notifications.</string>
-    <string name="widget_allow">Voulez-vous activer l\'accès à Internet de cette application ?</string>
-    <string name="widget_block">Voulez-vous désactiver l\'accès à Internet de cette application ?</string>
+    <string name="widget_allow">Voulez-vous autoriser l\'accès à Internet de cette application ?</string>
+    <string name="widget_block">Voulez-vous bloquer l\'accès à Internet de cette application ?</string>
 
     <string name="LoadingApps">Chargement de la liste des applications</string>
     <string name="cleared">Log effacé</string>

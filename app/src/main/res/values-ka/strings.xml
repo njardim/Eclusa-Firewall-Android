@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">განახლება</string>
 
     <string name="log_level_set">აირჩიეთ ჟურნალის დონე</string>
+    <string name="log_level">ჟურნალის დონე</string>
     <string name="log_level_off">0 (გამორთული)</string>
 
     <string name="sort_option_set">აირჩიეთ თანმიმდევრობა</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">შეიყვანეთ საძიებო ტექსტი</string>
 
     <string name="enable_firewall">ბრანდმაუერის ჩართვა</string>
-    <string name="enable_firewall_message">ბრანდმაუერი ჩაირთვება და თქვენ მიერ არჩეულ აპებს ინტერნეტზე წვდომა არ ექნება.\n\nგსურთ გაგრძელება?</string>
+    <string name="enable_firewall_message">ბრანდმაუერი ჩაირთვება და თქვენ მიერ არჩეულ აპებს ინტერნეტზე წვდომა არ ექნება.</string>
+    <string name="enable">ჩართვა</string>
 
     <string name="disable_firewall">ბრანდმაუერის გამორთვა</string>
-    <string name="disable_firewall_message">ბრანდმაუერი გამოირთვება. ყველა აპს ექნება ინტერნეტზე წვდომა.\n\nგსურთ გაგრძელება?</string>
+    <string name="disable_firewall_message">ბრანდმაუერი გამოირთვება. ყველა აპს ექნება ინტერნეტზე წვდომა.</string>
+    <string name="disable">გამორთვა</string>
 
     <string name="firewall_start_part1">ბრანდმაუერი გამორთულია. შეეხეთ</string>
     <string name="firewall_start_part2">მის ჩასართავად.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">აწვდის აპების უმეტესობის შეტყობინებებს</string>
     <string name="push_service_blocked"><annotation state="blocked">დაბლოკილია:</annotation> სხვა აპებმა შეიძლება შეტყობინებები გამოტოვოს</string>
     <string name="push_service_block">%s აწვდის თქვენი აპების შეტყობინებების უმეტესობას. თუ მას დაბლოკავთ, ინტერნეტზე წვდომის მქონე აპებმა შეიძლება შეტყობინებები აღარ მიიღოს.</string>
-    <string name="widget_allow">ჩაირთოს ინტერნეტზე წვდომა ამ აპისთვის?</string>
-    <string name="widget_block">გამოირთოს ინტერნეტზე წვდომა ამ აპისთვის?</string>
+    <string name="widget_allow">დაიშვას ინტერნეტზე წვდომა ამ აპისთვის?</string>
+    <string name="widget_block">დაიბლოკოს ინტერნეტზე წვდომა ამ აპისთვის?</string>
 
     <string name="LoadingApps">აპების სია იტვირთება</string>
     <string name="cleared">ჟურნალი გასუფთავდა</string>

@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Päivitä</string>
 
     <string name="log_level_set">Valitse lokitaso</string>
+    <string name="log_level">Lokitaso</string>
     <string name="log_level_off">0 (POIS)</string>
 
     <string name="sort_option_set">Valitse järjestys</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Kirjoita hakuteksti</string>
 
     <string name="enable_firewall">Ota palomuuri käyttöön</string>
-    <string name="enable_firewall_message">Palomuuri otetaan käyttöön, eivätkä valitsemasi sovellukset pääse internetiin.\n\nJatketaanko?</string>
+    <string name="enable_firewall_message">Palomuuri otetaan käyttöön, eivätkä valitsemasi sovellukset pääse internetiin.</string>
+    <string name="enable">Ota käyttöön</string>
 
     <string name="disable_firewall">Poista palomuuri käytöstä</string>
-    <string name="disable_firewall_message">Palomuuri poistetaan käytöstä. Kaikki sovellukset pääsevät internetiin.\n\nJatketaanko?</string>
+    <string name="disable_firewall_message">Palomuuri poistetaan käytöstä. Kaikki sovellukset pääsevät internetiin.</string>
+    <string name="disable">Poista käytöstä</string>
 
     <string name="firewall_start_part1">Palomuuri on POIS PÄÄLTÄ. Napauta</string>
     <string name="firewall_start_part2">ja se menee PÄÄLLE.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Toimittaa useimpien sovellusten ilmoitukset</string>
     <string name="push_service_blocked"><annotation state="blocked">Estetty:</annotation> muilta sovelluksilta voi jäädä ilmoituksia saamatta</string>
     <string name="push_service_block">%s toimittaa suurimman osan sovellustesi ilmoituksista. Jos estät sen, sovellukset, joilla on pääsy internetiin, voivat lakata saamasta ilmoituksia.</string>
-    <string name="widget_allow">Otetaanko tämän sovelluksen pääsy internetiin käyttöön?</string>
-    <string name="widget_block">Poistetaanko tämän sovelluksen pääsy internetiin käytöstä?</string>
+    <string name="widget_allow">Sallitaanko tämän sovelluksen pääsy internetiin?</string>
+    <string name="widget_block">Estetäänkö tämän sovelluksen pääsy internetiin?</string>
 
     <string name="LoadingApps">Ladataan sovellusluetteloa</string>
     <string name="cleared">Loki tyhjennetty</string>

@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Опресняване</string>
 
     <string name="log_level_set">Изберете ниво на дневника</string>
+    <string name="log_level">Ниво на дневника</string>
     <string name="log_level_off">0 (ИЗКЛЮЧЕНО)</string>
 
     <string name="sort_option_set">Изберете реда</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Въведете текст за търсене</string>
 
     <string name="enable_firewall">Включване на защитната стена</string>
-    <string name="enable_firewall_message">Защитната стена ще бъде включена и избраните приложения няма да имат достъп до интернет.\n\nДа продължи ли?</string>
+    <string name="enable_firewall_message">Защитната стена ще бъде включена и избраните приложения няма да имат достъп до интернет.</string>
+    <string name="enable">Включване</string>
 
     <string name="disable_firewall">Изключване на защитната стена</string>
-    <string name="disable_firewall_message">Защитната стена ще бъде изключена. Всички приложения ще имат достъп до интернет.\n\nДа продължи ли?</string>
+    <string name="disable_firewall_message">Защитната стена ще бъде изключена. Всички приложения ще имат достъп до интернет.</string>
+    <string name="disable">Изключване</string>
 
     <string name="firewall_start_part1">Защитната стена е ИЗКЛЮЧЕНА. Докоснете</string>
     <string name="firewall_start_part2">за да я ВКЛЮЧИТЕ.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Доставя известията на повечето приложения</string>
     <string name="push_service_blocked"><annotation state="blocked">Блокирано:</annotation> други приложения може да пропуснат известия</string>
     <string name="push_service_block">%s доставя повечето известия на приложенията ви. Ако го блокирате, приложенията с достъп до интернет може да спрат да получават известия.</string>
-    <string name="widget_allow">Да се включи ли достъпът до интернет за това приложение?</string>
-    <string name="widget_block">Да се изключи ли достъпът до интернет за това приложение?</string>
+    <string name="widget_allow">Да се разреши ли достъпът до интернет за това приложение?</string>
+    <string name="widget_block">Да се блокира ли достъпът до интернет за това приложение?</string>
 
     <string name="LoadingApps">Зареждане на списъка с приложения</string>
     <string name="cleared">Дневникът е изчистен</string>

@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Actualitza</string>
 
     <string name="log_level_set">Trieu el nivell de registre</string>
+    <string name="log_level">Nivell de registre</string>
     <string name="log_level_off">0 (DESACTIVAT)</string>
 
     <string name="sort_option_set">Trieu l\'ordre</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Escriviu el text que busqueu</string>
 
     <string name="enable_firewall">Activa el tallafoc</string>
-    <string name="enable_firewall_message">S\'activarà el tallafoc i les aplicacions que heu triat no tindran accés a Internet.\n\nVoleu continuar?</string>
+    <string name="enable_firewall_message">S\'activarà el tallafoc i les aplicacions que heu triat no tindran accés a Internet.</string>
+    <string name="enable">Activa</string>
 
     <string name="disable_firewall">Desactiva el tallafoc</string>
-    <string name="disable_firewall_message">Es desactivarà el tallafoc. Totes les aplicacions podran accedir a Internet.\n\nVoleu continuar?</string>
+    <string name="disable_firewall_message">Es desactivarà el tallafoc. Totes les aplicacions podran accedir a Internet.</string>
+    <string name="disable">Desactiva</string>
 
     <string name="firewall_start_part1">Tallafoc DESACTIVAT. Toqueu</string>
     <string name="firewall_start_part2">per ACTIVAR-LO.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Lliura les notificacions de la majoria d\'aplicacions</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloquejat:</annotation> altres aplicacions poden perdre notificacions</string>
     <string name="push_service_block">%s lliura la majoria de les notificacions de les vostres aplicacions. Si el bloquegeu, les aplicacions amb accés a Internet poden deixar de rebre notificacions.</string>
-    <string name="widget_allow">Voleu activar l\'accés a Internet d\'aquesta aplicació?</string>
-    <string name="widget_block">Voleu desactivar l\'accés a Internet d\'aquesta aplicació?</string>
+    <string name="widget_allow">Voleu permetre l\'accés a Internet d\'aquesta aplicació?</string>
+    <string name="widget_block">Voleu bloquejar l\'accés a Internet d\'aquesta aplicació?</string>
 
     <string name="LoadingApps">S\'està carregant la llista d\'aplicacions</string>
     <string name="cleared">S\'ha esborrat el registre</string>

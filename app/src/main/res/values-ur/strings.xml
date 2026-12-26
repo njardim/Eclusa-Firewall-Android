@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">تازہ کریں</string>
 
     <string name="log_level_set">لاگ کی سطح منتخب کریں</string>
+    <string name="log_level">لاگ کی سطح</string>
     <string name="log_level_off">0 (آف)</string>
 
     <string name="sort_option_set">ترتیب منتخب کریں</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">تلاش کے لیے متن درج کریں</string>
 
     <string name="enable_firewall">فائر وال آن کریں</string>
-    <string name="enable_firewall_message">فائر وال آن ہو جائے گا اور آپ کی منتخب کردہ ایپس انٹرنیٹ تک رسائی حاصل نہیں کر سکیں گی۔\n\nجاری رکھیں؟</string>
+    <string name="enable_firewall_message">فائر وال آن ہو جائے گا اور آپ کی منتخب کردہ ایپس انٹرنیٹ تک رسائی حاصل نہیں کر سکیں گی۔</string>
+    <string name="enable">آن کریں</string>
 
     <string name="disable_firewall">فائر وال آف کریں</string>
-    <string name="disable_firewall_message">فائر وال آف ہو جائے گا۔ تمام ایپس انٹرنیٹ تک رسائی حاصل کر سکیں گی۔\n\nجاری رکھیں؟</string>
+    <string name="disable_firewall_message">فائر وال آف ہو جائے گا۔ تمام ایپس انٹرنیٹ تک رسائی حاصل کر سکیں گی۔</string>
+    <string name="disable">آف کریں</string>
 
     <string name="firewall_start_part1">فائر وال آف ہے۔ آن کرنے کے لیے</string>
     <string name="firewall_start_part2">پر تھپتھپائیں۔</string>
@@ -57,8 +60,8 @@
     <string name="push_service">زیادہ تر ایپس کی اطلاعات پہنچاتا ہے</string>
     <string name="push_service_blocked"><annotation state="blocked">بلاک شدہ:</annotation> دوسری ایپس کی اطلاعات رہ سکتی ہیں</string>
     <string name="push_service_block">%s آپ کی ایپس کی زیادہ تر اطلاعات پہنچاتا ہے۔ اگر آپ اسے بلاک کریں تو انٹرنیٹ تک رسائی والی ایپس کو اطلاعات ملنا بند ہو سکتی ہیں۔</string>
-    <string name="widget_allow">کیا اس ایپ کی انٹرنیٹ تک رسائی آن کرنی ہے؟</string>
-    <string name="widget_block">کیا اس ایپ کی انٹرنیٹ تک رسائی آف کرنی ہے؟</string>
+    <string name="widget_allow">کیا اس ایپ کو انٹرنیٹ تک رسائی کی اجازت دینی ہے؟</string>
+    <string name="widget_block">کیا اس ایپ کی انٹرنیٹ تک رسائی بلاک کرنی ہے؟</string>
 
     <string name="LoadingApps">ایپس کی فہرست لوڈ ہو رہی ہے</string>
     <string name="cleared">لاگ صاف ہو گیا</string>

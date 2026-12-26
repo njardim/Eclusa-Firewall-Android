@@ -285,6 +285,7 @@ public class GuiTest extends FirewallTestCase {
 
         tapWidget(33);
         assertEquals(app.getString(R.string.enable_firewall_message), message(latestDialog()));
+        assertEquals("Enable", latestDialog().getButton(AlertDialog.BUTTON_POSITIVE).getText());
         assertNull(nextCommand());
         press(AlertDialog.BUTTON_POSITIVE);
         assertEquals(Global.FIREWALL_WIDGET, nextCommand());
@@ -295,6 +296,7 @@ public class GuiTest extends FirewallTestCase {
         assertShield(0, 33); // its icon is the shield
         tapWidget(33);
         assertEquals(app.getString(R.string.disable_firewall_message), message(latestDialog()));
+        assertEquals("Disable", latestDialog().getButton(AlertDialog.BUTTON_POSITIVE).getText());
         assertNull(nextCommand());
         press(AlertDialog.BUTTON_POSITIVE);
         assertEquals(Global.FIREWALL_STOP, nextCommand());
@@ -730,6 +732,53 @@ public class GuiTest extends FirewallTestCase {
         press(AlertDialog.BUTTON_POSITIVE);
 
         assertEquals(Rules.BLOCKED, Rules.get(PUSH));
+    }
+
+    private List<String> packagesShown(ActivityMain screen, int uid) {
+        ViewGroup details = row(screen, uid).findViewById(R.id.activity_main_row_app_expand);
+        List<String> texts = new ArrayList<>();
+        for (int i = 0; i < details.getChildCount(); i++) {
+            TextView text = (TextView) details.getChildAt(i);
+            if (text.getText().toString().startsWith("(")) {
+                texts.add(text.getText().toString());
+                assertTrue(text.getMaxLines() > 1); // a long one is not cut
+            }
+        }
+        return texts;
+    }
+
+    /** Whether the user looks for its name or for its package. */
+    @Test
+    public void searchShowsThePackagesOfWhatItFinds() {
+        install("org.example.fox", ALPHA, "Browser");
+        install("com.other", BETA, "Example Mail");
+        ActivityMain screen = mainScreen();
+        ListView list = screen.findViewById(R.id.listViewApps);
+        assertEquals(Collections.emptyList(), packagesShown(screen, ALPHA));
+        screen.findViewById(R.id.activity_main_filter_icon).performClick();
+
+        for (String text : new String[]{"brow", "Fox", "org.example"}) {
+            type(screen, text);
+            assertEquals(text, 1, list.getCount());
+            assertEquals(text, Collections.singletonList("(org.example.fox)"), packagesShown(screen, ALPHA));
+        }
+        type(screen, "example"); // the package of one, and the name of the other
+        assertEquals(Collections.singletonList("(org.example.fox)"), packagesShown(screen, ALPHA));
+        assertEquals(Collections.singletonList("(com.other)"), packagesShown(screen, BETA));
+
+        row(screen, ALPHA).findViewById(R.id.activity_main_row_app_icon).performClick();
+        assertEquals(Collections.emptyList(), packagesShown(screen, ALPHA));
+        assertEquals(Collections.singletonList("(com.other)"), packagesShown(screen, BETA));
+
+        install("example.new", PUSH, "New");
+        Global.getAppList(); // a scan during the search
+        ShadowLooper.idleMainLooper();
+        assertEquals(Collections.singletonList("(example.new)"), packagesShown(screen, PUSH));
+
+        type(screen, "");
+        assertEquals(3, list.getCount());
+        assertEquals(Collections.emptyList(), packagesShown(screen, ALPHA));
+        assertEquals(Collections.emptyList(), packagesShown(screen, BETA));
     }
 
     private void opensSearchWithoutLeaks(Class<? extends Activity> screen, int icon) {
@@ -1253,7 +1302,6 @@ public class GuiTest extends FirewallTestCase {
         ListView list = screen.findViewById(R.id.listViewApps);
         screen.findViewById(R.id.activity_main_filter_icon).performClick();
         type(screen, "alpha");
-        row(screen, ALPHA).findViewById(R.id.activity_main_row_app_icon).performClick();
 
         install("gamma.app", PUSH, "Gamma");
         Global.getAppList();

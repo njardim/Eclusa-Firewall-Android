@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Yenilə</string>
 
     <string name="log_level_set">Jurnal səviyyəsini seçin</string>
+    <string name="log_level">Jurnal səviyyəsi</string>
     <string name="log_level_off">0 (SÖNDÜRÜLÜB)</string>
 
     <string name="sort_option_set">Sıranı seçin</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Axtarış mətnini daxil edin</string>
 
     <string name="enable_firewall">Təhlükəsizlik divarını aç</string>
-    <string name="enable_firewall_message">Təhlükəsizlik divarı açılacaq və seçdiyiniz tətbiqlər internetə daxil ola bilməyəcək.\n\nDavam edilsin?</string>
+    <string name="enable_firewall_message">Təhlükəsizlik divarı açılacaq və seçdiyiniz tətbiqlər internetə daxil ola bilməyəcək.</string>
+    <string name="enable">Aç</string>
 
     <string name="disable_firewall">Təhlükəsizlik divarını söndür</string>
-    <string name="disable_firewall_message">Təhlükəsizlik divarı söndürüləcək. Bütün tətbiqlər internetə daxil ola biləcək.\n\nDavam edilsin?</string>
+    <string name="disable_firewall_message">Təhlükəsizlik divarı söndürüləcək. Bütün tətbiqlər internetə daxil ola biləcək.</string>
+    <string name="disable">Söndür</string>
 
     <string name="firewall_start_part1">Təhlükəsizlik divarı SÖNÜLÜDÜR. AÇMAQ üçün</string>
     <string name="firewall_start_part2">işarəsinə toxunun.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Əksər tətbiqlərin bildirişlərini çatdırır</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloklanıb:</annotation> digər tətbiqlər bildirişləri qaçıra bilər</string>
     <string name="push_service_block">%s tətbiqlərinizin bildirişlərinin əksəriyyətini çatdırır. Onu bloklasanız, internetə çıxışı olan tətbiqlər bildiriş almaya bilər.</string>
-    <string name="widget_allow">Bu tətbiqin internetə çıxışı açılsın?</string>
-    <string name="widget_block">Bu tətbiqin internetə çıxışı bağlansın?</string>
+    <string name="widget_allow">Bu tətbiqin internetə çıxışına icazə verilsin?</string>
+    <string name="widget_block">Bu tətbiqin internetə çıxışı bloklansın?</string>
 
     <string name="LoadingApps">Tətbiq siyahısı yüklənir</string>
     <string name="cleared">Jurnal təmizləndi</string>

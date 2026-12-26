@@ -311,7 +311,7 @@ public class Global extends Application {
         return new AlertDialog.Builder(context)
                 .setTitle(on ? R.string.disable_firewall : R.string.enable_firewall)
                 .setMessage(on ? R.string.disable_firewall_message : R.string.enable_firewall_message)
-                .setPositiveButton(android.R.string.ok, (dialog, button) -> {
+                .setPositiveButton(on ? R.string.disable : R.string.enable, (dialog, button) -> {
                     if (on) {
                         sendCommand(FIREWALL_STOP);
                     } else {

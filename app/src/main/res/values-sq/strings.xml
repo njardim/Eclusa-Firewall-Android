@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Rifresko</string>
 
     <string name="log_level_set">Zgjidhni nivelin e regjistrit</string>
+    <string name="log_level">Niveli i regjistrit</string>
     <string name="log_level_off">0 (ÇAKTIVIZUAR)</string>
 
     <string name="sort_option_set">Zgjidhni renditjen</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Shkruani tekstin për kërkim</string>
 
     <string name="enable_firewall">Aktivizo murin mbrojtës</string>
-    <string name="enable_firewall_message">Muri mbrojtës do të aktivizohet dhe aplikacionet që keni zgjedhur nuk do të kenë qasje në internet.\n\nTë vazhdohet?</string>
+    <string name="enable_firewall_message">Muri mbrojtës do të aktivizohet dhe aplikacionet që keni zgjedhur nuk do të kenë qasje në internet.</string>
+    <string name="enable">Aktivizo</string>
 
     <string name="disable_firewall">Çaktivizo murin mbrojtës</string>
-    <string name="disable_firewall_message">Muri mbrojtës do të çaktivizohet. Të gjitha aplikacionet do të kenë qasje në internet.\n\nTë vazhdohet?</string>
+    <string name="disable_firewall_message">Muri mbrojtës do të çaktivizohet. Të gjitha aplikacionet do të kenë qasje në internet.</string>
+    <string name="disable">Çaktivizo</string>
 
     <string name="firewall_start_part1">Muri mbrojtës është JOAKTIV. Prekni</string>
     <string name="firewall_start_part2">për ta AKTIVIZUAR.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Dërgon njoftimet e shumicës së aplikacioneve</string>
     <string name="push_service_blocked"><annotation state="blocked">Bllokuar:</annotation> aplikacione të tjera mund të humbin njoftime</string>
     <string name="push_service_block">%s dërgon shumicën e njoftimeve të aplikacioneve tuaja. Nëse e bllokoni, aplikacionet me qasje në internet mund të mos marrin më njoftime.</string>
-    <string name="widget_allow">Të aktivizohet qasja në internet për këtë aplikacion?</string>
-    <string name="widget_block">Të çaktivizohet qasja në internet për këtë aplikacion?</string>
+    <string name="widget_allow">Të lejohet qasja në internet për këtë aplikacion?</string>
+    <string name="widget_block">Të bllokohet qasja në internet për këtë aplikacion?</string>
 
     <string name="LoadingApps">Po ngarkohet lista e aplikacioneve</string>
     <string name="cleared">Regjistri u pastrua</string>

@@ -17,6 +17,7 @@
 	<string name="activity_logs_menu_share_logs">Share Logs</string>
 	<string name="activity_logs_menu_refresh">Frissítés</string>
 	<string name="log_level_set">Naplózás szint kiválasztása</string>
+    <string name="log_level">Naplózási szint</string>
 	<string name="log_level_off">0 (KI)</string>
 	<string name="sort_option_set">Sorrend kiválasztása</string>
 	<string name="dialog_warning">Figyelem!</string>
@@ -32,10 +33,12 @@
 	<string name="dialog_block">Letiltás</string>
 	<string name="dialog_clear">Törlés</string>
 	<string name="filter_text">Írja be a szöveget a szűréshez</string>
-	<string name="enable_firewall">Tűzfal engedélyezése</string>
-	<string name="enable_firewall_message">Ezzel engedélyezheti a tűzfalat, és megtagadhatja a megadott alkalmazásoknak az internet hozzáférést.\n\nFolytatja?</string>
-	<string name="disable_firewall">Tűzfal letiltása</string>
-	<string name="disable_firewall_message">Ez letiltja a tűzfalat. Az összes alkalmazás eléri az internetet.\n\nFolytatja?</string>
+	<string name="enable_firewall">Tűzfal bekapcsolása</string>
+	<string name="enable_firewall_message">A tűzfal bekapcsol, és a kiválasztott alkalmazások nem érik el az internetet.</string>
+    <string name="enable">Bekapcsolás</string>
+	<string name="disable_firewall">Tűzfal kikapcsolása</string>
+	<string name="disable_firewall_message">A tűzfal kikapcsol. Az összes alkalmazás eléri az internetet.</string>
+    <string name="disable">Kikapcsolás</string>
 	<string name="firewall_start_part1">Kikapcsolva.</string>
 	<string name="firewall_start_part2">bekapcsolja.</string>
 	<string name="notify_firewall_fail1">A tűzfal nem tudott elindulni! Kérjük próbálja meg újra...</string>
@@ -53,8 +56,8 @@
 	<string name="push_service">A legtöbb alkalmazás értesítéseit kézbesíti</string>
 	<string name="push_service_blocked"><annotation state="blocked">Letiltva:</annotation> más alkalmazások értesítései elmaradhatnak</string>
 	<string name="push_service_block">Az Ön alkalmazásainak legtöbb értesítését ez kézbesíti: %s. Ha letiltja, előfordulhat, hogy az internet-hozzáféréssel rendelkező alkalmazások nem kapnak több értesítést.</string>
-	<string name="widget_allow">Bekapcsolja az alkalmazás internet-hozzáférését?</string>
-	<string name="widget_block">Kikapcsolja az alkalmazás internet-hozzáférését?</string>
+	<string name="widget_allow">Engedélyezi az alkalmazás internet-hozzáférését?</string>
+	<string name="widget_block">Letiltja az alkalmazás internet-hozzáférését?</string>
 	<string name="always_on_info">Kapcsolja be, hogy egyetlen VPN-alkalmazás se vehesse át az Eclusa Firewall helyét.\n\n1. Koppintson az OK gombra, majd az Eclusa Firewall melletti fogaskerékre.\n2. Kapcsolja be: „Mindig bekapcsolt VPN”.\n3. Hagyja kikapcsolva: „VPN nélküli csatlakozások letiltása”, különben az engedélyezett alkalmazások elveszítik az internet-hozzáférést.</string>
 	<string name="language_system">Rendszer nyelve</string>
 

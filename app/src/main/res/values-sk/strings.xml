@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Obnoviť</string>
 
     <string name="log_level_set">Vyberte úroveň denníka</string>
+    <string name="log_level">Úroveň denníka</string>
     <string name="log_level_off">0 (VYPNUTÉ)</string>
 
     <string name="sort_option_set">Vyberte poradie</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Zadajte hľadaný text</string>
 
     <string name="enable_firewall">Zapnúť firewall</string>
-    <string name="enable_firewall_message">Firewall sa zapne a vybrané aplikácie nebudú mať prístup k internetu.\n\nPokračovať?</string>
+    <string name="enable_firewall_message">Firewall sa zapne a vybrané aplikácie nebudú mať prístup k internetu.</string>
+    <string name="enable">Zapnúť</string>
 
     <string name="disable_firewall">Vypnúť firewall</string>
-    <string name="disable_firewall_message">Firewall sa vypne. Všetky aplikácie budú mať prístup k internetu.\n\nPokračovať?</string>
+    <string name="disable_firewall_message">Firewall sa vypne. Všetky aplikácie budú mať prístup k internetu.</string>
+    <string name="disable">Vypnúť</string>
 
     <string name="firewall_start_part1">Firewall je VYPNUTÝ. Klepnutím na</string>
     <string name="firewall_start_part2">ho ZAPNETE.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Doručuje upozornenia väčšiny aplikácií</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokované:</annotation> iným aplikáciám môžu chýbať upozornenia</string>
     <string name="push_service_block">%s doručuje väčšinu upozornení vašich aplikácií. Ak položku zablokujete, aplikácie s prístupom k internetu môžu prestať dostávať upozornenia.</string>
-    <string name="widget_allow">Zapnúť tejto aplikácii prístup k internetu?</string>
-    <string name="widget_block">Vypnúť tejto aplikácii prístup k internetu?</string>
+    <string name="widget_allow">Povoliť tejto aplikácii prístup k internetu?</string>
+    <string name="widget_block">Blokovať tejto aplikácii prístup k internetu?</string>
 
     <string name="LoadingApps">Načítava sa zoznam aplikácií</string>
     <string name="cleared">Denník je vymazaný</string>

@@ -21,6 +21,7 @@
     <string name="activity_main_menu_language">Язык</string>
 
     <string name="log_level_set">Выберите уровень журналирования</string>
+    <string name="log_level">Уровень журнала</string>
     <string name="log_level_off">0 (ВЫКЛЮЧЕНО)</string>
 
     <string name="sort_option_set">Выберите порядок</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Введите текст для поиска</string>
 
     <string name="enable_firewall">Включить брандмауэр</string>
-    <string name="enable_firewall_message">Данная функция активирует брандмауэр и запрещает доступ в Интернет для тех приложений, которые вы указали.\n\nПродолжить?</string>
+    <string name="enable_firewall_message">Данная функция активирует брандмауэр и запрещает доступ в Интернет для тех приложений, которые вы указали.</string>
+    <string name="enable">Включить</string>
 
     <string name="disable_firewall">Отключить брандмауэр</string>
-    <string name="disable_firewall_message">Данная функция отключит брандмауэр. Всем приложениям будет открыт доступ в интернет.\n\nПродолжить?</string>
+    <string name="disable_firewall_message">Данная функция отключит брандмауэр. Всем приложениям будет открыт доступ в интернет.</string>
+    <string name="disable">Отключить</string>
 
     <string name="firewall_start_part1">Брандмауэр откл. Нажмите</string>
     <string name="firewall_start_part2">чтобы вкл.</string>
@@ -64,8 +67,8 @@
     <string name="push_service">Доставляет уведомления большинства приложений</string>
     <string name="push_service_blocked"><annotation state="blocked">Заблокировано:</annotation> уведомления могут не приходить</string>
     <string name="push_service_block">%s доставляет большую часть уведомлений ваших приложений. Если заблокировать, приложения с доступом в интернет могут перестать получать уведомления.</string>
-    <string name="widget_allow">Включить доступ в интернет для этого приложения?</string>
-    <string name="widget_block">Отключить доступ в интернет для этого приложения?</string>
+    <string name="widget_allow">Разрешить доступ в интернет для этого приложения?</string>
+    <string name="widget_block">Заблокировать доступ в интернет для этого приложения?</string>
     <string name="always_on_info">Включите это, чтобы никакое приложение VPN не заменило Eclusa Firewall.\n\n1. Нажмите ОК, а затем на шестерёнку рядом с Eclusa Firewall.\n2. Включите «Постоянная VPN».\n3. Не включайте «Блокировать соединения без VPN», иначе разрешённые приложения потеряют доступ в интернет.</string>
     <string name="language_system">Язык системы</string>
 

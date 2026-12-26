@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Vernieuwen</string>
 
     <string name="log_level_set">Kies het logniveau</string>
+    <string name="log_level">Logniveau</string>
     <string name="log_level_off">0 (UIT)</string>
 
     <string name="sort_option_set">Kies de volgorde</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Voer zoektekst in</string>
 
     <string name="enable_firewall">Firewall inschakelen</string>
-    <string name="enable_firewall_message">De firewall wordt ingeschakeld en de apps die je hebt gekozen krijgen geen toegang tot internet.\n\nDoorgaan?</string>
+    <string name="enable_firewall_message">De firewall wordt ingeschakeld en de apps die je hebt gekozen krijgen geen toegang tot internet.</string>
+    <string name="enable">Inschakelen</string>
 
     <string name="disable_firewall">Firewall uitschakelen</string>
-    <string name="disable_firewall_message">De firewall wordt uitgeschakeld. Alle apps krijgen toegang tot internet.\n\nDoorgaan?</string>
+    <string name="disable_firewall_message">De firewall wordt uitgeschakeld. Alle apps krijgen toegang tot internet.</string>
+    <string name="disable">Uitschakelen</string>
 
     <string name="firewall_start_part1">Firewall UIT. Tik op</string>
     <string name="firewall_start_part2">om hem AAN te zetten.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Bezorgt de meldingen van de meeste apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Geblokkeerd:</annotation> andere apps kunnen meldingen missen</string>
     <string name="push_service_block">%s bezorgt de meeste meldingen van je apps. Als je dit blokkeert, krijgen apps met internettoegang mogelijk geen meldingen meer.</string>
-    <string name="widget_allow">Internettoegang voor deze app inschakelen?</string>
-    <string name="widget_block">Internettoegang voor deze app uitschakelen?</string>
+    <string name="widget_allow">Internettoegang voor deze app toestaan?</string>
+    <string name="widget_block">Internettoegang voor deze app blokkeren?</string>
 
     <string name="LoadingApps">Lijst met apps laden</string>
     <string name="cleared">Logboek gewist</string>

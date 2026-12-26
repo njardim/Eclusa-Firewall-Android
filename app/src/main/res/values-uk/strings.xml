@@ -19,6 +19,7 @@
     <string name="activity_logs_menu_refresh">Оновити</string>
 
     <string name="log_level_set">Виберіть рівень журналювання</string>
+    <string name="log_level">Рівень журналу</string>
     <string name="log_level_off">0 (ВИМКНЕНО)</string>
 
     <string name="sort_option_set">Виберіть порядок</string>
@@ -39,10 +40,12 @@
     <string name="filter_text">Введіть текст для пошуку</string>
 
     <string name="enable_firewall">Увімкнути брандмауер</string>
-    <string name="enable_firewall_message">Дана функція активує брандмауер и забороняє доступ до Інтернету для тих додатків, які ви вказали.\n\nПродовжити?</string>
+    <string name="enable_firewall_message">Дана функція активує брандмауер и забороняє доступ до Інтернету для тих додатків, які ви вказали.</string>
+    <string name="enable">Увімкнути</string>
 
     <string name="disable_firewall">Вимкнути брандмауер</string>
-    <string name="disable_firewall_message">Дана функція вимкне брандмауер. Всім додаткам буде відкрито доступ до мережі Інтернет.\n\nПродовжити?</string>
+    <string name="disable_firewall_message">Дана функція вимкне брандмауер. Всім додаткам буде відкрито доступ до мережі Інтернет.</string>
+    <string name="disable">Вимкнути</string>
 
     <string name="firewall_start_part1">Брандмауер вимк. Натисніть</string>
     <string name="firewall_start_part2">щоб увімк.</string>
@@ -65,8 +68,8 @@
     <string name="push_service">Доставляє сповіщення більшості додатків</string>
     <string name="push_service_blocked"><annotation state="blocked">Заблоковано:</annotation> сповіщення можуть не надходити</string>
     <string name="push_service_block">%s доставляє більшість сповіщень ваших додатків. Якщо заблокувати, додатки з доступом до інтернету можуть перестати отримувати сповіщення.</string>
-    <string name="widget_allow">Увімкнути доступ до інтернету для цього додатка?</string>
-    <string name="widget_block">Вимкнути доступ до інтернету для цього додатка?</string>
+    <string name="widget_allow">Дозволити доступ до інтернету для цього додатка?</string>
+    <string name="widget_block">Заблокувати доступ до інтернету для цього додатка?</string>
     <string name="always_on_info">Увімкніть це, щоб жоден додаток VPN не замінив Eclusa Firewall.\n\n1. Натисніть OK, а потім на шестірню поруч із Eclusa Firewall.\n2. Увімкніть «Постійна мережа VPN».\n3. Не вмикайте «Блокувати підключення не через VPN», інакше дозволені додатки втратять доступ до інтернету.</string>
     <string name="language_system">Мова системи</string>
 

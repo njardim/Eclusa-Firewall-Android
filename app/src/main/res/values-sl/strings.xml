@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Osveži</string>
 
     <string name="log_level_set">Izberite raven dnevnika</string>
+    <string name="log_level">Raven dnevnika</string>
     <string name="log_level_off">0 (IZKLOPLJENO)</string>
 
     <string name="sort_option_set">Izberite vrstni red</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Vnesite iskano besedilo</string>
 
     <string name="enable_firewall">Vklopi požarni zid</string>
-    <string name="enable_firewall_message">Požarni zid se bo vklopil in izbrane aplikacije ne bodo imele dostopa do interneta.\n\nŽelite nadaljevati?</string>
+    <string name="enable_firewall_message">Požarni zid se bo vklopil in izbrane aplikacije ne bodo imele dostopa do interneta.</string>
+    <string name="enable">Vklopi</string>
 
     <string name="disable_firewall">Izklopi požarni zid</string>
-    <string name="disable_firewall_message">Požarni zid se bo izklopil. Vse aplikacije bodo imele dostop do interneta.\n\nŽelite nadaljevati?</string>
+    <string name="disable_firewall_message">Požarni zid se bo izklopil. Vse aplikacije bodo imele dostop do interneta.</string>
+    <string name="disable">Izklopi</string>
 
     <string name="firewall_start_part1">Požarni zid je IZKLOPLJEN. Dotaknite se</string>
     <string name="firewall_start_part2">da ga VKLOPITE.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Dostavlja obvestila večine aplikacij</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokirano:</annotation> druge aplikacije morda ne bodo prejele obvestil</string>
     <string name="push_service_block">%s dostavlja večino obvestil vaših aplikacij. Če to blokirate, aplikacije z dostopom do interneta morda ne bodo več prejemale obvestil.</string>
-    <string name="widget_allow">Želite vklopiti dostop do interneta za to aplikacijo?</string>
-    <string name="widget_block">Želite izklopiti dostop do interneta za to aplikacijo?</string>
+    <string name="widget_allow">Želite dovoliti dostop do interneta za to aplikacijo?</string>
+    <string name="widget_block">Želite blokirati dostop do interneta za to aplikacijo?</string>
 
     <string name="LoadingApps">Nalaganje seznama aplikacij</string>
     <string name="cleared">Dnevnik je počiščen</string>

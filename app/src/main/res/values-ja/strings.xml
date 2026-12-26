@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">更新</string>
 
     <string name="log_level_set">ログレベルを選択</string>
+    <string name="log_level">ログレベル</string>
     <string name="log_level_off">0 (オフ)</string>
 
     <string name="sort_option_set">順序を選択</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">検索する文字を入力</string>
 
     <string name="enable_firewall">ファイアウォールをオンにする</string>
-    <string name="enable_firewall_message">ファイアウォールをオンにすると、選択したアプリはインターネットにアクセスできなくなります。\n\n続行しますか？</string>
+    <string name="enable_firewall_message">ファイアウォールをオンにすると、選択したアプリはインターネットにアクセスできなくなります。</string>
+    <string name="enable">オンにする</string>
 
     <string name="disable_firewall">ファイアウォールをオフにする</string>
-    <string name="disable_firewall_message">ファイアウォールをオフにすると、すべてのアプリがインターネットにアクセスできるようになります。\n\n続行しますか？</string>
+    <string name="disable_firewall_message">ファイアウォールをオフにすると、すべてのアプリがインターネットにアクセスできるようになります。</string>
+    <string name="disable">オフにする</string>
 
     <string name="firewall_start_part1">ファイアウォールはオフです。オンにするには</string>
     <string name="firewall_start_part2">をタップします。</string>
@@ -57,8 +60,8 @@
     <string name="push_service">ほとんどのアプリの通知を配信します</string>
     <string name="push_service_blocked"><annotation state="blocked">ブロック中:</annotation> 他のアプリの通知が届かない可能性があります</string>
     <string name="push_service_block">%s は、アプリの通知のほとんどを配信します。ブロックすると、インターネットにアクセスできるアプリにも通知が届かなくなる可能性があります。</string>
-    <string name="widget_allow">このアプリのインターネット アクセスをオンにしますか？</string>
-    <string name="widget_block">このアプリのインターネット アクセスをオフにしますか？</string>
+    <string name="widget_allow">このアプリのインターネット アクセスを許可しますか？</string>
+    <string name="widget_block">このアプリのインターネット アクセスをブロックしますか？</string>
 
     <string name="LoadingApps">アプリの一覧を読み込み中</string>
     <string name="cleared">ログを消去しました</string>

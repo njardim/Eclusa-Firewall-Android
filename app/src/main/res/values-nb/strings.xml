@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Oppdater</string>
 
     <string name="log_level_set">Velg loggnivå</string>
+    <string name="log_level">Loggnivå</string>
     <string name="log_level_off">0 (AV)</string>
 
     <string name="sort_option_set">Velg rekkefølge</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Skriv inn søketekst</string>
 
     <string name="enable_firewall">Slå på brannmuren</string>
-    <string name="enable_firewall_message">Brannmuren slås på, og appene du har valgt, får ikke tilgang til internett.\n\nVil du fortsette?</string>
+    <string name="enable_firewall_message">Brannmuren slås på, og appene du har valgt, får ikke tilgang til internett.</string>
+    <string name="enable">Slå på</string>
 
     <string name="disable_firewall">Slå av brannmuren</string>
-    <string name="disable_firewall_message">Brannmuren slås av. Alle apper får tilgang til internett.\n\nVil du fortsette?</string>
+    <string name="disable_firewall_message">Brannmuren slås av. Alle apper får tilgang til internett.</string>
+    <string name="disable">Slå av</string>
 
     <string name="firewall_start_part1">Brannmuren er AV. Trykk på</string>
     <string name="firewall_start_part2">for å slå den PÅ.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Leverer varslene til de fleste apper</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokkert:</annotation> andre apper kan gå glipp av varsler</string>
     <string name="push_service_block">%s leverer de fleste varslene til appene dine. Hvis du blokkerer den, kan apper med internettilgang slutte å få varsler.</string>
-    <string name="widget_allow">Vil du slå på internettilgang for denne appen?</string>
-    <string name="widget_block">Vil du slå av internettilgang for denne appen?</string>
+    <string name="widget_allow">Vil du tillate internettilgang for denne appen?</string>
+    <string name="widget_block">Vil du blokkere internettilgang for denne appen?</string>
 
     <string name="LoadingApps">Laster inn applisten</string>
     <string name="cleared">Loggen er tømt</string>

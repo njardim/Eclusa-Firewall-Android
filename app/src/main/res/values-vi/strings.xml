@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Làm mới</string>
 
     <string name="log_level_set">Chọn mức nhật ký</string>
+    <string name="log_level">Mức nhật ký</string>
     <string name="log_level_off">0 (TẮT)</string>
 
     <string name="sort_option_set">Chọn thứ tự</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Nhập nội dung cần tìm</string>
 
     <string name="enable_firewall">Bật tường lửa</string>
-    <string name="enable_firewall_message">Tường lửa sẽ được bật và các ứng dụng bạn đã chọn sẽ không truy cập được Internet.\n\nTiếp tục?</string>
+    <string name="enable_firewall_message">Tường lửa sẽ được bật và các ứng dụng bạn đã chọn sẽ không truy cập được Internet.</string>
+    <string name="enable">Bật</string>
 
     <string name="disable_firewall">Tắt tường lửa</string>
-    <string name="disable_firewall_message">Tường lửa sẽ bị tắt. Tất cả ứng dụng sẽ truy cập được Internet.\n\nTiếp tục?</string>
+    <string name="disable_firewall_message">Tường lửa sẽ bị tắt. Tất cả ứng dụng sẽ truy cập được Internet.</string>
+    <string name="disable">Tắt</string>
 
     <string name="firewall_start_part1">Tường lửa đang TẮT. Nhấn</string>
     <string name="firewall_start_part2">để BẬT.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Gửi thông báo của hầu hết ứng dụng</string>
     <string name="push_service_blocked"><annotation state="blocked">Đã chặn:</annotation> các ứng dụng khác có thể bỏ lỡ thông báo</string>
     <string name="push_service_block">%s gửi phần lớn thông báo của các ứng dụng của bạn. Nếu bạn chặn, các ứng dụng có quyền truy cập Internet có thể không còn nhận được thông báo.</string>
-    <string name="widget_allow">Bật quyền truy cập Internet cho ứng dụng này?</string>
-    <string name="widget_block">Tắt quyền truy cập Internet cho ứng dụng này?</string>
+    <string name="widget_allow">Cho phép ứng dụng này truy cập Internet?</string>
+    <string name="widget_block">Chặn ứng dụng này truy cập Internet?</string>
 
     <string name="LoadingApps">Đang tải danh sách ứng dụng</string>
     <string name="cleared">Đã xóa nhật ký</string>

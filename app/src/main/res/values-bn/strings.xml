@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">রিফ্রেশ করুন</string>
 
     <string name="log_level_set">লগের স্তর বেছে নিন</string>
+    <string name="log_level">লগের স্তর</string>
     <string name="log_level_off">0 (বন্ধ)</string>
 
     <string name="sort_option_set">ক্রম বেছে নিন</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">খোঁজার জন্য টেক্সট লিখুন</string>
 
     <string name="enable_firewall">ফায়ারওয়াল চালু করুন</string>
-    <string name="enable_firewall_message">ফায়ারওয়াল চালু হবে এবং আপনার বেছে নেওয়া অ্যাপগুলি ইন্টারনেট ব্যবহার করতে পারবে না।\n\nচালিয়ে যাবেন?</string>
+    <string name="enable_firewall_message">ফায়ারওয়াল চালু হবে এবং আপনার বেছে নেওয়া অ্যাপগুলি ইন্টারনেট ব্যবহার করতে পারবে না।</string>
+    <string name="enable">চালু করুন</string>
 
     <string name="disable_firewall">ফায়ারওয়াল বন্ধ করুন</string>
-    <string name="disable_firewall_message">ফায়ারওয়াল বন্ধ হবে। সব অ্যাপ ইন্টারনেট ব্যবহার করতে পারবে।\n\nচালিয়ে যাবেন?</string>
+    <string name="disable_firewall_message">ফায়ারওয়াল বন্ধ হবে। সব অ্যাপ ইন্টারনেট ব্যবহার করতে পারবে।</string>
+    <string name="disable">বন্ধ করুন</string>
 
     <string name="firewall_start_part1">ফায়ারওয়াল বন্ধ। চালু করতে</string>
     <string name="firewall_start_part2">ট্যাপ করুন।</string>
@@ -57,8 +60,8 @@
     <string name="push_service">বেশিরভাগ অ্যাপের বিজ্ঞপ্তি পৌঁছে দেয়</string>
     <string name="push_service_blocked"><annotation state="blocked">ব্লক করা হয়েছে:</annotation> অন্য অ্যাপের বিজ্ঞপ্তি বাদ পড়তে পারে</string>
     <string name="push_service_block">%s আপনার অ্যাপগুলির বেশিরভাগ বিজ্ঞপ্তি পৌঁছে দেয়। এটি ব্লক করলে, ইন্টারনেট অ্যাক্সেস থাকা অ্যাপও আর বিজ্ঞপ্তি নাও পেতে পারে।</string>
-    <string name="widget_allow">এই অ্যাপের ইন্টারনেট অ্যাক্সেস চালু করবেন?</string>
-    <string name="widget_block">এই অ্যাপের ইন্টারনেট অ্যাক্সেস বন্ধ করবেন?</string>
+    <string name="widget_allow">এই অ্যাপের ইন্টারনেট অ্যাক্সেস অনুমোদন করবেন?</string>
+    <string name="widget_block">এই অ্যাপের ইন্টারনেট অ্যাক্সেস ব্লক করবেন?</string>
 
     <string name="LoadingApps">অ্যাপের তালিকা লোড হচ্ছে</string>
     <string name="cleared">লগ মোছা হয়েছে</string>

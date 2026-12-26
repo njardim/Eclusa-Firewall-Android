@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">रीफ़्रेश करें</string>
 
     <string name="log_level_set">लॉग का स्तर चुनें</string>
+    <string name="log_level">लॉग का स्तर</string>
     <string name="log_level_off">0 (बंद)</string>
 
     <string name="sort_option_set">क्रम चुनें</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">खोजने के लिए टेक्स्ट डालें</string>
 
     <string name="enable_firewall">फ़ायरवॉल चालू करें</string>
-    <string name="enable_firewall_message">फ़ायरवॉल चालू हो जाएगा और आपके चुने हुए ऐप्लिकेशन इंटरनेट इस्तेमाल नहीं कर पाएँगे।\n\nजारी रखें?</string>
+    <string name="enable_firewall_message">फ़ायरवॉल चालू हो जाएगा और आपके चुने हुए ऐप्लिकेशन इंटरनेट इस्तेमाल नहीं कर पाएँगे।</string>
+    <string name="enable">चालू करें</string>
 
     <string name="disable_firewall">फ़ायरवॉल बंद करें</string>
-    <string name="disable_firewall_message">फ़ायरवॉल बंद हो जाएगा। सभी ऐप्लिकेशन इंटरनेट इस्तेमाल कर पाएँगे।\n\nजारी रखें?</string>
+    <string name="disable_firewall_message">फ़ायरवॉल बंद हो जाएगा। सभी ऐप्लिकेशन इंटरनेट इस्तेमाल कर पाएँगे।</string>
+    <string name="disable">बंद करें</string>
 
     <string name="firewall_start_part1">फ़ायरवॉल बंद है। चालू करने के लिए</string>
     <string name="firewall_start_part2">पर टैप करें।</string>
@@ -57,8 +60,8 @@
     <string name="push_service">ज़्यादातर ऐप्लिकेशन की सूचनाएँ पहुँचाता है</string>
     <string name="push_service_blocked"><annotation state="blocked">ब्लॉक किया गया:</annotation> दूसरे ऐप्लिकेशन की सूचनाएँ छूट सकती हैं</string>
     <string name="push_service_block">%s आपके ऐप्लिकेशन की ज़्यादातर सूचनाएँ पहुँचाता है। इसे ब्लॉक करने पर, इंटरनेट ऐक्सेस वाले ऐप्लिकेशन को सूचनाएँ मिलना बंद हो सकता है।</string>
-    <string name="widget_allow">क्या इस ऐप्लिकेशन का इंटरनेट ऐक्सेस चालू करना है?</string>
-    <string name="widget_block">क्या इस ऐप्लिकेशन का इंटरनेट ऐक्सेस बंद करना है?</string>
+    <string name="widget_allow">क्या इस ऐप्लिकेशन को इंटरनेट ऐक्सेस की अनुमति देनी है?</string>
+    <string name="widget_block">क्या इस ऐप्लिकेशन का इंटरनेट ऐक्सेस ब्लॉक करना है?</string>
 
     <string name="LoadingApps">ऐप्लिकेशन की सूची लोड हो रही है</string>
     <string name="cleared">लॉग मिटाया गया</string>

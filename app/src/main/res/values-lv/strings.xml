@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Atsvaidzināt</string>
 
     <string name="log_level_set">Izvēlieties žurnāla līmeni</string>
+    <string name="log_level">Žurnāla līmenis</string>
     <string name="log_level_off">0 (IZSLĒGTS)</string>
 
     <string name="sort_option_set">Izvēlieties secību</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Ievadiet meklējamo tekstu</string>
 
     <string name="enable_firewall">Ieslēgt ugunsmūri</string>
-    <string name="enable_firewall_message">Ugunsmūris tiks ieslēgts, un izvēlētajām lietotnēm nebūs piekļuves internetam.\n\nVai turpināt?</string>
+    <string name="enable_firewall_message">Ugunsmūris tiks ieslēgts, un izvēlētajām lietotnēm nebūs piekļuves internetam.</string>
+    <string name="enable">Ieslēgt</string>
 
     <string name="disable_firewall">Izslēgt ugunsmūri</string>
-    <string name="disable_firewall_message">Ugunsmūris tiks izslēgts. Visām lietotnēm būs piekļuve internetam.\n\nVai turpināt?</string>
+    <string name="disable_firewall_message">Ugunsmūris tiks izslēgts. Visām lietotnēm būs piekļuve internetam.</string>
+    <string name="disable">Izslēgt</string>
 
     <string name="firewall_start_part1">Ugunsmūris ir IZSLĒGTS. Pieskarieties</string>
     <string name="firewall_start_part2">lai to IESLĒGTU.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Piegādā vairuma lietotņu paziņojumus</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloķēts:</annotation> citas lietotnes var nesaņemt paziņojumus</string>
     <string name="push_service_block">%s piegādā lielāko daļu jūsu lietotņu paziņojumu. Ja to bloķēsiet, lietotnes, kurām ir piekļuve internetam, var vairs nesaņemt paziņojumus.</string>
-    <string name="widget_allow">Vai ieslēgt šīs lietotnes piekļuvi internetam?</string>
-    <string name="widget_block">Vai izslēgt šīs lietotnes piekļuvi internetam?</string>
+    <string name="widget_allow">Vai atļaut šīs lietotnes piekļuvi internetam?</string>
+    <string name="widget_block">Vai bloķēt šīs lietotnes piekļuvi internetam?</string>
 
     <string name="LoadingApps">Notiek lietotņu saraksta ielāde</string>
     <string name="cleared">Žurnāls notīrīts</string>

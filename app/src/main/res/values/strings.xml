@@ -22,6 +22,7 @@
     <string name="activity_logs_menu_refresh">Refresh</string>
 
     <string name="log_level_set">Select Logging Level</string>
+    <string name="log_level">Logging Level</string>
     <string name="log_level_off">0 (OFF)</string>
 
     <string name="sort_option_set">Select sorting option</string>
@@ -42,10 +43,12 @@
     <string name="filter_text">Enter text to filter</string>
 
     <string name="enable_firewall">Enable Firewall</string>
-    <string name="enable_firewall_message">This will enable the Firewall and deny Internet access to any apps you have specified.\n\nProceed?</string>
+    <string name="enable_firewall_message">This will enable the firewall. The apps that you blocked will lose Internet access.</string>
+    <string name="enable">Enable</string>
 
     <string name="disable_firewall">Disable Firewall</string>
-    <string name="disable_firewall_message">This will disable the Firewall. All apps will be able to access the Internet.\n\nProceed?</string>
+    <string name="disable_firewall_message">This will disable the firewall. All apps will be able to access the Internet.</string>
+    <string name="disable">Disable</string>
 
     <string name="firewall_start_part1">Firewall OFF. Press</string>
     <string name="firewall_start_part2">to turn ON.</string>
@@ -58,8 +61,8 @@
     <string name="push_service">Delivers the notifications of most apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Blocked:</annotation> other apps may miss notifications</string>
     <string name="push_service_block">%s delivers most of the notifications of your apps. If you block it, the apps with Internet access may stop getting notifications.</string>
-    <string name="widget_allow">Do you want to turn ON Internet access for this app?</string>
-    <string name="widget_block">Do you want to turn OFF Internet access for this app?</string>
+    <string name="widget_allow">Do you want to allow Internet access for this app?</string>
+    <string name="widget_block">Do you want to block Internet access for this app?</string>
 
     <string name="LoadingApps">Loading App List</string>
     <string name="cleared">Log Cleared</string>

@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Թարմացնել</string>
 
     <string name="log_level_set">Ընտրեք մատյանի մակարդակը</string>
+    <string name="log_level">Մակարդակ</string>
     <string name="log_level_off">0 (ԱՆՋԱՏՎԱԾ)</string>
 
     <string name="sort_option_set">Ընտրեք հերթականությունը</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Մուտքագրեք որոնվող տեքստը</string>
 
     <string name="enable_firewall">Միացնել հրապատը</string>
-    <string name="enable_firewall_message">Հրապատը կմիանա, և ձեր ընտրած հավելվածներին ինտերնետը հասանելի չի լինի։\n\nՇարունակե՞լ։</string>
+    <string name="enable_firewall_message">Հրապատը կմիանա, և ձեր ընտրած հավելվածներին ինտերնետը հասանելի չի լինի։</string>
+    <string name="enable">Միացնել</string>
 
     <string name="disable_firewall">Անջատել հրապատը</string>
-    <string name="disable_firewall_message">Հրապատը կանջատվի։ Ինտերնետը հասանելի կլինի բոլոր հավելվածներին։\n\nՇարունակե՞լ։</string>
+    <string name="disable_firewall_message">Հրապատը կանջատվի։ Ինտերնետը հասանելի կլինի բոլոր հավելվածներին։</string>
+    <string name="disable">Անջատել</string>
 
     <string name="firewall_start_part1">Հրապատն ԱՆՋԱՏՎԱԾ Է։ Հպեք</string>
     <string name="firewall_start_part2">այն ՄԻԱՑՆԵԼՈՒ համար։</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Առաքում է հավելվածների մեծ մասի ծանուցումները</string>
     <string name="push_service_blocked"><annotation state="blocked">Արգելափակված է․</annotation> մյուս հավելվածները կարող են ծանուցումներ բաց թողնել</string>
     <string name="push_service_block">%s հավելվածն առաքում է ձեր հավելվածների ծանուցումների մեծ մասը։ Եթե այն արգելափակեք, ինտերնետի հասանելիություն ունեցող հավելվածները կարող են դադարել ծանուցումներ ստանալ։</string>
-    <string name="widget_allow">Միացնե՞լ այս հավելվածի համար ինտերնետի հասանելիությունը։</string>
-    <string name="widget_block">Անջատե՞լ այս հավելվածի համար ինտերնետի հասանելիությունը։</string>
+    <string name="widget_allow">Թույլատրե՞լ այս հավելվածի համար ինտերնետի հասանելիությունը։</string>
+    <string name="widget_block">Արգելափակե՞լ այս հավելվածի համար ինտերնետի հասանելիությունը։</string>
 
     <string name="LoadingApps">Հավելվածների ցանկը բեռնվում է</string>
     <string name="cleared">Մատյանը մաքրված է</string>

@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Actualizar</string>
 
     <string name="log_level_set">Elige el nivel de registro</string>
+    <string name="log_level">Nivel de registro</string>
     <string name="log_level_off">0 (DESACTIVADO)</string>
 
     <string name="sort_option_set">Elige el orden</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Escribe el texto que buscas</string>
 
     <string name="enable_firewall">Activar el cortafuegos</string>
-    <string name="enable_firewall_message">Se activará el cortafuegos y las aplicaciones que has elegido se quedarán sin acceso a Internet.\n\n¿Continuar?</string>
+    <string name="enable_firewall_message">Se activará el cortafuegos y las aplicaciones que has elegido se quedarán sin acceso a Internet.</string>
+    <string name="enable">Activar</string>
 
     <string name="disable_firewall">Desactivar el cortafuegos</string>
-    <string name="disable_firewall_message">Se desactivará el cortafuegos. Todas las aplicaciones podrán acceder a Internet.\n\n¿Continuar?</string>
+    <string name="disable_firewall_message">Se desactivará el cortafuegos. Todas las aplicaciones podrán acceder a Internet.</string>
+    <string name="disable">Desactivar</string>
 
     <string name="firewall_start_part1">Cortafuegos DESACTIVADO. Toca</string>
     <string name="firewall_start_part2">para ACTIVARLO.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Entrega las notificaciones de la mayoría de las aplicaciones</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloqueado:</annotation> otras aplicaciones pueden perder notificaciones</string>
     <string name="push_service_block">%s entrega la mayor parte de las notificaciones de tus aplicaciones. Si lo bloqueas, las aplicaciones con acceso a Internet pueden dejar de recibir notificaciones.</string>
-    <string name="widget_allow">¿Quieres activar el acceso a Internet de esta aplicación?</string>
-    <string name="widget_block">¿Quieres desactivar el acceso a Internet de esta aplicación?</string>
+    <string name="widget_allow">¿Quieres permitir el acceso a Internet de esta aplicación?</string>
+    <string name="widget_block">¿Quieres bloquear el acceso a Internet de esta aplicación?</string>
 
     <string name="LoadingApps">Cargando la lista de aplicaciones</string>
     <string name="cleared">Registro borrado</string>

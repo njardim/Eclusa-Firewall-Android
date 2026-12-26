@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">రిఫ్రెష్ చేయండి</string>
 
     <string name="log_level_set">లాగ్ స్థాయిని ఎంచుకోండి</string>
+    <string name="log_level">లాగ్ స్థాయి</string>
     <string name="log_level_off">0 (ఆఫ్)</string>
 
     <string name="sort_option_set">క్రమాన్ని ఎంచుకోండి</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">వెతకడానికి టెక్స్ట్‌ను ఎంటర్ చేయండి</string>
 
     <string name="enable_firewall">ఫైర్‌వాల్‌ను ఆన్ చేయండి</string>
-    <string name="enable_firewall_message">ఫైర్‌వాల్ ఆన్ అవుతుంది, మీరు ఎంచుకున్న యాప్‌లు ఇంటర్నెట్‌ను యాక్సెస్ చేయలేవు.\n\nకొనసాగించాలా?</string>
+    <string name="enable_firewall_message">ఫైర్‌వాల్ ఆన్ అవుతుంది, మీరు ఎంచుకున్న యాప్‌లు ఇంటర్నెట్‌ను యాక్సెస్ చేయలేవు.</string>
+    <string name="enable">ఆన్ చేయండి</string>
 
     <string name="disable_firewall">ఫైర్‌వాల్‌ను ఆఫ్ చేయండి</string>
-    <string name="disable_firewall_message">ఫైర్‌వాల్ ఆఫ్ అవుతుంది. అన్ని యాప్‌లు ఇంటర్నెట్‌ను యాక్సెస్ చేయగలవు.\n\nకొనసాగించాలా?</string>
+    <string name="disable_firewall_message">ఫైర్‌వాల్ ఆఫ్ అవుతుంది. అన్ని యాప్‌లు ఇంటర్నెట్‌ను యాక్సెస్ చేయగలవు.</string>
+    <string name="disable">ఆఫ్ చేయండి</string>
 
     <string name="firewall_start_part1">ఫైర్‌వాల్ ఆఫ్‌లో ఉంది. ఆన్ చేయడానికి</string>
     <string name="firewall_start_part2">ట్యాప్ చేయండి.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">చాలా యాప్‌ల నోటిఫికేషన్‌లను అందిస్తుంది</string>
     <string name="push_service_blocked"><annotation state="blocked">బ్లాక్ చేయబడింది:</annotation> ఇతర యాప్‌లు నోటిఫికేషన్‌లను కోల్పోవచ్చు</string>
     <string name="push_service_block">%s మీ యాప్‌ల నోటిఫికేషన్‌లలో ఎక్కువ భాగాన్ని అందిస్తుంది. మీరు దీన్ని బ్లాక్ చేస్తే, ఇంటర్నెట్ యాక్సెస్ ఉన్న యాప్‌లకు నోటిఫికేషన్‌లు రావడం ఆగిపోవచ్చు.</string>
-    <string name="widget_allow">ఈ యాప్‌కు ఇంటర్నెట్ యాక్సెస్‌ను ఆన్ చేయాలా?</string>
-    <string name="widget_block">ఈ యాప్‌కు ఇంటర్నెట్ యాక్సెస్‌ను ఆఫ్ చేయాలా?</string>
+    <string name="widget_allow">ఈ యాప్‌కు ఇంటర్నెట్ యాక్సెస్‌ను అనుమతించాలా?</string>
+    <string name="widget_block">ఈ యాప్‌కు ఇంటర్నెట్ యాక్సెస్‌ను బ్లాక్ చేయాలా?</string>
 
     <string name="LoadingApps">యాప్‌ల లిస్ట్ లోడ్ అవుతోంది</string>
     <string name="cleared">లాగ్ తొలగించబడింది</string>

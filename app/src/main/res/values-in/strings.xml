@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Muat ulang</string>
 
     <string name="log_level_set">Pilih tingkat log</string>
+    <string name="log_level">Tingkat log</string>
     <string name="log_level_off">0 (NONAKTIF)</string>
 
     <string name="sort_option_set">Pilih urutan</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Masukkan teks pencarian</string>
 
     <string name="enable_firewall">Aktifkan firewall</string>
-    <string name="enable_firewall_message">Firewall akan diaktifkan dan aplikasi yang Anda pilih tidak dapat mengakses internet.\n\nLanjutkan?</string>
+    <string name="enable_firewall_message">Firewall akan diaktifkan dan aplikasi yang Anda pilih tidak dapat mengakses internet.</string>
+    <string name="enable">Aktifkan</string>
 
     <string name="disable_firewall">Nonaktifkan firewall</string>
-    <string name="disable_firewall_message">Firewall akan dinonaktifkan. Semua aplikasi dapat mengakses internet.\n\nLanjutkan?</string>
+    <string name="disable_firewall_message">Firewall akan dinonaktifkan. Semua aplikasi dapat mengakses internet.</string>
+    <string name="disable">Nonaktifkan</string>
 
     <string name="firewall_start_part1">Firewall NONAKTIF. Ketuk</string>
     <string name="firewall_start_part2">untuk MENGAKTIFKAN.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Mengirimkan notifikasi sebagian besar aplikasi</string>
     <string name="push_service_blocked"><annotation state="blocked">Diblokir:</annotation> aplikasi lain mungkin tidak menerima notifikasi</string>
     <string name="push_service_block">%s mengirimkan sebagian besar notifikasi aplikasi Anda. Jika Anda memblokirnya, aplikasi yang memiliki akses internet mungkin tidak lagi menerima notifikasi.</string>
-    <string name="widget_allow">Aktifkan akses internet untuk aplikasi ini?</string>
-    <string name="widget_block">Nonaktifkan akses internet untuk aplikasi ini?</string>
+    <string name="widget_allow">Izinkan akses internet untuk aplikasi ini?</string>
+    <string name="widget_block">Blokir akses internet untuk aplikasi ini?</string>
 
     <string name="LoadingApps">Memuat daftar aplikasi</string>
     <string name="cleared">Log dihapus</string>

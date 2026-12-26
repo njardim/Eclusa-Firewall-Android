@@ -3,7 +3,7 @@
     <string name="apps_header">Πρόσβαση στο διαδίκτυο</string>
 
     <string name="activity_main_menu_apps_system">Εμφάνιση εφαρμογών συστήματος</string>
-    <string name="activity_main_menu_apps_toggle">Αποδοχή/αποκλεισμός όλων</string>
+    <string name="activity_main_menu_apps_toggle">Να επιτρέπονται/αποκλείονται όλες</string>
     <string name="activity_main_menu_apps_user">Εμφάνιση εφαρμογών χρήστη</string>
     <string name="activity_main_menu_apps_sort">Ταξινόμηση λίστας</string>
 
@@ -21,30 +21,33 @@
     <string name="activity_logs_menu_refresh">Ανανέωση</string>
 
     <string name="log_level_set">Επιλέξτε επίπεδο καταγραφής</string>
+    <string name="log_level">Επίπεδο καταγραφής</string>
     <string name="log_level_off">0 (ΑΝΕΝΕΡΓΟ)</string>
 
     <string name="sort_option_set">Επιλέξτε σειρά</string>
 
     <string name="dialog_warning">Προσοχή!</string>
     <string name="dialog_blockAll">Αποκλεισμός όλων</string>
-    <string name="dialog_allowAll">Αποδοχή όλων</string>
-    <string name="dialog_toggleAll">Αποδοχή/αποκλεισμός όλων των εφαρμογών</string>
+    <string name="dialog_allowAll">Να επιτρέπονται όλες</string>
+    <string name="dialog_toggleAll">Να επιτρέπονται/αποκλείονται όλες οι εφαρμογές</string>
     <string name="dialog_toggleAll_message">Για να αποκλείσετε ή να επιτρέψετε όλες τις εφαρμογές χρήστη, πατήστε το αντίστοιχο κουμπί.</string>
     <string name="dialog_toggleAll_message_system">Για να αποκλείσετε ή να επιτρέψετε όλες τις εφαρμογές συστήματος, πατήστε το αντίστοιχο κουμπί.</string>
-    <string name="dialog_subnet">Αποδοχή τοπικού υποδικτύου</string>
+    <string name="dialog_subnet">Να επιτρέπεται ένα τοπικό υποδίκτυο</string>
     <string name="dialog_subnet_message">Για να επιτρέψετε την κίνηση προς ένα υποδίκτυο ακόμη και από αποκλεισμένες εφαρμογές, εισαγάγετέ το παρακάτω:</string>
     <string name="dialog_subnet_message2">(Προορίζεται για ένα αξιόπιστο τοπικό υποδίκτυο. Αν δεν είστε βέβαιοι, πατήστε Εκκαθάριση.)</string>
-    <string name="dialog_allow">Αποδοχή</string>
+    <string name="dialog_allow">Να επιτρέπεται</string>
     <string name="dialog_block">Αποκλεισμός</string>
     <string name="dialog_clear">Εκκαθάριση</string>
 
     <string name="filter_text">Εισαγάγετε κείμενο αναζήτησης</string>
 
     <string name="enable_firewall">Ενεργοποίηση τείχους προστασίας</string>
-    <string name="enable_firewall_message">Το τείχος προστασίας θα ενεργοποιηθεί και οι εφαρμογές που επιλέξατε δεν θα έχουν πρόσβαση στο διαδίκτυο.\n\nΣυνέχεια;</string>
+    <string name="enable_firewall_message">Το τείχος προστασίας θα ενεργοποιηθεί και οι εφαρμογές που επιλέξατε δεν θα έχουν πρόσβαση στο διαδίκτυο.</string>
+    <string name="enable">Ενεργοποίηση</string>
 
     <string name="disable_firewall">Απενεργοποίηση τείχους προστασίας</string>
-    <string name="disable_firewall_message">Το τείχος προστασίας θα απενεργοποιηθεί. Όλες οι εφαρμογές θα έχουν πρόσβαση στο διαδίκτυο.\n\nΣυνέχεια;</string>
+    <string name="disable_firewall_message">Το τείχος προστασίας θα απενεργοποιηθεί. Όλες οι εφαρμογές θα έχουν πρόσβαση στο διαδίκτυο.</string>
+    <string name="disable">Απενεργοποίηση</string>
 
     <string name="firewall_start_part1">Τείχος προστασίας ΑΝΕΝΕΡΓΟ. Πατήστε</string>
     <string name="firewall_start_part2">για ΕΝΕΡΓΟΠΟΙΗΣΗ.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Παραδίδει τις ειδοποιήσεις των περισσότερων εφαρμογών</string>
     <string name="push_service_blocked"><annotation state="blocked">Αποκλεισμένο:</annotation> άλλες εφαρμογές μπορεί να χάσουν ειδοποιήσεις</string>
     <string name="push_service_block">%s: παραδίδει τις περισσότερες ειδοποιήσεις των εφαρμογών σας. Αν το αποκλείσετε, οι εφαρμογές με πρόσβαση στο διαδίκτυο μπορεί να σταματήσουν να λαμβάνουν ειδοποιήσεις.</string>
-    <string name="widget_allow">Θέλετε να ενεργοποιήσετε την πρόσβαση στο διαδίκτυο για αυτή την εφαρμογή;</string>
-    <string name="widget_block">Θέλετε να απενεργοποιήσετε την πρόσβαση στο διαδίκτυο για αυτή την εφαρμογή;</string>
+    <string name="widget_allow">Θέλετε να επιτρέπεται η πρόσβαση στο διαδίκτυο για αυτή την εφαρμογή;</string>
+    <string name="widget_block">Θέλετε να αποκλειστεί η πρόσβαση στο διαδίκτυο για αυτή την εφαρμογή;</string>
 
     <string name="LoadingApps">Φόρτωση λίστας εφαρμογών</string>
     <string name="cleared">Το αρχείο καταγραφής εκκαθαρίστηκε</string>

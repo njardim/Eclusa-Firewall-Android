@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">刷新</string>
 
     <string name="log_level_set">选择日志级别</string>
+    <string name="log_level">日志级别</string>
     <string name="log_level_off">0 (关闭)</string>
 
     <string name="sort_option_set">选择顺序</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">输入要搜索的文字</string>
 
     <string name="enable_firewall">开启防火墙</string>
-    <string name="enable_firewall_message">防火墙将会开启，您选择的应用将无法访问互联网。\n\n要继续吗？</string>
+    <string name="enable_firewall_message">防火墙将会开启，您选择的应用将无法访问互联网。</string>
+    <string name="enable">开启</string>
 
     <string name="disable_firewall">关闭防火墙</string>
-    <string name="disable_firewall_message">防火墙将会关闭。所有应用都可以访问互联网。\n\n要继续吗？</string>
+    <string name="disable_firewall_message">防火墙将会关闭。所有应用都可以访问互联网。</string>
+    <string name="disable">关闭</string>
 
     <string name="firewall_start_part1">防火墙已关闭。点按</string>
     <string name="firewall_start_part2">即可开启。</string>
@@ -57,8 +60,8 @@
     <string name="push_service">负责传送大多数应用的通知</string>
     <string name="push_service_blocked"><annotation state="blocked">已阻止：</annotation>其他应用可能会错过通知</string>
     <string name="push_service_block">%s 负责传送您的应用的大部分通知。如果阻止它，可以访问互联网的应用可能会收不到通知。</string>
-    <string name="widget_allow">要开启此应用的互联网访问权限吗？</string>
-    <string name="widget_block">要关闭此应用的互联网访问权限吗？</string>
+    <string name="widget_allow">要允许此应用访问互联网吗？</string>
+    <string name="widget_block">要阻止此应用访问互联网吗？</string>
 
     <string name="LoadingApps">正在加载应用列表</string>
     <string name="cleared">日志已清除</string>

@@ -18,6 +18,7 @@
     <string name="activity_logs_menu_share_logs">Teile Protokolle</string>
     <string name="activity_logs_menu_refresh">Neu laden</string>
     <string name="log_level_set">Wähle Protokollgrad</string>
+    <string name="log_level">Protokollgrad</string>
     <string name="log_level_off">0 (AUS)</string>
     <string name="sort_option_set">Wähle die Reihenfolge</string>
     <string name="dialog_warning">Warnung!</string>
@@ -32,10 +33,12 @@
     <string name="dialog_block">Blockieren</string>
     <string name="dialog_clear">Löschen</string>
     <string name="filter_text">Text zum Filtern eingeben</string>
-    <string name="enable_firewall">Aktiviere Firewall</string>
-    <string name="enable_firewall_message">Dies aktiviert die Firewall. Der Internetzugang der spezifizierten Apps wird blockiert. Fortfahren?</string>
-    <string name="disable_firewall">Deaktiviere Firewall</string>
-    <string name="disable_firewall_message">Dies deaktiviert die Firewall. Alle Apps werden Zugang zum Internet erhalten. Fortfahren?</string>
+    <string name="enable_firewall">Firewall aktivieren</string>
+    <string name="enable_firewall_message">Die Firewall wird aktiviert. Die ausgewählten Apps haben dann keinen Internetzugriff mehr.</string>
+    <string name="enable">Aktivieren</string>
+    <string name="disable_firewall">Firewall deaktivieren</string>
+    <string name="disable_firewall_message">Die Firewall wird deaktiviert. Alle Apps haben dann Internetzugriff.</string>
+    <string name="disable">Deaktivieren</string>
     <string name="firewall_start_part1">Firewall aus. Drücke</string>
     <string name="firewall_start_part2">um sie anzuschalten.</string>
     <string name="notify_firewall_fail1">Konnte Firewall nicht starten! Bitte erneut probieren...</string>
@@ -46,8 +49,8 @@
     <string name="push_service">Liefert die Benachrichtigungen der meisten Apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Blockiert:</annotation> Benachrichtigungen anderer Apps können fehlen</string>
     <string name="push_service_block">%s liefert die meisten Benachrichtigungen Ihrer Apps. Wenn Sie es blockieren, erhalten Apps mit Internetzugriff möglicherweise keine Benachrichtigungen mehr.</string>
-    <string name="widget_allow">Internetzugriff für diese App aktivieren?</string>
-    <string name="widget_block">Internetzugriff für diese App deaktivieren?</string>
+    <string name="widget_allow">Internetzugriff für diese App erlauben?</string>
+    <string name="widget_block">Internetzugriff für diese App blockieren?</string>
     <string name="LoadingApps">Lade App-Liste</string>
     <string name="cleared">Protokoll geleert</string>
     <string name="InfoLoadingApps">Nur Apps mit Internetzugriff werden angezeigt</string>

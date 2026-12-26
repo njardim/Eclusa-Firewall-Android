@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">रिफ्रेश करा</string>
 
     <string name="log_level_set">लॉगची पातळी निवडा</string>
+    <string name="log_level">लॉगची पातळी</string>
     <string name="log_level_off">0 (बंद)</string>
 
     <string name="sort_option_set">क्रम निवडा</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">शोधण्यासाठी मजकूर टाका</string>
 
     <string name="enable_firewall">फायरवॉल सुरू करा</string>
-    <string name="enable_firewall_message">फायरवॉल सुरू होईल आणि तुम्ही निवडलेली अ‍ॅप्स इंटरनेट वापरू शकणार नाहीत.\n\nपुढे जायचे?</string>
+    <string name="enable_firewall_message">फायरवॉल सुरू होईल आणि तुम्ही निवडलेली अ‍ॅप्स इंटरनेट वापरू शकणार नाहीत.</string>
+    <string name="enable">सुरू करा</string>
 
     <string name="disable_firewall">फायरवॉल बंद करा</string>
-    <string name="disable_firewall_message">फायरवॉल बंद होईल. सर्व अ‍ॅप्स इंटरनेट वापरू शकतील.\n\nपुढे जायचे?</string>
+    <string name="disable_firewall_message">फायरवॉल बंद होईल. सर्व अ‍ॅप्स इंटरनेट वापरू शकतील.</string>
+    <string name="disable">बंद करा</string>
 
     <string name="firewall_start_part1">फायरवॉल बंद आहे. सुरू करण्यासाठी</string>
     <string name="firewall_start_part2">वर टॅप करा.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">बहुतेक अ‍ॅप्सच्या सूचना पोहोचवते</string>
     <string name="push_service_blocked"><annotation state="blocked">ब्लॉक केले:</annotation> इतर अ‍ॅप्सच्या सूचना चुकू शकतात</string>
     <string name="push_service_block">%s तुमच्या अ‍ॅप्सच्या बहुतेक सूचना पोहोचवते. ते ब्लॉक केल्यास, इंटरनेट अ‍ॅक्सेस असलेल्या अ‍ॅप्सना सूचना मिळणे थांबू शकते.</string>
-    <string name="widget_allow">या अ‍ॅपचा इंटरनेट अ‍ॅक्सेस सुरू करायचा?</string>
-    <string name="widget_block">या अ‍ॅपचा इंटरनेट अ‍ॅक्सेस बंद करायचा?</string>
+    <string name="widget_allow">या अ‍ॅपला इंटरनेट अ‍ॅक्सेसची अनुमती द्यायची?</string>
+    <string name="widget_block">या अ‍ॅपचा इंटरनेट अ‍ॅक्सेस ब्लॉक करायचा?</string>
 
     <string name="LoadingApps">अ‍ॅप्सची सूची लोड होत आहे</string>
     <string name="cleared">लॉग साफ केला</string>

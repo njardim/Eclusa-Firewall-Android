@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Värskenda</string>
 
     <string name="log_level_set">Valige logitase</string>
+    <string name="log_level">Logitase</string>
     <string name="log_level_off">0 (VÄLJAS)</string>
 
     <string name="sort_option_set">Valige järjestus</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Sisestage otsitav tekst</string>
 
     <string name="enable_firewall">Lülita tulemüür sisse</string>
-    <string name="enable_firewall_message">Tulemüür lülitatakse sisse ja teie valitud rakendused ei pääse internetti.\n\nKas jätkata?</string>
+    <string name="enable_firewall_message">Tulemüür lülitatakse sisse ja teie valitud rakendused ei pääse internetti.</string>
+    <string name="enable">Lülita sisse</string>
 
     <string name="disable_firewall">Lülita tulemüür välja</string>
-    <string name="disable_firewall_message">Tulemüür lülitatakse välja. Kõik rakendused pääsevad internetti.\n\nKas jätkata?</string>
+    <string name="disable_firewall_message">Tulemüür lülitatakse välja. Kõik rakendused pääsevad internetti.</string>
+    <string name="disable">Lülita välja</string>
 
     <string name="firewall_start_part1">Tulemüür on VÄLJAS. Puudutage</string>
     <string name="firewall_start_part2">et see SISSE lülitada.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Edastab enamiku rakenduste märguanded</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokeeritud:</annotation> teistel rakendustel võib märguandeid saamata jääda</string>
     <string name="push_service_block">%s edastab enamiku teie rakenduste märguannetest. Kui selle blokeerite, ei pruugi internetile juurdepääsuga rakendused enam märguandeid saada.</string>
-    <string name="widget_allow">Kas lülitada selle rakenduse juurdepääs internetile sisse?</string>
-    <string name="widget_block">Kas lülitada selle rakenduse juurdepääs internetile välja?</string>
+    <string name="widget_allow">Kas lubada selle rakenduse juurdepääs internetile?</string>
+    <string name="widget_block">Kas blokeerida selle rakenduse juurdepääs internetile?</string>
 
     <string name="LoadingApps">Rakenduste loendi laadimine</string>
     <string name="cleared">Logi on tühjendatud</string>

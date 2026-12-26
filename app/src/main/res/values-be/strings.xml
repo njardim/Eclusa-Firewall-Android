@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Абнавіць</string>
 
     <string name="log_level_set">Выберыце ўзровень журнала</string>
+    <string name="log_level">Узровень журнала</string>
     <string name="log_level_off">0 (ВЫКЛЮЧАНА)</string>
 
     <string name="sort_option_set">Выберыце парадак</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Увядзіце тэкст для пошуку</string>
 
     <string name="enable_firewall">Уключыць брандмаўар</string>
-    <string name="enable_firewall_message">Брандмаўар будзе ўключаны, і выбраныя праграмы не будуць мець доступу да інтэрнэту.\n\nПрацягнуць?</string>
+    <string name="enable_firewall_message">Брандмаўар будзе ўключаны, і выбраныя праграмы не будуць мець доступу да інтэрнэту.</string>
+    <string name="enable">Уключыць</string>
 
     <string name="disable_firewall">Выключыць брандмаўар</string>
-    <string name="disable_firewall_message">Брандмаўар будзе выключаны. Усе праграмы будуць мець доступ да інтэрнэту.\n\nПрацягнуць?</string>
+    <string name="disable_firewall_message">Брандмаўар будзе выключаны. Усе праграмы будуць мець доступ да інтэрнэту.</string>
+    <string name="disable">Выключыць</string>
 
     <string name="firewall_start_part1">Брандмаўар ВЫКЛЮЧАНЫ. Націсніце</string>
     <string name="firewall_start_part2">каб УКЛЮЧЫЦЬ яго.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Дастаўляе апавяшчэнні большасці праграм</string>
     <string name="push_service_blocked"><annotation state="blocked">Заблакіравана:</annotation> іншыя праграмы могуць прапусціць апавяшчэнні</string>
     <string name="push_service_block">%s дастаўляе большасць апавяшчэнняў вашых праграм. Калі заблакіраваць гэта, праграмы з доступам да інтэрнэту могуць перастаць атрымліваць апавяшчэнні.</string>
-    <string name="widget_allow">Уключыць доступ да інтэрнэту для гэтай праграмы?</string>
-    <string name="widget_block">Выключыць доступ да інтэрнэту для гэтай праграмы?</string>
+    <string name="widget_allow">Дазволіць доступ да інтэрнэту для гэтай праграмы?</string>
+    <string name="widget_block">Заблакіраваць доступ да інтэрнэту для гэтай праграмы?</string>
 
     <string name="LoadingApps">Загрузка спіса праграм</string>
     <string name="cleared">Журнал ачышчаны</string>

@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Obnovit</string>
 
     <string name="log_level_set">Vyberte úroveň protokolu</string>
+    <string name="log_level">Úroveň protokolu</string>
     <string name="log_level_off">0 (VYPNUTO)</string>
 
     <string name="sort_option_set">Vyberte pořadí</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Zadejte hledaný text</string>
 
     <string name="enable_firewall">Zapnout firewall</string>
-    <string name="enable_firewall_message">Firewall se zapne a vybrané aplikace nebudou mít přístup k internetu.\n\nPokračovat?</string>
+    <string name="enable_firewall_message">Firewall se zapne a vybrané aplikace nebudou mít přístup k internetu.</string>
+    <string name="enable">Zapnout</string>
 
     <string name="disable_firewall">Vypnout firewall</string>
-    <string name="disable_firewall_message">Firewall se vypne. Všechny aplikace budou mít přístup k internetu.\n\nPokračovat?</string>
+    <string name="disable_firewall_message">Firewall se vypne. Všechny aplikace budou mít přístup k internetu.</string>
+    <string name="disable">Vypnout</string>
 
     <string name="firewall_start_part1">Firewall je VYPNUTÝ. Klepnutím na</string>
     <string name="firewall_start_part2">ho ZAPNETE.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Doručuje oznámení většiny aplikací</string>
     <string name="push_service_blocked"><annotation state="blocked">Blokováno:</annotation> jiným aplikacím mohou chybět oznámení</string>
     <string name="push_service_block">%s doručuje většinu oznámení vašich aplikací. Pokud položku zablokujete, aplikace s přístupem k internetu mohou přestat dostávat oznámení.</string>
-    <string name="widget_allow">Zapnout této aplikaci přístup k internetu?</string>
-    <string name="widget_block">Vypnout této aplikaci přístup k internetu?</string>
+    <string name="widget_allow">Povolit této aplikaci přístup k internetu?</string>
+    <string name="widget_block">Blokovat této aplikaci přístup k internetu?</string>
 
     <string name="LoadingApps">Načítání seznamu aplikací</string>
     <string name="cleared">Protokol vymazán</string>

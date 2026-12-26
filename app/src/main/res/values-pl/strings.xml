@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Odśwież</string>
 
     <string name="log_level_set">Wybierz poziom dziennika</string>
+    <string name="log_level">Poziom dziennika</string>
     <string name="log_level_off">0 (WYŁĄCZONE)</string>
 
     <string name="sort_option_set">Wybierz kolejność</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Wpisz szukany tekst</string>
 
     <string name="enable_firewall">Włącz zaporę</string>
-    <string name="enable_firewall_message">Zapora zostanie włączona, a wybrane aplikacje nie będą miały dostępu do internetu.\n\nKontynuować?</string>
+    <string name="enable_firewall_message">Zapora zostanie włączona, a wybrane aplikacje nie będą miały dostępu do internetu.</string>
+    <string name="enable">Włącz</string>
 
     <string name="disable_firewall">Wyłącz zaporę</string>
-    <string name="disable_firewall_message">Zapora zostanie wyłączona. Wszystkie aplikacje będą miały dostęp do internetu.\n\nKontynuować?</string>
+    <string name="disable_firewall_message">Zapora zostanie wyłączona. Wszystkie aplikacje będą miały dostęp do internetu.</string>
+    <string name="disable">Wyłącz</string>
 
     <string name="firewall_start_part1">Zapora WYŁĄCZONA. Dotknij</string>
     <string name="firewall_start_part2">aby ją WŁĄCZYĆ.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Dostarcza powiadomienia większości aplikacji</string>
     <string name="push_service_blocked"><annotation state="blocked">Zablokowane:</annotation> inne aplikacje mogą nie otrzymać powiadomień</string>
     <string name="push_service_block">%s dostarcza większość powiadomień Twoich aplikacji. Po zablokowaniu aplikacje z dostępem do internetu mogą przestać otrzymywać powiadomienia.</string>
-    <string name="widget_allow">Włączyć tej aplikacji dostęp do internetu?</string>
-    <string name="widget_block">Wyłączyć tej aplikacji dostęp do internetu?</string>
+    <string name="widget_allow">Zezwolić tej aplikacji na dostęp do internetu?</string>
+    <string name="widget_block">Zablokować tej aplikacji dostęp do internetu?</string>
 
     <string name="LoadingApps">Wczytywanie listy aplikacji</string>
     <string name="cleared">Dziennik wyczyszczony</string>

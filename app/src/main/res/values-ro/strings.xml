@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Actualizează</string>
 
     <string name="log_level_set">Alegeți nivelul jurnalului</string>
+    <string name="log_level">Nivelul jurnalului</string>
     <string name="log_level_off">0 (DEZACTIVAT)</string>
 
     <string name="sort_option_set">Alegeți ordinea</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Introduceți textul căutat</string>
 
     <string name="enable_firewall">Pornește firewallul</string>
-    <string name="enable_firewall_message">Firewallul va fi pornit, iar aplicațiile alese nu vor avea acces la internet.\n\nContinuați?</string>
+    <string name="enable_firewall_message">Firewallul va fi pornit, iar aplicațiile alese nu vor avea acces la internet.</string>
+    <string name="enable">Pornește</string>
 
     <string name="disable_firewall">Oprește firewallul</string>
-    <string name="disable_firewall_message">Firewallul va fi oprit. Toate aplicațiile vor avea acces la internet.\n\nContinuați?</string>
+    <string name="disable_firewall_message">Firewallul va fi oprit. Toate aplicațiile vor avea acces la internet.</string>
+    <string name="disable">Oprește</string>
 
     <string name="firewall_start_part1">Firewall OPRIT. Atingeți</string>
     <string name="firewall_start_part2">pentru a-l PORNI.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Livrează notificările majorității aplicațiilor</string>
     <string name="push_service_blocked"><annotation state="blocked">Blocat:</annotation> alte aplicații pot pierde notificări</string>
     <string name="push_service_block">%s livrează majoritatea notificărilor aplicațiilor dvs. Dacă îl blocați, este posibil ca aplicațiile cu acces la internet să nu mai primească notificări.</string>
-    <string name="widget_allow">Doriți să activați accesul la internet pentru această aplicație?</string>
-    <string name="widget_block">Doriți să dezactivați accesul la internet pentru această aplicație?</string>
+    <string name="widget_allow">Doriți să permiteți accesul la internet pentru această aplicație?</string>
+    <string name="widget_block">Doriți să blocați accesul la internet pentru această aplicație?</string>
 
     <string name="LoadingApps">Se încarcă lista de aplicații</string>
     <string name="cleared">Jurnal șters</string>

@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">تحديث</string>
 
     <string name="log_level_set">اختر مستوى السجل</string>
+    <string name="log_level">مستوى السجل</string>
     <string name="log_level_off">0 (متوقف)</string>
 
     <string name="sort_option_set">اختر الترتيب</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">أدخل نص البحث</string>
 
     <string name="enable_firewall">تشغيل جدار الحماية</string>
-    <string name="enable_firewall_message">سيتم تشغيل جدار الحماية ولن تتمكن التطبيقات التي اخترتها من الوصول إلى الإنترنت.\n\nهل تريد المتابعة؟</string>
+    <string name="enable_firewall_message">سيتم تشغيل جدار الحماية ولن تتمكن التطبيقات التي اخترتها من الوصول إلى الإنترنت.</string>
+    <string name="enable">تشغيل</string>
 
     <string name="disable_firewall">إيقاف جدار الحماية</string>
-    <string name="disable_firewall_message">سيتم إيقاف جدار الحماية. ستتمكن كل التطبيقات من الوصول إلى الإنترنت.\n\nهل تريد المتابعة؟</string>
+    <string name="disable_firewall_message">سيتم إيقاف جدار الحماية. ستتمكن كل التطبيقات من الوصول إلى الإنترنت.</string>
+    <string name="disable">إيقاف</string>
 
     <string name="firewall_start_part1">جدار الحماية متوقف. انقر على</string>
     <string name="firewall_start_part2">لتشغيله.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">يسلّم إشعارات معظم التطبيقات</string>
     <string name="push_service_blocked"><annotation state="blocked">محظور:</annotation> قد تفوت الإشعارات تطبيقات أخرى</string>
     <string name="push_service_block">%s يسلّم معظم إشعارات تطبيقاتك. إذا حظرته، فقد تتوقف التطبيقات التي لها وصول إلى الإنترنت عن تلقي الإشعارات.</string>
-    <string name="widget_allow">هل تريد تفعيل وصول هذا التطبيق إلى الإنترنت؟</string>
-    <string name="widget_block">هل تريد إيقاف وصول هذا التطبيق إلى الإنترنت؟</string>
+    <string name="widget_allow">هل تريد السماح لهذا التطبيق بالوصول إلى الإنترنت؟</string>
+    <string name="widget_block">هل تريد حظر وصول هذا التطبيق إلى الإنترنت؟</string>
 
     <string name="LoadingApps">جارٍ تحميل قائمة التطبيقات</string>
     <string name="cleared">تم مسح السجل</string>

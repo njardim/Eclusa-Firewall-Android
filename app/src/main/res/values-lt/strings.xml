@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Atnaujinti</string>
 
     <string name="log_level_set">Pasirinkite žurnalo lygį</string>
+    <string name="log_level">Žurnalo lygis</string>
     <string name="log_level_off">0 (IŠJUNGTA)</string>
 
     <string name="sort_option_set">Pasirinkite tvarką</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Įveskite ieškomą tekstą</string>
 
     <string name="enable_firewall">Įjungti užkardą</string>
-    <string name="enable_firewall_message">Užkarda bus įjungta ir jūsų pasirinktos programos negalės pasiekti interneto.\n\nTęsti?</string>
+    <string name="enable_firewall_message">Užkarda bus įjungta ir jūsų pasirinktos programos negalės pasiekti interneto.</string>
+    <string name="enable">Įjungti</string>
 
     <string name="disable_firewall">Išjungti užkardą</string>
-    <string name="disable_firewall_message">Užkarda bus išjungta. Visos programos galės pasiekti internetą.\n\nTęsti?</string>
+    <string name="disable_firewall_message">Užkarda bus išjungta. Visos programos galės pasiekti internetą.</string>
+    <string name="disable">Išjungti</string>
 
     <string name="firewall_start_part1">Užkarda IŠJUNGTA. Palieskite</string>
     <string name="firewall_start_part2">kad ją ĮJUNGTUMĖTE.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Pristato daugumos programų pranešimus</string>
     <string name="push_service_blocked"><annotation state="blocked">Užblokuota:</annotation> kitos programos gali negauti pranešimų</string>
     <string name="push_service_block">%s pristato daugumą jūsų programų pranešimų. Užblokavus programos, turinčios prieigą prie interneto, gali nebegauti pranešimų.</string>
-    <string name="widget_allow">Įjungti šios programos prieigą prie interneto?</string>
-    <string name="widget_block">Išjungti šios programos prieigą prie interneto?</string>
+    <string name="widget_allow">Leisti šios programos prieigą prie interneto?</string>
+    <string name="widget_block">Blokuoti šios programos prieigą prie interneto?</string>
 
     <string name="LoadingApps">Įkeliamas programų sąrašas</string>
     <string name="cleared">Žurnalas išvalytas</string>

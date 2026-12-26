@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Atualizar</string>
 
     <string name="log_level_set">Escolha o nível de registo</string>
+    <string name="log_level">Nível de registo</string>
     <string name="log_level_off">0 (DESLIGADO)</string>
 
     <string name="sort_option_set">Escolha a ordem</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Introduza o texto a procurar</string>
 
     <string name="enable_firewall">Ligar a firewall</string>
-    <string name="enable_firewall_message">A firewall vai ser ligada e as apps que escolheu deixam de ter acesso à Internet.\n\nContinuar?</string>
+    <string name="enable_firewall_message">A firewall vai ser ligada. As apps que bloqueou deixam de ter acesso à Internet.</string>
+    <string name="enable">Ligar</string>
 
     <string name="disable_firewall">Desligar a firewall</string>
-    <string name="disable_firewall_message">A firewall vai ser desligada. Todas as apps passam a ter acesso à Internet.\n\nContinuar?</string>
+    <string name="disable_firewall_message">A firewall vai ser desligada. Todas as apps passam a ter acesso à Internet.</string>
+    <string name="disable">Desligar</string>
 
     <string name="firewall_start_part1">Firewall DESLIGADA. Toque em</string>
     <string name="firewall_start_part2">para a LIGAR.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Entrega as notificações da maioria das apps</string>
     <string name="push_service_blocked"><annotation state="blocked">Bloqueado:</annotation> outras apps podem perder notificações</string>
     <string name="push_service_block">O %s entrega a maior parte das notificações das suas apps. Se o bloquear, as apps com acesso à Internet podem deixar de receber notificações.</string>
-    <string name="widget_allow">Pretende ativar o acesso à Internet desta app?</string>
-    <string name="widget_block">Pretende desativar o acesso à Internet desta app?</string>
+    <string name="widget_allow">Pretende permitir o acesso à Internet desta app?</string>
+    <string name="widget_block">Pretende bloquear o acesso à Internet desta app?</string>
 
     <string name="LoadingApps">A carregar a lista de apps</string>
     <string name="cleared">Registo limpo</string>

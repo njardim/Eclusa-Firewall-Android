@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Aktualiséieren</string>
 
     <string name="log_level_set">Protokollstuf auswielen</string>
+    <string name="log_level">Protokollstuf</string>
     <string name="log_level_off">0 (AUS)</string>
 
     <string name="sort_option_set">Reiefolleg auswielen</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Text fir ze sichen aginn</string>
 
     <string name="enable_firewall">Firewall aschalten</string>
-    <string name="enable_firewall_message">D\'Firewall gëtt ageschalt an déi Appen, déi Dir ausgewielt hutt, kënnen net op den Internet zougräifen.\n\nWeiderfueren?</string>
+    <string name="enable_firewall_message">D\'Firewall gëtt ageschalt an déi Appen, déi Dir ausgewielt hutt, kënnen net op den Internet zougräifen.</string>
+    <string name="enable">Aschalten</string>
 
     <string name="disable_firewall">Firewall ausschalten</string>
-    <string name="disable_firewall_message">D\'Firewall gëtt ausgeschalt. All Appen kënnen op den Internet zougräifen.\n\nWeiderfueren?</string>
+    <string name="disable_firewall_message">D\'Firewall gëtt ausgeschalt. All Appen kënnen op den Internet zougräifen.</string>
+    <string name="disable">Ausschalten</string>
 
     <string name="firewall_start_part1">Firewall ass AUS. Tippt op</string>
     <string name="firewall_start_part2">fir se ANZESCHALTEN.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Liwwert d\'Notifikatioune vun de meeschten Appen</string>
     <string name="push_service_blocked"><annotation state="blocked">Gespaart:</annotation> aner Appe kënnen Notifikatioune verpassen</string>
     <string name="push_service_block">%s liwwert déi meescht Notifikatioune vun Ären Appen. Wann Dir et spaart, kréien Appe mat Internetzougang eventuell keng Notifikatioune méi.</string>
-    <string name="widget_allow">Internetzougang fir dës App aschalten?</string>
-    <string name="widget_block">Internetzougang fir dës App ausschalten?</string>
+    <string name="widget_allow">Internetzougang fir dës App erlaben?</string>
+    <string name="widget_block">Internetzougang fir dës App spären?</string>
 
     <string name="LoadingApps">D\'Lëscht vun den Appe gëtt gelueden</string>
     <string name="cleared">Protokoll geläscht</string>

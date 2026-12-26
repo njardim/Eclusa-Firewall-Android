@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Yenile</string>
 
     <string name="log_level_set">Günlük düzeyini seçin</string>
+    <string name="log_level">Günlük düzeyi</string>
     <string name="log_level_off">0 (KAPALI)</string>
 
     <string name="sort_option_set">Sırayı seçin</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Aranacak metni girin</string>
 
     <string name="enable_firewall">Güvenlik duvarını aç</string>
-    <string name="enable_firewall_message">Güvenlik duvarı açılacak ve seçtiğiniz uygulamalar internete erişemeyecek.\n\nDevam edilsin mi?</string>
+    <string name="enable_firewall_message">Güvenlik duvarı açılacak ve seçtiğiniz uygulamalar internete erişemeyecek.</string>
+    <string name="enable">Aç</string>
 
     <string name="disable_firewall">Güvenlik duvarını kapat</string>
-    <string name="disable_firewall_message">Güvenlik duvarı kapatılacak. Tüm uygulamalar internete erişebilecek.\n\nDevam edilsin mi?</string>
+    <string name="disable_firewall_message">Güvenlik duvarı kapatılacak. Tüm uygulamalar internete erişebilecek.</string>
+    <string name="disable">Kapat</string>
 
     <string name="firewall_start_part1">Güvenlik duvarı KAPALI. AÇMAK için</string>
     <string name="firewall_start_part2">simgesine dokunun.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Çoğu uygulamanın bildirimlerini iletir</string>
     <string name="push_service_blocked"><annotation state="blocked">Engellendi:</annotation> diğer uygulamalar bildirimleri kaçırabilir</string>
     <string name="push_service_block">%s, uygulamalarınızın bildirimlerinin çoğunu iletir. Engellerseniz internet erişimi olan uygulamalar artık bildirim almayabilir.</string>
-    <string name="widget_allow">Bu uygulamanın internet erişimi açılsın mı?</string>
-    <string name="widget_block">Bu uygulamanın internet erişimi kapatılsın mı?</string>
+    <string name="widget_allow">Bu uygulamanın internet erişimine izin verilsin mi?</string>
+    <string name="widget_block">Bu uygulamanın internet erişimi engellensin mi?</string>
 
     <string name="LoadingApps">Uygulama listesi yükleniyor</string>
     <string name="cleared">Günlük temizlendi</string>

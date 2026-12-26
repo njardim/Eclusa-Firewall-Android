@@ -21,6 +21,7 @@
     <string name="activity_logs_menu_refresh">Athnuaigh</string>
 
     <string name="log_level_set">Roghnaigh leibhéal an loga</string>
+    <string name="log_level">Leibhéal an loga</string>
     <string name="log_level_off">0 (MÚCHTA)</string>
 
     <string name="sort_option_set">Roghnaigh an t-ord</string>
@@ -41,10 +42,12 @@
     <string name="filter_text">Cuir isteach téacs cuardaigh</string>
 
     <string name="enable_firewall">Cuir an balla dóiteáin ar siúl</string>
-    <string name="enable_firewall_message">Cuirfear an balla dóiteáin ar siúl agus ní bheidh rochtain ar an idirlíon ag na haipeanna a roghnaigh tú.\n\nLean ar aghaidh?</string>
+    <string name="enable_firewall_message">Cuirfear an balla dóiteáin ar siúl agus ní bheidh rochtain ar an idirlíon ag na haipeanna a roghnaigh tú.</string>
+    <string name="enable">Cuir ar siúl</string>
 
     <string name="disable_firewall">Múch an balla dóiteáin</string>
-    <string name="disable_firewall_message">Múchfar an balla dóiteáin. Beidh rochtain ar an idirlíon ag gach aip.\n\nLean ar aghaidh?</string>
+    <string name="disable_firewall_message">Múchfar an balla dóiteáin. Beidh rochtain ar an idirlíon ag gach aip.</string>
+    <string name="disable">Múch</string>
 
     <string name="firewall_start_part1">Tá an balla dóiteáin MÚCHTA. Tapáil</string>
     <string name="firewall_start_part2">chun é a chur AR SIÚL.</string>
@@ -57,8 +60,8 @@
     <string name="push_service">Seachadann sé fógraí fhormhór na n-aipeanna</string>
     <string name="push_service_blocked"><annotation state="blocked">Coiscthe:</annotation> d\'fhéadfadh aipeanna eile fógraí a chailleadh</string>
     <string name="push_service_block">Seachadann %s formhór fhógraí na n-aipeanna atá agat. Má choisceann tú é, d\'fhéadfadh aipeanna a bhfuil rochtain idirlín acu stopadh d\'fhógraí a fháil.</string>
-    <string name="widget_allow">Ar mhaith leat rochtain idirlín na haipe seo a chur ar siúl?</string>
-    <string name="widget_block">Ar mhaith leat rochtain idirlín na haipe seo a mhúchadh?</string>
+    <string name="widget_allow">Ar mhaith leat rochtain idirlín na haipe seo a cheadú?</string>
+    <string name="widget_block">Ar mhaith leat rochtain idirlín na haipe seo a chosc?</string>
 
     <string name="LoadingApps">Liosta na n-aipeanna á lódáil</string>
     <string name="cleared">Glanadh an loga</string>
