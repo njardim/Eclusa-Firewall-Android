@@ -137,17 +137,22 @@ abstract class AppListActivity extends BaseActivity {
             sortAgain = false;
             showApps();
         } else {
-            adapter.update(apps());
+            adapter.update(apps(), order());
         }
     }
 
     // The user wants to see other apps, or another order
     void showApps() {
-        adapter.setApps(apps());
+        adapter.setApps(apps(), order());
         ((ListView) findViewById(R.id.listViewApps)).setSelection(0);
     }
 
-    // The ones that this screen is about, in the order that the user wants
+    // The one that the user wants: see AppInfo.sort()
+    static int order() {
+        return Global.prefs().getInt("settingsSortOption", AppInfo.SORT_NAME);
+    }
+
+    // The ones that this screen is about
     List<AppInfo> apps() {
         List<AppInfo> apps = new ArrayList<>();
         for (AppInfo app : Global.appListFW.values()) {
@@ -155,7 +160,6 @@ abstract class AppListActivity extends BaseActivity {
                 apps.add(app);
             }
         }
-        AppInfo.sort(apps, Global.prefs().getInt("settingsSortOption", AppInfo.SORT_NAME));
         return apps;
     }
 

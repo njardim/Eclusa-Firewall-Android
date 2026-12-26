@@ -67,8 +67,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 /** A crash in the GUI takes the firewall down with it. */
@@ -170,7 +172,7 @@ public class GuiTest extends FirewallTestCase {
 
     /** The name below the icon, and what a screen reader says. */
     private void assertSays(String name, String state, int id) {
-        assertEquals(name, ((TextView) widgets().getViewFor(id).findViewById(R.id.widget_name)).getText().toString());
+        assertEquals(name, nameOf(id));
         assertEquals(state, widgets().getViewFor(id).findViewById(R.id.widget).getContentDescription().toString());
     }
 
@@ -355,6 +357,39 @@ public class GuiTest extends FirewallTestCase {
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 11));
 
         assertNull(Rules.getWidgetPackage(11));
+    }
+
+    /** The new ID of a widget can be the old one of another. */
+    @Test
+    public void widgetsOfABackupKeepTheirApps() {
+        install("alpha.app", ALPHA, "Alpha");
+        install("beta.app", BETA, "Beta");
+        Global.getAppList();
+        Rules.setWidget(5, ALPHA); // on the old phone
+        Rules.setWidget(6, BETA);
+        addWidget(6);
+        addWidget(7);
+        addWidget(8, Widget1Provider.class);
+
+        new Widget2Provider().onReceive(app, new Intent(AppWidgetManager.ACTION_APPWIDGET_RESTORED)
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_OLD_IDS, new int[]{5, 6})
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, new int[]{6, 7}));
+        new Widget1Provider().onReceive(app, new Intent(AppWidgetManager.ACTION_APPWIDGET_RESTORED)
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_OLD_IDS, new int[]{7})
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, new int[]{8}));
+
+        assertNull(Rules.getWidgetPackage(5));
+        assertEquals("Alpha", nameOf(6));
+        assertEquals("Beta", nameOf(7));
+        assertEquals("Eclusa Firewall", nameOf(8));
+        for (int id = 6; id <= 8; id++) { // or else the home screen asks the user to set them up
+            assertTrue(AppWidgetManager.getInstance(app).getAppWidgetOptions(id).getBoolean(
+                    AppWidgetManager.OPTION_APPWIDGET_RESTORE_COMPLETED));
+        }
+    }
+
+    private String nameOf(int widget) {
+        return ((TextView) widgets().getViewFor(widget).findViewById(R.id.widget_name)).getText().toString();
     }
 
     /** Other apps can open that screen. */
@@ -741,7 +776,7 @@ public class GuiTest extends FirewallTestCase {
             TextView text = (TextView) details.getChildAt(i);
             if (text.getText().toString().startsWith("(")) {
                 texts.add(text.getText().toString());
-                assertTrue(text.getMaxLines() > 1); // a long one is not cut
+                assertTrue(text.getMaxLines() > 1 || text.getText().toString().startsWith("(+")); // a long one is not cut
             }
         }
         return texts;
@@ -779,6 +814,34 @@ public class GuiTest extends FirewallTestCase {
         assertEquals(3, list.getCount());
         assertEquals(Collections.emptyList(), packagesShown(screen, ALPHA));
         assertEquals(Collections.emptyList(), packagesShown(screen, BETA));
+    }
+
+    /** A hundred of them can share a UID. But the rule is for all, so it says how many there are. */
+    @Test
+    public void searchShowsOnlyWhatItFindsOfAGroup() {
+        for (int i = 10; i < 50; i++) {
+            install("com.phone.part" + i, 1000, "Module " + i);
+        }
+        ActivityMain screen = mainScreen();
+        tapMenu(screen, R.id.action_apps_system);
+        ListView list = screen.findViewById(R.id.listViewApps);
+        screen.findViewById(R.id.activity_main_filter_icon).performClick();
+
+        for (String text : new String[]{"part12", "module 12"}) {
+            type(screen, text);
+            assertEquals(text, 1, list.getCount());
+            assertEquals(text, Arrays.asList("(com.phone.part12)", "(+39)"), packagesShown(screen, 1000));
+            assertEquals("Module 12", ((TextView) ((ViewGroup) row(screen, 1000).findViewById(
+                    R.id.activity_main_row_app_expand)).getChildAt(0)).getText().toString());
+        }
+        for (String text : new String[]{"com.phone", "uid 1000"}) { // all of them, and the name of the group
+            type(screen, text);
+            assertEquals(text, 40, packagesShown(screen, 1000).size());
+        }
+
+        type(screen, "");
+        row(screen, 1000).findViewById(R.id.activity_main_row_app_icon).performClick();
+        assertEquals(40, packagesShown(screen, 1000).size());
     }
 
     private void opensSearchWithoutLeaks(Class<? extends Activity> screen, int icon) {
@@ -1010,7 +1073,7 @@ public class GuiTest extends FirewallTestCase {
                 AppInfo info = new AppInfo(ALPHA);
                 info.name = find[1];
                 AppInfoAdapter apps = new AppInfoAdapter(app, tapped -> {});
-                apps.setApps(Collections.singletonList(info));
+                apps.setApps(Collections.singletonList(info), AppInfo.SORT_NAME);
                 LogAdapter log = new LogAdapter(app);
                 log.setLines(Collections.singletonList("Block App: " + find[1]));
 
@@ -1036,11 +1099,56 @@ public class GuiTest extends FirewallTestCase {
             apps.add(app);
         }
 
-        AppInfo.sort(apps, AppInfo.SORT_NAME);
+        new AppInfoAdapter(app, tapped -> {}).setApps(apps, AppInfo.SORT_NAME);
 
         StringBuilder sorted = new StringBuilder();
         apps.forEach(app -> sorted.append(app.name).append(' '));
         assertEquals("câmara Camera Correio Eclusa Énergie Zebra ", sorted.toString());
+    }
+
+    /** The user changes the language or taps a widget: a scan gives all the apps other names and rules. */
+    @Test
+    public void appsCanChangeWhileAListSortsThem() {
+        for (int order = 0; order < 3; order++) {
+            Random random = new Random(1);
+            List<AppInfo> all = new ArrayList<>();
+            List<AppInfo> apps = new ArrayList<AppInfo>() {
+                @Override
+                public void sort(Comparator<? super AppInfo> comparator) {
+                    super.sort((a, b) -> {
+                        AppInfo changed = all.get(random.nextInt(all.size()));
+                        changed.name = "Z" + (999 - changed.UID2);
+                        changed.fw = Rules.ALLOWED + Rules.BLOCKED - changed.fw;
+                        return comparator.compare(a, b);
+                    });
+                }
+            };
+            for (int uid = 100; uid < 500; uid++) {
+                AppInfo info = new AppInfo(uid);
+                info.name = "A" + uid;
+                info.fw = (uid < 300) ? Rules.ALLOWED : Rules.BLOCKED;
+                all.add(info);
+            }
+            apps.addAll(all);
+            Collections.shuffle(apps, random);
+            AppInfoAdapter adapter = new AppInfoAdapter(app, tapped -> {});
+
+            adapter.setApps(apps, order);
+
+            List<Integer> sorted = new ArrayList<>();
+            apps.forEach(info -> sorted.add(info.UID2));
+            List<Integer> expected = new ArrayList<>();
+            all.forEach(info -> expected.add(info.UID2));
+            if (order == AppInfo.SORT_BLOCKED) {
+                Collections.rotate(expected, 200);
+            }
+            assertEquals(expected, sorted);
+
+            // The names are other ones, so the next scan sorts them again
+            all.forEach(info -> info.name = "Z" + (999 - info.UID2));
+            adapter.update(new ArrayList<>(all), AppInfo.SORT_NAME);
+            assertEquals(499, adapter.getItem(0).UID2);
+        }
     }
 
     private Dialog enterSubnet(String... parts) {

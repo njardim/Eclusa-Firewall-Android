@@ -7,7 +7,6 @@ import android.app.LocaleConfig;
 import android.app.LocaleManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.icu.text.DisplayContext;
@@ -340,12 +339,11 @@ public class ActivityMain extends AppListActivity {
     }
 
     private void sortOptionPicker() {
-        SharedPreferences prefs = Global.prefs();
         new AlertDialog.Builder(this)
                 .setTitle(R.string.sort_option_set)
-                .setSingleChoiceItems(R.array.sortOptionsNew, prefs.getInt("settingsSortOption", AppInfo.SORT_NAME),
+                .setSingleChoiceItems(R.array.sortOptionsNew, order(),
                         (dialog, option) -> {
-                            prefs.edit().putInt("settingsSortOption", option).apply();
+                            Global.prefs().edit().putInt("settingsSortOption", option).apply();
                             showApps();
                             dialog.dismiss();
                         })
@@ -365,7 +363,6 @@ public class ActivityMain extends AppListActivity {
                 apps.add(app);
             }
         }
-        AppInfo.sort(apps, AppInfo.SORT_NAME);
         return apps;
     }
 
@@ -376,7 +373,7 @@ public class ActivityMain extends AppListActivity {
         ListView list = new ListView(this);
         AppInfoAdapter[] adapter = new AppInfoAdapter[1]; // it needs itself
         adapter[0] = new AppInfoAdapter(this, app -> Global.toggleApp(this, app, adapter[0]::notifyDataSetChanged));
-        adapter[0].setApps(apps);
+        adapter[0].setApps(apps, AppInfo.SORT_NAME);
         list.setAdapter(adapter[0]);
         list.setDivider(null);
         int padding = Math.round(16 * getResources().getDisplayMetrics().density);

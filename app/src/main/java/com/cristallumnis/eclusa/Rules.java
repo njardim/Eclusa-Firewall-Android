@@ -3,6 +3,7 @@ package com.cristallumnis.eclusa;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.os.Build;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -98,17 +99,32 @@ final class Rules {
     }
 
     // The same for the apps that went while we did not run. Not for those that a restored device
-    // has yet to install
+    // has yet to install, or that Android archived: they come back as the same app
     static synchronized void forgetAllowed(Set<String> installed) {
         SharedPreferences.Editor edit = prefs().edit();
         for (Map.Entry<String, ?> entry : prefs().getAll().entrySet()) {
             if (entry.getKey().startsWith(RULE) && !isBlocked((Integer) entry.getValue())
-                    && ((Integer) entry.getValue() != EXPECTED)
-                    && !installed.contains(entry.getKey().substring(RULE.length()))) {
-                edit.remove(entry.getKey());
+                    && ((Integer) entry.getValue() != EXPECTED)) {
+                String packageName = entry.getKey().substring(RULE.length());
+                if (!installed.contains(packageName) && !isArchived(packageName)) {
+                    edit.remove(entry.getKey());
+                }
             }
         }
         edit.apply();
+    }
+
+    // Since Android 15 the phone can remove an app that is not used, but keep its data and its icon
+    private static boolean isArchived(String packageName) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            return false;
+        }
+        try {
+            return packageManager().getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(
+                    PackageManager.MATCH_ARCHIVED_PACKAGES)).getArchiveTimeMillis() > 0;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
     }
 
     static void setWidget(int widgetId, int uid) {
@@ -120,6 +136,18 @@ final class Rules {
 
     static void removeWidget(int widgetId) {
         prefs().edit().remove(WIDGET + widgetId).apply();
+    }
+
+    // A new ID can be the old one of another widget, so all of them change in one go
+    static void renumberWidgets(int[] oldIds, int[] newIds) {
+        SharedPreferences.Editor edit = prefs().edit();
+        for (int id : oldIds) {
+            edit.remove(WIDGET + id);
+        }
+        for (int i = 0; i < newIds.length; i++) {
+            edit.putString(WIDGET + newIds[i], getWidgetPackage(oldIds[i]));
+        }
+        edit.apply();
     }
 
     // The app of a widget, or null

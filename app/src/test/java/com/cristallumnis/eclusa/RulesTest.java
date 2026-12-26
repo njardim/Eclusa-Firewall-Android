@@ -4,7 +4,15 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+
 import org.junit.Test;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
+import org.robolectric.shadows.ShadowApplicationPackageManager;
+import org.robolectric.util.ReflectionHelpers;
 
 /** Rules belong to an app, not to a UID: Android gives the same UID to different apps. */
 public class RulesTest extends FirewallTestCase {
@@ -101,6 +109,57 @@ public class RulesTest extends FirewallTestCase {
         waitForAppList();
 
         assertEquals(NEW, rule(10201));
+    }
+
+    /** Android 15 and later can archive an app that is not used. Only who asks for those sees it. */
+    @Implements(className = "android.app.ApplicationPackageManager", isInAndroidSdk = false)
+    public static class ShadowArchive extends ShadowApplicationPackageManager {
+        static String archived;
+
+        @Implementation
+        protected PackageInfo getPackageInfo(String packageName, PackageManager.PackageInfoFlags flags)
+                throws PackageManager.NameNotFoundException {
+            if (packageName.equals(archived) && ((flags.getValue() & PackageManager.MATCH_ARCHIVED_PACKAGES) != 0)) {
+                PackageInfo info = new PackageInfo();
+                info.packageName = packageName;
+                ReflectionHelpers.callInstanceMethod(info, "setArchiveTimeMillis",
+                        ReflectionHelpers.ClassParameter.from(long.class, 1L));
+                return info;
+            }
+            return super.getPackageInfo(packageName, (Object) flags);
+        }
+    }
+
+    @Test
+    @Config(minSdk = 35, shadows = ShadowArchive.class)
+    public void archivedAppKeepsItsRule() {
+        installAllowed("chat.app", 10200);
+        installAllowed("gone.app", 10201);
+        try {
+            uninstall("chat.app");
+            ShadowArchive.archived = "chat.app";
+            packageRemoved("chat.app", true); // Android says that something replaces it
+            uninstall("gone.app");
+            Global.getAppList();
+            startApp();
+
+            install("chat.app", 10200, "Chat");
+            install("gone.app", 10201, "Gone");
+        } finally {
+            ShadowArchive.archived = null;
+        }
+        packageAdded("chat.app");
+        waitForAppList();
+
+        assertEquals(ALLOWED, rule(10200));
+        assertEquals(NEW, rule(10201));
+
+        // Uninstalled for good
+        uninstall("chat.app");
+        Global.getAppList();
+        install("chat.app", 10200, "Chat");
+        Global.getAppList();
+        assertEquals(NEW, rule(10200));
     }
 
     @Test

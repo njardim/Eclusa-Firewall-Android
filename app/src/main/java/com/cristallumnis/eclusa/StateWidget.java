@@ -9,6 +9,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Icon;
+import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.TextAppearanceSpan;
@@ -24,12 +25,27 @@ abstract class StateWidget extends AppWidgetProvider {
     public void onReceive(Context context, Intent intent) {
         if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(intent.getAction())) {
             // All of them. Only Android says which: see Global.updateMyWidgets()
-            for (int id : AppWidgetManager.getInstance(context).getAppWidgetIds(
-                    new ComponentName(context, getClass()))) {
-                update(context, id);
-            }
+            AppWidgetManager manager = AppWidgetManager.getInstance(context);
+            onUpdate(context, manager, manager.getAppWidgetIds(new ComponentName(context, getClass())));
         } else {
             super.onReceive(context, intent);
+        }
+    }
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
+        for (int id : ids) {
+            update(context, id);
+        }
+    }
+
+    // The widgets of a backup have new IDs now. Android calls onUpdate() next
+    @Override
+    public void onRestored(Context context, int[] oldIds, int[] newIds) {
+        Bundle ready = new Bundle();
+        ready.putBoolean(AppWidgetManager.OPTION_APPWIDGET_RESTORE_COMPLETED, true);
+        for (int id : newIds) {
+            AppWidgetManager.getInstance(context).updateAppWidgetOptions(id, ready);
         }
     }
 

@@ -28,6 +28,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.function.Consumer;
 
 /** The apps in a list, each with its rule. */
@@ -45,9 +46,15 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         this.tapped = tapped;
     }
 
-    void setApps(List<AppInfo> apps) {
+    // The order is one of AppInfo.SORT_...
+    void setApps(List<AppInfo> apps, int order) {
+        setApps(apps, namesOf(apps), order);
+    }
+
+    private void setApps(List<AppInfo> apps, Map<AppInfo, String> names, int order) {
+        AppInfo.sort(apps, names, order);
         all = apps;
-        names = namesOf(apps);
+        this.names = names;
         show();
     }
 
@@ -60,12 +67,13 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
     }
 
     // Keeps the order if they are the same apps, with the same names: those depend on the language
-    void update(List<AppInfo> apps) {
+    void update(List<AppInfo> apps, int order) {
         icons.clear(); // an app can have a new one
-        if (namesOf(apps).equals(names)) {
+        Map<AppInfo, String> newNames = namesOf(apps);
+        if (newNames.equals(names)) {
             notifyDataSetChanged();
         } else {
-            setApps(apps);
+            setApps(apps, newNames, order);
         }
     }
 
@@ -85,24 +93,22 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         setNotifyOnChange(false); // until all are there
         clear();
         for (AppInfo app : all) {
-            if (matchesName(app) || matchesPackage(app)) {
+            if (matches(app.name) || !found(app).isEmpty()) {
                 add(app);
             }
         }
         notifyDataSetChanged();
     }
 
-    private boolean matchesName(AppInfo app) {
-        return BaseActivity.simplify(app.name).contains(search);
+    private boolean matches(String text) {
+        return BaseActivity.simplify(text).contains(search);
     }
 
-    private boolean matchesPackage(AppInfo app) {
-        for (String packageName : app.packages.keySet()) {
-            if (BaseActivity.simplify(packageName).contains(search)) {
-                return true;
-            }
-        }
-        return false;
+    // The packages that the user looks for: a part of the system can have a hundred of them
+    private Map<String, AppInfo.Package> found(AppInfo app) {
+        Map<String, AppInfo.Package> found = new TreeMap<>(app.packages);
+        found.entrySet().removeIf(entry -> !matches(entry.getKey()) && !matches(entry.getValue().name));
+        return found;
     }
 
     @Override
@@ -156,7 +162,11 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
 
     private void showDetails(AppInfo app, ViewGroup details) {
         Map<String, AppInfo.Package> packages = app.packages; // a scan can replace it
-        for (Map.Entry<String, AppInfo.Package> entry : packages.entrySet()) {
+        Map<String, AppInfo.Package> found = found(app);
+        if (found.isEmpty()) { // the user looks for the name of the group
+            found = packages;
+        }
+        for (Map.Entry<String, AppInfo.Package> entry : found.entrySet()) {
             String packageName = entry.getKey();
             AppInfo.Package info = entry.getValue();
             if (packages.size() > 1) {
@@ -174,6 +184,9 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
                         ClipData.newPlainText(getContext().getString(R.string.app_name), packageName));
                 return true;
             });
+        }
+        if (found.size() < packages.size()) { // the rule is for these too
+            addText(details, "(+" + (packages.size() - found.size()) + ")");
         }
         addText(details, "UID: " + app.UID2);
     }

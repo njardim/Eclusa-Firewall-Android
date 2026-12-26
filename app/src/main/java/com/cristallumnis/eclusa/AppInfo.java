@@ -1,9 +1,14 @@
 // Modified for Eclusa Firewall: see LICENSE
 package com.cristallumnis.eclusa;
 
+import java.text.CollationKey;
 import java.text.Collator;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 
 /** Something that we can block: all the packages with the same UID. */
@@ -49,14 +54,18 @@ class AppInfo {
     static final int SORT_NAME = 0;
     static final int SORT_BLOCKED = 2; // these first. 1 is the allowed ones first
 
-    static void sort(List<AppInfo> apps, int option) {
-        Collator names = Collator.getInstance(); // knows that É goes with E
-        apps.sort((a, b) -> {
-            boolean blocked = Rules.isBlocked(a.fw);
-            if ((option != SORT_NAME) && (blocked != Rules.isBlocked(b.fw))) {
-                return blocked == (option == SORT_BLOCKED) ? -1 : 1;
+    // A scan can change the names and the rules at any time, and sorting must not see that. So it
+    // gets the names, and looks at each rule once
+    static void sort(List<AppInfo> apps, Map<AppInfo, String> names, int option) {
+        Collator collator = Collator.getInstance(); // knows that É goes with E
+        Map<AppInfo, CollationKey> keys = new HashMap<>();
+        Set<AppInfo> last = new HashSet<>();
+        for (AppInfo app : apps) {
+            keys.put(app, collator.getCollationKey(names.get(app)));
+            if ((option != SORT_NAME) && (Rules.isBlocked(app.fw) != (option == SORT_BLOCKED))) {
+                last.add(app);
             }
-            return names.compare(a.name, b.name);
-        });
+        }
+        apps.sort(Comparator.comparing(last::contains).thenComparing(keys::get));
     }
 }

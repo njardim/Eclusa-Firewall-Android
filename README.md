@@ -65,9 +65,10 @@ No firewall without root can do everything. This one:
 - blocks all the traffic of an app or none of it. It cannot block one site, or only the ads;
 - cannot run together with a VPN: Android allows one at a time. If another one starts, the firewall turns off and tells you. After a *Force stop* it asks before it turns on again, so that it does not cut off the other one;
 - blocks apps that share an Android user ID together;
-- only covers the profile where you install it, not a work profile;
+- only covers the profile where you install it, not a work profile or a private space. **The second copy of an app that some phones can make, such as with *Dual Messenger* on Samsung, stays online even if you block the app**, because it runs in a profile of its own;
 - lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
 - cannot block anything before Android starts it. It is up before the apps that ask to start with the phone. But Android starts a few things even earlier, such as the keyboard, accessibility services and parts of itself;
+- cannot hold back all of Android: some parts of the system may use a network outside of any VPN;
 - cannot stop what others fetch for a blocked app. Google Play services, for instance, gets notifications and ads for many apps;
 - cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
 

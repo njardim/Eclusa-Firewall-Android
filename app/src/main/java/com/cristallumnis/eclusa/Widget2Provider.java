@@ -25,6 +25,12 @@ public class Widget2Provider extends StateWidget {
         }
     }
 
+    @Override
+    public void onRestored(Context context, int[] oldIds, int[] newIds) {
+        Rules.renumberWidgets(oldIds, newIds);
+        super.onRestored(context, oldIds, newIds);
+    }
+
     // The shield is in color if the app can use the Internet, and gray if it is blocked. While the
     // firewall is off, all of it is gray
     @Override
