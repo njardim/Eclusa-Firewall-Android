@@ -1,0 +1,138 @@
+# Tests every change. After a merge into main it also keeps an APK to try, under "Artifacts" of the run.
+# When a release is published it puts the APK in the release, and says there which Android it needs.
+#
+# To make a release: merge a new appVersion in app/build.gradle, then publish a release with that
+# version as its tag, such as v1.1.
+#
+# The APK is signed with the key in two secrets. Android only installs an update that has the same
+# key, so keep a copy of it in a safe place.
+#   SIGNING_KEY       the keystore (PKCS12, with one key) in base64
+#   SIGNING_PASSWORD  its password
+# Add them to an environment named "release" (Settings > Environments), and let only the branch main
+# and the tags v* use it. As secrets of the repository, a change in any branch could read them.
+name: Build and test
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # stops at an error in a pipe too
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # The runner has Java and the Android SDK. Only GitHub's own actions are used, pinned to a commit
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }} # only a private repository needs it, and only this step gets it
+        run: |
+          git init -q .
+          git -c http.extraheader="Authorization: Basic $(printf %s "x-access-token:$GH_TOKEN" | base64 --wrap=0)" \
+            fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Check the Gradle wrapper
+        run: echo "$(curl -fsSL https://services.gradle.org/distributions/gradle-9.6.1-wrapper.jar.sha256)  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c
+
+      - name: Test and build
+        run: JAVA_HOME="$JAVA_HOME_21_X64" sh ./gradlew testDebugUnitTest assembleDebug assembleRelease lintDebug --console=plain
+
+      - name: Hand the APKs to the next job
+        if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned
+          path: app/build/outputs/apk/*/*.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  # Apart from the build, so that no plugin or library that runs there can get the key
+  sign:
+    needs: build
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release # has the key
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned
+          path: unsigned
+
+      - name: Sign
+        id: sign
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
+          version=$("$tools/aapt2" dump badging unsigned/release/app-release-unsigned.apk | sed -n "s/^package:.* versionName='\([^']*\)'.*/\1/p")
+          if [ "$GITHUB_EVENT_NAME" = release ] && [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but the version in app/build.gradle is $version"
+            exit 1
+          fi
+          name="Eclusa-Firewall-$version"
+          if [ "$GITHUB_EVENT_NAME" != release ]; then
+            name="$name-main-${GITHUB_SHA::7}" # nobody should take it for the release
+          fi
+          mkdir signed
+          if [ -n "$SIGNING_KEY" ]; then
+            apk="signed/$name.apk"
+            base64 --decode --ignore-garbage <<< "$SIGNING_KEY" > "$RUNNER_TEMP/key.p12"
+            "$tools/apksigner" sign --ks "$RUNNER_TEMP/key.p12" --ks-pass env:SIGNING_PASSWORD --out "$apk" unsigned/release/app-release-unsigned.apk
+            rm "$RUNNER_TEMP/key.p12"
+            "$tools/apksigner" verify --print-certs "$apk"
+          elif [ "$GITHUB_EVENT_NAME" = release ]; then
+            echo "::error::There is no key to sign the APK: add the secrets SIGNING_KEY and SIGNING_PASSWORD to the environment 'release', and run this job again"
+            exit 1
+          else
+            echo "::warning::There is no key to sign the APK, so this is a debug build. Android will not update it: remove it before you install another one"
+            apk="signed/$name-debug.apk"
+            cp unsigned/debug/app-debug.apk "$apk"
+          fi
+          echo "apk=$apk" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed
+          path: ${{ steps.sign.outputs.apk }}
+          archive: ${{ github.event_name == 'release' }} # or the user can download the APK as it is
+          if-no-files-found: error
+
+  # Can write to the repository, but does not get the key
+  publish:
+    needs: sign
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signed
+          path: signed
+
+      - name: Add the APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REQUIRES: '**Requires Android 14 or newer.**' # Android itself only says that the APK does not install
+        run: |
+          gh release upload "$GITHUB_REF_NAME" signed/*.apk --clobber
+          notes=$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)
+          if [[ "$notes" != *"$REQUIRES"* ]]; then # not again if this job runs again
+            printf '%s\n\n%s\n' "$REQUIRES" "$notes" | gh release edit "$GITHUB_REF_NAME" --notes-file -
+          fi

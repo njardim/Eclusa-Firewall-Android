@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Aipeanna A-Z</item>
+        <item>Aipeanna ceadaithe A-Z</item>
+        <item>Aipeanna coiscthe A-Z</item>
+    </string-array>
+</resources>

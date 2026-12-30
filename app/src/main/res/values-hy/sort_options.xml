@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Հավելվածներ Ա-Ֆ</item>
+        <item>Թույլատրված հավելվածներ Ա-Ֆ</item>
+        <item>Արգելափակված հավելվածներ Ա-Ֆ</item>
+    </string-array>
+</resources>

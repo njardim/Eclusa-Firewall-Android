@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>التطبيقات أ-ي</item>
+        <item>التطبيقات المسموح لها أ-ي</item>
+        <item>التطبيقات المحظورة أ-ي</item>
+    </string-array>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Apps A-Ż</item>
+        <item>Apps permessi A-Ż</item>
+        <item>Apps imblukkati A-Ż</item>
+    </string-array>
+</resources>

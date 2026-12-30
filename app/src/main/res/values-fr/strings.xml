@@ -1,0 +1,93 @@
+<!-- Modified for Eclusa Firewall: see LICENSE -->
+<resources>
+
+    <string name="apps_header">Accès à Internet</string>
+
+    <string name="activity_main_menu_apps_system">Afficher les applications système</string>
+    <string name="activity_main_menu_apps_toggle">Autoriser/Bloquer tout</string>
+    <string name="activity_main_menu_apps_user">Afficher les applications utilisateur</string>
+    <string name="activity_main_menu_apps_sort">Trier la liste</string>
+
+    <string name="activity_main_menu_boot">Pare-feu au démarrage</string>
+    <string name="activity_main_menu_subnet">Réseau local :&#160;</string>
+    <string name="activity_main_menu_logs">Afficher les logs</string>
+    <string name="activity_main_menu_autofw">Pare-feu pour nouvelles applications</string>
+    <string name="activity_main_menu_help">Aide</string>
+    <string name="activity_main_menu_refresh">Rafraîchir les applications</string>
+    <string name="activity_main_menu_always">VPN permanent</string>
+    <string name="activity_main_menu_language">Langue</string>
+
+    <string name="activity_logs_menu_clear_logs">Effacer les logs</string>
+    <string name="activity_logs_menu_share_logs">Partager les logs</string>
+    <string name="activity_logs_menu_refresh">Rafraîchir</string>
+
+    <string name="log_level_set">Sélectionnez le niveau de logs</string>
+    <string name="log_level">Niveau de logs</string>
+    <string name="log_level_off">0 (DÉSACTIVÉ)</string>
+  
+    <string name="sort_option_set">Choisissez l\'ordre</string>
+
+    <string name="dialog_warning">Attention !</string>
+    <string name="dialog_blockAll">Tout bloquer</string>
+    <string name="dialog_allowAll">Tout autoriser</string>
+    <string name="dialog_toggleAll">Autoriser/Bloquer toutes les applications</string>
+    <string name="dialog_toggleAll_message">Pour bloquer ou autoriser toutes les applications utilisateur, sélectionnez le bouton approprié ci-dessous.</string>
+    <string name="dialog_toggleAll_message_system">Pour bloquer ou autoriser toutes les applications système, sélectionnez le bouton approprié ci-dessous.</string>
+    <string name="dialog_subnet">Autoriser un sous-réseau local</string>
+    <string name="dialog_subnet_message">Pour autoriser le trafic vers un sous-réseau, même à partir d\'applications bloquées, entrez le sous-réseau ci-dessous :</string>
+    <string name="dialog_subnet_message2">(Ceci est conçu pour un sous-réseau local de confiance. En cas de doute, appuyez sur Effacer.)</string>
+    <string name="dialog_allow">Autoriser</string>
+    <string name="dialog_block">Bloquer</string>
+    <string name="dialog_clear">Effacer</string>
+
+    <string name="filter_text">Entrez le texte à filtrer</string>
+
+    <string name="enable_firewall">Activer le pare-feu</string>
+    <string name="enable_firewall_message">Cela activera le pare-feu et refusera l\'accès à Internet aux applications que vous avez spécifiées.</string>
+    <string name="enable">Activer</string>
+
+    <string name="disable_firewall">Désactiver le pare-feu</string>
+    <string name="disable_firewall_message">Cela désactivera le pare-feu. Toutes les applications pourront accéder à Internet.</string>
+    <string name="disable">Désactiver</string>
+
+    <string name="firewall_start_part1">Pare-feu désactivé.</string>
+    <string name="firewall_start_part2">pour l\'activer.</string>
+
+    <string name="notify_firewall_fail1">Impossible de démarrer le pare-feu ! Veuillez réessayer...</string>
+    <string name="notify_firewall_fail2" formatted="false">Impossible de démarrer le pare-feu : %s</string>
+    <string name="notify_firewall_fail3">Impossible de démarrer le pare-feu au démarrage ! Démarrez manuellement...</string>
+    <string name="notify_firewall_fail4">Impossible de redémarrer le pare-feu après l\'arrêt ! Démarrez manuellement...</string>
+    <string name="notify_autofw">Les nouvelles applications sont bloquées dès leur installation, jusqu\'à ce que vous les autorisiez.\n\nCela prend un instant : une nouvelle application peut donc accéder brièvement à Internet.</string>
+    <string name="push_service">Transmet les notifications de la plupart des applications</string>
+    <string name="push_service_blocked"><annotation state="blocked">Bloqué :</annotation> des notifications peuvent manquer</string>
+    <string name="push_service_block">%s transmet la plupart des notifications de vos applications. Si vous le bloquez, les applications ayant accès à Internet peuvent ne plus recevoir de notifications.</string>
+    <string name="widget_allow">Voulez-vous autoriser l\'accès à Internet de cette application ?</string>
+    <string name="widget_block">Voulez-vous bloquer l\'accès à Internet de cette application ?</string>
+
+    <string name="LoadingApps">Chargement de la liste des applications</string>
+    <string name="cleared">Log effacé</string>
+
+    <string name="InfoLoadingApps">Seules les applications qui utilisent Internet sont affichées</string>
+    <string name="always_on_info">Activez cette option pour qu\'aucune application VPN ne remplace Eclusa Firewall.\n\n1. Appuyez sur OK, puis sur la roue dentée à côté d\'Eclusa Firewall.\n2. Activez « VPN permanent ».\n3. Laissez « Bloquer les connexions sans VPN » désactivé, sinon les applications que vous autorisez perdent l\'accès à Internet.</string>
+    <string name="language_system">Langue du système</string>
+
+    <string name="cannot_open">Ce téléphone n\'a ni application ni écran pour cela</string>
+    <string name="new_apps">Nouvelles applications</string>
+    <string name="new_apps_blocked">Nouvelles applications bloquées</string>
+    <string name="new_apps_found">Nouvelles applications trouvées</string>
+    <string name="notify_firewall_on">Le pare-feu est activé</string>
+    <string name="notify_firewall_off">Le pare-feu est désactivé</string>
+    <string name="notify_firewall_lost">Le pare-feu est désactivé ! Un autre VPN l\'a remplacé ou Android l\'a arrêté.</string>
+    <string name="channel_state">Pare-feu activé ou désactivé</string>
+    <string name="channel_problems">Problèmes du pare-feu</string>
+    <string name="subnet_none">Aucun</string>
+    <string name="dialog_subnet_invalid">Ce sous-réseau n\'est pas valide</string>
+    <string name="select_app">Choisissez l\'application</string>
+    <string name="widget_app">Application du pare-feu</string>
+    <string name="logs_off">Les logs sont désactivés. Pour les activer, choisissez un niveau dans le menu : de 1, ce que fait le pare-feu, à 4, tous les détails.</string>
+    <string name="menu">Menu</string>
+    <string name="show_details">Détails</string>
+    <string name="state_allowed">Autorisée</string>
+    <string name="state_blocked">Bloquée</string>
+    <string name="activity_logs_menu_logcat">Écrire dans Logcat</string>
+</resources>

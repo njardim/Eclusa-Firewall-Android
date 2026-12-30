@@ -1,0 +1,29 @@
+<!-- Modified for Eclusa Firewall: see LICENSE -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_logging_level"
+        android:title="@string/log_level_set">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/action_log_0"
+                    android:title="@string/log_level_off" />
+                <item android:id="@+id/action_log_1"
+                    android:title="1" />
+                <item android:id="@+id/action_log_2"
+                    android:title="2" />
+                <item android:id="@+id/action_log_3"
+                    android:title="3" />
+                <item android:id="@+id/action_log_4"
+                    android:title="4" />
+            </group>
+        </menu>
+    </item>
+    <item android:id="@+id/action_logcat"
+        android:title="@string/activity_logs_menu_logcat"
+        android:checkable="true" />
+    <item android:id="@+id/action_share"
+        android:title="@string/activity_logs_menu_share_logs" />
+    <item android:id="@+id/action_clear"
+        android:title="@string/activity_logs_menu_clear_logs" />
+    <item android:id="@+id/action_refresh2"
+        android:title="@string/activity_logs_menu_refresh" />
+</menu>

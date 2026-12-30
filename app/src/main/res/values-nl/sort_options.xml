@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Apps A-Z</item>
+        <item>Toegestane apps A-Z</item>
+        <item>Geblokkeerde apps A-Z</item>
+    </string-array>
+</resources>

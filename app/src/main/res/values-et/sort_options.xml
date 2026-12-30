@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Rakendused A-Ü</item>
+        <item>Lubatud rakendused A-Ü</item>
+        <item>Blokeeritud rakendused A-Ü</item>
+    </string-array>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="sortOptionsNew">
+        <item>Appen A-Z</item>
+        <item>Erlaabten Appen A-Z</item>
+        <item>Gespaarten Appen A-Z</item>
+    </string-array>
+</resources>
