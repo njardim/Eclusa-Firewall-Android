@@ -6,7 +6,7 @@
 
 *Eclusa* is a Portuguese word for the lock on a water canal: a gate that only opens when you say so.
 
-- **Eclusa Firewall has no Internet permission.** It cannot send anything anywhere.
+- **Eclusa Firewall has no Internet access.** It cannot send anything, anywhere.
 - **New apps are blocked by default** when you install them, and until you allow them.
 - **It comes back (restarts) by itself** after a phone restart, before you unlock the phone, and before the apps that start with it.
 - **It does not look at your traffic.** Apps that you allow use the network as if the firewall was not there.
@@ -35,7 +35,7 @@ Warning: While the firewall is OFF no app is blocked, and every widget is gray. 
 | View System Apps | Shows all the apps that came with the phone. Some of them need network access for the phone to work |
 | Allow/Block All | Allows or blocks every app in the list. It asks before it blocks Google Play services, see [Notifications](#notifications) |
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
-| Firewall on Boot | Turns the firewall on again when the phone starts |
+| Firewall on Boot | Turns the firewall on again when the phone starts. Keep this ON |
 | Firewall New Apps | Blocks new apps until you allow them. |
 | Always-on VPN | Shows if it is on, and how to turn it on. Keep this ON |
 | Sort View | By name, or with the allowed or the blocked apps first |
@@ -97,3 +97,5 @@ The APK ends up in `app/apks`. GitHub also builds one after every merge, to try 
 ## License
 
 [Apache License 2.0](LICENSE). Files that were modified for Eclusa Firewall say so at the top.
+
+© 2026 Cristallumnis, Lda.
