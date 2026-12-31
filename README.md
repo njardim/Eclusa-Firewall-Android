@@ -2,92 +2,87 @@
 
 # Eclusa Firewall
 
-**Blocks apps from the Internet, on any phone with Android 14 or newer.** No root, no ads, no accounts.
+**Blocks apps from the Internet, on any phone or tablet with Android 14 or newer.** No root, no internet access, no ads, no accounts.
 
-*Eclusa* is Portuguese for the lock on a canal: a gate that only opens when you say so.
+*Eclusa* is a Portuguese word for the lock on a water canal: a gate that only opens when you say so.
 
-- **It cannot send anything anywhere.** The app has no Internet permission.
-- **New apps are blocked** when you install them, until you allow them.
-- **It comes back by itself** after a restart: before you unlock the phone, and before the apps that start with it.
+- **Eclusa Firewall has no Internet permission.** It cannot send anything anywhere.
+- **New apps are blocked by default** when you install them, and until you allow them.
+- **It comes back (restarts) by itself** after a phone restart, before you unlock the phone, and before the apps that start with it.
 - **It does not look at your traffic.** Apps that you allow use the network as if the firewall was not there.
-- **It keeps no logs** unless you turn them on.
+- **It keeps no logs, none.** unless you turn them on.
 
 <p align="center"><img src="docs/screens.jpg" alt="Tap an app to block it. New apps start blocked. Widgets for the firewall and for single apps" width="100%"></p>
 
 ## Download
 
-**Requires Android 14 or newer.** Android refuses to install it on an older version, and does not always say why.
+**Requires Android 14 or newer.**
 
 Get the APK from the [latest release](../../releases/latest), open it on the phone, and let Android install it. It asks once if your browser may install apps. A newer version installs over it and keeps your choices.
 
 ## How to use it
 
-1. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them.
-2. Tap the shield at the top to turn the firewall on. Android asks once if it may act as a VPN.
-3. Turn on *Always-on VPN* when the app suggests it. Only you can do that, in the settings of Android, and then no other VPN app can replace the firewall. **Leave *Block connections without VPN* off**, or the apps that you allow lose the Internet too.
+1. Tap the shield at the top to turn the firewall on. Android asks once if it may act as a VPN.
+2. Turn on *Always-on VPN* when the app suggests it. Only you can do that, in the settings of Android, and then no other VPN app can replace the firewall. **Leave *Block connections without VPN* OFF**, or the apps that you allow will have no internet access too.
+3. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them.
 
-There are two widgets, one for the firewall and one for a single app, and a tile for the quick settings. The widget of an app has its icon and its name, with our shield on the corner: **in color** if that app can use the Internet, **gray** if it is blocked. While the firewall is off no app is blocked, and every widget is gray. A tap on a widget asks before it changes anything.
+There are two widget types, one for the firewall and one for single apps, and a tile for the quick settings. The widget of an app has its icon and its name, with our shield on the corner: **in color** if that app can use the Internet, **gray** if it is blocked. 
+
+Warning: While the firewall is OFF no app is blocked, and every widget is gray. Keep it ON.
 
 | Menu | What it does |
 |---|---|
-| View System Apps | Shows the apps that came with the phone. Some of them need the network for the phone to work |
-| Allow/Block All | Allows or blocks every app in the list. It asks before it blocks Google Play services too, see [Notifications](#notifications) |
+| View System Apps | Shows all the apps that came with the phone. Some of them need network access for the phone to work |
+| Allow/Block All | Allows or blocks every app in the list. It asks before it blocks Google Play services, see [Notifications](#notifications) |
 | Allow Local | Lets blocked apps reach one local network, for instance `192.168.1.0/24` |
-| Firewall on Boot | Turns the firewall on again when the phone starts, if you had it on. On unless you turn it off |
-| Firewall New Apps | Blocks new apps until you allow them. On unless you turn it off |
-| Always-on VPN | Shows if it is on, and how to turn it on |
+| Firewall on Boot | Turns the firewall on again when the phone starts |
+| Firewall New Apps | Blocks new apps until you allow them. |
+| Always-on VPN | Shows if it is on, and how to turn it on. Keep this ON |
 | Sort View | By name, or with the allowed or the blocked apps first |
 | Refresh Apps | Reads the installed apps again, and puts the list in order |
-| View Logs | What the firewall did. Off until you choose a level in the menu of that screen |
-| Language | The language of the app, if you want another one than the phone has |
+| View Logs | Off until you choose a level in the menu of that screen |
+| Language | The language of the app, if you want to choose another one than the phone has |
 | Help | Opens this page |
 
 ## How it works
 
-Android lets one app act as a VPN. This one puts the apps that you block in a tunnel that leads nowhere, and leaves the others alone. That is why Android shows a VPN icon while the firewall is on, although there is no VPN server.
+Android lets one app act as a VPN. Eclusa Firewall puts the apps that you block in a tunnel that leads nowhere, and leaves the others alone. That is why Android shows a VPN icon while the firewall is on, although there is no VPN server.
 
 ## Notifications
 
-Most apps do not fetch their own notifications: Google Play services does it for all of them. If it is blocked, the apps that you allow go silent too. So the list says what it is for, and the firewall asks before it blocks it, also after *Block All*. It is under *View System Apps*, and you can still block it.
+Most apps do not fetch their own notifications: Google Play services does it for all of them. If it is blocked, the apps that you allow can go silent. So the firewall asks before it blocks it, also after a *Block All*. Google Play is under *View System Apps*, and you can still block it there.
 
-It gives blocked apps no Internet access. They may still show a notification that Google Play services received for them.
+The firewall gives blocked apps no Internet access, but they may still show a notification, if Google Play isn't blocked.
 
 ## Private DNS
 
-A blocked app cannot connect to any server, and it cannot look up server names either. Those names show which servers it wants, and an app that was made for it can hide data in them, and get it out that way.
+A blocked app cannot connect to any server, and it cannot look up server names either. 
 
-If you have set a private DNS provider in Android, such as Cloudflare, Android tests it through the firewall each time you allow or block an app. The firewall lets nothing through, so Android warns you: "Private DNS server cannot be accessed". **You can safely ignore that.** The apps that you allow are not affected, and keep using your provider.
+If you have set a private DNS provider in Android, such as Cloudflare, Android tests it through the firewall each time you allow or block an app. Eclusa Firewall lets nothing through, so Android warns you: "Private DNS server cannot be accessed". **You can safely ignore that message.**
 
 ## What it cannot do
 
 No firewall without root can do everything. This one:
 
 - blocks all the traffic of an app or none of it. It cannot block one site, or only the ads;
-- cannot run together with a VPN: Android allows one at a time. If another one starts, the firewall turns off and tells you. After a *Force stop* it asks before it turns on again, so that it does not cut off the other one;
-- blocks apps that share an Android user ID together;
-- only covers the profile where you install it, not a work profile or a private space. **The second copy of an app that some phones can make, such as with *Dual Messenger* on Samsung, stays online even if you block the app**, because it runs in a profile of its own;
-- lets blocked apps out for a moment when the rules change, when a new app has just been installed, and while Android restarts the firewall;
-- cannot block anything before Android starts it. It is up before the apps that ask to start with the phone. But Android starts a few things even earlier, such as the keyboard, accessibility services and parts of itself;
-- cannot hold back all of Android: some parts of the system may use a network outside of any VPN;
-- cannot stop what others fetch for a blocked app. Google Play services, for instance, gets notifications and ads for many apps;
-- cannot fix Android: since Android 16, [any app can send a little traffic outside of any VPN](https://mullvad.net/en/blog/2026/5/12/any-app-on-recent-android-versions-can-leak-certain-traffic).
+- cannot run together with another VPN: Android only allows one VPN at a time. If another one starts, the firewall turns off and warns you;
+- cannot block anything before Android starts it, but Eclusa Firewall is UP before all the apps that ask to start with the phone;
+- lets blocked apps out for a brief moment when the rules change.
 
-It keeps ordinary apps off the network. Do not count on it against an app that was made to get around it.
+Remember: Eclusa Firewall only covers the profile where you install it, not a separate work profile or a private space such as Samsung's Knox Secure Folder.To block apps in those spaces, you should also install it in all of them.
 
 ## Permissions
 
 | Permission | Why |
 |---|---|
-| See all apps (`QUERY_ALL_PACKAGES`) | It can only block the apps that it can see. Android hides some without this permission: they would not be in the list, would not be blocked, and you would not know |
+| See all apps (`QUERY_ALL_PACKAGES`) | Android hides some apps. Without this permission: they would not be in the list, would not be blocked, and you would not know about them |
+| Start with the phone | Turns the firewall ON again when the phone starts, *Firewall on Boot* |
+| Foreground service | So that the firewall keeps running while your phone is on |
 | Show notifications | To tell you about new apps, and if the firewall stops |
-| Start with the phone | For *Firewall on Boot* |
-| Foreground service | So that Android keeps the firewall running |
-
-The list of your apps stays on your phone. It can only leave if you share the logs yourself, or in the backup that Android makes of your settings, if you use that. A test checks the permissions on every change, and fails if anything adds Internet access.
 
 ## Languages
 
-The app speaks 49 languages, one version of each. It uses the one of the phone, or the one that you choose in its menu. There are the 16 most spoken languages of the world, and the main official languages of the countries of Europe. Most translations were made with AI, and no native speaker has checked those yet: corrections are welcome.
+Eclusa Firewall speaks 49 languages. It uses the one of your phone, or the one that you choose in its menu.
 
 ## Build it
 
@@ -102,5 +97,3 @@ The APK ends up in `app/apks`. GitHub also builds one after every merge, to try 
 ## License
 
 [Apache License 2.0](LICENSE). Files that were modified for Eclusa Firewall say so at the top.
-
-The Android robot in the pictures is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
