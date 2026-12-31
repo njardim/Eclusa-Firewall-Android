@@ -10,7 +10,7 @@
 - **New apps are blocked by default** when you install them, and until you allow them.
 - **It comes back (restarts) by itself** after a phone restart, before you unlock the phone, and before the apps that start with it.
 - **It does not look at your traffic.** Apps that you allow use the network as if the firewall was not there.
-- **It keeps no logs, none.** unless you turn them on.
+- **It keeps no logs, none.** Unless you turn them on.
 
 <p align="center"><img src="docs/screens.jpg" alt="Tap an app to block it. New apps start blocked. Widgets for the firewall and for single apps" width="100%"></p>
 
@@ -22,7 +22,7 @@ Get the APK from the [latest release](../../releases/latest), open it on the pho
 
 ## How to use it
 
-1. Tap the shield at the top to turn the firewall on. Android asks once if it may act as a VPN.
+1. Tap the shield at the top to turn the firewall ON. Android asks once if it may act as a VPN.
 2. Turn on *Always-on VPN* when the app suggests it. Only you can do that, in the settings of Android, and then no other VPN app can replace the firewall. **Leave *Block connections without VPN* OFF**, or the apps that you allow will have no internet access too.
 3. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them.
 
@@ -69,13 +69,13 @@ No firewall without root can do everything. This one:
 - cannot block anything before Android starts it, but Eclusa Firewall is UP before all the apps that ask to start with the phone;
 - lets blocked apps out for a brief moment when the rules change.
 
-Remember: Eclusa Firewall only covers the profile where you install it, not a separate work profile or a private space such as Samsung's Knox Secure Folder.To block apps in those spaces, you should also install it in all of them.
+Remember: Eclusa Firewall only covers the profile where you install it, not a separate work profile or a private space such as Samsung's Knox Secure Folder. To block apps in those spaces, you should also install it in all of them.
 
 ## Permissions
 
 | Permission | Why |
 |---|---|
-| See all apps (`QUERY_ALL_PACKAGES`) | Android hides some apps. Without this permission: they would not be in the list, would not be blocked, and you would not know about them |
+| See all apps (`QUERY_ALL_PACKAGES`) | Android hides some apps. Without this permission they would not be in the list, would not be blocked, and you would not know about them |
 | Start with the phone | Turns the firewall ON again when the phone starts, *Firewall on Boot* |
 | Foreground service | So that the firewall keeps running while your phone is on |
 | Show notifications | To tell you about new apps, and if the firewall stops |
