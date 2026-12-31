@@ -1,6 +1,6 @@
 # Plano da Eclusa Firewall
 
-Atualizado em 2026-12-30.
+Atualizado em 2026-12-31.
 
 ## Regras
 
@@ -24,10 +24,10 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 |---|---|
 | Nome | Eclusa Firewall |
 | Identificador | `com.cristallumnis.eclusa` (depois de publicado, já não se pode trocar) |
-| Versão | 1.0, por lançar. As seguintes são 1.1, 1.2 e assim por diante |
+| Versão | 1.0. As seguintes são 1.1, 1.2 e assim por diante |
 | Android | 14 ou mais recente |
 | Línguas | 49, uma variante de cada. O português é o europeu |
-| Repositório | `njardim/Eclusa-Firewall-Android`. Vai passar para a Cristallumnis depois da 1.0 |
+| Repositório | `njardim/Eclusa-Firewall-Android`. Vai passar para a Cristallumnis em breve |
 
 ## Princípios
 
@@ -52,7 +52,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | Lista de apps | O cabeçalho é "Acesso à Internet". A pesquisa procura no nome e no código da app, e mostra sempre o código |
 | Textos | "App", e não "aplicação". ON e OFF em maiúsculas; em português, LIGADA e DESLIGADA. "Servidor DNS". Os botões usam o mesmo verbo que a pergunta |
 | Apresentação | A app e o README falam só da Eclusa Firewall. O ficheiro `LICENSE` e os avisos no topo dos ficheiros alterados ficam, porque a licença os exige. O crédito ao código de origem está no ficheiro `NOTICE` |
-| Histórico | Começa na 1.0. O anterior fica guardado num repositório privado |
+| Histórico | Começa na 1.0. O anterior está guardado num repositório privado |
 
 **Já tentado e posto de lado,** para não voltar ao mesmo:
 
@@ -64,43 +64,51 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 
 ## Ponto da situação
 
-- As correções da última revisão entram na 1.0, e não na 1.1: não trazem funções novas, e o último APK de teste já as tinha.
-- A app está completa para a 1.0, com testes automáticos, e a CI compila e testa cada alteração.
-- A última revisão adversarial, de 2026-12-26, não encontrou falhas críticas nem altas. Os cinco problemas que encontrou, três médios e dois baixos, estão corrigidos.
-- Num Samsung já se confirmou que bloquear e permitir apps, ligar e desligar a firewall e os widgets funcionam. No Knox corre uma segunda Eclusa, independente, só para as apps desse espaço.
+- **A 1.0 é a primeira versão, e está nas [releases](https://github.com/njardim/Eclusa-Firewall-Android/releases).** Saiu do commit `8cf71bb`, com a tag `v1.0`, e está assinada com a chave do projeto.
+- Os testes automáticos passam em Android 14 a 17, e a CI compila e testa cada alteração.
+- A última revisão adversarial, de 2026-12-26, não encontrou falhas críticas nem altas. Os cinco problemas que encontrou, três médios e dois baixos, foram corrigidos na 1.0.
+- A versão assinada está instalada num Samsung, também dentro do Knox, e funciona. No Knox corre uma segunda Eclusa, independente, só para as apps desse espaço. Falta a confirmação ao fim de várias horas: ver a fase 1.
+- O repositório é novo e tem os "Issues" ligados. O anterior está privado e arquivado, e não se apaga: tem o histórico completo do código.
 
 ## Próximos passos
 
-### Fase 1: confirmar no telefone
+### Fase 1: confirmar a 1.0 no telefone
 
 - [ ] Reiniciar sem meter o PIN e ver se aparece o ícone de VPN, e quanto tempo demora.
 - [ ] Bloquear uma app, deixar o telefone umas horas em repouso e confirmar que continua sem rede.
 - [ ] Confirmar que chega uma notificação de uma app permitida, com o ecrã desligado.
-- [ ] Validar os textos da app: a lista está em [MENSAGENS.md](MENSAGENS.md).
 
-### Fase 2: preparar o repositório
+Uma release publicada não se substitui: se aparecer um problema, a correção sai na versão seguinte.
 
-- [x] Criar um repositório com o código da 1.0 num só commit, e os "Issues" ligados.
-- [ ] Confirmar que está tudo bem.
-- [ ] No repositório anterior, por esta ordem: apagar os segredos do ambiente `release`, mudar o nome para `Eclusa-Firewall-Android-OLD`, torná-lo privado e arquivá-lo. **Não o apagar:** tem o histórico completo do código.
-- [ ] Mudar o nome do novo para `Eclusa-Firewall-Android` e torná-lo público. Com esse nome, a ligação da Ajuda na app (`HELP_URL`, em `Global.java`) já está certa.
+### Fase 2: a 1.1
 
-### Fase 3: lançar a 1.0
+O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem alterações para propor.
 
-- [ ] Pesquisar a marca "Eclusa" (TMview e INPI) antes de publicar.
+- [ ] Escrever aqui o que se acordar, antes de começar.
+- [ ] Validar os textos da app: a lista está em [MENSAGENS.md](MENSAGENS.md). Os acertos entram nesta versão.
+- [ ] Ver o que os utilizadores reportaram nos "Issues".
+- [ ] Mudar a versão e lançar: passos em [LANCAMENTO.md](LANCAMENTO.md).
+
+### Fase 3: marca e distribuição
+
+- [ ] Pesquisar a marca "Eclusa" (TMview e INPI).
 - [ ] Ver o que pede o [registo de programadores da Google](https://developer.android.com/developer-verification), que se aplica também a apps fora da Play Store.
-- [x] Criar a chave de assinatura e guardar cópias.
-- [ ] Pôr a chave neste repositório, depois de ele ser público: passos em [LANCAMENTO.md](LANCAMENTO.md).
-- [ ] Desinstalar a versão de teste, instalar o APK assinado que a CI guarda e repetir nele os testes da fase 1. A assinatura é outra, por isso as regras perdem-se desta vez.
-- [ ] Publicar a release `v1.0` e confirmar a assinatura. O APK oficial instala-se por cima do anterior e mantém as regras.
-
-### Fase 4: depois da 1.0
-
-- [ ] Transferir o repositório para a Cristallumnis e corrigir o endereço na app (`HELP_URL`) e na tabela acima.
+- [ ] Transferir o repositório para a Cristallumnis e corrigir o endereço na app (`HELP_URL`, em `Global.java`) e nestes documentos.
 - [ ] Pedir a falantes nativos que revejam as traduções, quase todas feitas com IA.
 - [ ] Decidir onde mais distribuir a app, além do GitHub.
-- [ ] Recolher o que os utilizadores reportarem e acordar o que entra na 1.1. Ainda não há funcionalidades novas acordadas.
 
 ### Por decidir
 
 - Guardar um APK de teste em cada PR? Hoje a CI só os guarda depois do merge para `main`.
+
+## Os documentos
+
+| Ficheiro | O que tem |
+|---|---|
+| [CLAUDE.md](../CLAUDE.md) | Como compilar, onde está cada coisa e as convenções |
+| [TESTES.md](TESTES.md) | Como preparar uma máquina nova e testar ao vivo |
+| [LANCAMENTO.md](LANCAMENTO.md) | A chave de assinatura e como lançar uma versão |
+| [MENSAGENS.md](MENSAGENS.md) | Todos os textos da app, em inglês e português |
+| [README.md](../README.md) | O que a app faz, para os utilizadores |
+
+As imagens do README e da loja (`docs/*.jpg` e `metadata/en-US/images`) mostram os ecrãs da 1.0. Se o aspeto da app mudar, têm de ser refeitas.

@@ -16,9 +16,10 @@ O que se segue só interessa a quem mexe no código. O que a app faz está no `R
 ```
 
 - Precisa de Java 21 e do Android SDK, com os pacotes `platforms;android-37.0` e `build-tools;36.0.0`.
-  Numa sessão nova na cloud é provável que o SDK não venha instalado.
+  Numa sessão nova na cloud o SDK não vem instalado: os comandos estão em `docs/TESTES.md`.
 - Os testes correm sem telefone, em Android 14 a 17 simulados (Robolectric). O que depende do Android
-  verdadeiro, como o arranque e o túnel, confirma-se também num emulador ou num telefone.
+  verdadeiro, como o arranque e o túnel, confirma-se também num emulador ou num telefone,
+  como explica o mesmo ficheiro.
 - Uma correção traz um teste que falha sem ela. Não se desliga nenhum teste para a CI passar.
 
 ## Onde está cada coisa

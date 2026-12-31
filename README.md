@@ -20,6 +20,12 @@
 
 Get the APK from the [latest release](../../releases/latest), open it on the phone, and let Android install it. It asks once if your browser may install apps. A newer version installs over it and keeps your choices.
 
+To check that an APK is ours, compare the SHA-256 fingerprint of its certificate, for instance with `apksigner verify --print-certs`:
+
+```text
+43:14:BD:E3:79:E6:47:05:DF:2A:F8:E6:90:C6:BC:B1:0D:AF:FB:CE:BF:65:AA:CF:18:08:BE:EF:F9:CC:C9:68
+```
+
 ## How to use it
 
 1. Tap an app to block it: a red bar is blocked, a green check is allowed. The apps that you already had are allowed until you block them.
