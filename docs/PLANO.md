@@ -100,6 +100,7 @@ O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem 
 ### Por decidir
 
 - Guardar um APK de teste em cada PR? Hoje a CI só os guarda depois do merge para `main`.
+- Guardar as bibliotecas entre execuções da CI? O servidor delas recusa por vezes um download (`429`), e a CI falha sem o código ter culpa. Já aconteceu mais do que uma vez.
 
 ## Os documentos
 

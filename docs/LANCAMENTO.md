@@ -44,12 +44,13 @@ O `keytool`, que vem com o Java 21 da [Adoptium](https://adoptium.net), mostra a
 keytool -list -v -keystore "$HOME\eclusa.p12"
 ```
 
-## Se o job "sign" falhar
+## Se a CI falhar
 
 | O que diz | O que fazer |
 |---|---|
+| `429 … Too Many Requests` | O servidor das bibliotecas recusou um download. Não é um defeito da app: esperar uns minutos e correr outra vez |
 | `keystore password was incorrect` | O `SIGNING_PASSWORD` não é a palavra-passe do `eclusa.p12`. Corrigir o segredo |
 | `There is no key to sign the APK` | Faltam os segredos, ou o ambiente não se chama `release` |
 | `The tag is …, but the version … is …` | A tag não é a versão que está em `app/build.gradle` |
 
-Depois de corrigir um segredo, usar **Re-run failed jobs** na mesma execução. Passado um dia usa-se **Re-run all jobs**, porque o APK por assinar só fica guardado 24 horas.
+Para correr outra vez, usar **Re-run failed jobs** na mesma execução. Uma release que ficou sem APK recebe-o assim, sem ser preciso publicá-la de novo. Passado um dia usa-se **Re-run all jobs**, porque o APK por assinar só fica guardado 24 horas.
