@@ -6,12 +6,30 @@ O GitHub compila, assina e anexa o APK quando se publica uma release: ver [build
 
 1. Mudar `appVersion` em `app/build.gradle` e escrever as novidades, em inglês, em `metadata/en-US/changelogs/`, num ficheiro com o código da versão: `101.txt` para a 1.1, `102.txt` para a 1.2. Fazer o merge para `main`.
 2. Testar num telefone o APK que esse merge deixa em **Artifacts**, na execução da CI. Está assinado com a mesma chave, por isso instala-se por cima da versão anterior e mantém as regras.
-3. Em **Releases → Draft a new release**, criar a tag a partir de `main`, com a versão: `v1.1`. Se a tag e a versão não coincidirem, a CI recusa. Escrever as notas em inglês e publicar. A CI acrescenta às notas "Requires Android 14 or newer", se lá não estiver.
+3. Em **Releases → Draft a new release**, criar a tag a partir de `main`, com a versão: `v1.1`. Se a tag e a versão não coincidirem, a CI recusa. O título é só o número: `1.1`. Escrever as [notas](#as-notas-da-release) e publicar.
 4. Em poucos minutos o APK aparece na release, como `Eclusa-Firewall-1.1.apk`.
 5. Em **Actions**, abrir o job **sign** e comparar o `SHA-256 digest` com a impressão digital abaixo.
 6. Atualizar o [plano](PLANO.md).
 
 Uma release publicada não se substitui: quem já a instalou não recebe outra com o mesmo número. As correções saem na versão seguinte.
+
+## As notas da release
+
+São em inglês, para quem usa a app, e seguem sempre a mesma estrutura. As da [1.0](https://github.com/njardim/Eclusa-Firewall-Android/releases/tag/v1.0) servem de modelo. Uma secção sem nada para dizer não aparece.
+
+| Secção | O que tem |
+|---|---|
+| (sem título) | Três a cinco frases: o que a versão traz de mais importante, e `**Requires Android 14 or newer.**`. Se faltar, a CI acrescenta-o no início |
+| What's new | As funções novas |
+| What's changed | O que passou a funcionar de outra forma |
+| Bugs fixed | O que falhava, e em que situação |
+| Privacy and security | Permissões, dados e bibliotecas atualizadas |
+| Known limitations | Só as que mudaram, com ligação ao README para as outras |
+| Upgrading from 1.0 | Se se instala por cima, e o que acontece às regras. Na 1.0 foi "Installing" |
+| Packages | O APK, a impressão digital do certificado e a licença |
+| Full changelog | `https://github.com/njardim/Eclusa-Firewall-Android/compare/v1.0...v1.1`, e a lista dos PRs. Na 1.0 não havia |
+
+Cada ponto começa pelo nome da função a negrito e continua numa frase simples. Sem emojis.
 
 ## A chave de assinatura
 
