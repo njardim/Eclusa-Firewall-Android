@@ -43,7 +43,8 @@ Código em `app/src/main/java/com/cristallumnis/eclusa/`, testes em `app/src/tes
 - Um texto novo na app entra em inglês e em todas as traduções: `TranslationTest` falha se faltar uma.
   Uma língua nova entra também em `localeFilters`, em `app/build.gradle`.
 - `PlatformTest` falha se a app pedir uma permissão nova.
-- Uma biblioteca nova, ou uma versão nova, precisa do seu checksum em `gradle/verification-metadata.xml`.
+- Uma biblioteca nova, ou uma versão nova, precisa do seu checksum em `gradle/verification-metadata.xml`:
+  os passos estão em `docs/LANCAMENTO.md`.
 - Um ficheiro que diga no topo "Modified for Eclusa Firewall" mantém essa linha: a licença exige-a.
 - Os commits feitos com o Claude dizem-no, com `Co-Authored-By`.
 - As alterações vão num ramo e entram em `main` por PR. O merge é do responsável do projeto.

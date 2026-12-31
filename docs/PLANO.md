@@ -89,29 +89,41 @@ O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem 
 - [ ] Escrever aqui o que se acordar, antes de começar.
 - [ ] Validar os textos da app: a lista está em [MENSAGENS.md](MENSAGENS.md). Os acertos entram nesta versão.
 - [ ] Ver o que os utilizadores reportaram nos "Issues".
+- [ ] Atualizar o plugin da Google (`com.android.application`) para a 9.6, se já for final, e com ele o Gradle: passos em [LANCAMENTO.md](LANCAMENTO.md#atualizar-as-bibliotecas).
 - [ ] Mudar a versão e lançar: passos em [LANCAMENTO.md](LANCAMENTO.md).
 
 ### Fase 3: marca e distribuição
 
 - [ ] Pesquisar a marca "Eclusa" (TMview e INPI).
 - [ ] Ver o que pede o [registo de programadores da Google](https://developer.android.com/developer-verification), que se aplica também a apps fora da Play Store.
-- [ ] Transferir o repositório para a Cristallumnis e corrigir o endereço na app (`HELP_URL`, em `Global.java`) e nestes documentos.
+- [ ] Transferir o repositório para a Cristallumnis e corrigir o endereço na app (`HELP_URL`, em `Global.java`), no `SECURITY.md` e nestes documentos.
 - [ ] Pedir a falantes nativos que revejam as traduções, quase todas feitas com IA.
 - [ ] Decidir onde mais distribuir a app, além do GitHub.
 
 ### Por decidir
 
-- Que verificações de segurança do GitHub ligar? Em 2026-12-31 estão todas desligadas. Todas são gratuitas num repositório público. Proposta, por esta ordem:
-  1. "Secret Protection", com "Push protection": recusa um push que leve uma chave ou uma palavra-passe conhecida.
-  2. Alertas do Dependabot, com "Automatic dependency submission": sem isto, o GitHub não vê todas as bibliotecas do Gradle.
-  3. "Private vulnerability reporting" e um `SECURITY.md`: quem encontrar uma falha avisa em privado, e não num "Issue".
-  4. Regras para `main` e para as tags `v*`: ninguém as apaga nem lhes reescreve o histórico. Não exigir que a CI passe, porque um PR só com documentos não a corre e ficaria bloqueado.
-  5. CodeQL em `main` e uma vez por semana, com um ficheiro nosso: a configuração automática corre em cada commit de um PR.
-  6. PRs mensais do Dependabot. Pode ser preciso acrescentar à mão os checksums em `gradle/verification-metadata.xml`, e sem eles a CI falha.
-
-  Não ligar "Immutable releases" enquanto a CI juntar o APK depois de a release estar publicada.
+- Proteger `main` e as tags `v*` com regras (Settings → Rules), para ninguém as apagar nem lhes reescrever o histórico? Não exigir que a CI passe: um PR só com documentos não a corre e ficaria bloqueado.
 - Guardar um APK de teste em cada PR? Hoje a CI só os guarda depois do merge para `main`.
 - Guardar as bibliotecas entre execuções da CI? O servidor delas recusa por vezes um download (`429`), e a CI falha sem o código ter culpa. Já aconteceu mais do que uma vez, mas com menos execuções deve acontecer menos.
+
+## Segurança no GitHub
+
+Em **Settings → Advanced Security** estão ligados a "Secret Protection" com "Push protection", os alertas e as "Security updates" do Dependabot com "Automatic dependency submission", e o "Private vulnerability reporting". O resto está em ficheiros:
+
+| Ficheiro | O que faz |
+|---|---|
+| [SECURITY.md](../SECURITY.md) | Diz como comunicar uma falha em privado. É público, em inglês |
+| [codeql.yml](../.github/workflows/codeql.yml) | Procura falhas no código e nos workflows, em `main` e uma vez por semana. Não corre em PRs |
+| [dependabot.yml](../.github/dependabot.yml) | Uma vez por mês, avisa das versões novas. Atualizá-las: passos em [LANCAMENTO.md](LANCAMENTO.md#atualizar-as-bibliotecas) |
+
+**O que já se viu, para não analisar outra vez:**
+
+- **CodeQL, 3 avisos, nenhum é uma falha.** Fecham-se com "Dismiss alert":
+  - `backup-enabled`: a cópia de segurança leva as regras, de propósito. Os registos ficam de fora.
+  - `log-injection`: o ficheiro de registo já retira quebras de linha, e só o Android e a própria Eclusa conseguem enviar ordens ao serviço.
+  - `relative-path-command`: o `logcat` é o do Android. Outra app não consegue trocá-lo.
+- **Dependabot, 10 alertas em 2026-12-31, nenhum na app.** São de bibliotecas que o plugin da Google usa para compilar, e o APK não leva nenhuma. A versão 9.6 desse plugin, que em 2026-12-31 ainda não é final, resolve a maior parte, incluindo o único crítico: confirmou-se num ensaio. Atualizar quando sair.
+- Não ligar a configuração automática do CodeQL, que corre em cada commit de um PR, nem "Immutable releases", enquanto a CI juntar o APK depois de a release estar publicada.
 
 ## Os documentos
 

@@ -62,11 +62,35 @@ O `keytool`, que vem com o Java 21 da [Adoptium](https://adoptium.net), mostra a
 keytool -list -v -keystore "$HOME\eclusa.p12"
 ```
 
+## Atualizar as bibliotecas
+
+Uma vez por mês o Dependabot abre até dois PRs: um com as bibliotecas e as ferramentas de compilação, outro com as ações dos workflows. **Servem de aviso, e não se faz merge deles:** o das bibliotecas falha sempre, porque não traz os checksums, e com o merge o `dependabot[bot]` passaria a aparecer nos contributors. Quando as versões novas estão em `main`, o Dependabot fecha os PRs dele sozinho.
+
+Num PR nosso:
+
+1. Se houver um Gradle novo, começar por ele. O checksum está em [gradle.org/release-checksums](https://gradle.org/release-checksums/), em "Binary-only (-bin) ZIP". Correr o comando duas vezes, para mudar também o próprio wrapper:
+
+```bash
+./gradlew wrapper --gradle-version <versão> --gradle-distribution-sha256-sum <checksum>
+```
+
+Esse comando apaga a primeira linha de `gradle/wrapper/gradle-wrapper.properties`, que a licença exige: `# Modified for Eclusa Firewall: see LICENSE`. Voltar a pô-la.
+2. Mudar as versões em `build.gradle` e em `app/build.gradle`.
+3. Acrescentar os checksums e correr todos os testes:
+
+```bash
+./gradlew --write-verification-metadata sha256 testDebugUnitTest assembleDebug assembleRelease lintDebug
+```
+
+4. Ver no `git diff` se só entraram as bibliotecas que se esperava.
+5. Para as ações, copiar do PR do Dependabot o commit e a versão de cada uma.
+
 ## Se a CI falhar
 
 | O que diz | O que fazer |
 |---|---|
 | `429 … Too Many Requests` | O servidor das bibliotecas recusou um download. Não é um defeito da app: esperar uns minutos e correr outra vez |
+| `Dependency verification failed` | Há uma biblioteca sem checksum: ver [Atualizar as bibliotecas](#atualizar-as-bibliotecas) |
 | `keystore password was incorrect` | O `SIGNING_PASSWORD` não é a palavra-passe do `eclusa.p12`. Corrigir o segredo |
 | `There is no key to sign the APK` | Faltam os segredos, ou o ambiente não se chama `release` |
 | `The tag is …, but the version … is …` | A tag não é a versão que está em `app/build.gradle` |

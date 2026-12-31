@@ -55,7 +55,9 @@ jobs:
           git checkout -q FETCH_HEAD
 
       - name: Check the Gradle wrapper
-        run: echo "$(curl -fsSL https://services.gradle.org/distributions/gradle-9.6.1-wrapper.jar.sha256)  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c
+        run: |
+          version=$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-bin\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)
+          echo "$(curl -fsSL "https://services.gradle.org/distributions/gradle-$version-wrapper.jar.sha256")  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c
 
       - name: Test and build
         run: JAVA_HOME="$JAVA_HOME_21_X64" sh ./gradlew testDebugUnitTest assembleDebug assembleRelease lintDebug --console=plain

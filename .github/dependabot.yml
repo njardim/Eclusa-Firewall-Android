@@ -1,0 +1,30 @@
+# Once a month, tells us in a pull request which new versions there are: one for the libraries and the
+# build tools, and one for the actions of the workflows.
+#
+# It does not add the checksums of new libraries to gradle/verification-metadata.xml, so the CI refuses
+# the first of them. The steps to update are in docs/LANCAMENTO.md.
+#
+# Security updates do not wait for the month or the cooldown.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 12 # a release that somebody tampered with is usually found within days
+    rebase-strategy: disabled # each time would run the CI again
+    groups:
+      gradle:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 12
+    rebase-strategy: disabled
+    groups:
+      actions:
+        patterns: ['*']
