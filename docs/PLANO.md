@@ -101,7 +101,15 @@ O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem 
 
 ### Por decidir
 
-- Que verificações de segurança do GitHub ligar? Em 2026-12-31 estão todas desligadas. Proposta, por esta ordem: "Secret Protection" com "Push protection", alertas do Dependabot com "Automatic dependency submission", "Private vulnerability reporting", regras para proteger `main` e as tags `v*`, CodeQL uma vez por semana e em `main`, e PRs mensais do Dependabot. Estes últimos não atualizam `gradle/verification-metadata.xml`: a CI falha até se acrescentar o checksum. Não ligar "Immutable releases" enquanto a CI juntar o APK depois de a release estar publicada.
+- Que verificações de segurança do GitHub ligar? Em 2026-12-31 estão todas desligadas. Todas são gratuitas num repositório público. Proposta, por esta ordem:
+  1. "Secret Protection", com "Push protection": recusa um push que leve uma chave ou uma palavra-passe conhecida.
+  2. Alertas do Dependabot, com "Automatic dependency submission": sem isto, o GitHub não vê todas as bibliotecas do Gradle.
+  3. "Private vulnerability reporting" e um `SECURITY.md`: quem encontrar uma falha avisa em privado, e não num "Issue".
+  4. Regras para `main` e para as tags `v*`: ninguém as apaga nem lhes reescreve o histórico. Não exigir que a CI passe, porque um PR só com documentos não a corre e ficaria bloqueado.
+  5. CodeQL em `main` e uma vez por semana, com um ficheiro nosso: a configuração automática corre em cada commit de um PR.
+  6. PRs mensais do Dependabot. Pode ser preciso acrescentar à mão os checksums em `gradle/verification-metadata.xml`, e sem eles a CI falha.
+
+  Não ligar "Immutable releases" enquanto a CI juntar o APK depois de a release estar publicada.
 - Guardar um APK de teste em cada PR? Hoje a CI só os guarda depois do merge para `main`.
 - Guardar as bibliotecas entre execuções da CI? O servidor delas recusa por vezes um download (`429`), e a CI falha sem o código ter culpa. Já aconteceu mais do que uma vez, mas com menos execuções deve acontecer menos.
 
