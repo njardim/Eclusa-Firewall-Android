@@ -18,7 +18,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 
 **Como funciona:** o Android deixa que uma app faça de VPN. A Eclusa põe as apps bloqueadas num túnel que não leva a lado nenhum e não toca nas outras. Não vê o tráfego de ninguém, e ela própria não tem acesso à Internet.
 
-**O que não consegue fazer** está no [README](../README.md#what-it-cannot-do), e tem de continuar lá, à vista. Trava apps comuns, mas não serve de garantia contra uma app feita para a contornar.
+**O que não consegue fazer** está no [README](../README.md#what-it-cannot-do), e tem de continuar lá, à vista. Mantém as apps sem rede, mas as apps maliciosas procuram formas de contornar qualquer firewall, como falhas do próprio Android. Se não se confia numa app, desinstala-se.
 
 | | |
 |---|---|
@@ -52,6 +52,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | Lista de apps | O cabeçalho é "Acesso à Internet". A pesquisa procura no nome e no código da app, e mostra sempre o código |
 | Textos | "App", e não "aplicação". ON e OFF em maiúsculas; em português, LIGADA e DESLIGADA. "Servidor DNS". Os botões usam o mesmo verbo que a pergunta |
 | Apresentação | A app e o README falam só da Eclusa Firewall. O ficheiro `LICENSE` e os avisos no topo dos ficheiros alterados ficam, porque a licença os exige. O crédito ao código de origem está no ficheiro `NOTICE` |
+| README | O responsável do projeto reviu o texto em 2026-12-31. Os limites dizem-se em poucas linhas, sem repetir o que já se subentende |
 | Histórico | Começa na 1.0. O anterior está guardado num repositório privado |
 
 **Já tentado e posto de lado,** para não voltar ao mesmo:
@@ -64,7 +65,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 
 ## Ponto da situação
 
-- **A 1.0 é a primeira versão, e está nas [releases](https://github.com/njardim/Eclusa-Firewall-Android/releases).** Saiu do commit `8cf71bb`, com a tag `v1.0`, e está assinada com a chave do projeto.
+- **A 1.0 é a primeira versão, e foi publicada em 2026-12-31 nas [releases](https://github.com/njardim/Eclusa-Firewall-Android/releases).** Saiu do commit `8cf71bb`, com a tag `v1.0`. A assinatura do APK foi verificada, e o ficheiro é igual ao que se instalou no telefone para testar.
 - Os testes automáticos passam em Android 14 a 17, e a CI compila e testa cada alteração.
 - A última revisão adversarial, de 2026-12-26, não encontrou falhas críticas nem altas. Os cinco problemas que encontrou, três médios e dois baixos, foram corrigidos na 1.0.
 - A versão assinada está instalada num Samsung, também dentro do Knox, e funciona. No Knox corre uma segunda Eclusa, independente, só para as apps desse espaço. Falta a confirmação ao fim de várias horas: ver a fase 1.

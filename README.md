@@ -77,6 +77,8 @@ No firewall without root can do everything. This one:
 
 Remember: Eclusa Firewall only covers the profile where you install it, not a separate work profile or a private space such as Samsung's Knox Secure Folder. To block apps in those spaces, you should also install it in all of them.
 
+If you do not trust an app, uninstall it. Eclusa Firewall keeps apps offline, but malicious apps look for ways around any firewall, such as flaws in Android itself. Keep your phone up to date.
+
 ## Permissions
 
 | Permission | Why |
