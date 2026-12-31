@@ -10,6 +10,14 @@ Atualizado em 2026-12-31.
 
 O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutro tipo de conversa, é preciso pedir que o leia.
 
+## Como trabalhamos
+
+- As conversas são em português europeu.
+- Uma alteração ao aspeto ou aos textos mostra-se antes, com uma imagem ou com a frase proposta. Só entra depois de aprovada.
+- Quem decide e faz o merge é o responsável do projeto. O Claude abre o PR, corre os testes e diz o que ficou por confirmar.
+- **Para testar no telefone, usa-se o APK que a CI assina depois do merge para `main`:** instala-se por cima da versão oficial e mantém as regras. Um APK feito antes do merge tem outra assinatura, e só se instala depois de desinstalar a oficial.
+- Nas revisões ao código, primeiro apresentam-se os resultados. Só se corrige o que o responsável escolher.
+
 ## O projeto
 
 **A Eclusa Firewall é uma app para Android que bloqueia o acesso das outras apps à Internet.** O utilizador decide, app a app, quem tem rede. É gratuita, de código aberto (Apache 2.0), sem anúncios nem contas, e não precisa de root. Uma eclusa é uma comporta que só abre quando mandamos.
@@ -49,6 +57,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | Google Play services | Pergunta sempre antes de o bloquear, também em "Bloquear tudo", porque entrega as notificações das outras apps |
 | Registos | Desligados até o utilizador escolher um nível |
 | Widgets | O da firewall e o de cada app, com o ícone e o nome da app e o nosso escudo em baixo à direita: a cores se tem acesso, cinzento se não tem. Com a firewall desligada fica tudo cinzento. Um toque pede sempre confirmação |
+| Ícones | O escudo com a comporta, a cores ou em cinzento. Os originais são os próprios ficheiros da app, e [ICONES.md](ICONES.md) explica como mudá-los |
 | Lista de apps | O cabeçalho é "Acesso à Internet". A pesquisa procura no nome e no código da app, e mostra sempre o código |
 | Textos | "App", e não "aplicação". ON e OFF em maiúsculas; em português, LIGADA e DESLIGADA. "Servidor DNS". Os botões usam o mesmo verbo que a pergunta |
 | Apresentação | A app e o README falam só da Eclusa Firewall. O ficheiro `LICENSE` e os avisos no topo dos ficheiros alterados ficam, porque a licença os exige. O crédito ao código de origem está no ficheiro `NOTICE` |
@@ -102,6 +111,7 @@ O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem 
 
 ### Por decidir
 
+- Trocar o ícone da "Apps Direct", nas imagens do README e da loja, por um desenhado por nós? O atual usa a cabeça do robô do Android, que tem licença própria da Google.
 - Proteger `main` e as tags `v*` com regras (Settings → Rules), para ninguém as apagar nem lhes reescrever o histórico? Não exigir que a CI passe: um PR só com documentos não a corre e ficaria bloqueado.
 - Guardar um APK de teste em cada PR? Hoje a CI só os guarda depois do merge para `main`.
 - Guardar as bibliotecas entre execuções da CI? O servidor delas recusa por vezes um download (`429`), e a CI falha sem o código ter culpa. Já aconteceu mais do que uma vez, mas com menos execuções deve acontecer menos.
@@ -133,6 +143,7 @@ Em **Settings → Advanced Security** estão ligados a "Secret Protection" com "
 | [TESTES.md](TESTES.md) | Como preparar uma máquina nova e testar ao vivo |
 | [LANCAMENTO.md](LANCAMENTO.md) | A chave de assinatura e como lançar uma versão |
 | [MENSAGENS.md](MENSAGENS.md) | Todos os textos da app, em inglês e português |
+| [ICONES.md](ICONES.md) | O escudo e todos os outros ícones, as cores e como mudá-los |
 | [README.md](../README.md) | O que a app faz, para os utilizadores |
 
 ## As imagens do README e da loja
@@ -143,12 +154,13 @@ Em **Settings → Advanced Security** estão ligados a "Secret Protection" com "
 tools/pictures/make.sh
 ```
 
-A própria app desenha os ecrãs e os widgets, e o resto (telefones, fundo, frases) está em ficheiros de texto. Sem alterações, as sete imagens saem byte a byte iguais às que lá estão, como se confirmou em 2026-12-31. Por isso, depois de uma alteração só muda o que se quis mudar, e `git status` mostra quais. Com outra versão do Chromium pode haver diferenças mínimas no contorno das letras.
+A própria app desenha os ecrãs e os widgets, e o resto (telefones, fundo, frases) está em ficheiros de texto. Sem alterações, saem byte a byte iguais às que lá estão, como se confirmou em 2026-12-31. Por isso, depois de uma alteração só muda o que se quis mudar, e `git status` mostra quais. Com outra versão do Chromium pode haver diferenças mínimas no contorno das letras.
 
 | Para mudar | Ficheiro, em `tools/pictures/` |
 |---|---|
 | As apps dos ecrãs e dos widgets, e quais estão bloqueadas | `PicturesTest.java` |
 | Os ícones das apps inventadas | `icons.js` |
+| O escudo e os outros ícones da app | Os da própria app: ver [ICONES.md](ICONES.md) |
 | As frases, o fundo, os telefones e a ordem | `pictures.js` |
 
-Se o aspeto da app mudar, basta correr o comando. Os ficheiros são `docs/hero.jpg`, `docs/screens.jpg` e `metadata/en-US/images/phoneScreenshots/`. As apps são inventadas de propósito: não se mostram ícones de apps verdadeiras.
+Se o aspeto da app mudar, basta correr o comando. Os ficheiros são `docs/hero.jpg`, `docs/screens.jpg`, `docs/icons.png` e os de `metadata/en-US/images/`. As apps são inventadas de propósito: não se mostram ícones de apps verdadeiras.

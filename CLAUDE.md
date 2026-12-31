@@ -51,3 +51,4 @@ Código em `app/src/main/java/com/cristallumnis/eclusa/`, testes em `app/src/tes
 - O PR abre-se em rascunho e só se marca como pronto quando está acabado: é isso que lança a CI. Se for preciso
   voltar a mexer nele, passa outra vez a rascunho. Um PR só com documentos ou imagens não a lança.
 - As imagens do README e da loja fazem-se com `tools/pictures/make.sh`. O plano explica como.
+- Os ícones da app são os ficheiros vetoriais em `res/drawable/`. Antes de mexer neles, ler `docs/ICONES.md`.

@@ -1,6 +1,7 @@
 package com.cristallumnis.eclusa;
 
 import android.app.Activity;
+import android.app.WallpaperColors;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -82,8 +83,43 @@ public class PicturesTest extends FirewallTestCase {
         draw("widget-mail-on", new Widget2Provider(), 10401);
         draw("widget-puzzle-on", new Widget2Provider(), 10402);
         draw("widget-direct-off", new Widget2Provider(), 10403);
-        // Last: the edge of the shields comes out a little different if this one is drawn before the others
+        // Last, because it is larger: see icons()
         draw("widget-w1-on", new Widget1Provider(), 1);
+    }
+
+    /**
+     * Every icon of the app for docs/icons.png, and the one for the store. From small to large: Android keeps
+     * what it drew of an icon for a while, and may shrink that for a smaller one, which looks a little different.
+     */
+    @Test
+    public void icons() throws Exception {
+        add("puzzle", 10501, "Puzzle Game", Rules.ALLOWED);
+        add("camera", 10502, "Camera", Rules.BLOCKED);
+        for (int uid = 10501; uid <= 10502; uid++) Rules.setWidget(uid, uid);
+        drawForWallpapers("icon-allowed", new Widget2Provider(), 10501);
+        drawForWallpapers("icon-blocked", new Widget2Provider(), 10502);
+        drawForWallpapers("icon-firewall", new Widget1Provider(), 1);
+
+        for (int icon : new int[]{R.drawable.ic_shield_on, R.drawable.ic_shield_off, R.drawable.ic_shield,
+                R.drawable.ic_alert, R.drawable.ic_search, R.drawable.ic_clear, R.drawable.ic_more,
+                R.drawable.state_allowed, R.drawable.state_blocked, R.drawable.ic_app, R.drawable.ic_apps}) {
+            draw("icon-" + app.getResources().getResourceEntryName(icon), app.getDrawable(icon), 288, 0);
+        }
+
+        // Stores cut the corners themselves. What a phone shows of the two layers is the middle, two thirds
+        AdaptiveIconDrawable launcher = (AdaptiveIconDrawable) app.getDrawable(R.mipmap.ic_launcher);
+        draw("final/icon", new LayerDrawable(new Drawable[]{launcher.getBackground(), launcher.getForeground()}), 512, 128);
+    }
+
+    private void drawForWallpapers(String file, StateWidget widget, int id) throws IOException {
+        for (String wallpaper : new String[]{"light", "dark"}) {
+            GuiTest.ShadowWallpaper.hints = wallpaper.equals("light") ? WallpaperColors.HINT_SUPPORTS_DARK_TEXT : 0;
+            for (boolean on : new boolean[]{true, false}) {
+                Global.setFirewallState(on);
+                draw(file + (on ? "-on-" : "-off-") + wallpaper, widget, id);
+            }
+        }
+        GuiTest.ShadowWallpaper.hints = null;
     }
 
     private void add(String icon, int uid, String name, int rule) {
@@ -133,6 +169,18 @@ public class PicturesTest extends FirewallTestCase {
     private void draw(String file, View view) throws IOException {
         Bitmap bitmap = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
         view.draw(new Canvas(bitmap));
+        save(file, bitmap);
+    }
+
+    /** In a square, and with that much of it outside on every side */
+    private void draw(String file, Drawable icon, int size, int outside) throws IOException {
+        Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        icon.setBounds(-outside, -outside, size + outside, size + outside);
+        icon.draw(new Canvas(bitmap));
+        save(file, bitmap);
+    }
+
+    private void save(String file, Bitmap bitmap) throws IOException {
         try (FileOutputStream out = new FileOutputStream(DIR + file + ".png")) {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
         }
