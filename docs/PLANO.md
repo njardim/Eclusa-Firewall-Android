@@ -53,6 +53,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | Textos | "App", e não "aplicação". ON e OFF em maiúsculas; em português, LIGADA e DESLIGADA. "Servidor DNS". Os botões usam o mesmo verbo que a pergunta |
 | Apresentação | A app e o README falam só da Eclusa Firewall. O ficheiro `LICENSE` e os avisos no topo dos ficheiros alterados ficam, porque a licença os exige. O crédito ao código de origem está no ficheiro `NOTICE` |
 | README | O responsável do projeto reviu o texto em 2026-12-31. Os limites dizem-se em poucas linhas, sem repetir o que já se subentende |
+| CI | Não corre a cada commit. Um PR abre-se em rascunho, e a CI só corre quando fica pronto para rever, depois do merge para `main`, numa release ou a pedido. Alterações só a documentos ou imagens não a lançam. Antes de cada push corre-se o mesmo na máquina de quem altera |
 | Histórico | Começa na 1.0. O anterior está guardado num repositório privado |
 
 **Já tentado e posto de lado,** para não voltar ao mesmo:
@@ -66,7 +67,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 ## Ponto da situação
 
 - **A 1.0 é a primeira versão, e foi publicada em 2026-12-31 nas [releases](https://github.com/njardim/Eclusa-Firewall-Android/releases).** Saiu do commit `8cf71bb`, com a tag `v1.0`. A assinatura do APK foi verificada, e o ficheiro é igual ao que se instalou no telefone para testar.
-- Os testes automáticos passam em Android 14 a 17, e a CI compila e testa cada alteração.
+- Os testes automáticos passam em Android 14 a 17, e a CI compila e testa cada PR quando fica pronto.
 - A última revisão adversarial, de 2026-12-26, não encontrou falhas críticas nem altas. Os cinco problemas que encontrou, três médios e dois baixos, foram corrigidos na 1.0.
 - A versão assinada está instalada num Samsung, também dentro do Knox, e funciona. No Knox corre uma segunda Eclusa, independente, só para as apps desse espaço. Falta a confirmação ao fim de várias horas: ver a fase 1.
 - O repositório é novo e tem os "Issues" ligados. O anterior está privado e arquivado, e não se apaga: tem o histórico completo do código.
@@ -100,8 +101,9 @@ O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem 
 
 ### Por decidir
 
+- Que verificações de segurança do GitHub ligar? Em 2026-12-31 estão todas desligadas. Proposta, por esta ordem: "Secret Protection" com "Push protection", alertas do Dependabot com "Automatic dependency submission", "Private vulnerability reporting", regras para proteger `main` e as tags `v*`, CodeQL uma vez por semana e em `main`, e PRs mensais do Dependabot. Estes últimos não atualizam `gradle/verification-metadata.xml`: a CI falha até se acrescentar o checksum. Não ligar "Immutable releases" enquanto a CI juntar o APK depois de a release estar publicada.
 - Guardar um APK de teste em cada PR? Hoje a CI só os guarda depois do merge para `main`.
-- Guardar as bibliotecas entre execuções da CI? O servidor delas recusa por vezes um download (`429`), e a CI falha sem o código ter culpa. Já aconteceu mais do que uma vez.
+- Guardar as bibliotecas entre execuções da CI? O servidor delas recusa por vezes um download (`429`), e a CI falha sem o código ter culpa. Já aconteceu mais do que uma vez, mas com menos execuções deve acontecer menos.
 
 ## Os documentos
 
@@ -113,4 +115,20 @@ O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem 
 | [MENSAGENS.md](MENSAGENS.md) | Todos os textos da app, em inglês e português |
 | [README.md](../README.md) | O que a app faz, para os utilizadores |
 
-As imagens do README e da loja (`docs/*.jpg` e `metadata/en-US/images`) mostram os ecrãs da 1.0. Se o aspeto da app mudar, têm de ser refeitas.
+## As imagens do README e da loja
+
+**Não se retocam nem se geram com IA: refazem-se com um comando**, que corre em cerca de um minuto:
+
+```bash
+tools/pictures/make.sh
+```
+
+A própria app desenha os ecrãs e os widgets, e o resto (telefones, fundo, frases) está em ficheiros de texto. Sem alterações, as sete imagens saem byte a byte iguais às que lá estão, como se confirmou em 2026-12-31. Por isso, depois de uma alteração só muda o que se quis mudar, e `git status` mostra quais. Com outra versão do Chromium pode haver diferenças mínimas no contorno das letras.
+
+| Para mudar | Ficheiro, em `tools/pictures/` |
+|---|---|
+| As apps dos ecrãs e dos widgets, e quais estão bloqueadas | `PicturesTest.java` |
+| Os ícones das apps inventadas | `icons.js` |
+| As frases, o fundo, os telefones e a ordem | `pictures.js` |
+
+Se o aspeto da app mudar, basta correr o comando. Os ficheiros são `docs/hero.jpg`, `docs/screens.jpg` e `metadata/en-US/images/phoneScreenshots/`. As apps são inventadas de propósito: não se mostram ícones de apps verdadeiras.

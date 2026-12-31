@@ -9,7 +9,8 @@ O que se segue só interessa a quem mexe no código. O que a app faz está no `R
 
 ## Compilar e testar
 
-É o que a CI corre, e tem de passar antes de cada push:
+É o que a CI corre, e tem de passar antes de cada push. A CI não corre enquanto o PR é rascunho, por isso
+esta é a única verificação até lá:
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug assembleRelease lintDebug
@@ -46,3 +47,6 @@ Código em `app/src/main/java/com/cristallumnis/eclusa/`, testes em `app/src/tes
 - Um ficheiro que diga no topo "Modified for Eclusa Firewall" mantém essa linha: a licença exige-a.
 - Os commits feitos com o Claude dizem-no, com `Co-Authored-By`.
 - As alterações vão num ramo e entram em `main` por PR. O merge é do responsável do projeto.
+- O PR abre-se em rascunho e só se marca como pronto quando está acabado: é isso que lança a CI. Se for preciso
+  voltar a mexer nele, passa outra vez a rascunho. Um PR só com documentos ou imagens não a lança.
+- As imagens do README e da loja fazem-se com `tools/pictures/make.sh`. O plano explica como.
