@@ -57,7 +57,8 @@ public class ActivityConfirm extends Activity {
     private AlertDialog.Builder askAboutApp(int widget) {
         int uid = Rules.getWidget(widget);
         int fw = Rules.get(uid);
-        if (fw == Rules.NONE) {
+        AppInfo app = Global.getApp(uid);
+        if ((fw == Rules.NONE) || (app == null)) {
             open(Widget2Configure.class); // it has no app, or that is gone: choose one
             return null;
         } else if (!Global.getFirewallState()) {
@@ -67,14 +68,12 @@ public class ActivityConfirm extends Activity {
 
         boolean blocked = Rules.isBlocked(fw);
         Runnable nothing = () -> { };
-        if (!blocked && Global.isPushService(uid)) {
-            return Global.askToBlockPushService(this, uid,
-                    Widget2Provider.getLabel(this, AppInfo.PUSH_SERVICE), nothing);
+        if (!blocked && app.push) {
+            return Global.askToBlockPushService(this, uid, app.name, nothing);
         }
-        String packageName = Rules.getWidgetPackage(widget);
         return Global.askAboutApp(this, uid, nothing)
-                .setIcon(new BitmapDrawable(getResources(), Global.getIcon(packageName)))
-                .setTitle(Widget2Provider.getLabel(this, packageName))
+                .setIcon(new BitmapDrawable(getResources(), Global.getIcon(app, Global.ICON)))
+                .setTitle(app.name)
                 .setMessage(blocked ? R.string.widget_allow : R.string.widget_block);
     }
 

@@ -18,7 +18,8 @@ import android.os.SystemClock;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Set;
 
 /** The firewall: a VPN that leads nowhere, and that only the blocked apps are in. */
@@ -87,8 +88,32 @@ public class ServiceFW extends VpnService {
         return new ServiceFW().isAlwaysOn();
     }
 
-    // Also puts the UIDs that this VPN will block in uids
-    private static Builder buildVPN(Set<Integer> uids) {
+    //
+    // The blocked apps that are installed. They are firewalled by package name, but in reality it is by
+    // UID. Straight from the stored rules: the app list may not be ready yet, and building it takes too
+    // long to wait for here.
+    //
+    private static Map<String, Integer> blockedApps() {
+        PackageManager packageManager = Global.getContext().getPackageManager();
+        Map<String, Integer> apps = new LinkedHashMap<>();
+        for (String packageName : Rules.blocked()) {
+            try {
+                apps.put(packageName, packageManager.getPackageUid(packageName, 0));
+            } catch (PackageManager.NameNotFoundException e) {
+                Logs.myLog("Blocked App not installed: " + packageName, 2);
+            }
+        }
+        return apps;
+    }
+
+    // Our own is always one of them: see buildVPN()
+    private static Set<Integer> uidsOf(Map<String, Integer> apps) {
+        Set<Integer> uids = new HashSet<>(apps.values());
+        uids.add(Global.getContext().getApplicationInfo().uid);
+        return uids;
+    }
+
+    private static Builder buildVPN(Map<String, Integer> apps) {
         Context context = Global.getContext();
 
         // It only wants to know the class of the service, so there does not have to be one yet
@@ -109,23 +134,16 @@ public class ServiceFW extends VpnService {
 
         // Add our app to make sure at least one app is blocked. With none, Android blocks them all
         addOurselves(builder);
-        uids.add(context.getApplicationInfo().uid);
 
-        // Straight from the stored rules: the app list may not be ready yet, and building it
-        // takes too long to wait for here.
-        List<String> blocked = Rules.blocked();
-        Logs.myLog("Number of blocked apps = " + blocked.size(), 1);
-        for (String packageName : blocked) {
-            // App is firewalled by package name, but in reality it is by UID
+        Logs.myLog("Number of blocked apps = " + apps.size(), 1);
+        apps.forEach((packageName, uid) -> {
             try {
-                int uid = context.getPackageManager().getPackageUid(packageName, 0);
                 builder.addAllowedApplication(packageName);
-                uids.add(uid);
                 Logs.myLog("Block App: " + getAppName(packageName, uid) + " [" + packageName + "] u" + uid, 1);
             } catch (PackageManager.NameNotFoundException e) {
-                Logs.myLog("Blocked App not installed: " + packageName, 2);
+                Logs.myLog("Blocked App is gone already: " + packageName, 2);
             }
-        }
+        });
         return builder;
     }
 
@@ -172,8 +190,7 @@ public class ServiceFW extends VpnService {
             return; // boot() does the rest
         }
         try {
-            Set<Integer> uids = new HashSet<>();
-            if (openTunnel(buildVPN(uids), uids)) {
+            if (openTunnel(blockedApps())) {
                 unattended = true;
                 Global.setFirewallState(true);
                 // Android applies the rules of the tunnel a moment after it gives it to us, and does
@@ -196,6 +213,12 @@ public class ServiceFW extends VpnService {
     // would let us take it back without asking.
     //
     static void boot(Context context) {
+        // Android also stops and starts a profile while the phone stays on, such as when the user pauses
+        // the work apps. Global.onCreate() cannot see that, so the tunnel has to open here: as soon as we
+        // know it, as the service needs longer
+        if (!Global.getFirewallState()) {
+            phoneStarted();
+        }
         if (attend(context)) {
             return;
         }
@@ -246,7 +269,9 @@ public class ServiceFW extends VpnService {
     }
 
     // Returns false if Android does not let us be the VPN. It can also throw an exception
-    private static boolean openTunnel(Builder builder, Set<Integer> uids) {
+    private static boolean openTunnel(Map<String, Integer> apps) {
+        Builder builder = buildVPN(apps);
+        Set<Integer> uids = uidsOf(apps);
         boolean nameTwice = uids.equals(blockedUids) ? namedTwice : !namedTwice;
         if (nameTwice) {
             addOurselves(builder);
@@ -281,11 +306,10 @@ public class ServiceFW extends VpnService {
     }
 
     private void startVPN(String command) {
-        Set<Integer> uids = new HashSet<>();
-        Builder builder = buildVPN(uids);
+        Map<String, Integer> apps = blockedApps();
 
         // Replacing the VPN lets blocked apps out for a moment: see openTunnel()
-        boolean upToDate = Global.getFirewallState() && uids.equals(blockedUids)
+        boolean upToDate = Global.getFirewallState() && uidsOf(apps).equals(blockedUids)
                 && Global.getSubnet().equals(excludedSubnet);
         if (upToDate && !unattended) {
             Logs.myLog("ServiceFW - VPN already up to date", 2);
@@ -294,7 +318,7 @@ public class ServiceFW extends VpnService {
         }
 
         try {
-            if (!upToDate && !openTunnel(builder, uids)) {
+            if (!upToDate && !openTunnel(apps)) {
                 // Another app is the VPN now, so if we had a tunnel it is dead: do not say that we are
                 // on. Android did not tell us if that happened while it restarted us: do not take it back
                 Global.setFirewallWanted(false);

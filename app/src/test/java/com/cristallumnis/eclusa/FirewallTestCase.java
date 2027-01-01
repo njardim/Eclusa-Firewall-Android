@@ -55,7 +55,7 @@ public abstract class FirewallTestCase {
     @After
     public void tearDown() throws Exception {
         waitForAppList();
-        Global.appListState = 0;
+        Global.scanning = false;
     }
 
     /** What is left after Android kills the app: preferences, but nothing held in memory. */
@@ -71,7 +71,7 @@ public abstract class FirewallTestCase {
     /** Android starts the app after an upgrade or a restore. */
     void startApp() {
         newProcess();
-        Global.appListState = 0;
+        Global.scanning = false;
         app.onCreate();
         waitForAppList();
     }
@@ -101,9 +101,13 @@ public abstract class FirewallTestCase {
      * does not start another while we wait here, so look until there was none twice in a row.
      */
     void waitForAppList() {
+        waitForThread("AppList");
+    }
+
+    void waitForThread(String name) {
         for (int none = 0; none < 2; none++) {
             for (Thread thread : Thread.getAllStackTraces().keySet()) {
-                if (thread.getName().equals("AppList")) {
+                if (thread.getName().equals(name)) {
                     try {
                         thread.join();
                     } catch (InterruptedException e) {

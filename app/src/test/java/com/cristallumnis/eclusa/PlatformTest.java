@@ -11,7 +11,6 @@ import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
-import android.appwidget.AppWidgetProviderInfo;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
@@ -177,7 +176,7 @@ public class PlatformTest extends FirewallTestCase {
 
     private Bitmap iconOf(Drawable drawable) {
         packages().setApplicationIcon("some.app", drawable);
-        return Global.getIcon("some.app");
+        return Global.getIcon(Global.getApp(10300), Global.ICON);
     }
 
     // Android rejects bigger images, in a list and since version 17 in a widget too. That would crash us
@@ -215,28 +214,34 @@ public class PlatformTest extends FirewallTestCase {
         ImageView icon = list.getAdapter().getView(0, null, list).findViewById(R.id.activity_main_row_app_icon);
 
         assertEquals(48, ((BitmapDrawable) icon.getDrawable()).getBitmap().getWidth());
-        assertEquals(48, Global.getIcon("some.app").getWidth());
+        assertEquals(48, Global.getIcon(Global.getApp(10300), Global.ICON).getWidth());
     }
 
     @Test
-    public void appIconThatNeedsTooMuchMemoryIsReplaced() {
+    public void appIconThatCannotBeDrawnIsReplaced() {
         installAllowed("some.app", 10300);
+        for (Throwable problem : Arrays.asList(new OutOfMemoryError("Failed to allocate"), new IllegalStateException("Broken"))) {
+            Bitmap icon = iconOf(new ColorDrawable(0) {
+                @Override
+                public void draw(Canvas canvas) {
+                    if (problem instanceof Error) {
+                        throw (Error) problem;
+                    }
+                    throw (RuntimeException) problem;
+                }
+            });
 
-        Bitmap icon = iconOf(new ColorDrawable(0) {
-            @Override
-            public void draw(Canvas canvas) {
-                throw new OutOfMemoryError("Failed to allocate");
-            }
-        });
-
-        assertEquals(Global.getIcon("not.installed").getWidth(), icon.getWidth());
-        assertTrue(icon.getWidth() > 1);
+            assertEquals(Global.getIcon(null, Global.ICON).getWidth(), icon.getWidth());
+            assertTrue(icon.getWidth() > 1);
+        }
     }
 
     // Another build of this app has another ID, and Android does not install two with one authority
     @Test
     public void sharesLogsUnderItsOwnName() {
         Logs.share(); // there is no log of our own, but Android has one
+        waitForThread("ShareLog");
+        ShadowLooper.idleMainLooper();
 
         Intent share = ((ShadowApplication) Shadow.extract(app)).getNextStartedActivity();
         Uri log = share.getParcelableExtra(Intent.EXTRA_STREAM);

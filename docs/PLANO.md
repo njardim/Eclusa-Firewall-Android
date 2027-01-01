@@ -57,7 +57,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | VPN sempre ativa | Só o utilizador a pode ligar, nas definições do Android. A app sugere-o uma vez |
 | Google Play services | Pergunta sempre antes de o bloquear, também em "Bloquear tudo", porque entrega as notificações das outras apps |
 | Registos | Desligados até o utilizador escolher um nível |
-| Widgets | O da firewall e o de cada app, com o ícone e o nome da app e o nosso escudo em baixo à direita: a cores se tem acesso, cinzento se não tem. Com a firewall desligada fica tudo cinzento. Um toque pede sempre confirmação |
+| Widgets | O da firewall e o de cada app, com o ícone e o nome da app e o nosso escudo em baixo à direita: a cores se tem acesso, cinzento se não tem. O nome e o ícone são os que a lista mostra, também quando várias apps partilham a mesma regra. Com a firewall desligada fica tudo cinzento. Um toque pede sempre confirmação |
 | Ícones | O escudo com a comporta, a cores ou em cinzento. Os originais são os próprios ficheiros da app, e [ICONES.md](ICONES.md) explica como mudá-los |
 | Título | No ecrã principal, a versão da app ao lado do nome, em letras pequenas e a cinzento. Se não couber, é ela que desaparece, e não o nome |
 | Menu | "Atualizar apps" vem antes de "Ordenar a lista" |
@@ -74,13 +74,14 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 - uma opção para permitir o DNS, com uma janela a explicá-la: demasiado barulho e uma porta aberta;
 - abrir o DNS só enquanto o Android o testa: deixava sair consultas a cada mudança de regra;
 - fechar o aviso do DNS pela app: obrigava a dar-lhe acesso a todas as notificações do telefone;
-- bloquear no arranque com uma permissão dada por `adb`: dependia de um computador.
+- bloquear no arranque com uma permissão dada por `adb`: dependia de um computador;
+- pedir ao utilizador que exclua a Eclusa da hibernação, que para as apps sem uso ao fim de alguns meses: não está provado que afete uma VPN, e era mais uma pergunta. Pelo código do Android 17, a VPN sempre ativa, um widget ou abrir a app contam como uso.
 
 ## Ponto da situação
 
 - **A 1.0 é a primeira versão, e está nas [releases](https://github.com/njardim/Eclusa-Firewall-Android/releases).** Saiu em 2026-12-31 do commit `8cf71bb`, e voltou a ser publicada em 2027-01-01 a partir do `07ed0df`, que só muda o README. A tag `v1.0` aponta para este. A assinatura do APK foi verificada, e a app lá dentro é igual à que se instalou no telefone para testar.
 - Os testes automáticos passam em Android 14 a 17, e a CI compila e testa cada PR quando fica pronto.
-- A última revisão adversarial, de 2026-12-26, não encontrou falhas críticas nem altas. Os cinco problemas que encontrou, três médios e dois baixos, foram corrigidos na 1.0.
+- A última revisão adversarial é de 2027-01-01, e abrange todo o código. Não encontrou forma de uma app bloqueada ter rede com a firewall ligada, nem código morto. O que o responsável escolheu está corrigido na 1.1: ver a fase 2.
 - A versão assinada está instalada num Samsung, também dentro do Knox, e funciona. No Knox corre uma segunda Eclusa, independente, só para as apps desse espaço. Falta a confirmação ao fim de várias horas: ver a fase 1.
 - O repositório é novo e tem os "Issues" ligados. O anterior está privado e arquivado, e não se apaga: tem o histórico completo do código.
 
@@ -91,6 +92,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 - [ ] Reiniciar sem meter o PIN e ver se aparece o ícone de VPN, e quanto tempo demora.
 - [ ] Bloquear uma app, deixar o telefone umas horas em repouso e confirmar que continua sem rede.
 - [ ] Confirmar que chega uma notificação de uma app permitida, com o ecrã desligado.
+- [ ] Reiniciar, abrir o Knox e ver se a Eclusa de lá se liga sozinha, sem a abrir. No espaço privado do Android 15 não liga, e o README já o diz.
 
 Uma release publicada não se substitui: se aparecer um problema, a correção sai na versão seguinte.
 
@@ -101,7 +103,13 @@ O responsável do projeto pediu estas alterações em 2027-01-01:
 - [x] No menu, trocar a ordem de "Ordenar a lista" e "Atualizar apps".
 - [x] Mostrar a versão ao lado do título da app.
 - [x] Mostrar no cabeçalho da lista quantas apps têm acesso à Internet.
-- [ ] Rever todo o código à procura de falhas, código morto ou repetido, e código por otimizar.
+- [x] Rever todo o código à procura de falhas, código morto ou repetido, e código por otimizar. Corrigiu-se:
+  - o túnel abre logo quando um perfil de trabalho é pausado e retomado, sem esperar pelo serviço;
+  - uma app desinstalada sai logo da lista e do widget, e já não aparece como nova;
+  - o widget de apps que partilham uma regra mostra o nome e o ícone da lista;
+  - uma app não consegue parecer duas no aviso de apps novas;
+  - um toque desenha os widgets uma só vez, os ícones da lista ocupam menos de metade da memória, e "Bloquear tudo" guarda as regras de uma vez;
+  - os registos leem-se, pesquisam-se e partilham-se sem prender o ecrã.
 
 Falta ainda:
 

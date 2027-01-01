@@ -2,6 +2,8 @@ package com.cristallumnis.eclusa;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
@@ -17,13 +19,14 @@ import org.junit.Before;
 import org.junit.Test;
 import org.robolectric.fakes.RoboMenuItem;
 import org.robolectric.shadow.api.Shadow;
+import org.robolectric.shadows.ShadowApplication;
+import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowPopupMenu;
 import org.robolectric.util.ReflectionHelpers;
 
 import java.io.File;
 import java.nio.file.Files;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 /** The user decides if there is a log. And app names end up in it, although any app can pick its own name. */
@@ -46,7 +49,7 @@ public class LogsTest extends FirewallTestCase {
 
     private String shown(String line, int id) {
         LogAdapter adapter = new LogAdapter(app);
-        adapter.setLines(Collections.singletonList(line));
+        adapter.add(line);
         View row = adapter.getView(0, null, new FrameLayout(app));
         return ((TextView) row.findViewById(id)).getText().toString();
     }
@@ -100,6 +103,20 @@ public class LogsTest extends FirewallTestCase {
         ((EditText) screen.findViewById(R.id.search_text)).setText("alpha");
 
         assertEquals(1, list.getCount());
+    }
+
+    @Test
+    public void screenDoesNotWaitWhileTheLogIsShared() {
+        ShadowApplication started = Shadow.extract(app);
+
+        Logs.share();
+        Logs.share(); // two quick taps
+        assertNull(started.getNextStartedActivity());
+        waitForThread("ShareLog");
+        ShadowLooper.idleMainLooper();
+
+        assertNotNull(started.getNextStartedActivity());
+        assertNull(started.getNextStartedActivity());
     }
 
     @Test
