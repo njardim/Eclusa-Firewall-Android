@@ -1,6 +1,6 @@
 # Plano da Eclusa Firewall
 
-Atualizado em 2026-12-31.
+Atualizado em 2027-01-01.
 
 ## Regras
 
@@ -75,7 +75,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 
 ## Ponto da situação
 
-- **A 1.0 é a primeira versão, e foi publicada em 2026-12-31 nas [releases](https://github.com/njardim/Eclusa-Firewall-Android/releases).** Saiu do commit `8cf71bb`, com a tag `v1.0`. A assinatura do APK foi verificada, e o ficheiro é igual ao que se instalou no telefone para testar.
+- **A 1.0 é a primeira versão, e está nas [releases](https://github.com/njardim/Eclusa-Firewall-Android/releases).** Saiu em 2026-12-31 do commit `8cf71bb`, e voltou a ser publicada em 2027-01-01 a partir do `07ed0df`, que só muda o README. A tag `v1.0` aponta para este. A assinatura do APK foi verificada, e a app lá dentro é igual à que se instalou no telefone para testar.
 - Os testes automáticos passam em Android 14 a 17, e a CI compila e testa cada PR quando fica pronto.
 - A última revisão adversarial, de 2026-12-26, não encontrou falhas críticas nem altas. Os cinco problemas que encontrou, três médios e dois baixos, foram corrigidos na 1.0.
 - A versão assinada está instalada num Samsung, também dentro do Knox, e funciona. No Knox corre uma segunda Eclusa, independente, só para as apps desse espaço. Falta a confirmação ao fim de várias horas: ver a fase 1.
