@@ -48,7 +48,7 @@ public class ActivityMain extends AppListActivity {
 
         ((TextView) findViewById(R.id.activity_main_version)).setText(Rules.self().versionName);
         findViewById(R.id.activity_main_firewall_icon).setOnClickListener(v -> confirmFirewallStateChange());
-        // Whatever changes the list, the header says the same as the shields below it
+        // Whatever changes the list. The firewall changes it too: see firewallChanged()
         adapter.registerDataSetObserver(new DataSetObserver() {
             @Override
             public void onChanged() {
@@ -63,8 +63,12 @@ public class ActivityMain extends AppListActivity {
         }
     }
 
+    // How many apps of this list have Internet access now: all of them while the firewall is off
     private void showCount() {
-        String header = getString(R.string.apps_header) + " (" + adapter.countAllowed() + ")";
+        String header = getString(R.string.apps_header);
+        if (adapter.countAll() > 0) { // or the first scan is still on its way
+            header += " (" + (Global.getFirewallState() ? adapter.countAllowed() : adapter.countAll()) + ")";
+        }
         ((TextView) findViewById(R.id.activity_main_apps_header)).setText(header);
     }
 
@@ -95,6 +99,7 @@ public class ActivityMain extends AppListActivity {
         message.setText(getFirewallOffMessage());
         message.setVisibility(on ? View.GONE : View.VISIBLE);
 
+        showCount();
         askNext();
     }
 

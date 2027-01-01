@@ -61,7 +61,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | Ícones | O escudo com a comporta, a cores ou em cinzento. Os originais são os próprios ficheiros da app, e [ICONES.md](ICONES.md) explica como mudá-los |
 | Título | No ecrã principal, a versão da app ao lado do nome, em letras pequenas e a cinzento. Se não couber, é ela que desaparece, e não o nome |
 | Menu | "Atualizar apps" vem antes de "Ordenar a lista" |
-| Lista de apps | O cabeçalho é "Acesso à Internet (x)". O x conta as apps permitidas da lista que se está a ver, a do utilizador ou a do sistema, com a firewall ligada ou desligada. Pesquisar não o muda. A pesquisa procura no nome e no código da app, e mostra sempre o código |
+| Lista de apps | O cabeçalho é "Acesso à Internet (x)". O x diz quantas apps da lista que se está a ver, a do utilizador ou a do sistema, têm acesso nesse momento: as permitidas ou, com a firewall desligada, todas. Pesquisar não o muda. A pesquisa procura no nome e no código da app, e mostra sempre o código |
 | Textos | "App", e não "aplicação". ON e OFF em maiúsculas; em português, LIGADA e DESLIGADA. "Servidor DNS". Os botões usam o mesmo verbo que a pergunta |
 | Apresentação | A app e o README falam só da Eclusa Firewall. O ficheiro `LICENSE` e os avisos no topo dos ficheiros alterados ficam, porque a licença os exige. O crédito ao código de origem está no ficheiro `NOTICE` |
 | README | O responsável do projeto reviu o texto em 2026-12-31. Os limites dizem-se em poucas linhas, sem repetir o que já se subentende |

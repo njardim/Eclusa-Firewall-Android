@@ -1483,13 +1483,19 @@ public class GuiTest extends FirewallTestCase {
         return text(screen.getWindow().getDecorView(), R.id.activity_main_apps_header);
     }
 
+    private ActivityMain mainScreenOn() {
+        prefs.edit().putBoolean("settingsAlwaysOnAsked", true).commit();
+        Global.setFirewallState(true);
+        return mainScreen();
+    }
+
     @Test
     public void headerCountsTheAppsWithInternetAccess() {
         installPushService(ApplicationInfo.FLAG_SYSTEM); // three packages, but one app in the list
         installAllowed("alpha.app", ALPHA);
         installAllowed("beta.app", BETA);
         choose(PUSH);
-        ActivityMain screen = mainScreen();
+        ActivityMain screen = mainScreenOn();
         assertEquals("Internet access (2)", header(screen));
 
         tap(screen, ALPHA);
@@ -1512,11 +1518,40 @@ public class GuiTest extends FirewallTestCase {
         assertEquals("Internet access (2)", header(screen));
     }
 
+    /** Then nothing is blocked, whatever the rules say. */
+    @Test
+    public void headerCountsEveryAppWhileTheFirewallIsOff() {
+        installPushService(ApplicationInfo.FLAG_SYSTEM); // new, so blocked
+        installAllowed("alpha.app", ALPHA);
+        installBlocked("beta.app", BETA);
+        ActivityMain screen = mainScreenOn();
+        assertEquals("Internet access (1)", header(screen));
+
+        Global.setFirewallState(false);
+        assertEquals("Internet access (2)", header(screen));
+        tapMenu(screen, R.id.action_apps_system);
+        assertEquals("Internet access (1)", header(screen));
+
+        Global.setFirewallState(true);
+        assertEquals("Internet access (0)", header(screen));
+        tapMenu(screen, R.id.action_apps_system);
+        assertEquals("Internet access (1)", header(screen));
+    }
+
+    /** Nobody should read that no app has access, only because we do not know them yet. */
+    @Test
+    public void headerDoesNotCountBeforeTheFirstScan() {
+        Global.scanning = true;
+        Activity screen = screen(ActivityMain.class);
+        assertEquals("Internet access", header(screen));
+        Global.scanning = false;
+    }
+
     /** The user finds another rule when they come back: a widget changed it, or there is a new app. */
     @Test
     public void headerCountsAgainAfterAScan() {
         installAllowed("alpha.app", ALPHA);
-        ActivityMain screen = mainScreen();
+        ActivityMain screen = mainScreenOn();
         assertEquals("Internet access (1)", header(screen));
 
         Global.setBlocksNewApps(false);
