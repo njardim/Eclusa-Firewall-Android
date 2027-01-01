@@ -7,6 +7,7 @@ Atualizado em 2027-01-01.
 1. **Ler sempre este plano antes de fazer alterações.**
 2. **Não alterar funcionalidades ou características da aplicação sem o consentimento prévio do responsável do projeto.** Primeiro propõe-se, e só se altera depois de haver acordo. Assim ninguém perde tempo a corrigir algo que foi feito sem estarmos sincronizados.
 3. **A informação do projeto está sempre na pasta do projeto.** Tem de ser possível continuar o trabalho a partir de qualquer sessão ou conversa só com o que está aqui, sem passar informação de uma para outra. Por isso, cada decisão, cada passo concluído e cada passo novo escreve-se neste plano, no mesmo PR da alteração a que diz respeito. O repositório é público: chaves, palavras-passe e dados pessoais nunca se escrevem aqui.
+4. **Um trabalho de cada vez, nunca em paralelo.** Só há um thread a trabalhar de cada vez, com um único agente, que faz as tarefas em sequência. Vale também entre threads diferentes: um só começa quando o outro acaba ou fica em pausa. Não se lançam subagentes nem threads em paralelo, mesmo que assim demore mais tempo, porque aumentam de forma drástica o consumo de tokens, e é preciso poupar.
 
 O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutro tipo de conversa, é preciso pedir que o leia.
 
