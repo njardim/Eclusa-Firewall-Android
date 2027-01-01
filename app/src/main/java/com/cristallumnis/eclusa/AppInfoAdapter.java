@@ -100,6 +100,22 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         notifyDataSetChanged();
     }
 
+    // Also the ones that do not match the search
+    int countAll() {
+        return all.size();
+    }
+
+    // How many of those have a rule that lets them use the Internet
+    int countAllowed() {
+        int allowed = 0;
+        for (AppInfo app : all) {
+            if (!Rules.isBlocked(app.fw)) {
+                allowed++;
+            }
+        }
+        return allowed;
+    }
+
     private boolean matches(String text) {
         return BaseActivity.simplify(text).contains(search);
     }

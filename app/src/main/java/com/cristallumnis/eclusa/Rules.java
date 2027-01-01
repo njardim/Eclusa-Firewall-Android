@@ -189,7 +189,7 @@ final class Rules {
         edit.putLong(INSTALLED, installed).apply();
     }
 
-    private static PackageInfo self() {
+    static PackageInfo self() {
         try {
             return packageManager().getPackageInfo(Global.getContext().getPackageName(), 0);
         } catch (PackageManager.NameNotFoundException e) {

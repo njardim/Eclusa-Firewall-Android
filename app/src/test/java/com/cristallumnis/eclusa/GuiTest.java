@@ -1401,6 +1401,97 @@ public class GuiTest extends FirewallTestCase {
         assertEquals("Eclusa Firewall", text(screen.getWindow().getDecorView(), R.id.activity_main_title));
     }
 
+    @Test
+    public void versionIsNextToTheTitle() throws Exception {
+        String version = app.getPackageManager().getPackageInfo(app.getPackageName(), 0).versionName;
+        assertTrue(version, version.matches("\\d+\\.\\d+"));
+        assertEquals(version, text(mainScreen().getWindow().getDecorView(), R.id.activity_main_version));
+        // That one asks for an app, and has another title
+        assertEquals("", text(screen(Widget2Configure.class).getWindow().getDecorView(), R.id.activity_main_version));
+    }
+
+    private String header(Activity screen) {
+        ShadowLooper.idleMainLooper();
+        return text(screen.getWindow().getDecorView(), R.id.activity_main_apps_header);
+    }
+
+    private ActivityMain mainScreenOn() {
+        prefs.edit().putBoolean("settingsAlwaysOnAsked", true).commit();
+        Global.setFirewallState(true);
+        return mainScreen();
+    }
+
+    @Test
+    public void headerCountsTheAppsWithInternetAccess() {
+        installPushService(ApplicationInfo.FLAG_SYSTEM); // three packages, but one app in the list
+        installAllowed("alpha.app", ALPHA);
+        installAllowed("beta.app", BETA);
+        choose(PUSH);
+        ActivityMain screen = mainScreenOn();
+        assertEquals("Internet access (2)", header(screen));
+
+        tap(screen, ALPHA);
+        assertEquals("Internet access (1)", header(screen));
+
+        // What the user looks for does not change who has access
+        screen.findViewById(R.id.activity_main_filter_icon).performClick();
+        type(screen, "alpha");
+        assertEquals(Collections.singletonList("alpha.app"), listed(screen));
+        assertEquals("Internet access (1)", header(screen));
+
+        tapMenu(screen, R.id.action_apps_system);
+        assertEquals("Internet access (1)", header(screen));
+        tapYes(screen, PUSH, true);
+        assertEquals("Internet access (0)", header(screen));
+
+        tapMenu(screen, R.id.action_apps_system);
+        choose(screen, R.id.action_apps_toggle);
+        press(AlertDialog.BUTTON_NEUTRAL);
+        assertEquals("Internet access (2)", header(screen));
+    }
+
+    /** Then nothing is blocked, whatever the rules say. */
+    @Test
+    public void headerCountsEveryAppWhileTheFirewallIsOff() {
+        installPushService(ApplicationInfo.FLAG_SYSTEM); // new, so blocked
+        installAllowed("alpha.app", ALPHA);
+        installBlocked("beta.app", BETA);
+        ActivityMain screen = mainScreenOn();
+        assertEquals("Internet access (1)", header(screen));
+
+        Global.setFirewallState(false);
+        assertEquals("Internet access (2)", header(screen));
+        tapMenu(screen, R.id.action_apps_system);
+        assertEquals("Internet access (1)", header(screen));
+
+        Global.setFirewallState(true);
+        assertEquals("Internet access (0)", header(screen));
+        tapMenu(screen, R.id.action_apps_system);
+        assertEquals("Internet access (1)", header(screen));
+    }
+
+    /** Nobody should read that no app has access, only because we do not know them yet. */
+    @Test
+    public void headerDoesNotCountBeforeTheFirstScan() {
+        Global.appListState = Global.APPLIST_DOING;
+        Activity screen = screen(ActivityMain.class);
+        assertEquals("Internet access", header(screen));
+        Global.appListState = Global.APPLIST_DONE;
+    }
+
+    /** The user finds another rule when they come back: a widget changed it, or there is a new app. */
+    @Test
+    public void headerCountsAgainAfterAScan() {
+        installAllowed("alpha.app", ALPHA);
+        ActivityMain screen = mainScreenOn();
+        assertEquals("Internet access (1)", header(screen));
+
+        Global.setBlocksNewApps(false);
+        install("beta.app", BETA, "Beta");
+        Global.getAppList();
+        assertEquals("Internet access (2)", header(screen));
+    }
+
     /** Every time that the user comes back there is a scan, and it must not undo what they did. */
     @Test
     public void scanKeepsTheSearchAndWhatIsOpen() {

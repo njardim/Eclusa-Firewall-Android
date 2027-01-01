@@ -8,6 +8,7 @@ import android.app.LocaleManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.database.DataSetObserver;
 import android.graphics.drawable.Drawable;
 import android.icu.text.DisplayContext;
 import android.icu.text.LocaleDisplayNames;
@@ -45,13 +46,30 @@ public class ActivityMain extends AppListActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        ((TextView) findViewById(R.id.activity_main_version)).setText(Rules.self().versionName);
         findViewById(R.id.activity_main_firewall_icon).setOnClickListener(v -> confirmFirewallStateChange());
+        // Whatever changes the list. The firewall changes it too: see firewallChanged()
+        adapter.registerDataSetObserver(new DataSetObserver() {
+            @Override
+            public void onChanged() {
+                showCount();
+            }
+        });
 
         // Without it nobody hears about new apps, or that the firewall is off. Android shows this
         // until the user has decided, and at most twice.
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
+    }
+
+    // How many apps of this list have Internet access now: all of them while the firewall is off
+    private void showCount() {
+        String header = getString(R.string.apps_header);
+        if (adapter.countAll() > 0) { // or the first scan is still on its way
+            header += " (" + (Global.getFirewallState() ? adapter.countAllowed() : adapter.countAll()) + ")";
+        }
+        ((TextView) findViewById(R.id.activity_main_apps_header)).setText(header);
     }
 
     @Override
@@ -81,6 +99,7 @@ public class ActivityMain extends AppListActivity {
         message.setText(getFirewallOffMessage());
         message.setVisibility(on ? View.GONE : View.VISIBLE);
 
+        showCount();
         askNext();
     }
 
