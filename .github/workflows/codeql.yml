@@ -44,7 +44,19 @@ jobs:
           build-mode: ${{ matrix.build-mode }}
           queries: security-extended
 
-      # It watches the compiler, so nothing can come from a cache
+      # From build.yml. It does not save any: this build needs only some of them
+      - name: Get the libraries
+        if: matrix.language == 'java-kotlin'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: libraries-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          path: |
+            ~/.gradle/caches/modules-2/*
+            !~/.gradle/caches/modules-2/*.lock
+            !~/.gradle/caches/modules-2/gc.properties
+            ~/.m2/repository/org/robolectric
+
+      # It watches the compiler, so nothing that it compiles can come from a cache
       - name: Build the app
         if: matrix.language == 'java-kotlin'
         run: JAVA_HOME="$JAVA_HOME_21_X64" sh ./gradlew assembleDebug --no-daemon --no-build-cache --rerun-tasks --console=plain

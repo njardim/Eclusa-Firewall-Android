@@ -59,6 +59,18 @@ jobs:
           version=$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-bin\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)
           echo "$(curl -fsSL "https://services.gradle.org/distributions/gradle-$version-wrapper.jar.sha256")  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c
 
+      # The server of the libraries sometimes refuses a download (429), so they are kept from one run to the
+      # next. Gradle compares them with gradle/verification-metadata.xml here too. Only saved if all went well
+      - name: Keep the libraries
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: libraries-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          path: | # the same in codeql.yml, or it does not find them
+            ~/.gradle/caches/modules-2/*
+            !~/.gradle/caches/modules-2/*.lock
+            !~/.gradle/caches/modules-2/gc.properties
+            ~/.m2/repository/org/robolectric
+
       - name: Test and build
         run: JAVA_HOME="$JAVA_HOME_21_X64" sh ./gradlew testDebugUnitTest assembleDebug assembleRelease lintDebug --console=plain
 
