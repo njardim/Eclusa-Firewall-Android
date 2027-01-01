@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes the pictures of the README and of the store again: docs/*.jpg and phoneScreenshots.
+# Makes the pictures again: those of the README and of the store, and the icons in docs/icons.png.
 #
 # The app draws its own screens, so they are what a phone shows. If nothing has changed, neither do the
 # files: "git status" shows what did. The app needs Java 21 and the Android SDK, and the phones around
@@ -14,5 +14,5 @@ mkdir -p "$dir/final"
 node tools/pictures/icons.js "$dir"
 ./gradlew -Ppictures testDebugUnitTest --rerun --tests '*PicturesTest' --console=plain -q
 node tools/pictures/pictures.js "$dir"
-python3 tools/pictures/jpeg.py "$dir"
+python3 tools/pictures/save.py "$dir"
 git status --short docs metadata
