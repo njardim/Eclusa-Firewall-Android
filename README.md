@@ -44,8 +44,8 @@ Warning: While the firewall is OFF no app is blocked, and every widget is gray. 
 | Firewall on Boot | Turns the firewall on again when the phone starts. Keep this ON |
 | Firewall New Apps | Blocks new apps until you allow them. |
 | Always-on VPN | Shows if it is on, and how to turn it on. Keep this ON |
-| Sort View | By name, or with the allowed or the blocked apps first |
 | Refresh Apps | Reads the installed apps again, and puts the list in order |
+| Sort View | By name, or with the allowed or the blocked apps first |
 | View Logs | Off until you choose a level in the menu of that screen |
 | Language | The language of the app, if you want to choose another one than the phone has |
 | Help | Opens this page |

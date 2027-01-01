@@ -58,7 +58,9 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | Registos | Desligados até o utilizador escolher um nível |
 | Widgets | O da firewall e o de cada app, com o ícone e o nome da app e o nosso escudo em baixo à direita: a cores se tem acesso, cinzento se não tem. Com a firewall desligada fica tudo cinzento. Um toque pede sempre confirmação |
 | Ícones | O escudo com a comporta, a cores ou em cinzento. Os originais são os próprios ficheiros da app, e [ICONES.md](ICONES.md) explica como mudá-los |
-| Lista de apps | O cabeçalho é "Acesso à Internet". A pesquisa procura no nome e no código da app, e mostra sempre o código |
+| Título | No ecrã principal, a versão da app ao lado do nome, em letras pequenas e a cinzento. Se não couber, é ela que desaparece, e não o nome |
+| Menu | "Atualizar apps" vem antes de "Ordenar a lista" |
+| Lista de apps | O cabeçalho é "Acesso à Internet (x)". O x conta as apps permitidas da lista que se está a ver, a do utilizador ou a do sistema, com a firewall ligada ou desligada. Pesquisar não o muda. A pesquisa procura no nome e no código da app, e mostra sempre o código |
 | Textos | "App", e não "aplicação". ON e OFF em maiúsculas; em português, LIGADA e DESLIGADA. "Servidor DNS". Os botões usam o mesmo verbo que a pergunta |
 | Apresentação | A app e o README falam só da Eclusa Firewall. O ficheiro `LICENSE` e os avisos no topo dos ficheiros alterados ficam, porque a licença os exige. O crédito ao código de origem está no ficheiro `NOTICE` |
 | README | O responsável do projeto reviu o texto em 2026-12-31. Os limites dizem-se em poucas linhas, sem repetir o que já se subentende |
@@ -93,13 +95,19 @@ Uma release publicada não se substitui: se aparecer um problema, a correção s
 
 ### Fase 2: a 1.1
 
-O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem alterações para propor.
+O responsável do projeto pediu estas alterações em 2027-01-01:
 
-- [ ] Escrever aqui o que se acordar, antes de começar.
+- [x] No menu, trocar a ordem de "Ordenar a lista" e "Atualizar apps".
+- [x] Mostrar a versão ao lado do título da app.
+- [x] Mostrar no cabeçalho da lista quantas apps têm acesso à Internet.
+- [ ] Rever todo o código à procura de falhas, código morto ou repetido, e código por otimizar.
+
+Falta ainda:
+
 - [ ] Validar os textos da app: a lista está em [MENSAGENS.md](MENSAGENS.md). Os acertos entram nesta versão.
 - [ ] Ver o que os utilizadores reportaram nos "Issues".
 - [ ] Atualizar o plugin da Google (`com.android.application`) para a 9.6, se já for final, e com ele o Gradle: passos em [LANCAMENTO.md](LANCAMENTO.md#atualizar-as-bibliotecas).
-- [ ] Mudar a versão e lançar: passos em [LANCAMENTO.md](LANCAMENTO.md).
+- [ ] Mudar a versão, refazer as imagens e lançar: passos em [LANCAMENTO.md](LANCAMENTO.md).
 
 ### Fase 3: marca e distribuição
 

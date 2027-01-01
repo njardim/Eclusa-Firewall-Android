@@ -4,7 +4,7 @@ O GitHub compila, assina e anexa o APK quando se publica uma release: ver [build
 
 ## Passos
 
-1. Mudar `appVersion` em `app/build.gradle` e escrever as novidades, em inglês, em `metadata/en-US/changelogs/`, num ficheiro com o código da versão: `101.txt` para a 1.1, `102.txt` para a 1.2. Fazer o merge para `main`.
+1. Mudar `appVersion` em `app/build.gradle` e escrever as novidades, em inglês, em `metadata/en-US/changelogs/`, num ficheiro com o código da versão: `101.txt` para a 1.1, `102.txt` para a 1.2. Refazer as [imagens](PLANO.md#as-imagens-do-readme-e-da-loja), porque os ecrãs mostram a versão. Fazer o merge para `main`.
 2. Testar num telefone o APK que esse merge deixa em **Artifacts**, na execução da CI. Está assinado com a mesma chave, por isso instala-se por cima da versão anterior e mantém as regras. Para fazer um APK sem um merge novo: **Actions → Build and test → Run workflow**, em `main`.
 3. Em **Releases → Draft a new release**, criar a tag a partir de `main`, com a versão: `v1.1`. Se a tag e a versão não coincidirem, a CI recusa. O título é só o número: `1.1`. Escrever as [notas](#as-notas-da-release) e publicar.
 4. Em poucos minutos o APK aparece na release, como `Eclusa-Firewall-1.1.apk`.

@@ -8,6 +8,7 @@ import android.app.LocaleManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.database.DataSetObserver;
 import android.graphics.drawable.Drawable;
 import android.icu.text.DisplayContext;
 import android.icu.text.LocaleDisplayNames;
@@ -45,13 +46,26 @@ public class ActivityMain extends AppListActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        ((TextView) findViewById(R.id.activity_main_version)).setText(Rules.self().versionName);
         findViewById(R.id.activity_main_firewall_icon).setOnClickListener(v -> confirmFirewallStateChange());
+        // Whatever changes the list, the header says the same as the shields below it
+        adapter.registerDataSetObserver(new DataSetObserver() {
+            @Override
+            public void onChanged() {
+                showCount();
+            }
+        });
 
         // Without it nobody hears about new apps, or that the firewall is off. Android shows this
         // until the user has decided, and at most twice.
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
+    }
+
+    private void showCount() {
+        String header = getString(R.string.apps_header) + " (" + adapter.countAllowed() + ")";
+        ((TextView) findViewById(R.id.activity_main_apps_header)).setText(header);
     }
 
     @Override
