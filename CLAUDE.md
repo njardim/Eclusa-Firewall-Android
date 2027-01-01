@@ -9,16 +9,18 @@ O que se segue só interessa a quem mexe no código. O que a app faz está no `R
 
 ## Compilar e testar
 
-É o que a CI corre, e tem de passar antes de cada push:
+É o que a CI corre, e tem de passar antes de cada push. A CI não corre enquanto o PR é rascunho, por isso
+esta é a única verificação até lá:
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug assembleRelease lintDebug
 ```
 
 - Precisa de Java 21 e do Android SDK, com os pacotes `platforms;android-37.0` e `build-tools;36.0.0`.
-  Numa sessão nova na cloud é provável que o SDK não venha instalado.
+  Numa sessão nova na cloud o SDK não vem instalado: os comandos estão em `docs/TESTES.md`.
 - Os testes correm sem telefone, em Android 14 a 17 simulados (Robolectric). O que depende do Android
-  verdadeiro, como o arranque e o túnel, confirma-se também num emulador ou num telefone.
+  verdadeiro, como o arranque e o túnel, confirma-se também num emulador ou num telefone,
+  como explica o mesmo ficheiro.
 - Uma correção traz um teste que falha sem ela. Não se desliga nenhum teste para a CI passar.
 
 ## Onde está cada coisa
@@ -45,3 +47,6 @@ Código em `app/src/main/java/com/cristallumnis/eclusa/`, testes em `app/src/tes
 - Um ficheiro que diga no topo "Modified for Eclusa Firewall" mantém essa linha: a licença exige-a.
 - Os commits feitos com o Claude dizem-no, com `Co-Authored-By`.
 - As alterações vão num ramo e entram em `main` por PR. O merge é do responsável do projeto.
+- O PR abre-se em rascunho e só se marca como pronto quando está acabado: é isso que lança a CI. Se for preciso
+  voltar a mexer nele, passa outra vez a rascunho. Um PR só com documentos ou imagens não a lança.
+- As imagens do README e da loja fazem-se com `tools/pictures/make.sh`. O plano explica como.

@@ -1,4 +1,7 @@
-# Tests every change. After a merge into main it also keeps an APK to try, under "Artifacts" of the run.
+# Tests a pull request once it is ready for review: as long as it is a draft, nothing runs. After a merge
+# into main it also keeps an APK to try, under "Artifacts" of the run. Changes to documents and pictures
+# alone do not need any of this. To run it on demand: Actions > Build and test > Run workflow.
+#
 # When a release is published it puts the APK in the release, and says there which Android it needs.
 #
 # To make a release: merge a new appVersion in app/build.gradle, then publish a release with that
@@ -13,11 +16,20 @@
 name: Build and test
 
 on:
-  push:
-    branches: ['**']
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    paths-ignore: ['**.md', 'docs/**', 'metadata/**', 'tools/**']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'metadata/**', 'tools/**']
+  workflow_dispatch:
   release:
     types: [published]
+
+# Only the newest version of a pull request matters. Everything else runs to the end
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -28,6 +40,7 @@ defaults:
 
 jobs:
   build:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

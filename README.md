@@ -20,6 +20,12 @@
 
 Get the APK from the [latest release](../../releases/latest), open it on the phone, and let Android install it. It asks once if your browser may install apps. A newer version installs over it and keeps your choices.
 
+To check that an APK is ours, compare the SHA-256 fingerprint of its certificate, for instance with `apksigner verify --print-certs`:
+
+```text
+43:14:BD:E3:79:E6:47:05:DF:2A:F8:E6:90:C6:BC:B1:0D:AF:FB:CE:BF:65:AA:CF:18:08:BE:EF:F9:CC:C9:68
+```
+
 ## How to use it
 
 1. Tap the shield at the top to turn the firewall ON. Android asks once if it may act as a VPN.
@@ -70,6 +76,8 @@ No firewall without root can do everything. This one:
 - lets blocked apps out for a brief moment when the rules change.
 
 Remember: Eclusa Firewall only covers the profile where you install it, not a separate work profile or a private space such as Samsung's Knox Secure Folder. To block apps in those spaces, you should also install it in all of them.
+
+If you do not trust an app, uninstall it. Eclusa Firewall keeps apps offline, but malicious apps look for ways around any firewall, such as flaws in Android itself. Keep your phone up to date.
 
 ## Permissions
 

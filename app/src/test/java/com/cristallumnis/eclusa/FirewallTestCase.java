@@ -31,7 +31,7 @@ import java.util.Collections;
 import java.util.Map;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = {34, 35, 36, 37}, shadows = {ShadowVpnBuilder.class, ShadowFirewall.class})
+@Config(sdk = {34, 35, 36, 37}, shadows = {ShadowVpnBuilder.class, ShadowFirewall.class, ShadowOwnUid.class})
 public abstract class FirewallTestCase {
 
     Application app;

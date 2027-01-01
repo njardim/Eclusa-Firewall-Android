@@ -1,6 +1,6 @@
 # Plano da Eclusa Firewall
 
-Atualizado em 2026-12-30.
+Atualizado em 2026-12-31.
 
 ## Regras
 
@@ -18,16 +18,16 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 
 **Como funciona:** o Android deixa que uma app faça de VPN. A Eclusa põe as apps bloqueadas num túnel que não leva a lado nenhum e não toca nas outras. Não vê o tráfego de ninguém, e ela própria não tem acesso à Internet.
 
-**O que não consegue fazer** está no [README](../README.md#what-it-cannot-do), e tem de continuar lá, à vista. Trava apps comuns, mas não serve de garantia contra uma app feita para a contornar.
+**O que não consegue fazer** está no [README](../README.md#what-it-cannot-do), e tem de continuar lá, à vista. Mantém as apps sem rede, mas as apps maliciosas procuram formas de contornar qualquer firewall, como falhas do próprio Android. Se não se confia numa app, desinstala-se.
 
 | | |
 |---|---|
 | Nome | Eclusa Firewall |
 | Identificador | `com.cristallumnis.eclusa` (depois de publicado, já não se pode trocar) |
-| Versão | 1.0, por lançar. As seguintes são 1.1, 1.2 e assim por diante |
+| Versão | 1.0. As seguintes são 1.1, 1.2 e assim por diante |
 | Android | 14 ou mais recente |
 | Línguas | 49, uma variante de cada. O português é o europeu |
-| Repositório | `njardim/Eclusa-Firewall-Android`. Vai passar para a Cristallumnis depois da 1.0 |
+| Repositório | `njardim/Eclusa-Firewall-Android`. Vai passar para a Cristallumnis em breve |
 
 ## Princípios
 
@@ -52,7 +52,9 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | Lista de apps | O cabeçalho é "Acesso à Internet". A pesquisa procura no nome e no código da app, e mostra sempre o código |
 | Textos | "App", e não "aplicação". ON e OFF em maiúsculas; em português, LIGADA e DESLIGADA. "Servidor DNS". Os botões usam o mesmo verbo que a pergunta |
 | Apresentação | A app e o README falam só da Eclusa Firewall. O ficheiro `LICENSE` e os avisos no topo dos ficheiros alterados ficam, porque a licença os exige. O crédito ao código de origem está no ficheiro `NOTICE` |
-| Histórico | Começa na 1.0. O anterior fica guardado num repositório privado |
+| README | O responsável do projeto reviu o texto em 2026-12-31. Os limites dizem-se em poucas linhas, sem repetir o que já se subentende |
+| CI | Não corre a cada commit. Um PR abre-se em rascunho, e a CI só corre quando fica pronto para rever, depois do merge para `main`, numa release ou a pedido. Alterações só a documentos ou imagens não a lançam. Antes de cada push corre-se o mesmo na máquina de quem altera |
+| Histórico | Começa na 1.0. O anterior está guardado num repositório privado |
 
 **Já tentado e posto de lado,** para não voltar ao mesmo:
 
@@ -64,43 +66,77 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 
 ## Ponto da situação
 
-- As correções da última revisão entram na 1.0, e não na 1.1: não trazem funções novas, e o último APK de teste já as tinha.
-- A app está completa para a 1.0, com testes automáticos, e a CI compila e testa cada alteração.
-- A última revisão adversarial, de 2026-12-26, não encontrou falhas críticas nem altas. Os cinco problemas que encontrou, três médios e dois baixos, estão corrigidos.
-- Num Samsung já se confirmou que bloquear e permitir apps, ligar e desligar a firewall e os widgets funcionam. No Knox corre uma segunda Eclusa, independente, só para as apps desse espaço.
+- **A 1.0 é a primeira versão, e foi publicada em 2026-12-31 nas [releases](https://github.com/njardim/Eclusa-Firewall-Android/releases).** Saiu do commit `8cf71bb`, com a tag `v1.0`. A assinatura do APK foi verificada, e o ficheiro é igual ao que se instalou no telefone para testar.
+- Os testes automáticos passam em Android 14 a 17, e a CI compila e testa cada PR quando fica pronto.
+- A última revisão adversarial, de 2026-12-26, não encontrou falhas críticas nem altas. Os cinco problemas que encontrou, três médios e dois baixos, foram corrigidos na 1.0.
+- A versão assinada está instalada num Samsung, também dentro do Knox, e funciona. No Knox corre uma segunda Eclusa, independente, só para as apps desse espaço. Falta a confirmação ao fim de várias horas: ver a fase 1.
+- O repositório é novo e tem os "Issues" ligados. O anterior está privado e arquivado, e não se apaga: tem o histórico completo do código.
 
 ## Próximos passos
 
-### Fase 1: confirmar no telefone
+### Fase 1: confirmar a 1.0 no telefone
 
 - [ ] Reiniciar sem meter o PIN e ver se aparece o ícone de VPN, e quanto tempo demora.
 - [ ] Bloquear uma app, deixar o telefone umas horas em repouso e confirmar que continua sem rede.
 - [ ] Confirmar que chega uma notificação de uma app permitida, com o ecrã desligado.
-- [ ] Validar os textos da app: a lista está em [MENSAGENS.md](MENSAGENS.md).
 
-### Fase 2: preparar o repositório
+Uma release publicada não se substitui: se aparecer um problema, a correção sai na versão seguinte.
 
-- [x] Criar um repositório com o código da 1.0 num só commit, e os "Issues" ligados.
-- [ ] Confirmar que está tudo bem.
-- [ ] No repositório anterior, por esta ordem: apagar os segredos do ambiente `release`, mudar o nome para `Eclusa-Firewall-Android-OLD`, torná-lo privado e arquivá-lo. **Não o apagar:** tem o histórico completo do código.
-- [ ] Mudar o nome do novo para `Eclusa-Firewall-Android` e torná-lo público. Com esse nome, a ligação da Ajuda na app (`HELP_URL`, em `Global.java`) já está certa.
+### Fase 2: a 1.1
 
-### Fase 3: lançar a 1.0
+O que entra na 1.1 ainda não está escrito aqui. O responsável do projeto tem alterações para propor.
 
-- [ ] Pesquisar a marca "Eclusa" (TMview e INPI) antes de publicar.
+- [ ] Escrever aqui o que se acordar, antes de começar.
+- [ ] Validar os textos da app: a lista está em [MENSAGENS.md](MENSAGENS.md). Os acertos entram nesta versão.
+- [ ] Ver o que os utilizadores reportaram nos "Issues".
+- [ ] Mudar a versão e lançar: passos em [LANCAMENTO.md](LANCAMENTO.md).
+
+### Fase 3: marca e distribuição
+
+- [ ] Pesquisar a marca "Eclusa" (TMview e INPI).
 - [ ] Ver o que pede o [registo de programadores da Google](https://developer.android.com/developer-verification), que se aplica também a apps fora da Play Store.
-- [x] Criar a chave de assinatura e guardar cópias.
-- [ ] Pôr a chave neste repositório, depois de ele ser público: passos em [LANCAMENTO.md](LANCAMENTO.md).
-- [ ] Desinstalar a versão de teste, instalar o APK assinado que a CI guarda e repetir nele os testes da fase 1. A assinatura é outra, por isso as regras perdem-se desta vez.
-- [ ] Publicar a release `v1.0` e confirmar a assinatura. O APK oficial instala-se por cima do anterior e mantém as regras.
-
-### Fase 4: depois da 1.0
-
-- [ ] Transferir o repositório para a Cristallumnis e corrigir o endereço na app (`HELP_URL`) e na tabela acima.
+- [ ] Transferir o repositório para a Cristallumnis e corrigir o endereço na app (`HELP_URL`, em `Global.java`) e nestes documentos.
 - [ ] Pedir a falantes nativos que revejam as traduções, quase todas feitas com IA.
 - [ ] Decidir onde mais distribuir a app, além do GitHub.
-- [ ] Recolher o que os utilizadores reportarem e acordar o que entra na 1.1. Ainda não há funcionalidades novas acordadas.
 
 ### Por decidir
 
+- Que verificações de segurança do GitHub ligar? Em 2026-12-31 estão todas desligadas. Todas são gratuitas num repositório público. Proposta, por esta ordem:
+  1. "Secret Protection", com "Push protection": recusa um push que leve uma chave ou uma palavra-passe conhecida.
+  2. Alertas do Dependabot, com "Automatic dependency submission": sem isto, o GitHub não vê todas as bibliotecas do Gradle.
+  3. "Private vulnerability reporting" e um `SECURITY.md`: quem encontrar uma falha avisa em privado, e não num "Issue".
+  4. Regras para `main` e para as tags `v*`: ninguém as apaga nem lhes reescreve o histórico. Não exigir que a CI passe, porque um PR só com documentos não a corre e ficaria bloqueado.
+  5. CodeQL em `main` e uma vez por semana, com um ficheiro nosso: a configuração automática corre em cada commit de um PR.
+  6. PRs mensais do Dependabot. Pode ser preciso acrescentar à mão os checksums em `gradle/verification-metadata.xml`, e sem eles a CI falha.
+
+  Não ligar "Immutable releases" enquanto a CI juntar o APK depois de a release estar publicada.
 - Guardar um APK de teste em cada PR? Hoje a CI só os guarda depois do merge para `main`.
+- Guardar as bibliotecas entre execuções da CI? O servidor delas recusa por vezes um download (`429`), e a CI falha sem o código ter culpa. Já aconteceu mais do que uma vez, mas com menos execuções deve acontecer menos.
+
+## Os documentos
+
+| Ficheiro | O que tem |
+|---|---|
+| [CLAUDE.md](../CLAUDE.md) | Como compilar, onde está cada coisa e as convenções |
+| [TESTES.md](TESTES.md) | Como preparar uma máquina nova e testar ao vivo |
+| [LANCAMENTO.md](LANCAMENTO.md) | A chave de assinatura e como lançar uma versão |
+| [MENSAGENS.md](MENSAGENS.md) | Todos os textos da app, em inglês e português |
+| [README.md](../README.md) | O que a app faz, para os utilizadores |
+
+## As imagens do README e da loja
+
+**Não se retocam nem se geram com IA: refazem-se com um comando**, que corre em cerca de um minuto:
+
+```bash
+tools/pictures/make.sh
+```
+
+A própria app desenha os ecrãs e os widgets, e o resto (telefones, fundo, frases) está em ficheiros de texto. Sem alterações, as sete imagens saem byte a byte iguais às que lá estão, como se confirmou em 2026-12-31. Por isso, depois de uma alteração só muda o que se quis mudar, e `git status` mostra quais. Com outra versão do Chromium pode haver diferenças mínimas no contorno das letras.
+
+| Para mudar | Ficheiro, em `tools/pictures/` |
+|---|---|
+| As apps dos ecrãs e dos widgets, e quais estão bloqueadas | `PicturesTest.java` |
+| Os ícones das apps inventadas | `icons.js` |
+| As frases, o fundo, os telefones e a ordem | `pictures.js` |
+
+Se o aspeto da app mudar, basta correr o comando. Os ficheiros são `docs/hero.jpg`, `docs/screens.jpg` e `metadata/en-US/images/phoneScreenshots/`. As apps são inventadas de propósito: não se mostram ícones de apps verdadeiras.

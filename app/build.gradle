@@ -34,6 +34,9 @@ android {
                           'hi', 'hr', 'hu', 'hy', 'in', 'is', 'it', 'ja', 'ka', 'lb', 'lt', 'lv', 'mk', 'mr', 'mt', 'nb', 'nl',
                           'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'te', 'tr', 'uk', 'ur', 'vi', 'zh']
     }
+    if (project.hasProperty('pictures')) { // only for tools/pictures/make.sh
+        sourceSets.test.java.srcDir '../tools/pictures'
+    }
     testOptions {
         unitTests {
             includeAndroidResources = true
