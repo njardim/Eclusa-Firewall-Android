@@ -24,6 +24,6 @@
         android:title="@string/activity_logs_menu_share_logs" />
     <item android:id="@+id/action_clear"
         android:title="@string/activity_logs_menu_clear_logs" />
-    <item android:id="@+id/action_refresh2"
+    <item android:id="@+id/action_logs_refresh"
         android:title="@string/activity_logs_menu_refresh" />
 </menu>

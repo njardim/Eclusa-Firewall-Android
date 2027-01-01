@@ -35,6 +35,7 @@ final class Logs {
     private static final Pattern CONTROL_CHARS = Pattern.compile("[\\p{Cntrl}\\u0085\\u2028\\u2029]");
 
     private static OutputStream logFile = null;
+    private static boolean sharing = false; // only for the main thread
 
     private Logs() {
     }
@@ -48,7 +49,7 @@ final class Logs {
             Log.w(TAG, text);
         }
         // Any app can choose its own name: do not let it add lines to the log
-        String line = CONTROL_CHARS.matcher(DATE.format(LocalDateTime.now()) + SEPARATOR + text).replaceAll(" ") + "\n";
+        String line = oneLine(DATE.format(LocalDateTime.now()) + SEPARATOR + text) + "\n";
         try {
             if (logFile == null) {
                 logFile = new FileOutputStream(file(), true);
@@ -57,6 +58,10 @@ final class Logs {
         } catch (IOException e) {
             Log.w(TAG, "Cannot write to the log: " + e);
         }
+    }
+
+    static String oneLine(String text) {
+        return CONTROL_CHARS.matcher(text).replaceAll(" ");
     }
 
     // Only stored if the user chooses it. Turning the logs off keeps what is there
@@ -126,9 +131,23 @@ final class Logs {
         return new File(Global.getContext().getCacheDir(), "temp/Eclusa-logcat.txt");
     }
 
-    // Our log, and what Android has about us in its own
+    // On another thread: it can take a while, and the screen and the firewall must not wait for it
     static void share() {
-        Context context = Global.getContext();
+        if (sharing) {
+            return; // two quick taps
+        }
+        sharing = true;
+        new Thread(() -> {
+            writeSharedFile();
+            Global.getContext().getMainExecutor().execute(() -> {
+                sharing = false;
+                openSharedFile();
+            });
+        }, "ShareLog").start();
+    }
+
+    // Our log, and what Android has about us in its own
+    private static void writeSharedFile() {
         File shared = sharedFile();
         shared.getParentFile().mkdirs();
         try (OutputStream out = new FileOutputStream(shared)) {
@@ -140,9 +159,12 @@ final class Logs {
         } catch (IOException e) {
             Log.w(TAG, "Cannot share the log: " + e);
         }
+    }
 
-        // Other apps can only read this one, and only if the user shares it with them
-        Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", shared);
+    // Other apps can only read this one, and only if the user shares it with them
+    private static void openSharedFile() {
+        Context context = Global.getContext();
+        Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", sharedFile());
         Global.open(context, new Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
                 .putExtra(Intent.EXTRA_STREAM, uri)

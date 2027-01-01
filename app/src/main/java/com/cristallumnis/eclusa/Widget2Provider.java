@@ -4,8 +4,6 @@ package com.cristallumnis.eclusa;
 import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -37,23 +35,23 @@ public class Widget2Provider extends StateWidget {
     RemoteViews draw(Context context, int id) {
         boolean on = Global.getFirewallState();
         Intent question = new Intent(context, ActivityConfirm.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
-        int fw = Rules.get(Rules.getWidget(id));
-        if (fw == Rules.NONE) { // the app is gone, or this widget came from another phone
+        int uid = Rules.getWidget(id);
+        int fw = Rules.get(uid);
+        AppInfo app = Global.getApp(uid);
+        if ((fw == Rules.NONE) || (app == null)) { // the app is gone, or this widget came from another phone
             String name = context.getString(R.string.select_app);
-            return draw(context, id, getIcon(context, "", on), 0, name, name, question);
+            return draw(context, id, getIcon(context, null, on), 0, name, name, question);
         }
         boolean blocked = Rules.isBlocked(fw);
-        String packageName = Rules.getWidgetPackage(id);
-        CharSequence name = getLabel(context, packageName);
         int state = !on ? R.string.notify_firewall_off : blocked ? R.string.state_blocked : R.string.state_allowed;
-        return draw(context, id, getIcon(context, packageName, on),
+        return draw(context, id, getIcon(context, app, on),
                 on && !blocked ? R.drawable.widget_shield_on : R.drawable.widget_shield_off,
-                name, name + ": " + context.getString(state), question);
+                app.name, app.name + ": " + context.getString(state), question);
     }
 
     // In gray it only has the colors of our own gray icon, or a black and white one would look the same
-    private static Icon getIcon(Context context, String packageName, boolean color) {
-        Bitmap icon = Global.getIcon(packageName);
+    private static Icon getIcon(Context context, AppInfo app, boolean color) {
+        Bitmap icon = Global.getIcon(app, Global.ICON);
         if (color) {
             return Icon.createWithBitmap(icon);
         }
@@ -72,15 +70,5 @@ public class Widget2Provider extends StateWidget {
         Bitmap result = Bitmap.createBitmap(icon.getWidth(), icon.getHeight(), Bitmap.Config.ARGB_8888);
         new Canvas(result).drawBitmap(icon, 0, 0, paint);
         return Icon.createWithBitmap(result);
-    }
-
-    static CharSequence getLabel(Context context, String packageName) {
-        PackageManager packageManager = context.getPackageManager();
-        try {
-            ApplicationInfo info = packageManager.getApplicationInfo(packageName, 0);
-            return packageManager.getApplicationLabel(info);
-        } catch (PackageManager.NameNotFoundException e) {
-            return packageName; // it went just now
-        }
     }
 }

@@ -75,7 +75,7 @@ No firewall without root can do everything. This one:
 - cannot block anything before Android starts it, but Eclusa Firewall is UP before all the apps that ask to start with the phone;
 - lets blocked apps out for a brief moment when the rules change.
 
-Remember: Eclusa Firewall only covers the profile where you install it, not a separate work profile or a private space such as Samsung's Knox Secure Folder. To block apps in those spaces, you should also install it in all of them.
+Remember: Eclusa Firewall only covers the profile where you install it, not a separate work profile or a private space such as Samsung's Knox Secure Folder. To block apps in those spaces, you should also install it in all of them. In the private space of Android 15 or newer, apps cannot start by themselves. Turn on *Always-on VPN* there too, or the firewall stays OFF after a restart.
 
 If you do not trust an app, uninstall it. Eclusa Firewall keeps apps offline, but malicious apps look for ways around any firewall, such as flaws in Android itself. Keep your phone up to date.
 

@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
@@ -22,6 +23,7 @@ import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -86,7 +88,7 @@ public class GuiTest extends FirewallTestCase {
     }
 
     private void searchWithoutAppList(Class<? extends Activity> screen) {
-        Global.appListState = Global.APPLIST_DOING;
+        Global.scanning = true;
         Activity activity = Robolectric.buildActivity(screen).setup().get();
         View search = activity.findViewById(R.id.activity_main_filter_icon);
 
@@ -98,7 +100,7 @@ public class GuiTest extends FirewallTestCase {
         type(activity, "b");
         activity.onBackPressed(); // closes it too
         ShadowLooper.idleMainLooper();
-        Global.appListState = Global.APPLIST_DONE;
+        Global.scanning = false;
     }
 
     @Test
@@ -394,8 +396,75 @@ public class GuiTest extends FirewallTestCase {
 
     /** Other apps can open that screen. */
     @Test
-    public void nothingToConfigureWithoutAWidget() {
+    public void nothingToConfigureWithoutAWidgetOfAnApp() {
+        addWidget(33, Widget1Provider.class);
         assertTrue(Robolectric.buildActivity(Widget2Configure.class).create().get().isFinishing());
+        for (int id : new int[]{33, 44}) { // another one of ours, and none of ours
+            Intent intent = new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+            assertTrue(Robolectric.buildActivity(Widget2Configure.class, intent).create().get().isFinishing());
+        }
+    }
+
+    /** They share a UID, so they have one rule, and the user chose them by the name in the list. */
+    @Test
+    public void widgetOfAGroupLooksAsInTheList() {
+        install("a.google.framework", PUSH, "Framework");
+        install(PUSH_SERVICE, PUSH, "Google Play services");
+        for (String packageName : new String[]{"a.google.framework", PUSH_SERVICE}) {
+            packages().getInternalMutablePackageInfo(packageName).applicationInfo.flags |= ApplicationInfo.FLAG_SYSTEM;
+        }
+        packages().setApplicationIcon(PUSH_SERVICE, new ColorDrawable(Color.RED));
+        install("alpha.app", ALPHA, "Alpha");
+        install("beta.app", ALPHA, "Beta");
+        Global.getAppList();
+        toggle(PUSH); // the user allows them
+        toggle(ALPHA);
+        addWidget(11);
+        addWidget(22);
+        Rules.setWidget(11, PUSH);
+        Rules.setWidget(22, ALPHA);
+        startFirewall();
+        Global.updateMyWidgets();
+
+        for (int i = 0; i < 2; i++) { // also in a process that has yet to scan
+            ShadowLooper.idleMainLooper();
+            assertSays("Google Play services", "Google Play services: Allowed", 11);
+            assertEquals(1, ((BitmapDrawable) image(11, R.id.widget_icon)).getBitmap().getWidth()); // its own icon
+            assertSays("_Apps (UID " + ALPHA + ")", "_Apps (UID " + ALPHA + "): Allowed", 22);
+            tapWidget(22);
+            assertEquals("_Apps (UID " + ALPHA + ")", shadowOf(latestDialog()).getTitle());
+            latestDialog().cancel();
+            ShadowLooper.idleMainLooper();
+
+            Global.appListFW.clear();
+            Global.updateMyWidgets();
+        }
+    }
+
+    /** Hundreds of them stay in memory while the screen is open. */
+    @Test
+    public void iconsInTheListAreNotBiggerThanItShowsAndOnlyLoadOnce() {
+        installAllowed("alpha.app", ALPHA);
+        packages().setApplicationIcon("alpha.app", new BitmapDrawable(app.getResources(),
+                Bitmap.createBitmap(1000, 1000, Bitmap.Config.ARGB_8888)));
+        ActivityMain screen = mainScreen();
+        Bitmap icon = iconInTheList(screen);
+        assertEquals((int) (48 * app.getResources().getDisplayMetrics().density), icon.getWidth());
+
+        Global.getAppList();
+        ShadowLooper.idleMainLooper();
+        assertSame(icon, iconInTheList(screen));
+
+        packages().getInternalMutablePackageInfo("alpha.app").lastUpdateTime = 12345; // it was upgraded
+        packages().setApplicationIcon("alpha.app", new ColorDrawable(Color.RED));
+        Global.getAppList();
+        ShadowLooper.idleMainLooper();
+        assertEquals(1, iconInTheList(screen).getWidth());
+    }
+
+    private Bitmap iconInTheList(ActivityMain screen) {
+        ImageView icon = row(screen, ALPHA).findViewById(R.id.activity_main_row_app_icon);
+        return ((BitmapDrawable) icon.getDrawable()).getBitmap();
     }
 
     @Test
@@ -413,7 +482,7 @@ public class GuiTest extends FirewallTestCase {
     }
 
     private void showsScanProgress(Class<? extends Activity> screen) {
-        Global.appListState = Global.APPLIST_DOING;
+        Global.scanning = true;
         ActivityController<? extends Activity> activity = Robolectric.buildActivity(screen).setup();
         Dialog hidden = ShadowDialog.getLatestDialog();
         activity.pause();
@@ -430,7 +499,7 @@ public class GuiTest extends FirewallTestCase {
             assertEquals(done / 2, bar.getProgress());
         }
 
-        Global.appListState = Global.APPLIST_DONE;
+        Global.scanning = false;
         app.sendBroadcast(new Intent(Global.REBUILD_APPS_DONE));
         ShadowLooper.idleMainLooper();
         assertFalse(dialog.isShowing());
@@ -625,7 +694,7 @@ public class GuiTest extends FirewallTestCase {
     private View row(Activity screen, int uid) {
         ListView list = screen.findViewById(R.id.listViewApps);
         for (int i = 0; i < list.getCount(); i++) {
-            if (((AppInfo) list.getItemAtPosition(i)).UID2 == uid) {
+            if (((AppInfo) list.getItemAtPosition(i)).uid == uid) {
                 return list.getAdapter().getView(i, null, list);
             }
         }
@@ -880,7 +949,7 @@ public class GuiTest extends FirewallTestCase {
         type(screen, "beta");
         ShadowLooper.idleMainLooper();
         assertEquals(1, list.getCount());
-        assertEquals(BETA, ((AppInfo) list.getItemAtPosition(0)).UID2);
+        assertEquals(BETA, ((AppInfo) list.getItemAtPosition(0)).uid);
 
         screen.onBackPressed(); // closes the search
         ShadowLooper.idleMainLooper();
@@ -1074,13 +1143,11 @@ public class GuiTest extends FirewallTestCase {
                 info.name = find[1];
                 AppInfoAdapter apps = new AppInfoAdapter(app, tapped -> {});
                 apps.setApps(Collections.singletonList(info), AppInfo.SORT_NAME);
-                LogAdapter log = new LogAdapter(app);
-                log.setLines(Collections.singletonList("Block App: " + find[1]));
+                List<String> log = Collections.singletonList("Block App: " + find[1]);
 
                 apps.search(find[2]);
-                log.search(find[2]);
                 assertEquals(find[2], 1, apps.getCount());
-                assertEquals(find[2], 1, log.getCount());
+                assertEquals(log, LogAdapter.find(log, find[2]));
 
                 apps.search("x");
                 assertEquals(0, apps.getCount());
@@ -1117,7 +1184,7 @@ public class GuiTest extends FirewallTestCase {
                 public void sort(Comparator<? super AppInfo> comparator) {
                     super.sort((a, b) -> {
                         AppInfo changed = all.get(random.nextInt(all.size()));
-                        changed.name = "Z" + (999 - changed.UID2);
+                        changed.name = "Z" + (999 - changed.uid);
                         changed.fw = Rules.ALLOWED + Rules.BLOCKED - changed.fw;
                         return comparator.compare(a, b);
                     });
@@ -1136,18 +1203,18 @@ public class GuiTest extends FirewallTestCase {
             adapter.setApps(apps, order);
 
             List<Integer> sorted = new ArrayList<>();
-            apps.forEach(info -> sorted.add(info.UID2));
+            apps.forEach(info -> sorted.add(info.uid));
             List<Integer> expected = new ArrayList<>();
-            all.forEach(info -> expected.add(info.UID2));
+            all.forEach(info -> expected.add(info.uid));
             if (order == AppInfo.SORT_BLOCKED) {
                 Collections.rotate(expected, 200);
             }
             assertEquals(expected, sorted);
 
             // The names are other ones, so the next scan sorts them again
-            all.forEach(info -> info.name = "Z" + (999 - info.UID2));
+            all.forEach(info -> info.name = "Z" + (999 - info.uid));
             adapter.update(new ArrayList<>(all), AppInfo.SORT_NAME);
-            assertEquals(499, adapter.getItem(0).UID2);
+            assertEquals(499, adapter.getItem(0).uid);
         }
     }
 
@@ -1242,7 +1309,7 @@ public class GuiTest extends FirewallTestCase {
             ReflectionHelpers.setStaticField(Global.class, "mContext", app);
         }
         ShadowLooper.idleMainLooper();
-        assertEquals(Global.APPLIST_DONE, Global.appListState);
+        assertFalse(Global.scanning);
     }
 
     @Test
@@ -1269,9 +1336,9 @@ public class GuiTest extends FirewallTestCase {
             installAllowed("app" + i, 11000 + i);
         }
         newProcess();
-        Global.appListState = Global.APPLIST_DOING;
+        Global.scanning = true;
         ActivityMain screen = Robolectric.buildActivity(ActivityMain.class).setup().get();
-        Global.appListState = 0;
+        Global.scanning = false;
 
         scan(() -> {
             tapMenu(screen, R.id.action_apps_system);
@@ -1336,6 +1403,7 @@ public class GuiTest extends FirewallTestCase {
         nothingCanOpen();
 
         Logs.share();
+        waitForThread("ShareLog");
 
         assertSaysThatItCannotOpen();
     }

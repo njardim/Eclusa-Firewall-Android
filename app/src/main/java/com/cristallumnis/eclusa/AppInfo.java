@@ -28,26 +28,38 @@ class AppInfo {
     // Most apps get their notifications through this one: blocking it affects the allowed apps too
     static final String PUSH_SERVICE = "com.google.android.gms";
 
-    final int UID2;
+    final int uid;
     String name;
     int fw = Rules.ALLOWED; // see Rules
     boolean system = false;
     boolean push = false; // the PUSH_SERVICE
     boolean enabled = false;
+    long updated = 0; // when a package was last installed or upgraded
     // By package name. Never changes once a screen can see it: a scan makes a new one
     volatile Map<String, Package> packages = new TreeMap<>();
 
     AppInfo(int uid) {
-        UID2 = uid;
+        this.uid = uid;
     }
 
     // What a new scan found
     void update(AppInfo app) {
         name = app.name;
+        fw = app.fw;
         system = app.system;
         push = app.push;
         enabled = app.enabled;
+        updated = app.updated;
         packages = app.packages;
+    }
+
+    // The package with the icon for all of them, or null if they do not have one
+    String iconPackage() {
+        if (push) {
+            return PUSH_SERVICE;
+        }
+        Set<String> names = packages.keySet();
+        return (names.size() == 1) ? names.iterator().next() : null;
     }
 
     // How the user wants to see the list: see sortOptionsNew

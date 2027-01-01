@@ -178,6 +178,26 @@ public class PhoneStartTest extends FirewallTestCase {
         assertFalse(Global.getFirewallState());
     }
 
+    /**
+     * The user pauses the work apps and turns them on again. Android stops all of a profile for that, and then
+     * tells its apps the same as when the phone starts. But the phone did not start, so we only know it from that.
+     */
+    @Test
+    public void tunnelDoesNotWaitForTheServiceInAProfileThatStartsAgain() {
+        useFirewall();
+        restartPhone();
+        startApp();
+        assertFalse(Global.getFirewallState());
+
+        assertEquals(Global.FIREWALL_BOOT, commandAfter(Intent.ACTION_LOCKED_BOOT_COMPLETED));
+
+        assertTrue(Global.getFirewallState());
+        assertTrue(ShadowVpnBuilder.last().allowed.contains(EVIL));
+        send(service(), Global.FIREWALL_BOOT);
+        assertEquals(1, ShadowVpnBuilder.established.size());
+        assertNull(commandAfter(Intent.ACTION_BOOT_COMPLETED));
+    }
+
     /** An app that crashes when the phone starts would not get another chance. */
     @Test
     public void triesAgainIfAndroidRefuses() {

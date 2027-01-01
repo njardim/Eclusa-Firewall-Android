@@ -14,6 +14,7 @@ public class ActivityLogs extends BaseActivity {
             R.id.action_log_3, R.id.action_log_4};
 
     private LogAdapter adapter;
+    private String search = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,14 +34,14 @@ public class ActivityLogs extends BaseActivity {
 
     private void showLogs() {
         findViewById(R.id.activity_logs_off).setVisibility(Global.settingsLogLevel == 0 ? View.VISIBLE : View.GONE);
-        adapter.setLines(Logs.read());
         ListView list = findViewById(R.id.activity_logs_listview);
-        list.setSelection(adapter.getCount() - 1); // the last thing that happened
+        adapter.getFilter().filter(search, count -> list.setSelection(count - 1)); // the last thing that happened
     }
 
     @Override
     void search(String text) {
-        adapter.search(text);
+        search = text;
+        adapter.getFilter().filter(search);
     }
 
     private void showMenu(View icon) {

@@ -21,6 +21,7 @@ import java.util.TreeSet;
 public class ShadowVpnBuilder {
 
     static final List<ShadowVpnBuilder> established = new ArrayList<>();
+    static int prepared = 0; // also the ones that nobody established
     static RuntimeException failure = null;
     static boolean revoked = false;
 
@@ -40,6 +41,7 @@ public class ShadowVpnBuilder {
 
     static void reset() {
         established.clear();
+        prepared = 0;
         failure = null;
         revoked = false;
         previous = null;
@@ -52,6 +54,7 @@ public class ShadowVpnBuilder {
 
     @Implementation
     protected void __constructor__(VpnService service) {
+        prepared++;
     }
 
     @Implementation

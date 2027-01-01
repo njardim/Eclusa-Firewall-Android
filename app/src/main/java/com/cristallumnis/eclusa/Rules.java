@@ -6,6 +6,8 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -45,35 +47,56 @@ final class Rules {
 
     // Packages can share a UID, and then they can only be blocked together
     static int get(int uid) {
+        return get(packages(uid));
+    }
+
+    private static int get(List<String> packages) {
         SharedPreferences p = prefs();
         int fw = NONE;
-        for (String packageName : packages(uid)) {
+        for (String packageName : packages) {
             fw = Math.max(fw, p.getInt(RULE + packageName, NONE));
         }
         return (fw == EXPECTED) ? ALLOWED : fw; // it is here
     }
 
     static synchronized void set(int uid, int fw) {
+        store(packages(uid), fw);
+    }
+
+    static synchronized void setAll(Collection<Integer> uids, int fw) {
+        List<String> packages = new ArrayList<>();
+        for (int uid : uids) {
+            packages.addAll(packages(uid));
+        }
+        store(packages, fw);
+    }
+
+    // In one go: storing them one by one would write all the rules each time
+    private static void store(List<String> packages, int fw) {
         SharedPreferences p = prefs();
         SharedPreferences.Editor edit = p.edit();
         boolean changed = false;
-        for (String packageName : packages(uid)) {
+        for (String packageName : packages) {
             if (p.getInt(RULE + packageName, NONE) != fw) {
                 edit.putInt(RULE + packageName, fw);
                 changed = true;
             }
         }
-        if (changed) {
+        if (changed) { // most scans find nothing new
             edit.apply();
         }
     }
 
-    // Give a new package the rule of the packages that it shares its UID with
-    static synchronized int share(int uid) {
-        int fw = get(uid);
-        if (fw != NONE) {
-            set(uid, fw);
+    // The same as get(), and each package without a rule gets one: of the packages that it shares its
+    // UID with, or else newRule. NONE if the app was uninstalled just now
+    static synchronized int getOrAdd(int uid, int newRule) {
+        List<String> packages = packages(uid);
+        int fw = get(packages);
+        if ((fw == NONE) && !packages.isEmpty()) {
+            Logs.myLog("New App: u" + uid + " = " + newRule, 3);
+            fw = newRule;
         }
+        store(packages, fw);
         return fw;
     }
 
@@ -197,13 +220,9 @@ final class Rules {
         }
     }
 
-    private static List<String> packages(int uid) {
-        List<String> packages = new ArrayList<>();
+    static List<String> packages(int uid) {
         String[] names = packageManager().getPackagesForUid(uid);
-        if (names != null) {
-            Collections.addAll(packages, names);
-        }
-        return packages;
+        return (names == null) ? Collections.emptyList() : Arrays.asList(names);
     }
 
     private static PackageManager packageManager() {

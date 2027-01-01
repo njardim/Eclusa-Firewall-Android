@@ -51,9 +51,7 @@ public class Global extends Application {
     // Every app that uses the Internet, by UID. The screens need it, but the firewall does not
     static final Map<Integer, AppInfo> appListFW = new ConcurrentHashMap<>();
 
-    static volatile int appListState = 0;
-    static final int APPLIST_DOING = 1;
-    static final int APPLIST_DONE = 2;
+    static volatile boolean scanning = false; // see getAppList()
     private static final Object appListLock = new Object();
     private static boolean appListOutdated = false; // an app was installed: scan (again)
 
@@ -70,6 +68,11 @@ public class Global extends Application {
     static final int NOTIFICATION_PROBLEM = 555;
     static NotificationManager notificationManager;
     private LocaleList languages; // that our notifications are in
+
+    // In dp. The list shows many icons and keeps them, so they are not bigger than what it shows: see
+    // activity_apps_row.xml. A widget can be of any size
+    static final int ICON_IN_LIST = 48;
+    static final int ICON = 108; // the size of an adaptive icon
 
     private static volatile boolean firewallState = false;
 
@@ -136,6 +139,7 @@ public class Global extends Application {
                     checkNewApp(packageName, upgraded);
                 } else if (!upgraded) {
                     Rules.removed(packageName);
+                    appListChanged();
                 }
             }
         }, packages);
@@ -241,6 +245,9 @@ public class Global extends Application {
     }
 
     static void setFirewallState(boolean state) {
+        if (state == firewallState) {
+            return; // it only has other rules now, and whoever changed them has updated what shows them
+        }
         firewallState = state;
         Logs.myLog("Firewall state = " + state, 2);
         sendInternal(new Intent(FIREWALL_STATE_CHANGE));
@@ -323,11 +330,11 @@ public class Global extends Application {
 
     // The user wants to block an app in a list, or to allow it if it was blocked
     static void toggleApp(Context context, AppInfo app, Runnable done) {
-        boolean blocked = Rules.isBlocked(Rules.get(app.UID2));
+        boolean blocked = Rules.isBlocked(Rules.get(app.uid));
         if (app.push && !blocked) {
-            askToBlockPushService(context, app.UID2, app.name, done).show();
+            askToBlockPushService(context, app.uid, app.name, done).show();
         } else {
-            setApp(app.UID2, !blocked);
+            setApp(app.uid, !blocked);
             done.run();
         }
     }
@@ -359,27 +366,29 @@ public class Global extends Application {
     }
 
     static void setApps(Collection<Integer> uids, int fw) {
+        setRules(uids, fw);
         for (int uid : uids) {
-            setRule(uid, fw);
             Logs.myLog("User sets u" + uid + " = " + fw, 2);
         }
         updateMyWidgets();
         restartFirewall();
     }
 
-    // Not while a scan reads the same rule: see updateRule()
-    private static synchronized void setRule(int uid, int fw) {
-        Rules.set(uid, fw);
-        AppInfo app = appListFW.get(uid); // may not be ready yet
-        if (app != null) {
-            app.fw = fw;
+    // Not while a scan reads the same rules: see updateApp()
+    private static synchronized void setRules(Collection<Integer> uids, int fw) {
+        Rules.setAll(uids, fw);
+        for (int uid : uids) {
+            AppInfo app = appListFW.get(uid); // may not be ready yet
+            if (app != null) {
+                app.fw = fw;
+            }
         }
     }
 
     // The user has seen that this app is new
     static void setKnown(AppInfo app) {
         if (Rules.isNew(app.fw)) {
-            setRule(app.UID2, Rules.isBlocked(app.fw) ? Rules.BLOCKED : Rules.ALLOWED);
+            setRules(Collections.singletonList(app.uid), Rules.isBlocked(app.fw) ? Rules.BLOCKED : Rules.ALLOWED);
         }
     }
 
@@ -396,7 +405,7 @@ public class Global extends Application {
 
     private static void restartOutdatedFirewall() {
         for (AppInfo app : appListFW.values()) {
-            if (isLeaking(app.UID2, app.fw)) {
+            if (isLeaking(app.uid, app.fw)) {
                 restartFirewall();
                 return;
             }
@@ -440,29 +449,15 @@ public class Global extends Application {
         getAppListBackground();
     }
 
-    // The rule of an app. If it is new it gets one
+    // The rule of an app. If it is new it gets one. NONE if it was uninstalled just now
     private static synchronized int getRule(int uid) {
-        int fw = Rules.share(uid);
-        if (fw == Rules.NONE) {
-            if (prefs().getBoolean("settingsFirstRun", true)) {
-                fw = Rules.ALLOWED;
-            } else {
-                fw = blocksNewApps() ? Rules.NOTIFY_BLOCKED : Rules.NOTIFY_ALLOWED;
-            }
-            Logs.myLog("New App: u" + uid + " = " + fw, 3);
-            Rules.set(uid, fw);
+        int newRule;
+        if (prefs().getBoolean("settingsFirstRun", true)) {
+            newRule = Rules.ALLOWED;
+        } else {
+            newRule = blocksNewApps() ? Rules.NOTIFY_BLOCKED : Rules.NOTIFY_ALLOWED;
         }
-        return fw;
-    }
-
-    // Returns true if the user does not know yet that this app is new
-    private static synchronized boolean updateRule(AppInfo app) {
-        app.fw = getRule(app.UID2);
-        if ((app.fw != Rules.NOTIFY_ALLOWED) && (app.fw != Rules.NOTIFY_BLOCKED)) {
-            return false;
-        }
-        setRule(app.UID2, Rules.isBlocked(app.fw) ? Rules.NEW_BLOCKED : Rules.NEW_ALLOWED);
-        return true;
+        return Rules.getOrAdd(uid, newRule);
     }
 
     static void getAppListBackground() {
@@ -477,10 +472,10 @@ public class Global extends Application {
 
         // One at a time
         synchronized (appListLock) {
-            if (appListState == APPLIST_DOING) {
+            if (scanning) {
                 return;
             }
-            appListState = APPLIST_DOING;
+            scanning = true;
             appListOutdated = false;
         }
         Logs.myLog("getAppList()...START", 2);
@@ -495,34 +490,28 @@ public class Global extends Application {
         for (PackageInfo packageInfo : packages) {
             installed.add(packageInfo.packageName);
             if (usesInternet(packageInfo)) {
-                addPackage(packageInfo.applicationInfo, found);
+                addPackage(packageInfo, found.computeIfAbsent(packageInfo.applicationInfo.uid, AppInfo::new));
             }
             packageCurrent++;
         }
-        updateAppList(found);
+        List<String> newApps = updateAppList(found);
         Rules.forgetAllowed(installed);
-
-        List<String> newApps = new ArrayList<>();
-        for (AppInfo app : appListFW.values()) {
-            if (updateRule(app)) {
-                newApps.add(app.name);
-            }
-        }
         if (!newApps.isEmpty()) {
             notifyNewApps(newApps);
         }
         prefs().edit().putBoolean("settingsFirstRun", false).apply();
 
         mContext.getMainExecutor().execute(Global::restartOutdatedFirewall);
-        sendInternal(new Intent(REBUILD_APPS_DONE));
-        updateMyWidgets();
         Logs.myLog("getAppList()...DONE: " + appListFW.size() + " (user + system)", 2);
 
         boolean again;
         synchronized (appListLock) {
-            appListState = APPLIST_DONE;
+            scanning = false;
             again = appListOutdated;
         }
+        // Not before that: a screen that asks for a scan in between would wait for one that never starts
+        sendInternal(new Intent(REBUILD_APPS_DONE));
+        updateMyWidgets();
         if (again) {
             getAppListBackground();
         }
@@ -536,38 +525,78 @@ public class Global extends Application {
 
     //
     // The result of a scan, in one go: the screens can read the app list at any time, and must not
-    // find half of it. They hold on to our AppInfo objects, so we keep the ones we have.
+    // find half of it. Returns the names of the apps that the user has yet to hear about.
     //
-    private static void updateAppList(Map<Integer, AppInfo> found) {
+    private static List<String> updateAppList(Map<Integer, AppInfo> found) {
         appListFW.keySet().retainAll(found.keySet());
+        List<String> newApps = new ArrayList<>();
         for (AppInfo app : found.values()) {
-            AppInfo old = appListFW.get(app.UID2);
-            if (old == null) {
-                app.fw = getRule(app.UID2);
-                appListFW.put(app.UID2, app);
-            } else {
-                old.update(app);
+            if (updateApp(app)) {
+                newApps.add(app.name);
             }
         }
+        return newApps;
     }
 
-    // Adds a package that uses the Internet to the apps that a scan found
-    private static void addPackage(ApplicationInfo info, Map<Integer, AppInfo> found) {
-        PackageManager packageManager = mContext.getPackageManager();
-        String packageName = info.packageName;
-        String label = packageManager.getApplicationLabel(info).toString();
-        boolean fromSystem = isFromSystem(info);
-        boolean first = !found.containsKey(info.uid);
+    // The screens hold on to our AppInfo objects, so we keep the ones we have
+    private static synchronized boolean updateApp(AppInfo found) {
+        found.fw = getRule(found.uid);
+        if (found.fw == Rules.NONE) {
+            appListFW.remove(found.uid); // the user uninstalled it during the scan
+            return false;
+        }
+        boolean isNew = (found.fw == Rules.NOTIFY_ALLOWED) || (found.fw == Rules.NOTIFY_BLOCKED);
+        if (isNew) {
+            found.fw = Rules.isBlocked(found.fw) ? Rules.NEW_BLOCKED : Rules.NEW_ALLOWED;
+            Rules.set(found.uid, found.fw);
+        }
+        AppInfo app = appListFW.putIfAbsent(found.uid, found);
+        if (app != null) {
+            app.update(found);
+        }
+        return isNew;
+    }
 
-        // We can only block a UID, and more than one package can have it
-        AppInfo app = found.computeIfAbsent(info.uid, AppInfo::new);
+    // An app as it is in the list, also if that is not ready yet. Null if the user would not find it there
+    static AppInfo getApp(int uid) {
+        AppInfo listed = appListFW.get(uid);
+        if (listed != null) {
+            return listed;
+        }
+        AppInfo app = new AppInfo(uid);
+        for (String packageName : Rules.packages(uid)) {
+            try {
+                PackageInfo packageInfo = mContext.getPackageManager().getPackageInfo(
+                        packageName, PackageManager.GET_PERMISSIONS);
+                if (usesInternet(packageInfo)) {
+                    addPackage(packageInfo, app);
+                }
+            } catch (PackageManager.NameNotFoundException e) {
+                Logs.myLog("App is gone already: " + packageName, 2);
+            }
+        }
+        return app.packages.isEmpty() ? null : app;
+    }
+
+    // We can only block a UID, and more than one package can have it. This one uses the Internet
+    private static void addPackage(PackageInfo packageInfo, AppInfo app) {
+        PackageManager packageManager = mContext.getPackageManager();
+        ApplicationInfo info = packageInfo.applicationInfo;
+        String packageName = info.packageName;
+        // Any app can choose its own name: it must not look like the names of two
+        String label = Logs.oneLine(packageManager.getApplicationLabel(info).toString());
+        boolean fromSystem = isFromSystem(info);
+        boolean first = app.packages.isEmpty();
+
         app.packages.put(packageName, new AppInfo.Package(label, info.enabled));
         app.enabled |= info.enabled;
+        app.updated = Math.max(app.updated, packageInfo.lastUpdateTime);
         // The user can open some apps that came with the phone, and does not think of them as a part of it
         app.system |= (info.uid <= 1000)
                 || (fromSystem && (packageManager.getLaunchIntentForPackage(packageName) == null));
 
-        if (packageName.equals(AppInfo.PUSH_SERVICE) && fromSystem) { // see isPushService()
+        // Only the real one: anybody can use the name on a phone without it
+        if (packageName.equals(AppInfo.PUSH_SERVICE) && fromSystem) {
             app.push = true;
             app.name = label;
         } else if (!app.push) {
@@ -579,42 +608,29 @@ public class Global extends Application {
         return (info.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
     }
 
-    // The same as AppInfo.push, without the app list. Only the real one: anybody can use the name
-    // on a phone without it
-    static boolean isPushService(int uid) {
-        try {
-            ApplicationInfo info = mContext.getPackageManager().getApplicationInfo(AppInfo.PUSH_SERVICE, 0);
-            return (info.uid == uid) && isFromSystem(info);
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
+    // For a list or a widget, at most size dp wide and high. Never null, also without an app
+    static Bitmap getIcon(AppInfo app, int size) {
+        if (app != null) {
+            String packageName = app.iconPackage();
+            try {
+                return toBitmap((packageName == null) ? mContext.getDrawable(R.drawable.ic_apps)
+                        : mContext.getPackageManager().getApplicationIcon(packageName), size);
+            } catch (PackageManager.NameNotFoundException | RuntimeException | OutOfMemoryError e) {
+                Logs.myLog("No icon: " + packageName + ": " + e, 2); // it is gone, or there is something wrong with it
+            }
         }
-    }
-
-    // For a list or a widget. Never null
-    static Bitmap getIcon(AppInfo app) {
-        if ((app.packages.size() > 1) && !app.push) {
-            return toBitmap(mContext.getDrawable(R.drawable.ic_apps));
-        }
-        return getIcon(app.push ? AppInfo.PUSH_SERVICE : app.packages.keySet().iterator().next());
-    }
-
-    static Bitmap getIcon(String packageName) {
-        try {
-            return toBitmap(mContext.getPackageManager().getApplicationIcon(packageName));
-        } catch (PackageManager.NameNotFoundException | OutOfMemoryError e) {
-            return toBitmap(mContext.getDrawable(R.drawable.ic_app));
-        }
+        return toBitmap(mContext.getDrawable(R.drawable.ic_app), size);
     }
 
     //
     // Any app can have a huge icon, or a small one with a huge image in it. Android throws an
     // exception if a screen or a widget shows that, which would turn the firewall off. So we draw
-    // it here, where that is allowed, and only show the result. 108dp is the size of an adaptive icon.
+    // it here, where that is allowed, and only show the result.
     //
-    private static Bitmap toBitmap(Drawable drawable) {
+    private static Bitmap toBitmap(Drawable drawable, int size) {
         int width = Math.max(1, drawable.getIntrinsicWidth()); // -1 = just a color
         int height = Math.max(1, drawable.getIntrinsicHeight());
-        float max = 108 * mContext.getResources().getDisplayMetrics().density;
+        float max = size * mContext.getResources().getDisplayMetrics().density;
         float scale = Math.min(1, max / Math.max(width, height));
 
         Bitmap bitmap = Bitmap.createBitmap(Math.max(1, (int) (width * scale)), Math.max(1, (int) (height * scale)),

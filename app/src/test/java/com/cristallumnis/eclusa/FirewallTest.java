@@ -350,6 +350,7 @@ public class FirewallTest extends FirewallTestCase {
 
         send(service, Global.FIREWALL_RESTART);
         assertEquals(1, ShadowVpnBuilder.established.size());
+        assertEquals(1, ShadowVpnBuilder.prepared); // that asks Android about each blocked app
 
         prefs.edit().putString("settingsSubnet", "192.168.1.0/24").commit();
         send(service, Global.FIREWALL_RESTART);
@@ -385,7 +386,7 @@ public class FirewallTest extends FirewallTestCase {
     @Test
     public void newAppIsBlockedAsSoonAsItIsInstalled() {
         startedFirewall();
-        Global.appListState = Global.APPLIST_DOING; // the slow scan does not matter
+        Global.scanning = true; // the slow scan does not matter
 
         install("new.app", 10125, "New");
         packageAdded("new.app");
@@ -393,13 +394,13 @@ public class FirewallTest extends FirewallTestCase {
         assertEquals(Global.FIREWALL_RESTART, nextCommand());
         send(service(), Global.FIREWALL_RESTART);
         assertTrue(ShadowVpnBuilder.last().allowed.contains("new.app"));
-        Global.appListState = Global.APPLIST_DONE;
+        Global.scanning = false;
     }
 
     @Test
     public void blockedAppIsBlockedAsSoonAsItIsReinstalled() {
         startedFirewall();
-        Global.appListState = Global.APPLIST_DOING;
+        Global.scanning = true;
 
         uninstall(EVIL);
         install(EVIL, 10126, EVIL);
@@ -408,7 +409,7 @@ public class FirewallTest extends FirewallTestCase {
         assertEquals(Global.FIREWALL_RESTART, nextCommand());
         send(service(), Global.FIREWALL_RESTART);
         assertTrue(ShadowVpnBuilder.last().uids.contains(10126));
-        Global.appListState = Global.APPLIST_DONE;
+        Global.scanning = false;
     }
 
     @Test
@@ -509,12 +510,12 @@ public class FirewallTest extends FirewallTestCase {
     public void firewallStartsWhileTheAppListIsBuilding() {
         startedFirewall();
         newProcess();
-        Global.appListState = Global.APPLIST_DOING;
+        Global.scanning = true;
 
         send(service(), Global.FIREWALL_BOOT);
 
         assertBlocking();
-        Global.appListState = Global.APPLIST_DONE;
+        Global.scanning = false;
     }
 
     /** Then the old tunnel is dead too: Android returns null if we are not the VPN any more. */

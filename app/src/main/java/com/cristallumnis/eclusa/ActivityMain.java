@@ -342,7 +342,7 @@ public class ActivityMain extends AppListActivity {
             if (app.push && Rules.isBlocked(fw) && !Rules.isBlocked(app.fw)) {
                 push = app;
             } else {
-                uids.add(app.UID2);
+                uids.add(app.uid);
             }
         }
         Global.setApps(uids, fw);

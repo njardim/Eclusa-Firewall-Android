@@ -39,7 +39,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
     private Map<AppInfo, String> names = new HashMap<>(); // the ones that all was sorted by
     private String search = "";
     private final Set<AppInfo> toggled = new HashSet<>(); // the user showed or hid its packages
-    private final Map<AppInfo, Bitmap> icons = new HashMap<>(); // loading them is slow
+    private final Map<String, Bitmap> icons = new HashMap<>(); // loading them is slow. See iconKey()
 
     AppInfoAdapter(Context context, Consumer<AppInfo> tapped) {
         super(context, 0);
@@ -68,13 +68,24 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
 
     // Keeps the order if they are the same apps, with the same names: those depend on the language
     void update(List<AppInfo> apps, int order) {
-        icons.clear(); // an app can have a new one
+        Set<String> keys = new HashSet<>();
+        for (AppInfo app : apps) {
+            keys.add(iconKey(app));
+        }
+        icons.keySet().retainAll(keys);
+
         Map<AppInfo, String> newNames = namesOf(apps);
         if (newNames.equals(names)) {
             notifyDataSetChanged();
         } else {
             setApps(apps, newNames, order);
         }
+    }
+
+    // An app can only have another icon if it was upgraded
+    private static String iconKey(AppInfo app) {
+        String packageName = app.iconPackage();
+        return (packageName == null) ? "" : packageName + " " + app.updated;
     }
 
     // By name, or by package
@@ -135,8 +146,10 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         strikeThrough(name, !app.enabled);
 
         TextView note = row.findViewById(R.id.activity_main_row_app_note);
-        note.setText(blocked ? blockedNote() : getContext().getText(R.string.push_service));
         note.setVisibility(app.push ? View.VISIBLE : View.GONE);
+        if (app.push) {
+            note.setText(blocked ? blockedNote() : getContext().getText(R.string.push_service));
+        }
 
         ImageView state = row.findViewById(R.id.activity_main_row_fwstate_icon);
         state.setImageResource(blocked ? R.drawable.state_blocked : R.drawable.state_allowed);
@@ -145,7 +158,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         row.findViewById(R.id.activity_main_row_app).setOnClickListener(v -> tapped.accept(app));
 
         ImageView icon = row.findViewById(R.id.activity_main_row_app_icon);
-        icon.setImageBitmap(icons.computeIfAbsent(app, Global::getIcon));
+        icon.setImageBitmap(icons.computeIfAbsent(iconKey(app), key -> Global.getIcon(app, Global.ICON_IN_LIST)));
         icon.setOnClickListener(v -> {
             if (!toggled.remove(app)) {
                 toggled.add(app);
@@ -199,7 +212,7 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         if (found.size() < packages.size()) { // the rule is for these too
             addText(details, "(+" + (packages.size() - found.size()) + ")");
         }
-        addText(details, "UID: " + app.UID2);
+        addText(details, "UID: " + app.uid);
     }
 
     private TextView addText(ViewGroup parent, String text) {

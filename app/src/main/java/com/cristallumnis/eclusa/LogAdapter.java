@@ -6,40 +6,60 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Filter;
 import android.widget.TextView;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 /** The lines of the log in a list. */
 class LogAdapter extends ArrayAdapter<String> {
 
-    private List<String> all = Collections.emptyList(); // also the ones that do not match the search
-    private String search = "";
+    // Android runs this on another thread: a log can have 5 MB, and the screen and the firewall must
+    // not wait for it. If the user types faster than that, it skips the searches in between
+    private final Filter filter = new Filter() {
+        @Override
+        protected FilterResults performFiltering(CharSequence search) {
+            List<String> found = find(Logs.read(), search.toString());
+            FilterResults results = new FilterResults();
+            results.values = found;
+            results.count = found.size();
+            return results;
+        }
+
+        @Override
+        protected void publishResults(CharSequence search, FilterResults results) {
+            setNotifyOnChange(false); // until all are there
+            clear();
+            if (results.values != null) { // or it failed
+                ((List<?>) results.values).forEach(line -> add((String) line));
+            }
+            notifyDataSetChanged();
+        }
+    };
 
     LogAdapter(Context context) {
         super(context, 0);
     }
 
-    void setLines(List<String> lines) {
-        all = lines;
-        show();
+    // Shows the lines that the log has now, and that match the search
+    @Override
+    public Filter getFilter() {
+        return filter;
     }
 
-    void search(String text) {
-        search = BaseActivity.simplify(text);
-        show();
-    }
-
-    private void show() {
-        setNotifyOnChange(false); // until all are there
-        clear();
-        for (String line : all) {
-            if (search.isEmpty() || BaseActivity.simplify(line).contains(search)) {
-                add(line);
+    static List<String> find(List<String> lines, String search) {
+        String text = BaseActivity.simplify(search);
+        if (text.isEmpty()) {
+            return lines;
+        }
+        List<String> found = new ArrayList<>();
+        for (String line : lines) {
+            if (BaseActivity.simplify(line).contains(text)) {
+                found.add(line);
             }
         }
-        notifyDataSetChanged();
+        return found;
     }
 
     @Override
