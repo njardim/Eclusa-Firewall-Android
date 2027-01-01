@@ -100,7 +100,12 @@ class AppInfoAdapter extends ArrayAdapter<AppInfo> {
         notifyDataSetChanged();
     }
 
-    // How many of them can use the Internet, also of the ones that do not match the search
+    // Also the ones that do not match the search
+    int countAll() {
+        return all.size();
+    }
+
+    // How many of those have a rule that lets them use the Internet
     int countAllowed() {
         int allowed = 0;
         for (AppInfo app : all) {
