@@ -65,7 +65,7 @@ O `CLAUDE.md`, na raiz, carrega este plano em cada sessão do Claude Code. Noutr
 | Textos | "App", e não "aplicação". ON e OFF em maiúsculas; em português, LIGADA e DESLIGADA. "Servidor DNS". Os botões usam o mesmo verbo que a pergunta |
 | Apresentação | A app e o README falam só da Eclusa Firewall. O ficheiro `LICENSE` e os avisos no topo dos ficheiros alterados ficam, porque a licença os exige. O crédito ao código de origem está no ficheiro `NOTICE` |
 | README | O responsável do projeto reviu o texto em 2026-12-31. Os limites dizem-se em poucas linhas, sem repetir o que já se subentende |
-| CI | Não corre a cada commit. Um PR abre-se em rascunho, e a CI só corre quando fica pronto para rever, depois do merge para `main`, numa release ou a pedido. Alterações só a documentos ou imagens não a lançam. Antes de cada push corre-se o mesmo na máquina de quem altera |
+| CI | Não corre a cada commit. Um PR abre-se em rascunho, e a CI só corre quando fica pronto para rever, depois do merge para `main`, numa release ou a pedido. Alterações só a documentos ou imagens não a lançam. Guarda as bibliotecas de uma execução para a outra, porque o servidor delas recusa por vezes um download. Antes de cada push corre-se o mesmo na máquina de quem altera |
 | Histórico | Começa na 1.0. O anterior está guardado num repositório privado |
 
 **Já tentado e posto de lado,** para não voltar ao mesmo:
@@ -131,7 +131,6 @@ Falta ainda:
 - Trocar o ícone da "Apps Direct", nas imagens do README e da loja, por um desenhado por nós? O atual usa a cabeça do robô do Android, que tem licença própria da Google.
 - Proteger `main` e as tags `v*` com regras (Settings → Rules), para ninguém as apagar nem lhes reescrever o histórico? Não exigir que a CI passe: um PR só com documentos não a corre e ficaria bloqueado.
 - Guardar um APK de teste em cada PR? Hoje a CI só os guarda depois do merge para `main`.
-- Guardar as bibliotecas entre execuções da CI? O servidor delas recusa por vezes um download (`429`), e a CI falha sem o código ter culpa. Já aconteceu mais do que uma vez, mas com menos execuções deve acontecer menos.
 
 ## Segurança no GitHub
 

@@ -89,7 +89,7 @@ Esse comando apaga a primeira linha de `gradle/wrapper/gradle-wrapper.properties
 
 | O que diz | O que fazer |
 |---|---|
-| `429 … Too Many Requests` | O servidor das bibliotecas recusou um download. Não é um defeito da app: esperar uns minutos e correr outra vez |
+| `429 … Too Many Requests` | O servidor das bibliotecas recusou um download. Não é um defeito da app: esperar uns minutos e correr outra vez. A CI guarda as bibliotecas, e por isso só acontece quando elas ou o Gradle mudam, ou depois de uma semana sem correr |
 | `Dependency verification failed` | Há uma biblioteca sem checksum: ver [Atualizar as bibliotecas](#atualizar-as-bibliotecas) |
 | `keystore password was incorrect` | O `SIGNING_PASSWORD` não é a palavra-passe do `eclusa.p12`. Corrigir o segredo |
 | `There is no key to sign the APK` | Faltam os segredos, ou o ambiente não se chama `release` |
